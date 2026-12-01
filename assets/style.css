@@ -718,3 +718,4 @@ ul.miss{margin:6px 0 0;padding-left:18px;font-size:14px}
 .switch i:before{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
 .switch input:checked+i{background:var(--pos)}
 .switch input:checked+i:before{transform:translateX(24px)}
+.pf-hb{display:flex;gap:6px;flex:none}

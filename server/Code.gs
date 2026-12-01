@@ -416,6 +416,24 @@ const ACTIONS = {
     return { assignment: asgOut_(o) };
   },
 
+  /** Giáo viên sửa bài đã giao: tên, link, hướng dẫn, dạng nộp, ngày giao, hạn nộp. */
+  updateAssignment(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x) fail_('Không tìm thấy bài tập.');
+    if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
+    const title = clean_(req.title, 120);
+    const link = String(req.link || '').trim().slice(0, 500);
+    if (link && !/^https?:\/\/[^\s<>"]+$/.test(link)) fail_('Link phải bắt đầu bằng http:// hoặc https://');
+    if (!title && !link) fail_('Nhập tên bài hoặc link bài tập.');
+    const day = date_(req.date);
+    if (!day) fail_('Chọn ngày giao.');
+    const due = date_(req.due) || day;
+    Object.assign(x, { tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), kieu: kinds_(req.types) });
+    writeRow_('asg', x);
+    return { assignment: asgOut_(x) };
+  },
+
   deleteAssignment(req) {
     const a = auth_(req, ['gv', 'ql']);
     const x = rows_('asg').find((r) => r.id === String(req.aid || ''));

@@ -722,7 +722,7 @@
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
       const a = asg.find((x) => x.id === cur);
       const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
-      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div></div>${RO ? "" : `<button class="btn sm danger" id="pfDel">Xoá bài</button>`}</div>`
+      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div></div>${RO ? "" : `<div class="pf-hb"><button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
         : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
       const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code)) : [];
       $("pfMain").innerHTML = head + (shown.length ? `<div class="pf-grid">${shown.map((x) => { const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
@@ -731,6 +731,7 @@
         : `<div class="card empty">${a ? "Chưa em nào nộp bài này." : asg.length ? "Chưa có bài nộp nào." : "Bấm “＋ Giao bài mới” để giao bài đầu tiên cho lớp."}</div>`)
         + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => `<span class="as-chip"><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}</span>`).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "");
       $("pfMain").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => viewSub(subs.find((x) => x.id === b.dataset.sid))));
+      if ($("pfEdit")) $("pfEdit").onclick = () => newForm(Object.assign({}, a, { edit: a.id }));
       if ($("pfDel")) $("pfDel").onclick = async (e) => { if (!confirm("Xoá bài tập này? Bài nộp (ảnh, video, ghi âm) của học sinh cũng bị xoá.")) return; e.target.disabled = true; try { await K().api("deleteAssignment", { aid: a.id }); asg = asg.filter((x) => x.id !== a.id); subs = subs.filter((x) => x.aid !== a.id); cur = "all"; draw(); } catch (err) { e.target.disabled = false; alert(srvMsg(err)); } };
     };
     const viewSub = async (x) => {
@@ -750,23 +751,30 @@
     const newForm = (pre) => {
       pre = pre || {};
       const sel = new Set(pre.types || ["anh"]);
-      const m = modal(`<div class="as-fh"><h2 style="margin:0">Giao bài mới</h2><span class="sp"></span><button type="button" class="btn" id="aPick">📚 Chọn từ kho bài tập ${esc(course ? course.name : "")}</button></div>
+      const ed = pre.edit || null;
+      const m = modal(`<div class="as-fh"><h2 style="margin:0">${ed ? "✏️ Sửa bài tập" : "Giao bài mới"}</h2><span class="sp"></span><button type="button" class="btn" id="aPick">📚 ${ed ? "Thay bằng bài" : "Chọn"} từ kho bài tập ${esc(course ? course.name : "")}</button></div>
+        ${ed ? `<p class="muted" style="margin:6px 0 0;font-size:13.5px">Bài nộp của học sinh vẫn giữ nguyên. Học sinh thấy nội dung và hạn mới ngay.</p>` : ""}
         <div class="grid g2" style="margin-top:12px"><label class="field">Tên bài<input id="aTitle" maxlength="120" placeholder="VD: Nói về gia đình em (Unit 2)"></label><label class="field">Link bài tập (không bắt buộc)<input id="aLink" type="url" placeholder="https://…"></label></div>
         <p class="sm-ask" style="margin-top:14px">Học sinh nộp bài bằng: <small class="muted">(chọn một hoặc nhiều)</small></p>
         <div class="kpick">${KIND_ORDER.map((k) => `<button type="button" class="kp ${sel.has(k) ? "on" : ""}" data-k="${k}" style="--kc:${KIND[k].c}">${art(k)}<b>${KIND[k].l}</b><small>${KIND[k].s}</small><i>✓</i></button>`).join("")}</div>
         <div class="grid g3" style="margin-top:12px"><label class="field">Ngày giao<input id="aDate" type="date" value="${today}"></label><label class="field">Hạn nộp<input id="aDue" type="date" value="${nextClassDay(cl, today)}"></label><label class="field">Hướng dẫn cho học sinh<input id="aNote" maxlength="500" placeholder="VD: Quay video nói 1 phút về gia đình"></label></div>
-        <div class="btn-row"><button class="btn primary big" id="aGo">📋 Giao cho cả lớp</button></div><div class="auth-msg" id="aMsg"></div>`, "wide");
+        <div class="btn-row"><button class="btn primary big" id="aGo">${ed ? "💾 Lưu thay đổi" : "📋 Giao cho cả lớp"}</button></div><div class="auth-msg" id="aMsg"></div>`, "wide");
       m.querySelectorAll(".kp").forEach((b) => (b.onclick = () => { const k = b.dataset.k; if (sel.has(k) && sel.size > 1) sel.delete(k); else sel.add(k); m.querySelectorAll(".kp").forEach((x) => x.classList.toggle("on", sel.has(x.dataset.k))); }));
-      $("aDate").onchange = () => { $("aDue").value = nextClassDay(cl, $("aDate").value || today); };
+      $("aDate").onchange = () => { if (!ed) $("aDue").value = nextClassDay(cl, $("aDate").value || today); };
       if (pre.title) $("aTitle").value = pre.title;
       if (pre.link) $("aLink").value = pre.link;
       if (pre.note) $("aNote").value = pre.note;
       if (pre.date) { $("aDate").value = pre.date; $("aDue").value = pre.due || nextClassDay(cl, pre.date); }
-      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.link ? ["xong"] : ["anh"] })));
+      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.link ? ["xong"] : ["anh"] }, ed ? { edit: ed, date: $("aDate").value, due: $("aDue").value } : {})));
       $("aGo").onclick = async () => {
         const b = $("aGo"), msg = $("aMsg");
         const types = [...$("djModal").querySelectorAll(".kp.on")].map((x) => x.dataset.k);
-        b.disabled = true; b.textContent = "Đang giao…";
+        b.disabled = true; b.textContent = ed ? "Đang lưu…" : "Đang giao…";
+        if (ed) {
+          try { const j = await K().api("updateAssignment", { aid: ed, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types }); const i = asg.findIndex((x) => x.id === ed); if (i >= 0) asg[i] = j.assignment; cur = ed; close(); toast(`<span class="big">✏️</span><div><b>Đã lưu bài tập</b><small>Hạn mới: ${dayLbl(j.assignment.due)}</small></div>`, true); draw(); }
+          catch (err) { b.disabled = false; b.textContent = "💾 Lưu thay đổi"; msg.className = "auth-msg err"; msg.textContent = srvMsg(err); }
+          return;
+        }
         try { const j = await K().api("createAssignment", { id: cl.id, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types }); asg.push(j.assignment); cur = j.assignment.id; close(); toast(`<span class="big">📋</span><div><b>Đã giao bài</b><small>${esc(j.assignment.title || "Bài tập")}</small></div>`, true); draw(); }
         catch (err) { b.disabled = false; b.textContent = "📋 Giao cho cả lớp"; msg.className = "auth-msg err"; msg.textContent = srvMsg(err); }
       };
