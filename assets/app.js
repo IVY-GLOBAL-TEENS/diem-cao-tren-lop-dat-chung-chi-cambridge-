@@ -346,7 +346,7 @@
     return `<style>.roles>.card{display:none}.roles>.card.r-${role}{display:block}</style><div class="page-head"><div><span class="eyebrow">Hướng dẫn</span><h1>Dùng IVY Teen thế nào?</h1></div></div>
       <div class="roles">
         <a class="card r-hs" href="#/"><span class="pi">🎒</span><h3>Học sinh</h3><span class="muted">Đăng nhập bằng mã thầy cô phát (lần đầu đặt mật khẩu) → xem bài hôm nay → luyện trong Phòng thi ảo → tick bài đã làm. Tiến độ tự lưu về tài khoản.</span></a>
-        <a class="card r-gv r-ql" href="#/"><span class="pi">👩‍🏫</span><h3>Giáo viên</h3><span class="muted">Đăng nhập bằng mã giáo viên → tạo lớp, cấp mã học sinh → theo dõi bài tập, điểm KET, học sinh cần chú ý. Góc giáo viên có lộ trình và giáo án từng buổi.</span></a>
+        <a class="card r-gv r-ql r-cv" href="#/"><span class="pi">👩‍🏫</span><h3>Giáo viên</h3><span class="muted">Đăng nhập bằng mã giáo viên → tạo lớp, cấp mã học sinh → theo dõi bài tập, điểm KET, học sinh cần chú ý. Góc giáo viên có lộ trình và giáo án từng buổi.</span></a>
         <a class="card r-ql" href="#/quan-ly"><span class="pi">🗝️</span><h3>Quản lý</h3><span class="muted">Tạo mã giáo viên ở mục Quản lý giáo viên. Tài liệu thiết kế chương trình: curriculum CEFR, khung từng khoá, khen thưởng, dashboard.</span></a>
       </div>`;
   }
@@ -355,14 +355,16 @@
   const NAV = {
     hs: (a) => [["#/", "home", "🏠", "Trang chủ"], [a.cls ? `#/hoc-sinh/${a.cls.course}` : "#/", "hoc-sinh", "🎒", "Bài tập"], [a.cls && C[a.cls.course] ? examLink(C[a.cls.course]) : "phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["#/huong-dan", "huong-dan", "❓", "Hướng dẫn"]],
     gv: () => [["#/", "home", "🏠", "Lớp của tôi"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/giao-vien/game", "game", "🎲", "Game"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
+    cv: () => [["#/", "home", "🏠", "Các lớp"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
     ql: () => [["#/", "home", "🏠", "Các lớp"], ["#/quan-ly", "quan-ly", "🗝️", "Giáo viên"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/hoc-sinh", "hoc-sinh", "🎒", "Xem như HS"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
   };
   const ALLOW = {
     hs: ["", "hoc-sinh", "cua-em", "tai-khoan", "huong-dan", "dang-nhap"],
     gv: ["", "giao-vien", "lop-cua-toi", "tai-khoan", "huong-dan", "dang-nhap"],
     ql: ["", "giao-vien", "lop-cua-toi", "quan-ly", "hoc-sinh", "tai-khoan", "huong-dan", "dang-nhap"],
+    cv: ["", "giao-vien", "lop-cua-toi", "tai-khoan", "huong-dan", "dang-nhap"],
   };
-  const ROLE_LABEL = { hs: "Học sinh", gv: "Giáo viên", ql: "Quản lý" };
+  const ROLE_LABEL = { hs: "Học sinh", gv: "Giáo viên", cv: "Cố vấn học tập", ql: "Quản lý" };
   function account() {
     const K = window.IVY_CORE;
     if (!K || !K.API) return null;

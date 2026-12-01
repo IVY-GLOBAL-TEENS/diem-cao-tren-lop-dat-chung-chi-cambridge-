@@ -11,7 +11,7 @@
   const dmy = (s) => { if (!s) return "—"; const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}/${+m[2]}/${m[1]}` : s; };
   const ago = (iso) => { if (!iso) return null; const d = new Date(String(iso).slice(0, 10) + "T00:00:00"); if (isNaN(d)) return null; return Math.round((new Date(K.isoDay(new Date()) + "T00:00:00") - d) / 864e5); };
   const agoTxt = (n) => (n == null ? "chưa học" : n <= 0 ? "hôm nay" : n === 1 ? "hôm qua" : n + " ngày trước");
-  const ROLE_HOME = { hs: "#/", gv: "#/", ql: "#/" };
+  const ROLE_HOME = { hs: "#/", gv: "#/", ql: "#/", cv: "#/" };
   const nextUrl = (q) => { const n = (q && q.get("next")) || ""; return /^(#\/|phong-thi\/|tai-lieu\/)/.test(n) && !/dang-nhap/.test(n) ? n : null; };
   const goNext = (q, role) => { const n = nextUrl(q); if (n && !n.startsWith("#")) location.href = n; else location.hash = n || ROLE_HOME[role]; };
   let catalog = null; // danh sách đề KET
@@ -277,14 +277,15 @@
   const checked = (name) => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((x) => x.value);
 
   function pageClasses() {
-    const stop = needLogin(["gv", "ql"]); if (stop != null) return { html: stop };
+    const stop = needLogin(["gv", "ql", "cv"]); if (stop != null) return { html: stop };
     const s = K.session();
     return {
-      html: `<div class="page-head"><div><span class="eyebrow">${esc(s.role_name || "Giáo viên")} · ${esc(s.code)}</span><h1>${s.role === "ql" ? "Tất cả các lớp" : "Lớp của tôi"}</h1><p class="lead">Xin chào ${esc(s.name)}! Theo dõi bài tập, điểm luyện đề, KET và chuỗi ngày học của từng lớp.</p></div><span class="sp"></span>
+      html: `<div class="page-head"><div><span class="eyebrow">${esc(s.role_name || "Giáo viên")} · ${esc(s.code)}</span><h1>${s.role === "ql" || s.role === "cv" ? "Tất cả các lớp" : "Lớp của tôi"}</h1><p class="lead">Xin chào ${esc(s.name)}! Theo dõi bài tập, điểm luyện đề, KET và chuỗi ngày học của từng lớp.</p></div><span class="sp"></span>
           ${s.role === "ql" ? `<a class="btn-pill" href="#/quan-ly">🗝️ Quản lý giáo viên</a>` : ""}<button class="btn" id="aOut">Đăng xuất</button></div>
         <div id="clsBox"><div class="card empty">Đang tải danh sách lớp…</div></div>
-        <h2>Tạo lớp mới</h2>
-        <form class="card" id="fNew"><div class="grid g3">
+        ${s.role === "cv" ? `<p class="muted" style="margin-top:14px">Tài khoản <b>cố vấn học tập</b>: xem bài nộp, nhận xét – chấm bài và xem báo cáo của mọi lớp. Không tạo / sửa lớp.</p>` : ""}
+        <h2 ${s.role === "cv" ? "hidden" : ""}>Tạo lớp mới</h2>
+        <form class="card" id="fNew" ${s.role === "cv" ? "hidden" : ""}><div class="grid g3">
           <label class="field">Tên lớp<input id="nName" placeholder="VD: K12, Bridge-up T7" maxlength="40" required></label>
           <label class="field">Khoá học<select id="nCourse">${courseOpts("bu")}</select></label>
           <label class="field">Ngày khai giảng<input id="nStart" type="date"></label></div>
@@ -304,7 +305,7 @@
             const act = sts.filter((x) => x.activated).length, warn = an.filter((x) => x.why.length).length;
             const hwv = an.filter((x) => x.hw && x.hw.pct != null).map((x) => x.hw.pct), hwAvg = hwv.length ? Math.round(hwv.reduce((a, b) => a + b, 0) / hwv.length) : null;
             return `<a class="ccard" href="#/lop-cua-toi/${esc(cl.id)}"><div class="cover" style="--cc:${L.color}"><span class="dots">${L.icon}</span><span class="lv">${esc(cl.name)}<small>${esc(c ? c.name : cl.course)}</small></span><img src="assets/img/${L.panda}" alt=""></div>
-              <div class="ct"><b>${esc(cl.name)}</b><span>${sts.length} học sinh · ${act} đã kích hoạt${s.role === "ql" && cl.teacher_name ? " · GV " + esc(cl.teacher_name) : ""}</span></div>
+              <div class="ct"><b>${esc(cl.name)}</b><span>${sts.length} học sinh · ${act} đã kích hoạt${(s.role === "ql" || s.role === "cv") && cl.teacher_name ? " · GV " + esc(cl.teacher_name) : ""}</span></div>
               <div class="ci"><i title="BTVN trung bình">📝 ${hwAvg == null ? "—" : hwAvg + "%"}</i>${warn ? `<i class="warn" title="Học sinh cần chú ý">⚠️ ${warn}</i>` : `<i title="Không có học sinh cần chú ý">✅</i>`}</div></a>`;
           }).join("")}</div>`;
         };
@@ -321,10 +322,12 @@
   }
 
   function pageClass(id, q) {
-    const stop = needLogin(["gv", "ql"]); if (stop != null) return { html: stop };
-    const tab = q.get("tab") || "lop-hoc";
+    const stop = needLogin(["gv", "ql", "cv"]); if (stop != null) return { html: stop };
+    const isCv = (K.session() || {}).role === "cv";
+    let tab = q.get("tab") || (isCv ? "giao-bai" : "lop-hoc");
+    if (isCv && !["giao-bai", "bao-cao", "tong-quan"].includes(tab)) tab = "giao-bai";
     return {
-      html: `<div class="crumbs"><a href="#/">Lớp của tôi</a> › <span id="cName">Lớp</span></div><div id="cBox"><div class="card empty">Đang tải lớp…</div></div>`,
+      html: `<div class="crumbs"><a href="#/">${["ql", "cv"].includes((K.session() || {}).role) ? "Các lớp" : "Lớp của tôi"}</a> › <span id="cName">Lớp</span></div><div id="cBox"><div class="card empty">Đang tải lớp…</div></div>`,
       async after() {
         const box = $("cBox");
         let d;
@@ -347,9 +350,9 @@
     const ketAvg = avg(sts.map((x) => x.a.ket.avg).filter((x) => x != null));
     const starAvg = avg(act.map((x) => x.a.stars));
     const warn = sts.filter((x) => x.a.why.length);
-    const head = `<div class="class-hero" style="background:linear-gradient(120deg,var(--blue-dd),${L.color} 75%)"><span class="eyebrow">${esc(c ? c.name + " · " + c.cefr : cl.course)}${s.role === "ql" && cl.teacher_name ? " · GV " + esc(cl.teacher_name) : ""}</span><h1>Lớp ${esc(cl.name)}</h1>
+    const head = `<div class="class-hero" style="background:linear-gradient(120deg,var(--blue-dd),${L.color} 75%)"><span class="eyebrow">${esc(c ? c.name + " · " + c.cefr : cl.course)}${(s.role === "ql" || s.role === "cv") && cl.teacher_name ? " · GV " + esc(cl.teacher_name) : ""}</span><h1>Lớp ${esc(cl.name)}</h1>
         <p>${sts.length} học sinh · Khai giảng ${esc(dmy(cl.start))} · Lịch học ${esc(dowName(cl.days) || "chưa đặt")}</p><img src="assets/img/${L.panda}" alt=""></div>
-      <div class="tabs">${[["lop-hoc", "🏫 Lớp học"], ["giao-bai", "📋 Giao bài"], ["bang-tin", "📰 Bảng tin"], ["cong-cu", "🧰 Công cụ"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"], ["hoc-sinh", "🔑 Học sinh & mã"], ["cai-dat", "⚙️ Cài đặt"]].map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/lop-cua-toi/${esc(cl.id)}?tab=${k}">${l}</a>`).join("")}<span class="sp"></span><button class="btn" id="cReload">↻ Làm mới</button></div>`;
+      <div class="tabs">${(s.role === "cv" ? [["giao-bai", "📥 Bài nộp"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"]] : [["lop-hoc", "🏫 Lớp học"], ["giao-bai", "📋 Giao bài"], ["bang-tin", "📰 Bảng tin"], ["cong-cu", "🧰 Công cụ"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"], ["hoc-sinh", "🔑 Học sinh & mã"], ["cai-dat", "⚙️ Cài đặt"]]).map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/lop-cua-toi/${esc(cl.id)}?tab=${k}">${l}</a>`).join("")}<span class="sp"></span><button class="btn" id="cReload">↻ Làm mới</button></div>`;
     let body = "";
     const DJ = { "lop-hoc": "classroom", "giao-bai": "assign", "bang-tin": "story", "cong-cu": "tools", "bao-cao": "report" };
     if (DJ[tab]) {
@@ -415,7 +418,7 @@
       const D = window.IVY_DOJO, pts = d.points || [];
       if (tab === "lop-hoc") D.classroom($("djBox"), cl, sts, pts, refresh);
       else if (tab === "bang-tin") D.story($("djBox"), cl, true);
-      else if (tab === "giao-bai") D.assign($("djBox"), cl, sts);
+      else if (tab === "giao-bai") D.assign($("djBox"), cl, sts, { ro: s.role === "cv" });
       else if (tab === "cong-cu") D.tools($("djBox"), cl, sts);
       else D.report($("djBox"), cl, sts, pts);
     } else if (tab === "hoc-sinh") {
@@ -501,7 +504,10 @@
       html: `<div class="crumbs"><a href="#/">Tất cả các lớp</a> › Quản lý giáo viên</div>
         <div class="page-head"><div><span class="eyebrow">Quản lý</span><h1>Mã giáo viên</h1><p class="lead">Mỗi giáo viên một mã. Giáo viên dùng mã để kích hoạt, đặt mật khẩu, rồi tạo lớp và cấp mã cho học sinh của mình – chỉ thấy lớp của mình.</p></div></div>
         <form class="card" id="fT"><div class="grid g3"><label class="field">Họ tên giáo viên<input id="tName" maxlength="60" placeholder="VD: Cô Lan" required></label><div class="field" style="justify-content:flex-end"><button class="btn primary" id="tGo">+ Tạo mã giáo viên</button></div></div><div id="tMsg" class="auth-msg"></div></form>
-        <div id="tBox" style="margin-top:16px"><div class="card empty">Đang tải…</div></div>`,
+        <div id="tBox" style="margin-top:16px"><div class="card empty">Đang tải…</div></div>
+        <h2>Cố vấn học tập</h2><p class="muted" style="margin-top:-6px">Cố vấn xem được bài nộp, nhận xét – chấm bài và xem báo cáo, tiến độ của <b>tất cả các lớp</b>. Không tạo / sửa lớp, không giao bài, không cộng sao.</p>
+        <form class="card" id="fCv"><div class="grid g3"><label class="field">Họ tên cố vấn<input id="cvName" maxlength="60" placeholder="VD: Cô Mai (cố vấn)" required></label><div class="field" style="justify-content:flex-end"><button class="btn primary" id="cvGo">+ Tạo mã cố vấn</button></div></div><div id="cvMsg" class="auth-msg"></div></form>
+        <div id="cvBox" style="margin-top:16px"></div>`,
       async after() {
         const draw = async (force) => {
           const d = await getDash(force), box = $("tBox");
@@ -513,7 +519,20 @@
           act("[data-del]", (b) => K.api("removeTeacher", { code: b.dataset.del }), (b) => confirm("Xoá giáo viên " + b.dataset.name + "?"));
           act("[data-ren]", (b, n) => K.api("renameTeacher", { code: b.dataset.ren, name: n }), (b) => { const n = prompt("Tên mới:", b.dataset.name); return n && n.trim() ? n : false; });
         };
-        try { await draw(true); } catch (e) { $("tBox").innerHTML = `<div class="card empty">${esc(e.message)}</div>`; }
+        const drawCv = async () => {
+          const d = await getDash(), box = $("cvBox"), list = d.advisors || [];
+          box.innerHTML = list.length ? `<div class="table-wrap"><table class="stack"><thead><tr><th>Cố vấn</th><th>Mã</th><th>Trạng thái</th><th></th></tr></thead><tbody>${list.map((t) => `<tr><td><b>${esc(t.name)}</b></td><td data-l="Mã"><code class="code">${esc(t.code)}</code></td><td data-l="Trạng thái">${t.activated ? `<span class="chip ok">Đã kích hoạt</span>` : `<span class="chip">Chưa kích hoạt</span>`}</td>
+            <td class="acts"><button class="btn sm" data-cren="${esc(t.code)}" data-name="${esc(t.name)}">Sửa tên</button>${t.activated ? `<button class="btn sm" data-creset="${esc(t.code)}">Cấp lại</button>` : ""}<button class="btn sm danger" data-cdel="${esc(t.code)}" data-name="${esc(t.name)}">Xoá</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="card empty">Chưa có cố vấn nào.</div>`;
+          const act = (sel, fn, ask) => box.querySelectorAll(sel).forEach((b) => b.addEventListener("click", async () => { const v = await ask(b); if (v === false) return; try { await busy(b, () => fn(b, v)); await getDash(true); await drawCv(); } catch (e) { alertBox(e.message); } }));
+          act("[data-creset]", (b) => K.api("resetAccount", { code: b.dataset.creset }), (b) => confirm("Cấp lại mã " + b.dataset.creset + "? Cố vấn sẽ đặt lại mật khẩu."));
+          act("[data-cdel]", (b) => K.api("removeTeacher", { code: b.dataset.cdel }), (b) => confirm("Xoá cố vấn " + b.dataset.name + "?"));
+          act("[data-cren]", (b, n) => K.api("renameTeacher", { code: b.dataset.cren, name: n }), (b) => { const n = prompt("Tên mới:", b.dataset.name); return n && n.trim() ? n : false; });
+        };
+        try { await draw(true); await drawCv(); } catch (e) { $("tBox").innerHTML = `<div class="card empty">${esc(e.message)}</div>`; }
+        $("fCv").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try { const j = await busy($("cvGo"), () => K.api("createTeacher", { name: $("cvName").value, role: "cv" })); $("cvName").value = ""; msg($("cvMsg"), `Đã tạo mã ${j.code} cho ${j.name}. Gửi mã này cho cố vấn để kích hoạt.`, "ok"); await getDash(true); await drawCv(); } catch (err) { msg($("cvMsg"), err.message, "err"); }
+        });
         $("fT").addEventListener("submit", async (e) => {
           e.preventDefault();
           try { const j = await busy($("tGo"), () => K.api("createTeacher", { name: $("tName").value })); $("tName").value = ""; msg($("tMsg"), `Đã tạo mã ${j.code} cho ${j.name}. Gửi mã này cho giáo viên để kích hoạt.`, "ok"); await draw(true); } catch (err) { msg($("tMsg"), err.message, "err"); }

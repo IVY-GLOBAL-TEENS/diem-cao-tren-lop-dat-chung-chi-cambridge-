@@ -685,15 +685,16 @@
     const d = dOf(from); for (let i = 1; i <= 7; i++) { d.setDate(d.getDate() + 1); if ((cl.days || []).includes(String(d.getDay()))) return K().isoDay(d); }
     return addDays(from, 2);
   }
-  async function assign(box, cl, sts) {
+  async function assign(box, cl, sts, opt) {
+    const RO = !!(opt && opt.ro);
     const today = K().isoDay(new Date());
     const app = window.IVY_APP, course = app && app.C[cl.course];
     let asg = [], subs = [], cur = "all";
     box.innerHTML = `<div class="pf"><aside class="pf-side">
         <button class="pf-all on" data-cur="all"><span class="pf-ic all">📥</span><b>Tất cả bài nộp</b></button>
-        <button class="btn primary pf-new" id="pfNew">＋ Giao bài mới</button>
+        ${RO ? "" : `<button class="btn primary pf-new" id="pfNew">＋ Giao bài mới</button>`}
         <h3>Bài đã giao</h3><div id="pfList"><p class="muted">Đang tải…</p></div>
-        <details class="pf-mode"><summary>⚙️ Cách giao bài: <b id="pfModeLbl">${cl.auto ? "Tự động theo lộ trình" : "Giáo viên tự giao"}</b></summary>
+        <details class="pf-mode" ${RO ? "hidden" : ""}><summary>⚙️ Cách giao bài: <b id="pfModeLbl">${cl.auto ? "Tự động theo lộ trình" : "Giáo viên tự giao"}</b></summary>
           <label class="as-opt"><input type="radio" name="aMode" value="0" ${cl.auto ? "" : "checked"}><span><b>✋ Giáo viên tự giao</b><small>Học sinh chỉ thấy bài thầy cô giao.</small></span></label>
           <label class="as-opt"><input type="radio" name="aMode" value="1" ${cl.auto ? "checked" : ""} ${course && course.status === "ready" ? "" : "disabled"}><span><b>⚙️ Tự động theo lộ trình</b><small>${course && course.status === "ready" ? `Bài về nhà từng buổi của ${esc(course.name)} tự hiện theo lịch lớp.` : "Khoá này chưa có lộ trình."}</small></span></label>
           <div class="auth-msg" id="aModeMsg"></div></details>
@@ -703,7 +704,7 @@
       try { await K().api("updateClass", { id: cl.id, auto: on }); cl.auto = on; $("pfModeLbl").textContent = on ? "Tự động theo lộ trình" : "Giáo viên tự giao"; m.className = "auth-msg ok"; m.textContent = "Đã lưu ✓"; }
       catch (e) { m.className = "auth-msg err"; m.textContent = srvMsg(e); box.querySelector(`input[name="aMode"][value="${cl.auto ? 1 : 0}"]`).checked = true; }
     }));
-    $("pfNew").onclick = () => newForm();
+    if ($("pfNew")) $("pfNew").onclick = () => newForm();
     box.querySelector(".pf-all").onclick = () => { cur = "all"; draw(); };
     const byStu = {}; sts.forEach((x) => (byStu[x.code] = x));
     const thumb = (x) => { const f = (x.files || []); const im = f.find((y) => y.type === "image") || f.find((y) => y.type === "video");
@@ -720,7 +721,7 @@
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
       const a = asg.find((x) => x.id === cur);
       const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
-      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div></div><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`
+      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div></div>${RO ? "" : `<button class="btn sm danger" id="pfDel">Xoá bài</button>`}</div>`
         : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
       const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code)) : [];
       $("pfMain").innerHTML = head + (shown.length ? `<div class="pf-grid">${shown.map((x) => { const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);

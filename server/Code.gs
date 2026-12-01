@@ -23,7 +23,7 @@ const SHEETS = {
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
 const COURSES = { fd: 'FD', bu: 'BU', ko: 'KO', bo: 'BO', pi: 'PI' };
-const ROLE_NAME = { ql: 'Quản lý', gv: 'Giáo viên', hs: 'Học sinh' };
+const ROLE_NAME = { ql: 'Quản lý', gv: 'Giáo viên', cv: 'Cố vấn học tập', hs: 'Học sinh' };
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // bỏ I, O, 0, 1 cho dễ đọc
 const TOKEN_DAYS = 60;
 const MAX_FAILS = 8;
@@ -162,9 +162,9 @@ const ACTIONS = {
 
   /** Bảng điều khiển giáo viên / quản lý: lớp + học sinh + tiến độ. */
   dash(req) {
-    const a = auth_(req, ['gv', 'ql']);
+    const a = auth_(req, ['gv', 'ql', 'cv']);
     const accs = rows_('acc');
-    const classes = rows_('cls').filter((c) => a.vai_tro === 'ql' || c.gv === a.ma);
+    const classes = rows_('cls').filter((c) => a.vai_tro === 'ql' || a.vai_tro === 'cv' || c.gv === a.ma);
     const ids = {}; classes.forEach((c) => (ids[c.ma_lop] = 1));
     const prog = {}; rows_('prog').forEach((p) => (prog[p.ma] = p));
     const bonus = bonusByStudent_();
@@ -178,6 +178,7 @@ const ACTIONS = {
     out.points = rows_('pts').filter((x) => ids[x.lop]).map(ptOut_);
     if (a.vai_tro === 'ql') {
       out.teachers = accs.filter((t) => t.vai_tro === 'gv').map((t) => ({ code: t.ma, name: t.ho_ten, activated: !!t.kich_hoat, last_login: str_(t.lan_cuoi), classes: rows_('cls').filter((c) => c.gv === t.ma).length }));
+      out.advisors = accs.filter((t) => t.vai_tro === 'cv').map((t) => ({ code: t.ma, name: t.ho_ten, activated: !!t.kich_hoat, last_login: str_(t.lan_cuoi) }));
       out.me_code = a.ma;
     }
     return out;
@@ -501,7 +502,7 @@ const ACTIONS = {
 
   /** Giáo viên chấm bài nộp: điểm + nhận xét. */
   grade(req) {
-    const a = auth_(req, ['gv', 'ql']);
+    const a = auth_(req, ['gv', 'ql', 'cv']);
     const x = rows_('sub').find((r) => r.id === String(req.sid || ''));
     if (!x) fail_('Không tìm thấy bài nộp.');
     if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
@@ -520,21 +521,22 @@ const ACTIONS = {
     return { img: x.anh || '' };
   },
 
-  /** Quản lý tạo mã giáo viên. */
+  /** Quản lý tạo mã giáo viên (role gv) hoặc cố vấn học tập (role cv: xem + nhận xét mọi lớp). */
   createTeacher(req) {
     const a = auth_(req, ['ql']);
+    const role = req.role === 'cv' ? 'cv' : 'gv';
     const name = clean_(req.name, 60);
-    if (!name) fail_('Nhập tên giáo viên.');
+    if (!name) fail_(role === 'cv' ? 'Nhập tên cố vấn.' : 'Nhập tên giáo viên.');
     const used = {}; rows_('acc').forEach((x) => (used[x.ma] = 1));
-    let code; do { code = 'GV-' + rand_(5); } while (used[code]);
-    writeRow_('acc', { ma: code, vai_tro: 'gv', ho_ten: name, lop: '', nguoi_tao: a.ma, salt: '', hash: '', kich_hoat: '', tao_luc: now_(), lan_cuoi: '' });
+    let code; do { code = (role === 'cv' ? 'CV-' : 'GV-') + rand_(5); } while (used[code]);
+    writeRow_('acc', { ma: code, vai_tro: role, ho_ten: name, lop: '', nguoi_tao: a.ma, salt: '', hash: '', kich_hoat: '', tao_luc: now_(), lan_cuoi: '' });
     return { code: code, name: name };
   },
 
   renameTeacher(req) {
     auth_(req, ['ql']);
     const t = findAcc_(req.code);
-    if (!t || t.vai_tro !== 'gv') fail_('Không tìm thấy giáo viên.');
+    if (!t || (t.vai_tro !== 'gv' && t.vai_tro !== 'cv')) fail_('Không tìm thấy tài khoản.');
     const n = clean_(req.name, 60); if (!n) fail_('Nhập tên.');
     t.ho_ten = n; writeRow_('acc', t);
     return {};
@@ -543,7 +545,7 @@ const ACTIONS = {
   removeTeacher(req) {
     auth_(req, ['ql']);
     const t = findAcc_(req.code);
-    if (!t || t.vai_tro !== 'gv') fail_('Không tìm thấy giáo viên.');
+    if (!t || (t.vai_tro !== 'gv' && t.vai_tro !== 'cv')) fail_('Không tìm thấy tài khoản.');
     if (rows_('cls').some((c) => c.gv === t.ma)) fail_('Giáo viên còn lớp. Chuyển lớp sang giáo viên khác trước.');
     sheet_('acc').deleteRow(t._row);
     return {};
@@ -631,7 +633,8 @@ function cls_(c) {
 
 function ownClass_(a, id) {
   const c = rows_('cls').find((x) => x.ma_lop === id);
-  if (!c || (a.vai_tro !== 'ql' && c.gv !== a.ma)) fail_('Không tìm thấy lớp của bạn.');
+  // Cố vấn (cv) xem được mọi lớp; mọi thao tác sửa đã chặn cv ở auth_ của từng thao tác.
+  if (!c || (a.vai_tro !== 'ql' && a.vai_tro !== 'cv' && c.gv !== a.ma)) fail_('Không tìm thấy lớp của bạn.');
   return c;
 }
 
