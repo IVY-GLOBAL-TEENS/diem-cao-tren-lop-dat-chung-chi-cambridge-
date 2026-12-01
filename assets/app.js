@@ -63,9 +63,11 @@
   function schedule(c, cfg) {
     if (!cfg.start || !cfg.days || !cfg.days.length) return null;
     const d = new Date(cfg.start + "T00:00:00"); if (isNaN(d)) return null;
-    const out = []; let guard = 0;
-    while (out.length < c.sessions.length && guard++ < 1000) { if (cfg.days.includes(String(d.getDay()))) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
-    return out;
+    const n = c.sessions.length, pl = cfg.plan || {}, off = new Set(pl.off || []), mv = pl.move || {};
+    const isoD = (x) => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+    const list = (pl.extra || []).slice(); let guard = 0, got = 0;
+    while (got < n + 60 && guard++ < 1500) { if (cfg.days.includes(String(d.getDay()))) { const k = isoD(d); got++; if (!off.has(k)) list.push(mv[k] || k); } d.setDate(d.getDate() + 1); }
+    return [...new Set(list)].sort().slice(0, n).map((k) => new Date(k + "T00:00:00"));
   }
   function nowState(c) {
     const cfg = cfgOf(c.id), dates = schedule(c, cfg);

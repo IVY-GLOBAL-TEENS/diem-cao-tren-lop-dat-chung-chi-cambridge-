@@ -455,7 +455,7 @@
   /* ================= VIỆC CẦN LÀM (học sinh) + GIAO BÀI (giáo viên) ================= */
   const WD = ["CN", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
   const dOf = (iso) => new Date(String(iso).slice(0, 10) + "T00:00:00");
-  const dayLbl = (iso) => { const d = dOf(iso); return `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}`; };
+  const dayLbl = (iso) => { const d = dOf(iso); return `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}${d.getFullYear() !== new Date().getFullYear() ? "." + d.getFullYear() : ""}`; };
   const addDays = (iso, n) => { const d = dOf(iso); d.setDate(d.getDate() + n); return K().isoDay(d); };
   const linkOk = (u) => /^https?:\/\//.test(u || "");
 
@@ -464,7 +464,7 @@
     const app = window.IVY_APP; if (!app || !cls) return [];
     const c = app.C[cls.course];
     if (!c || c.status !== "ready" || !c.sessions || !cls.start || !(cls.days || []).length) return [];
-    const dates = app.schedule(c, { start: cls.start, days: cls.days }); if (!dates) return [];
+    const dates = app.schedule(c, { start: cls.start, days: cls.days , plan: cls.plan }); if (!dates) return [];
     const iso = dates.map((d) => K().isoDay(d));
     const done = ((K().ls.get("ivy-hw-v2-" + c.id, {}) || {}).done) || {};
     const out = [];
@@ -798,7 +798,7 @@
       <input class="pk-q" id="pkQ" placeholder="Tìm theo tên bài, chủ đề, từ khoá…"><div id="pkBody" class="pk-body">Đang tải…</div>`, "wide");
     const base = siteBase();
     const pick = (it) => { close(); onPick(it); };
-    const dates = c && c.sessions && cl.start && (cl.days || []).length ? app.schedule(c, { start: cl.start, days: cl.days }) : null;
+    const dates = c && c.sessions && cl.start && (cl.days || []).length ? app.schedule(c, { start: cl.start, days: cl.days , plan: cl.plan }) : null;
     const draw = async () => {
       const q = ($("pkQ").value || "").toLowerCase().trim(), body = $("pkBody");
       const hit = (t) => !q || t.toLowerCase().includes(q);
@@ -847,5 +847,129 @@
     draw();
   }
 
-  window.IVY_DOJO = { monster, pickAvatar, classroom, story, tools, report, studentHead, studentPoints, freshPoints, total, stopTools, srvMsg, todo, assign };
+  /* ================= ĐIỂM DANH + LỘ TRÌNH BUỔI HỌC ================= */
+  const SKILL_TYPES = { bu: ["Sự kiện"], bo: ["Sự kiện"], ko: ["Project & Check", "Orientation", "Feedback", "Showcase"], ad: ["Sự kiện"] };
+  const isSkill = (c, ss) => (SKILL_TYPES[c.id] || ["Sự kiện"]).includes(ss.type);
+  const ATT = { co: ["✅", "Có mặt", "#13a35a"], muon: ["⏰", "Đi muộn", "#e8a200"], phep: ["📝", "Vắng có phép", "#3b5bdb"], vang: ["❌", "Vắng", "#e5484d"] };
+  /* Danh sách buổi học thực tế theo lịch lớp + kế hoạch (nghỉ / đổi ngày / học bù) */
+  function meetings(c, cl) {
+    if (!c || !c.sessions || !cl.start || !(cl.days || []).length) return null;
+    const pl = cl.plan || {}, off = new Set(pl.off || []), mv = pl.move || {};
+    const out = (pl.extra || []).map((d) => ({ date: d, src: "extra", key: d }));
+    const d = dOf(cl.start); let guard = 0, got = 0;
+    while (got < c.sessions.length + 60 && guard++ < 1500) {
+      if (cl.days.includes(String(d.getDay()))) { const k = K().isoDay(d); got++; if (!off.has(k)) out.push(mv[k] ? { date: mv[k], src: "move", key: k } : { date: k, src: "reg", key: k }); }
+      d.setDate(d.getDate() + 1);
+    }
+    const seen = new Set();
+    return out.filter((x) => (seen.has(x.date) ? false : seen.add(x.date))).sort((a, b) => (a.date > b.date ? 1 : -1)).slice(0, c.sessions.length).map((m, i) => Object.assign(m, { i, ss: c.sessions[i] }));
+  }
+  const sessLbl = (ss) => { const f = ss.focus || ss.type || ""; return ss.unit && ss.unit !== "—" && !f.startsWith(ss.unit) ? ss.unit + " · " + f : f; };
+
+  async function attend(box, cl, sts) {
+    const app = window.IVY_APP, c = app.C[cl.course];
+    if (!c || !c.sessions) { box.innerHTML = `<div class="card empty">Khoá này chưa có lộ trình buổi học.</div>`; return; }
+    if (!cl.start || !(cl.days || []).length) { box.innerHTML = `<div class="card empty">Lớp chưa có <b>ngày khai giảng</b> và <b>lịch học</b>. Vào tab <a href="#/lop-cua-toi/${esc(cl.id)}?tab=cai-dat">⚙️ Cài đặt</a> để đặt, web sẽ tự lên ${c.sessions.length} buổi học.</div>`; return; }
+    let plan = JSON.parse(JSON.stringify(cl.plan || { off: [], move: {}, extra: [] }));
+    plan.off = plan.off || []; plan.move = plan.move || {}; plan.extra = plan.extra || [];
+    let att = [];
+    const RO = (K().session() || {}).role === "cv";
+    const today = K().isoDay(new Date());
+    const savePlan = async () => { await K().api("updateClass", { id: cl.id, plan }); cl.plan = JSON.parse(JSON.stringify(plan)); };
+    const draw = () => {
+      const ms = meetings(c, Object.assign({}, cl, { plan }));
+      const byDate = {}; att.forEach((r) => ((byDate[r.date] = byDate[r.date] || {})[r.code] = r.st));
+      const done = ms.filter((m) => m.date < today).length, nowI = ms.findIndex((m) => m.date >= today);
+      const kSkill = ms.filter((m) => isSkill(c, m.ss)).length;
+      const totalAbs = att.filter((r) => r.st === "vang").length;
+      box.innerHTML = `<div class="grid g4"><div class="card stat"><b>${done}/${ms.length}</b><span>buổi đã học</span></div><div class="card stat"><b>${ms.length - kSkill} · ${kSkill}</b><span>buổi kiến thức · buổi kỹ năng</span></div>
+          <div class="card stat"><b>${ms.length ? dayLbl(ms[ms.length - 1].date) : "—"}</b><span>dự kiến buổi cuối</span></div><div class="card stat"><b>${totalAbs}</b><span>lượt vắng không phép</span></div></div>
+        <div class="card at-bar">${RO ? "" : `<button class="btn" id="atExtra">＋ Thêm buổi học bù</button>`}<span class="muted">Lịch ${esc(cl.days.map((d) => ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][+d]).join(", "))} · khai giảng ${dayLbl(cl.start)}. Đánh “Nghỉ” thì các buổi sau tự lùi sang lần học kế tiếp.</span>
+          ${plan.off.length ? `<div class="at-off">Ngày nghỉ: ${plan.off.map((d) => `<span class="chip">${dayLbl(d)}${RO ? "" : ` <button data-unoff="${d}" title="Bỏ nghỉ">↺</button>`}</span>`).join(" ")}</div>` : ""}</div>
+        <div class="at-list">${ms.map((m) => {
+          const ss = m.ss, sk = isSkill(c, ss), rec = byDate[m.date] || {}, n = Object.keys(rec).length, present = Object.values(rec).filter((v) => v === "co" || v === "muon").length;
+          const st = m.date < today ? "past" : m.date === today ? "today" : "future";
+          return `<div class="at-row ${st} ${m.i === nowI ? "now" : ""}" ${m.i === nowI ? 'id="atNow"' : ""}><span class="at-no ${sk ? "sk" : ""}">${ss.session_no}</span>
+            <div class="at-d"><b>${dayLbl(m.date)}</b>${m.src !== "reg" ? `<small>${m.src === "extra" ? "học bù" : "đổi từ " + dayLbl(m.key)}</small>` : ""}</div>
+            <div class="at-s"><span class="at-k ${sk ? "sk" : ""}">${sk ? "Kỹ năng" : "Kiến thức"}</span> ${esc(sessLbl(ss))}</div>
+            <div class="at-c">${n ? `<span class="at-cnt">${present}/${sts.length} có mặt</span>` : st === "future" ? "" : `<span class="muted">chưa điểm danh</span>`}</div>
+            <div class="at-a">${RO ? (n ? `<button class="btn sm" data-roll="${m.i}">Xem</button>` : "") : `<button class="btn sm ${st !== "future" && !n ? "primary" : ""}" data-roll="${m.i}">Điểm danh</button><button class="btn sm" data-mv="${m.i}" title="Đổi ngày">📅</button><button class="btn sm danger" data-off="${m.i}" title="Đánh dấu buổi nghỉ">Nghỉ</button>`}</div></div>`; }).join("")}</div>`;
+      const at = (i) => ms[+i];
+      box.querySelectorAll("[data-roll]").forEach((b) => (b.onclick = () => roll(at(b.dataset.roll), byDate[at(b.dataset.roll).date] || {})));
+      box.querySelectorAll("[data-off]").forEach((b) => (b.onclick = async () => {
+        const m = at(b.dataset.off); if (!confirm(`Đánh dấu ${dayLbl(m.date)} là buổi nghỉ? Buổi ${m.ss.session_no} và các buổi sau sẽ lùi sang lần học kế tiếp.`)) return;
+        if (m.src === "extra") plan.extra = plan.extra.filter((d) => d !== m.date);
+        else { if (m.src === "move") delete plan.move[m.key]; plan.off = [...new Set(plan.off.concat(m.key))].sort(); }
+        b.disabled = true; try { await savePlan(); draw(); } catch (e) { alert(srvMsg(e)); b.disabled = false; }
+      }));
+      box.querySelectorAll("[data-mv]").forEach((b) => (b.onclick = () => {
+        const m = at(b.dataset.mv);
+        const mm = modal(`<h2 style="margin-top:0">📅 Đổi ngày buổi ${m.ss.session_no}</h2><p class="muted">${esc(sessLbl(m.ss))}</p><label class="field">Ngày học mới<input type="date" id="mvD" value="${m.date}"></label><div class="btn-row"><button class="btn primary" id="mvGo">Lưu</button></div><div class="auth-msg" id="mvMsg"></div>`);
+        $("mvGo").onclick = async () => {
+          const nd = $("mvD").value; if (!nd) return;
+          if (m.src === "extra") plan.extra = plan.extra.filter((d) => d !== m.date).concat(nd).sort();
+          else if (nd === m.key) delete plan.move[m.key]; else plan.move[m.key] = nd;
+          try { await savePlan(); close(); draw(); } catch (e) { const el = $("mvMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); }
+        };
+      }));
+      box.querySelectorAll("[data-unoff]").forEach((b) => (b.onclick = async () => { plan.off = plan.off.filter((d) => d !== b.dataset.unoff); try { await savePlan(); draw(); } catch (e) { alert(srvMsg(e)); } }));
+      if ($("atExtra")) $("atExtra").onclick = () => {
+        const mm = modal(`<h2 style="margin-top:0">＋ Thêm buổi học bù</h2><p class="muted">Buổi bù chèn vào lộ trình theo ngày, các buổi sau tự lùi lại một buổi.</p><label class="field">Ngày học bù<input type="date" id="exD" value="${today}"></label><div class="btn-row"><button class="btn primary" id="exGo">Thêm</button></div><div class="auth-msg" id="exMsg"></div>`);
+        $("exGo").onclick = async () => { const nd = $("exD").value; if (!nd) return; plan.extra = [...new Set(plan.extra.concat(nd))].sort(); plan.off = plan.off.filter((d) => d !== nd); try { await savePlan(); close(); draw(); } catch (e) { const el = $("exMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); } };
+      };
+      if ($("atNow")) $("atNow").scrollIntoView({ block: "center" });
+    };
+    const roll = (m, rec) => {
+      const marks = Object.assign({}, rec);
+      const mm = modal(`<div class="as-fh"><div><h2 style="margin:0">Điểm danh buổi ${m.ss.session_no}</h2><span class="muted">${dayLbl(m.date)} · ${esc(sessLbl(m.ss))}</span></div><span class="sp"></span>${RO ? "" : `<button class="btn" id="rAll">✅ Cả lớp có mặt</button>`}</div>
+        <div class="rl-list">${sts.map((x) => `<div class="rl-row"><span class="dj-av sm">${monster(x.avatar, x.code)}</span><b>${esc(x.name)}</b><span class="rl-btns">${Object.entries(ATT).map(([k, [ic, l, col]]) => `<button data-c="${esc(x.code)}" data-v="${k}" style="--ac:${col}" class="${marks[x.code] === k ? "on" : ""}" ${RO ? "disabled" : ""} title="${l}">${ic} <span>${l}</span></button>`).join("")}</span></div>`).join("")}</div>
+        ${RO ? "" : `<div class="btn-row"><button class="btn primary big" id="rGo">💾 Lưu điểm danh</button></div>`}<div class="auth-msg" id="rMsg"></div>`, "wide");
+      const paint = () => mm.querySelectorAll("[data-c]").forEach((b) => b.classList.toggle("on", marks[b.dataset.c] === b.dataset.v));
+      mm.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { marks[b.dataset.c] = marks[b.dataset.c] === b.dataset.v ? "" : b.dataset.v; paint(); }));
+      if ($("rAll")) $("rAll").onclick = () => { sts.forEach((x) => (marks[x.code] = "co")); paint(); };
+      if ($("rGo")) $("rGo").onclick = async () => {
+        const b = $("rGo"); b.disabled = true; b.textContent = "Đang lưu…";
+        try {
+          const send = {}; sts.forEach((x) => (send[x.code] = marks[x.code] || ""));
+          await K().api("saveAttendance", { id: cl.id, date: m.date, marks: send });
+          att = att.filter((r) => r.date !== m.date).concat(Object.entries(send).filter(([, v]) => v).map(([code, st]) => ({ date: m.date, code, st })));
+          close(); toast(`<span class="big">✅</span><div><b>Đã lưu điểm danh</b><small>Buổi ${m.ss.session_no} · ${dayLbl(m.date)}</small></div>`, true); draw();
+        } catch (e) { b.disabled = false; b.textContent = "💾 Lưu điểm danh"; const el = $("rMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); }
+      };
+    };
+    box.innerHTML = `<div class="card empty">Đang tải điểm danh…</div>`;
+    try { att = (await K().api("attendance", { id: cl.id })).attendance || []; } catch (e) { att = []; if (/Không rõ thao tác/.test(e.message)) box.insertAdjacentHTML("beforebegin", ""); }
+    draw();
+  }
+
+  /* Học sinh: lộ trình 94 buổi (kiến thức / kỹ năng) + điểm danh của em */
+  async function roadmap(box, s) {
+    const app = window.IVY_APP, cls = s.cls, c = cls && app.C[cls.course];
+    if (!c || !c.sessions || !c.sessions.length) { box.innerHTML = ""; return; }
+    const ms = meetings(c, cls) || c.sessions.map((ss, i) => ({ i, ss, date: null }));
+    const today = K().isoDay(new Date());
+    let my = {};
+    const draw = () => {
+      const kn = ms.filter((m) => !isSkill(c, m.ss)), sk = ms.filter((m) => isSkill(c, m.ss));
+      const past = (m) => m.date && m.date < today;
+      const nowI = ms.findIndex((m) => m.date && m.date >= today);
+      const abs = Object.values(my).filter((v) => v === "vang").length;
+      const tile = (m) => { const a = my[m.date], sk2 = isSkill(c, m.ss); return `<button class="rm-t ${sk2 ? "sk" : ""} ${past(m) ? "done" : ""} ${m.i === nowI ? "now" : ""} ${a ? "a-" + a : ""}" data-i="${m.i}" title="Buổi ${m.ss.session_no}${m.date ? " · " + dayLbl(m.date) : ""}">${m.ss.session_no}${a ? `<i>${ATT[a][0]}</i>` : ""}</button>`; };
+      const units = []; ms.forEach((m) => { const u = m.ss.unit || "—"; if (!units.length || units[units.length - 1].u !== u) units.push({ u, t: m.ss.unit_title || "", list: [] }); units[units.length - 1].list.push(m); });
+      box.innerHTML = `<h2>🗺️ Lộ trình ${ms.length} buổi · ${esc(c.name)}</h2>
+        <div class="rm-sum"><div class="rm-k"><b>${kn.filter(past).length}/${kn.length}</b><span><i class="dotk"></i>Buổi học kiến thức</span><div class="progress sm"><i style="width:${(kn.filter(past).length / kn.length) * 100}%"></i></div></div>
+          <div class="rm-k sk"><b>${sk.filter(past).length}/${sk.length}</b><span><i class="dots"></i>Buổi kỹ năng / sự kiện</span><div class="progress sm sk"><i style="width:${sk.length ? (sk.filter(past).length / sk.length) * 100 : 0}%"></i></div></div>
+          <div class="rm-k"><b>${Object.keys(my).length ? Object.values(my).filter((v) => v === "co" || v === "muon").length + "/" + Object.keys(my).length : "—"}</b><span>buổi có mặt${abs ? ` · vắng ${abs}` : ""}</span></div></div>
+        ${nowI >= 0 ? `<div class="card rm-next"><span class="rm-badge ${isSkill(c, ms[nowI].ss) ? "sk" : ""}">${isSkill(c, ms[nowI].ss) ? "Kỹ năng" : "Kiến thức"}</span><div><small>Buổi tới · ${dayLbl(ms[nowI].date)}</small><b>Buổi ${ms[nowI].ss.session_no}: ${esc(sessLbl(ms[nowI].ss))}</b>${ms[nowI].ss.task ? `<p class="muted">${esc(ms[nowI].ss.task)}</p>` : ""}</div></div>` : ""}
+        <div class="card rm-map">${units.map((g) => `<div class="rm-u"><span class="rm-ul">${esc(g.u)}${g.t ? `<small>${esc(g.t)}</small>` : ""}</span><span class="rm-ts">${g.list.map(tile).join("")}</span></div>`).join("")}
+          <p class="rm-leg"><span><i class="dotk"></i>Kiến thức</span><span><i class="dots"></i>Kỹ năng / sự kiện</span><span>✓ đã học (tô đậm)</span><span>✅ có mặt · ⏰ muộn · 📝 có phép · ❌ vắng</span></p></div>`;
+      box.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => { const m = ms[+b.dataset.i], ss = m.ss, a = my[m.date];
+        modal(`<span class="rm-badge ${isSkill(c, ss) ? "sk" : ""}">${isSkill(c, ss) ? "Buổi kỹ năng / sự kiện" : "Buổi kiến thức"}</span><h2 style="margin:8px 0 4px">Buổi ${ss.session_no}${m.date ? " · " + dayLbl(m.date) : ""}</h2><p class="muted" style="margin:0 0 10px">${esc(sessLbl(ss))}</p>
+          ${a ? `<p><b>Điểm danh:</b> ${ATT[a][0]} ${ATT[a][1]}</p>` : ""}${ss.task ? `<p><b>Hoạt động:</b> ${esc(ss.task)}</p>` : ""}${ss.can_do ? `<p><b>Em sẽ làm được:</b> ${esc(ss.can_do)}</p>` : ""}${ss.vocabulary ? `<p><b>Từ vựng:</b> ${esc(ss.vocabulary)}</p>` : ""}${ss.grammar ? `<p><b>Ngữ pháp:</b> ${esc(ss.grammar)}</p>` : ""}`); }));
+    };
+    draw();
+    try { (await K().api("attendance")).attendance.forEach((r) => (my[r.date] = r.st)); draw(); } catch (e) {}
+  }
+
+  window.IVY_DOJO = { monster, pickAvatar, classroom, story, tools, report, studentHead, studentPoints, freshPoints, total, stopTools, srvMsg, todo, assign, attend, roadmap };
 })();

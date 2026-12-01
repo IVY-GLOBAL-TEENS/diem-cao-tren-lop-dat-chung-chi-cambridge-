@@ -133,7 +133,7 @@
     if (!cls || !cls.course) return;
     ls.set("ivy-myclass", cls.course);
     const k = "ivy-hw-v2-" + cls.course, cfg = ls.get(k, null) || { cls: "", start: "", days: ["2", "5"], done: {} };
-    cfg.cls = cls.name; if (cls.start) cfg.start = cls.start; if (cls.days && cls.days.length) cfg.days = cls.days;
+    cfg.cls = cls.name; if (cls.start) cfg.start = cls.start; if (cls.days && cls.days.length) cfg.days = cls.days; cfg.plan = cls.plan || null;
     ls.set(k, cfg);
   }
 

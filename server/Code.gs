@@ -13,9 +13,10 @@
 
 const SHEETS = {
   acc: ['TaiKhoan', ['ma', 'vai_tro', 'ho_ten', 'lop', 'nguoi_tao', 'salt', 'hash', 'kich_hoat', 'tao_luc', 'lan_cuoi', 'avatar']],
-  cls: ['Lop', ['ma_lop', 'ten_lop', 'khoa', 'gv', 'khai_giang', 'ngay_hoc', 'tao_luc', 'tu_dong', 'sao_btvn']],
+  cls: ['Lop', ['ma_lop', 'ten_lop', 'khoa', 'gv', 'khai_giang', 'ngay_hoc', 'tao_luc', 'tu_dong', 'sao_btvn', 'ke_hoach']],
   prog: ['TienDo', ['ma', 'cap_nhat', 'bai_tap_xong', 'sao', 'xp', 'de_ket', 'ket_tb', 'chuoi_ngay', 'hoat_dong_cuoi', 'du_lieu']],
   bonus: ['ThuongSao', ['id', 'ma', 'ho_ten', 'lop', 'so_sao', 'ly_do', 'nguoi_thuong', 'luc']],
+  att: ['DiemDanh', ['id', 'lop', 'ngay', 'ma', 'ho_ten', 'tt', 'ghi_chu', 'luc']],
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu']],
@@ -207,6 +208,7 @@ const ACTIONS = {
     if (req.start != null) c.khai_giang = date_(req.start);
     if (req.days != null) c.ngay_hoc = days_(req.days);
     if (req.auto != null) c.tu_dong = req.auto ? (c.tu_dong || now_().slice(0, 10)) : '';
+    if (req.plan != null) c.ke_hoach = JSON.stringify(plan_(req.plan));
     if (req.hwStars != null) { const n = Math.round(+req.hwStars) || 0; c.sao_btvn = n >= 1 && n <= 10 ? String(n) : ''; }
     if (a.vai_tro === 'ql' && req.teacher) { const t = findAcc_(req.teacher); if (t && t.vai_tro !== 'hs') c.gv = t.ma; }
     writeRow_('cls', c);
@@ -313,8 +315,40 @@ const ACTIONS = {
     return {};
   },
 
+  /** Điểm danh: giáo viên/quản lý/cố vấn xem cả lớp; học sinh xem của mình. */
+  attendance(req) {
+    const a = auth_(req);
+    const id = a.vai_tro === 'hs' ? a.lop : String(req.id || '');
+    if (a.vai_tro !== 'hs') ownClass_(a, id);
+    const list = rows_('att').filter((r) => r.lop === id && (a.vai_tro !== 'hs' || r.ma === a.ma));
+    return { attendance: list.map((r) => ({ date: str_(r.ngay), code: r.ma, st: r.tt, note: r.ghi_chu || '' })) };
+  },
+
+  /** Lưu điểm danh một buổi: marks = { mã học sinh: 'co' | 'muon' | 'phep' | 'vang' | '' } */
+  saveAttendance(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const c = ownClass_(a, req.id);
+    const day = date_(req.date); if (!day) fail_('Ngày không hợp lệ.');
+    const marks = req.marks || {}, notes = req.notes || {}, OK = { co: 1, muon: 1, phep: 1, vang: 1 };
+    const accs = {}; rows_('acc').forEach((x) => { if (x.vai_tro === 'hs' && x.lop === c.ma_lop) accs[x.ma] = x; });
+    const sh = sheet_('att'), head = SHEETS.att[1], cur = rows_('att').filter((r) => r.lop === c.ma_lop && str_(r.ngay) === day);
+    const byMa = {}; cur.forEach((r) => (byMa[r.ma] = r));
+    const del = [], add = [];
+    Object.keys(marks).forEach((code) => {
+      const s2 = accs[code]; if (!s2) return;
+      const st = OK[marks[code]] ? marks[code] : '';
+      const old = byMa[code];
+      if (!st) { if (old) del.push(old._row); return; }
+      if (old) { old.tt = st; old.ghi_chu = clean_(notes[code], 200); old.luc = now_(); writeRow_('att', old); }
+      else add.push(head.map((h) => ({ id: 'D' + Date.now().toString(36).toUpperCase() + rand_(4), lop: c.ma_lop, ngay: day, ma: code, ho_ten: s2.ho_ten, tt: st, ghi_chu: clean_(notes[code], 200), luc: now_() })[h]));
+    });
+    del.sort((x, y) => y - x).forEach((r) => sh.deleteRow(r));
+    if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setNumberFormat('@').setValues(add);
+    return { saved: Object.keys(marks).length };
+  },
+
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 6 }; },
+  ping() { return { version: 7 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -644,6 +678,15 @@ function autoHwStar_(a, x) {
   writeRow_('pts', { id: pid, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, ky_nang: 'Nộp BTVN đúng hạn', diem: String(n), nguoi_cham: 'tu-dong', luc: now_() });
   return n;
 }
+/** Kế hoạch lịch lớp: off = ngày nghỉ (buổi lùi sang lần học sau), move = đổi ngày {cũ: mới}, extra = buổi học bù. */
+function plan_(v) {
+  let p = v; if (typeof p === 'string') { try { p = p ? JSON.parse(p) : {}; } catch (e) { p = {}; } }
+  p = p || {};
+  const ok = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d));
+  const uniq = (arr) => (Array.isArray(arr) ? arr : []).map(String).filter(ok).filter((d, i, a) => a.indexOf(d) === i).sort().slice(0, 200);
+  const move = {}; Object.keys(p.move || {}).forEach((k) => { if (ok(k) && ok(p.move[k])) move[k] = String(p.move[k]); });
+  return { off: uniq(p.off), move: move, extra: uniq(p.extra) };
+}
 function kinds_(t) {
   const ok = { anh: 1, video: 1, audio: 1, viet: 1, xong: 1 };
   const list = (Array.isArray(t) ? t : String(t || '').split(',')).map(String).filter((k) => ok[k]);
@@ -665,7 +708,7 @@ function trashFiles_(tep, keep) {
 function ptOut_(x) { return { id: x.id, code: x.ma, skill: x.ky_nang, v: +x.diem || 0, at: str_(x.luc) }; }
 
 function cls_(c) {
-  return { id: c.ma_lop, name: c.ten_lop, course: c.khoa, teacher: c.gv, start: str_(c.khai_giang), days: String(c.ngay_hoc || '').split(',').filter(String), auto: !!String(c.tu_dong || ''), auto_from: /^\d{4}-\d{2}-\d{2}$/.test(String(c.tu_dong || '')) ? String(c.tu_dong) : '' , hw_stars: +c.sao_btvn || 0 };
+  return { id: c.ma_lop, name: c.ten_lop, course: c.khoa, teacher: c.gv, start: str_(c.khai_giang), days: String(c.ngay_hoc || '').split(',').filter(String), auto: !!String(c.tu_dong || ''), auto_from: /^\d{4}-\d{2}-\d{2}$/.test(String(c.tu_dong || '')) ? String(c.tu_dong) : '' , hw_stars: +c.sao_btvn || 0 , plan: plan_(c.ke_hoach) };
 }
 
 function ownClass_(a, id) {

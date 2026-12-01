@@ -37,7 +37,7 @@
     if (!c || c.status !== "ready" || !c.sessions) return null;
     const done = new Set(((snap && snap.hw) || {})[c.id] || []);
     const all = [], due = [];
-    const dates = cls.start && cls.days && cls.days.length ? app.schedule(c, { start: cls.start, days: cls.days }) : null;
+    const dates = cls.start && cls.days && cls.days.length ? app.schedule(c, { start: cls.start, days: cls.days , plan: cls.plan }) : null;
     const today = K.isoDay(new Date());
     c.sessions.forEach((s, i) => {
       const d = dates ? K.isoDay(dates[i]) : null;
@@ -208,7 +208,7 @@
         <div id="mePane-diem" class="me-pane" ${meTab === "diem" ? "" : "hidden"}></div>
         <div id="mePane-bang-tin" class="me-pane" ${meTab === "bang-tin" ? "" : "hidden"}></div>
         <div id="mePane-hoc-tap" class="me-pane" ${meTab === "hoc-tap" ? "" : "hidden"}>
-        <div id="meTodo"></div><div style="height:22px"></div>
+        <div id="meTodo"></div><div id="meRoad"></div><div style="height:22px"></div>
         <div class="class-hero me-hero" style="background:linear-gradient(120deg,var(--blue-dd),${L.color} 75%)">
           <span class="eyebrow">${cls ? "Lớp " + esc(cls.name) + (c ? " · " + esc(c.name) + " " + esc(c.cefr) : "") : "Học sinh"}</span>
           <h1>Xin chào, ${esc(s.name)}! 👋</h1><p>Mã của em: <b>${esc(s.code)}</b>${cls && cls.days && cls.days.length ? " · Lịch học: " + esc(dowName(cls.days)) : ""}</p>
@@ -239,6 +239,7 @@
         };
         document.querySelectorAll("[data-metab]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.metab)));
         D.studentPoints($("mePane-diem"), s);
+        D.roadmap($("meRoad"), s);
         D.todo($("meTodo"), s, (n) => { if (!$("meHwN")) return; $("meHwN").textContent = "📝 " + n.done + "/" + n.total; $("meHwT").textContent = n.owe ? `bài thầy cô giao đã nộp · còn nợ ${n.owe}` : "bài thầy cô giao đã nộp"; });
         showTab(meTab);
         $("meAv").addEventListener("click", () => D.pickAvatar(K.session().avatar, s.code, () => A().route()));
@@ -325,7 +326,7 @@
     const stop = needLogin(["gv", "ql", "cv"]); if (stop != null) return { html: stop };
     const isCv = (K.session() || {}).role === "cv";
     let tab = q.get("tab") || (isCv ? "giao-bai" : "lop-hoc");
-    if (isCv && !["giao-bai", "bao-cao", "tong-quan"].includes(tab)) tab = "giao-bai";
+    if (isCv && !["giao-bai", "diem-danh", "bao-cao", "tong-quan"].includes(tab)) tab = "giao-bai";
     return {
       html: `<div class="crumbs"><a href="#/">${["ql", "cv"].includes((K.session() || {}).role) ? "Các lớp" : "Lớp của tôi"}</a> › <span id="cName">Lớp</span></div><div id="cBox"><div class="card empty">Đang tải lớp…</div></div>`,
       async after() {
@@ -352,9 +353,9 @@
     const warn = sts.filter((x) => x.a.why.length);
     const head = `<div class="class-hero" style="background:linear-gradient(120deg,var(--blue-dd),${L.color} 75%)"><span class="eyebrow">${esc(c ? c.name + " · " + c.cefr : cl.course)}${(s.role === "ql" || s.role === "cv") && cl.teacher_name ? " · GV " + esc(cl.teacher_name) : ""}</span><h1>Lớp ${esc(cl.name)}</h1>
         <p>${sts.length} học sinh · Khai giảng ${esc(dmy(cl.start))} · Lịch học ${esc(dowName(cl.days) || "chưa đặt")}</p><img src="assets/img/${L.panda}" alt=""></div>
-      <div class="tabs">${(s.role === "cv" ? [["giao-bai", "📥 Bài nộp"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"]] : [["lop-hoc", "🏫 Lớp học"], ["giao-bai", "📋 Giao bài"], ["bang-tin", "📰 Bảng tin"], ["cong-cu", "🧰 Công cụ"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"], ["hoc-sinh", "🔑 Học sinh & mã"], ["cai-dat", "⚙️ Cài đặt"]]).map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/lop-cua-toi/${esc(cl.id)}?tab=${k}">${l}</a>`).join("")}<span class="sp"></span><button class="btn" id="cReload">↻ Làm mới</button></div>`;
+      <div class="tabs">${(s.role === "cv" ? [["giao-bai", "📥 Bài nộp"], ["diem-danh", "🗓️ Điểm danh"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"]] : [["lop-hoc", "🏫 Lớp học"], ["diem-danh", "🗓️ Điểm danh"], ["giao-bai", "📋 Giao bài"], ["bang-tin", "📰 Bảng tin"], ["cong-cu", "🧰 Công cụ"], ["bao-cao", "📊 Báo cáo"], ["tong-quan", "📈 Tiến độ học"], ["hoc-sinh", "🔑 Học sinh & mã"], ["cai-dat", "⚙️ Cài đặt"]]).map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/lop-cua-toi/${esc(cl.id)}?tab=${k}">${l}</a>`).join("")}<span class="sp"></span><button class="btn" id="cReload">↻ Làm mới</button></div>`;
     let body = "";
-    const DJ = { "lop-hoc": "classroom", "giao-bai": "assign", "bang-tin": "story", "cong-cu": "tools", "bao-cao": "report" };
+    const DJ = { "lop-hoc": "classroom", "diem-danh": "attend", "giao-bai": "assign", "bang-tin": "story", "cong-cu": "tools", "bao-cao": "report" };
     if (DJ[tab]) {
       body = tab !== "bang-tin" && tab !== "giao-bai" && !sts.length ? `<div class="card empty">Lớp chưa có học sinh. Vào tab <a href="#/lop-cua-toi/${esc(cl.id)}?tab=hoc-sinh">Học sinh & mã</a> để thêm.</div>` : `<div id="djBox"></div>`;
     } else if (tab === "hoc-sinh") {
@@ -423,6 +424,7 @@
       const D = window.IVY_DOJO, pts = d.points || [];
       if (tab === "lop-hoc") D.classroom($("djBox"), cl, sts, pts, refresh);
       else if (tab === "bang-tin") D.story($("djBox"), cl, true);
+      else if (tab === "diem-danh") D.attend($("djBox"), cl, sts);
       else if (tab === "giao-bai") D.assign($("djBox"), cl, sts, { ro: s.role === "cv" });
       else if (tab === "cong-cu") D.tools($("djBox"), cl, sts);
       else D.report($("djBox"), cl, sts, pts);
