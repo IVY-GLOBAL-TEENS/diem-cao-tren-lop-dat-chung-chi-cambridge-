@@ -151,7 +151,8 @@
           <button class="dj-tile whole" id="djWhole"><span class="dj-av"><span class="whole-ic">👥</span></span><b>Cả lớp</b><span class="dj-pts ${classPts < 0 ? "neg" : ""}">${classPts}</span></button>
           ${list.map((x) => { const t = total(byCode[x.code]); return `<button class="dj-tile ${sel.has(x.code) ? "sel" : ""} ${x.activated ? "" : "off"}" data-code="${esc(x.code)}"><span class="dj-av">${monster(x.avatar, x.code)}</span><b>${esc(x.name.split(" ").slice(-2).join(" "))}</b><span class="dj-pts ${t < 0 ? "neg" : ""}">${t}</span>${multi ? `<i class="dj-check">${sel.has(x.code) ? "✓" : ""}</i>` : ""}</button>`; }).join("")}
         </div>
-        <p class="muted" style="font-size:13px;margin-top:12px">Bấm <b>Cả lớp</b> để cộng sao cho cả lớp, bấm <b>một em</b> để cộng riêng, hoặc <b>Chọn nhiều em</b> rồi cộng một lượt. Chọn số sao (1–10) và kỹ năng trong bảng hiện ra. Học sinh thấy sao và lời nhận xét ngay trong trang của em. Ô mờ là em chưa kích hoạt mã.</p>`;
+        <p class="muted" style="font-size:13px;margin-top:12px">Bấm <b>Cả lớp</b> để cộng sao cho cả lớp, bấm <b>một em</b> để cộng riêng, hoặc <b>Chọn nhiều em</b> rồi cộng một lượt. Chọn số sao (1–10) và kỹ năng trong bảng hiện ra. Học sinh thấy sao và lời nhận xét ngay trong trang của em. Ô mờ là em chưa kích hoạt mã.</p>
+        <p class="muted" style="font-size:13px">${cl.hw_stars ? `⭐ Đang bật: nộp BTVN đúng hạn tự +${cl.hw_stars} sao.` : "Tự cộng sao khi nộp BTVN đúng hạn: đang tắt."} <a href="#/lop-cua-toi/${esc(cl.id)}?tab=cai-dat">Cài đặt</a> · Sao làm test / Phòng thi ảo không tính vào sao lớp.</p>`;
       $("djMulti").onclick = () => { multi = !multi; sel.clear(); draw(); };
       $("djSort").onchange = (e) => { sort = e.target.value; K().ls.set("dj-sort", sort); draw(); };
       if ($("djAll")) $("djAll").onclick = () => { sts.forEach((x) => sel.add(x.code)); draw(); };
@@ -674,7 +675,7 @@
         }
         const j = await K().api("submit", { aid: a.id, files: keep.concat(up), text, note: $("tdNote").value, keepImg: !!(sub && sub.img) });
         add.forEach((f) => URL.revokeObjectURL(f.url));
-        close(); ding(true); toast(`<span class="big">✅</span><div><b>Đã nộp bài!</b><small>${esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission);
+        close(); ding(true); toast(`<span class="big">${j.stars ? "⭐" : "✅"}</span><div><b>Đã nộp bài!${j.stars ? ` +${j.stars} sao` : ""}</b><small>${j.stars ? "Nộp đúng hạn – giỏi lắm!" : esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission);
       } catch (e) { b.disabled = false; b.textContent = sub ? "Nộp lại" : "✓ Nộp bài"; pr.hidden = true; msg(srvMsg(e), true); }
     };
     if ($("tdUn")) $("tdUn").onclick = async () => { if (!confirm("Huỷ bài đã nộp? Ảnh, video, ghi âm đã nộp sẽ bị xoá.")) return; try { await K().api("unsubmit", { aid: a.id }); close(); done(null); } catch (e) { msg(srvMsg(e), true); } };

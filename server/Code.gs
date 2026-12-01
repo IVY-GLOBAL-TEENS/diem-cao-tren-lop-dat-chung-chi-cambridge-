@@ -13,7 +13,7 @@
 
 const SHEETS = {
   acc: ['TaiKhoan', ['ma', 'vai_tro', 'ho_ten', 'lop', 'nguoi_tao', 'salt', 'hash', 'kich_hoat', 'tao_luc', 'lan_cuoi', 'avatar']],
-  cls: ['Lop', ['ma_lop', 'ten_lop', 'khoa', 'gv', 'khai_giang', 'ngay_hoc', 'tao_luc', 'tu_dong']],
+  cls: ['Lop', ['ma_lop', 'ten_lop', 'khoa', 'gv', 'khai_giang', 'ngay_hoc', 'tao_luc', 'tu_dong', 'sao_btvn']],
   prog: ['TienDo', ['ma', 'cap_nhat', 'bai_tap_xong', 'sao', 'xp', 'de_ket', 'ket_tb', 'chuoi_ngay', 'hoat_dong_cuoi', 'du_lieu']],
   bonus: ['ThuongSao', ['id', 'ma', 'ho_ten', 'lop', 'so_sao', 'ly_do', 'nguoi_thuong', 'luc']],
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
@@ -207,6 +207,7 @@ const ACTIONS = {
     if (req.start != null) c.khai_giang = date_(req.start);
     if (req.days != null) c.ngay_hoc = days_(req.days);
     if (req.auto != null) c.tu_dong = req.auto ? (c.tu_dong || now_().slice(0, 10)) : '';
+    if (req.hwStars != null) { const n = Math.round(+req.hwStars) || 0; c.sao_btvn = n >= 1 && n <= 10 ? String(n) : ''; }
     if (a.vai_tro === 'ql' && req.teacher) { const t = findAcc_(req.teacher); if (t && t.vai_tro !== 'hs') c.gv = t.ma; }
     writeRow_('cls', c);
     return { cls: cls_(c) };
@@ -313,7 +314,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 5 }; },
+  ping() { return { version: 6 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -446,13 +447,19 @@ const ACTIONS = {
     if (old) { const keep = {}; files.forEach((f) => (keep[f.id] = 1)); trashFiles_(old.tep, keep); }
     const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_(), tep: files.length ? JSON.stringify(files) : '', bai_viet: String(req.text == null ? '' : req.text).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 3000) });
     writeRow_('sub', o);
-    return { submission: subOut_(o) };
+    let bonus = 0;
+    if (!old) bonus = autoHwStar_(a, x);
+    return { submission: subOut_(o), stars: bonus };
   },
 
   unsubmit(req) {
     const a = auth_(req, ['hs']);
     const old = rows_('sub').find((r) => r.bai === String(req.aid || '') && r.ma === a.ma);
-    if (old) { trashFiles_(old.tep); sheet_('sub').deleteRow(old._row); }
+    if (old) {
+      trashFiles_(old.tep); sheet_('sub').deleteRow(old._row);
+      const pid = 'AUTO-' + old.bai + '-' + a.ma, p = rows_('pts').find((r) => r.id === pid);
+      if (p) sheet_('pts').deleteRow(p._row);
+    }
     return {};
   },
 
@@ -607,6 +614,18 @@ function subOut_(x) {
   let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
   return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc), files: files, text: x.bai_viet || '', score: x.diem || '', comment: x.nhan_xet || '', graded: str_(x.cham_luc) };
 }
+/** Lớp bật "tự cộng sao khi nộp BTVN đúng hạn": cộng sao lần nộp đầu tiên nếu nộp trong hạn. */
+function autoHwStar_(a, x) {
+  const c = rows_('cls').find((r) => r.ma_lop === a.lop);
+  const n = c ? +c.sao_btvn || 0 : 0;
+  if (!n) return 0;
+  const today = now_().slice(0, 10), due = str_(x.han) || str_(x.ngay);
+  if (today > due) return 0;
+  const pid = 'AUTO-' + x.id + '-' + a.ma;
+  if (rows_('pts').some((r) => r.id === pid)) return 0;
+  writeRow_('pts', { id: pid, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, ky_nang: 'Nộp BTVN đúng hạn', diem: String(n), nguoi_cham: 'tu-dong', luc: now_() });
+  return n;
+}
 function kinds_(t) {
   const ok = { anh: 1, video: 1, audio: 1, viet: 1, xong: 1 };
   const list = (Array.isArray(t) ? t : String(t || '').split(',')).map(String).filter((k) => ok[k]);
@@ -628,7 +647,7 @@ function trashFiles_(tep, keep) {
 function ptOut_(x) { return { id: x.id, code: x.ma, skill: x.ky_nang, v: +x.diem || 0, at: str_(x.luc) }; }
 
 function cls_(c) {
-  return { id: c.ma_lop, name: c.ten_lop, course: c.khoa, teacher: c.gv, start: str_(c.khai_giang), days: String(c.ngay_hoc || '').split(',').filter(String), auto: !!String(c.tu_dong || ''), auto_from: /^\d{4}-\d{2}-\d{2}$/.test(String(c.tu_dong || '')) ? String(c.tu_dong) : '' };
+  return { id: c.ma_lop, name: c.ten_lop, course: c.khoa, teacher: c.gv, start: str_(c.khai_giang), days: String(c.ngay_hoc || '').split(',').filter(String), auto: !!String(c.tu_dong || ''), auto_from: /^\d{4}-\d{2}-\d{2}$/.test(String(c.tu_dong || '')) ? String(c.tu_dong) : '' , hw_stars: +c.sao_btvn || 0 };
 }
 
 function ownClass_(a, id) {

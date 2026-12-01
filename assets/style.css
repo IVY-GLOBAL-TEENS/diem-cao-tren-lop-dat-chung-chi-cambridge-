@@ -703,3 +703,18 @@ ul.miss{margin:6px 0 0;padding-left:18px;font-size:14px}
 .mv-note{background:#fff4cf;border-radius:12px;padding:8px 12px}
 .sm-gradef{margin-top:14px}.sm-gradef h3{margin:0 0 8px}
 .dj-sheet .as-fh,.dj-sheet .sm-head{padding-right:44px}
+
+.hs-set{border:2px solid var(--gold)}
+.hs-row{display:flex;gap:14px;align-items:flex-start}
+.hs-ic{font-size:34px;line-height:1}
+.hs-tx{flex:1}.hs-tx h3{margin:0 0 4px}.hs-tx p{margin:0;font-size:14px}
+.hs-amt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:12px 0 0 48px;font-weight:700;font-size:14px}
+.hs-amt button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer}
+.hs-amt button.on{border-color:var(--gold);background:#fff4cf}
+.hs-note{font-size:13px;margin:12px 0 0 48px}
+.switch{position:relative;width:56px;height:32px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#cfd4e3;border-radius:999px;transition:.2s}
+.switch i:before{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+i{background:var(--pos)}
+.switch input:checked+i:before{transform:translateX(24px)}

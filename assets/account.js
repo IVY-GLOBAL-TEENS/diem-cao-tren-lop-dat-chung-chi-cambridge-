@@ -203,7 +203,7 @@
     const D = window.IVY_DOJO, meTab = K.ls.get("dj-me-tab2", "hoc-tap");
     const meTabs = [["hoc-tap", "📚 Học tập"], ["diem", "⭐ Điểm của em"], ["bang-tin", "📰 Bảng tin lớp"]];
     return {
-      html: `${D.studentHead(s, cls, `<span class="dj-chip">🔥 ${r.streak} ngày</span><span class="dj-chip">⭐ ${r.stars} sao</span>`)}
+      html: `${D.studentHead(s, cls, `<span class="dj-chip">🔥 ${r.streak} ngày</span>`)}
         <div class="tabs dj-metabs">${meTabs.map(([k, l]) => `<button class="tab ${k === meTab ? "on" : ""}" data-metab="${k}">${l}</button>`).join("")}</div>
         <div id="mePane-diem" class="me-pane" ${meTab === "diem" ? "" : "hidden"}></div>
         <div id="mePane-bang-tin" class="me-pane" ${meTab === "bang-tin" ? "" : "hidden"}></div>
@@ -385,7 +385,12 @@
           <div><h2>🕘 Lịch sử thưởng</h2>${hist.length ? `<div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Học sinh</th><th>Sao</th><th>Lý do</th><th></th></tr></thead><tbody>${hist.slice(0, 40).map((b) => `<tr><td style="font-size:13px;white-space:nowrap">${esc(dmy(b.at))}</td><td><b>${esc(b.name)}</b></td><td>+${b.n}</td><td style="font-size:13.5px">${esc(b.why || "—")}</td><td class="acts"><button class="btn sm danger" data-unbonus="${esc(b.id)}" data-name="${esc(b.name)}" data-n="${b.n}">Huỷ</button></td></tr>`).join("")}</tbody></table></div>${hist.length > 40 ? `<p class="muted" style="font-size:13px">Hiện 40 lần gần nhất · toàn bộ lưu trong trang tính ThuongSao.</p>` : ""}` : `<div class="card empty">Chưa thưởng sao lần nào.</div>`}</div></div>`
         : `<div class="card empty">Lớp chưa có học sinh. Vào tab <a href="#/lop-cua-toi/${esc(cl.id)}?tab=hoc-sinh">Học sinh & mã</a> để thêm.</div>`;
     } else if (tab === "cai-dat") {
-      body = `<form class="card" id="fEdit"><h3>Lịch lớp</h3><p class="muted" style="font-size:13.5px;margin:4px 0 10px">Lịch này tự áp dụng cho trang bài tập của mọi học sinh trong lớp, và dùng để tính bài về nhà đến hạn.</p>
+      body = `<form class="card hs-set" id="fStar"><div class="hs-row"><span class="hs-ic">⭐</span><div class="hs-tx"><h3>Tự cộng sao khi nộp bài tập về nhà đúng hạn</h3><p class="muted">Học sinh nộp bài thầy cô giao <b>trong hạn</b> (lần nộp đầu tiên) sẽ tự được cộng sao vào avatar, kỹ năng “Nộp BTVN đúng hạn”. Nộp muộn không được cộng; huỷ bài nộp thì sao bị trừ lại.</p></div>
+          <label class="switch"><input type="checkbox" id="sOn" ${cl.hw_stars ? "checked" : ""}><i></i></label></div>
+          <div class="hs-amt" ${cl.hw_stars ? "" : "hidden"} id="sAmtBox">Số sao mỗi bài: ${[1, 2, 3, 5].map((k) => `<button type="button" data-hs="${k}" class="${(cl.hw_stars || 1) === k ? "on" : ""}">${k} ⭐</button>`).join("")}</div>
+          <div id="sMsg" class="auth-msg"></div>
+          <p class="muted hs-note">Sao trên avatar chỉ gồm: sao thầy cô cộng / trừ${cl.hw_stars ? " + sao nộp BTVN đúng hạn" : ""}. Sao làm test, Phòng thi ảo hay hoạt động khác <b>không</b> tính vào.</p></form>
+        <form class="card" id="fEdit" style="margin-top:14px"><h3>Lịch lớp</h3><p class="muted" style="font-size:13.5px;margin:4px 0 10px">Lịch này tự áp dụng cho trang bài tập của mọi học sinh trong lớp, và dùng để tính bài về nhà đến hạn.</p>
           <div class="grid g3"><label class="field">Tên lớp<input id="eName" value="${esc(cl.name)}" maxlength="40"></label><label class="field">Ngày khai giảng<input id="eStart" type="date" value="${esc(cl.start)}"></label><div class="field">Lịch học${daysBoxes("eDay", cl.days)}</div></div>
           ${s.role === "ql" ? `<label class="field" style="margin-top:12px;max-width:360px">Giáo viên phụ trách<select id="eTeacher">${[{ code: d.me_code, name: "Quản lý" }].concat(d.teachers || []).map((t) => `<option value="${esc(t.code)}" ${t.code === cl.teacher ? "selected" : ""}>${esc(t.name)} (${esc(t.code)})</option>`).join("")}</select></label>` : ""}
           <div class="btn-row"><button class="btn primary" id="eGo">Lưu</button></div><div id="eMsg" class="auth-msg"></div></form>
@@ -466,6 +471,15 @@
         try { await busy(b, () => K.api("removeBonus", { id: b.dataset.unbonus })); await refresh(); } catch (e) { alertBox(srvMsg(e)); }
       }));
     } else if (tab === "cai-dat") {
+      let hsN = cl.hw_stars || 1;
+      const saveStar = async () => {
+        const on = $("sOn").checked; $("sAmtBox").hidden = !on;
+        msg($("sMsg"), "Đang lưu…");
+        try { await K.api("updateClass", { id: cl.id, hwStars: on ? hsN : 0 }); cl.hw_stars = on ? hsN : 0; dashCache = null; msg($("sMsg"), on ? `Đã bật ✓ Mỗi bài nộp đúng hạn +${hsN} ⭐` : "Đã tắt tự cộng sao ✓", "ok"); }
+        catch (err) { msg($("sMsg"), err.message, "err"); }
+      };
+      $("sOn").addEventListener("change", saveStar);
+      document.querySelectorAll("[data-hs]").forEach((b) => b.addEventListener("click", () => { hsN = +b.dataset.hs; document.querySelectorAll("[data-hs]").forEach((x) => x.classList.toggle("on", x === b)); saveStar(); }));
       $("fEdit").addEventListener("submit", async (e) => {
         e.preventDefault();
         try { await busy($("eGo"), () => K.api("updateClass", { id: cl.id, name: $("eName").value, start: $("eStart").value, days: checked("eDay"), teacher: $("eTeacher") ? $("eTeacher").value : "" })); await refresh(); msg($("eMsg"), "Đã lưu ✓", "ok"); } catch (err) { msg($("eMsg"), err.message, "err"); }
