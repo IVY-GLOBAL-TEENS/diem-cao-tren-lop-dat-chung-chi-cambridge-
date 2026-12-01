@@ -151,7 +151,6 @@
       <a class="card practice" href="${examLink(c)}"><span class="pi">🧩</span><div><b>Luyện theo Unit</b><span>Từ vựng, ngữ pháp, nghe, nói, viết và game – gom sao mở rương</span></div></a>
       ${c.id === "bo" ? `<a class="card practice" href="phong-thi/pet/"><span class="pi">📘</span><div><b>Kho đề PET</b><span>8 chủ đề B1 – Reading, Listening, Writing, Speaking</span></div></a>` : ""}
       ${c.ketbank ? `<a class="card practice" href="phong-thi/?view=ketbank"><span class="pi">📝</span><div><b>Kho đề KET</b><span>Làm từng Part, chế độ Luyện tập hoặc Test</span></div></a>` : ""}
-      <a class="card practice" href="phong-thi/?view=mock"><span class="pi">🖥️</span><div><b>Thi thật</b><span>Mô phỏng giao diện thi trên máy, chấm điểm ngay</span></div></a>
     </div>`;
   }
 
@@ -181,7 +180,7 @@
         <td><div style="font-weight:600;font-size:14px">${esc(s.focus)}</div>${chipType(s.type)}</td><td data-l="Chuẩn bị trước">${cb("before", s.before)}</td><td data-l="Bài về nhà">${cb("after", s.after)}</td></tr>`;
     }).join("");
     return `${hero}
-      <h2>Hôm nay</h2>${today}
+      ${acc && acc.role === "hs" ? `<div id="hwTodo"></div><div style="height:10px"></div>` : `<h2>Hôm nay</h2>${today}`}
       <h2>Luyện tập</h2>${practiceCards(c)}
       <h2>Tiến độ của em</h2>
       <div class="card">
@@ -203,6 +202,7 @@
     const save = (mut) => { const cfg = cfgOf(cid); mut(cfg); store.set(HW_KEY(cid), cfg); if (window.IVY_CORE) window.IVY_CORE.soon(); };
     const rerender = () => { const y = window.scrollY; route(); window.scrollTo(0, y); };
     const q = (id) => document.getElementById(id);
+    if (q("hwTodo") && window.IVY_DOJO && window.IVY_CORE) window.IVY_DOJO.todo(q("hwTodo"), window.IVY_CORE.session());
     if (!q("hwStart")) return;
     q("hwCls").addEventListener("change", (e) => { save((c) => (c.cls = e.target.value.trim())); rerender(); });
     q("hwStart").addEventListener("change", (e) => { save((c) => (c.start = e.target.value)); rerender(); });

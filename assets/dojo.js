@@ -479,6 +479,94 @@
     K().ls.set(k, cfg); K().soon();
   }
 
+  /* ---------- dạng bài nộp (giáo viên chọn) + hình minh hoạ ---------- */
+  const KIND = {
+    anh: { l: "Ảnh bài làm", s: "Chụp hoặc chọn nhiều ảnh", c: "#13a35a" },
+    video: { l: "Video", s: "Quay hoặc chọn video", c: "#ff6a3d" },
+    audio: { l: "Ghi âm", s: "Bấm ghi âm rồi nói", c: "#7a3ff0" },
+    viet: { l: "Viết câu trả lời", s: "Gõ bài làm vào ô", c: "#3b5bdb" },
+    xong: { l: "Làm trên web", s: "Làm xong bấm Nộp", c: "#e8a200" },
+  };
+  const KIND_ORDER = ["anh", "video", "audio", "viet", "xong"];
+  function art(k) {
+    const A = {
+      anh: `<rect x="14" y="16" width="44" height="36" rx="5" fill="#c9f0da" transform="rotate(-10 36 34)"/><rect x="20" y="20" width="46" height="38" rx="5" fill="#fff" stroke="#13a35a" stroke-width="3"/><circle cx="33" cy="31" r="4.5" fill="#ffc83d"/><path d="M23 54L36 39L45 48L51 42L63 54Z" fill="#3fbf7f"/><circle cx="60" cy="58" r="13" fill="#13a35a"/><rect x="52" y="53" width="16" height="11" rx="2.5" fill="#fff"/><circle cx="60" cy="58.5" r="3.2" fill="#13a35a"/><rect x="56" y="50.5" width="6" height="3" rx="1" fill="#fff"/>`,
+      video: `<rect x="10" y="20" width="46" height="36" rx="7" fill="#ff6a3d"/><path d="M56 32L70 24V52L56 44Z" fill="#ff9c7a"/><path d="M27 29L41 38L27 47Z" fill="#fff"/><circle cx="62" cy="62" r="9" fill="#fff"/><circle cx="62" cy="62" r="5" fill="#e5484d"/>`,
+      audio: `<rect x="30" y="10" width="20" height="36" rx="10" fill="#7a3ff0"/><rect x="34" y="16" width="5" height="16" rx="2.5" fill="#fff" opacity=".5"/><path d="M22 36Q22 56 40 56Q58 56 58 36" stroke="#7a3ff0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 56V68M30 68H50" stroke="#7a3ff0" stroke-width="4" stroke-linecap="round"/><path d="M10 26Q6 34 10 42M66 26Q70 34 66 42" stroke="#b896ff" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
+      viet: `<rect x="14" y="10" width="40" height="56" rx="5" fill="#fff" stroke="#3b5bdb" stroke-width="3"/><path d="M22 24H46M22 33H46M22 42H40M22 51H36" stroke="#a5b4fc" stroke-width="3" stroke-linecap="round"/><path d="M50 62L66 30L72 33L56 65L49 68Z" fill="#ffc83d" stroke="#e8a200" stroke-width="2"/><path d="M49 68L51 61L56 65Z" fill="#3b2a1a"/>`,
+      xong: `<circle cx="40" cy="40" r="28" fill="#ffe08a"/><circle cx="40" cy="40" r="20" fill="#f5b301"/><path d="M30 40L37 47L51 32" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 12L68 18L74 20L68 22L66 28L64 22L58 20L64 18Z" fill="#ffc83d"/><path d="M14 58L15.5 62L19.5 63.5L15.5 65L14 69L12.5 65L8.5 63.5L12.5 62Z" fill="#ffc83d"/>`,
+    };
+    return `<svg viewBox="0 0 80 80" class="kart" aria-hidden="true">${A[k] || A.anh}</svg>`;
+  }
+  const kindsOf = (a) => (a && a.types && a.types.length ? a.types : ["anh"]).filter((k) => KIND[k]);
+  const driveThumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w || 600}`;
+  const driveView = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+  const drivePrev = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+  const ago = (at) => { const m = String(at || "").match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if (!m) return fmtAt(at); const d = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]); const s = (Date.now() - d) / 1000; if (s < 60) return "vừa xong"; if (s < 3600) return Math.floor(s / 60) + " phút trước"; if (s < 86400) return Math.floor(s / 3600) + " giờ trước"; if (s < 7 * 86400) return Math.floor(s / 86400) + " ngày trước"; return fmtAt(at); };
+  const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + " MB";
+  /* Ảnh: thu nhỏ còn ~1600px để tải nhanh */
+  async function shrinkImage(file) {
+    if (!/^image\/(jpeg|png|webp|heic|heif)/i.test(file.type) || file.size < 600000) return file;
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+      URL.revokeObjectURL(url);
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const cv = document.createElement("canvas"); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+      const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+      const blob = await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.82));
+      return blob && blob.size < file.size ? new File([blob], (file.name || "anh").replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+    } catch (e) { return file; }
+  }
+  const toB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(blob); });
+  /* Tải 1 tệp lên Drive qua máy chủ, từng phần ~2.5 MB */
+  async function uploadOne(aid, file, onProg) {
+    const mime = (file.type || "").split(";")[0] || "application/octet-stream";
+    const st = await K().api("upStart", { aid, name: file.name || mime.split("/")[0], mime, size: file.size });
+    const CH = st.chunk || 2621440;
+    for (let off = 0; off < file.size; off += CH) {
+      const part = file.slice(off, Math.min(file.size, off + CH));
+      let r, tries = 0;
+      for (;;) { try { r = await K().api("upChunk", { uid: st.uid, start: off, data: await toB64(part) }); break; } catch (e) { if (++tries >= 3 || /hết hạn|không hợp lệ|quá lớn/.test(e.message)) throw e; await new Promise((z) => setTimeout(z, 1500 * tries)); } }
+      onProg && onProg(Math.min(1, (off + part.size) / file.size));
+      if (r.done) return r.file;
+    }
+    throw new Error("Tải lên chưa xong, em thử lại nhé.");
+  }
+  /* Xem bài nộp: ảnh, video, ghi âm, bài viết */
+  function mediaView(sub, legacyImg) {
+    const f = sub.files || [];
+    const imgs = f.filter((x) => x.type === "image"), vids = f.filter((x) => x.type === "video"), auds = f.filter((x) => x.type === "audio");
+    return `${imgs.length ? `<div class="mv-imgs">${imgs.map((x) => `<a href="${driveView(x.id)}" target="_blank" rel="noopener"><img src="${driveThumb(x.id, 1200)}" alt="Ảnh bài làm" loading="lazy"></a>`).join("")}</div>` : ""}
+      ${legacyImg ? `<div class="mv-imgs"><img src="${legacyImg}" alt="Ảnh bài làm"></div>` : ""}
+      ${vids.map((x) => `<div class="mv-frame"><iframe src="${drivePrev(x.id)}" allow="autoplay" allowfullscreen loading="lazy"></iframe><a href="${driveView(x.id)}" target="_blank" rel="noopener">↗ Mở video (nếu chưa xem được, đợi Drive xử lý vài phút)</a></div>`).join("")}
+      ${auds.map((x) => `<div class="mv-frame audio"><iframe src="${drivePrev(x.id)}" loading="lazy"></iframe><a href="${driveView(x.id)}" target="_blank" rel="noopener">↗ Mở ghi âm</a></div>`).join("")}
+      ${sub.text ? `<div class="mv-text">${esc(sub.text).replace(/\n/g, "<br>")}</div>` : ""}
+      ${sub.note ? `<p class="mv-note">💬 ${esc(sub.note)}</p>` : ""}`;
+  }
+  /* Ghi âm ngay trên trình duyệt */
+  function recorder(box, onBlob) {
+    let rec = null, chunks = [], t0 = 0, tick = null, stream = null;
+    box.innerHTML = `<button type="button" class="rec-btn" id="recGo"><span class="dot"></span><b>Bấm để ghi âm</b></button><span class="rec-time" id="recT"></span>`;
+    const btn = box.querySelector("#recGo"), tm = box.querySelector("#recT");
+    btn.onclick = async () => {
+      if (rec && rec.state === "recording") { rec.stop(); return; }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { tm.textContent = "Không bật được micro – hãy cho phép trình duyệt dùng micro."; return; }
+      const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus", "audio/webm"].find((x) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || "";
+      rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined); chunks = [];
+      rec.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
+      rec.onstop = () => {
+        clearInterval(tick); stream.getTracks().forEach((x) => x.stop());
+        const mime = (rec.mimeType || type || "audio/webm").split(";")[0], ext = mime.includes("mp4") ? "m4a" : mime.includes("ogg") ? "ogg" : "webm";
+        const blob = new File(chunks, `ghi-am-${new Date().toTimeString().slice(0, 5).replace(":", "h")}.${ext}`, { type: mime });
+        btn.classList.remove("on"); btn.querySelector("b").textContent = "Ghi âm thêm"; tm.textContent = "";
+        onBlob(blob);
+      };
+      rec.start(1000); t0 = Date.now(); btn.classList.add("on"); btn.querySelector("b").textContent = "Đang ghi… bấm để dừng";
+      tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s >= 600) rec.stop(); }, 300);
+    };
+  }
+
   async function todo(box, s, onCount) {
     const cls = s.cls;
     box.innerHTML = `<div class="card empty">Đang tải việc cần làm…</div>`;
@@ -501,7 +589,9 @@
     };
     const card = (x) => {
       const late = !x.done && x.due < today;
-      const shot = x.kind === "asg" ? `<button class="td-shot ${x.sub && x.sub.img ? "has" : ""}" data-sub="${esc(x.key)}" title="${x.done ? "Xem / sửa bài nộp" : "Chụp ảnh bài làm để nộp"}">${x.sub && x.sub.img ? "🖼️" : "📷"}</button>` : `<span class="td-shot lt">📘</span>`;
+      const ks = x.kind === "asg" ? kindsOf(x.a) : [];
+      const firstImg = x.sub && (x.sub.files || []).find((f) => f.type === "image" || f.type === "video");
+      const shot = x.kind === "asg" ? `<button class="td-shot ${x.done ? "has" : ""}" data-sub="${esc(x.key)}" title="${x.done ? "Xem / sửa bài nộp" : "Nộp bài: " + ks.map((k) => KIND[k].l).join(", ")}" style="--kc:${KIND[ks[0]].c}">${firstImg ? `<img src="${driveThumb(firstImg.id, 300)}" alt="" loading="lazy">` : art(ks[0])}${ks.length > 1 ? `<i class="td-more">+${ks.length - 1}</i>` : ""}${x.done ? `<i class="td-ok">✓</i>` : ""}</button>` : `<span class="td-shot lt">📘</span>`;
       const go = x.kind === "asg" ? (linkOk(x.link) ? `<a class="td-go" href="${esc(x.link)}" target="_blank" rel="noopener" data-start="${esc(x.key)}">Bắt đầu</a>` : "") : "";
       const act = x.kind === "asg"
         ? (x.done ? `<button class="td-done on" data-sub="${esc(x.key)}">✓ Đã nộp</button>` : `<button class="td-done" data-sub="${esc(x.key)}">Nộp bài</button>`)
@@ -510,6 +600,8 @@
         <div class="td-main"><h3>${dayLbl(x.date)}</h3>
           ${x.kind === "asg" && linkOk(x.link) ? `<a class="td-link" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title || x.link)}</a>` : `<b class="td-title">${esc(x.title)}</b>`}
           ${x.text ? `<p>${esc(x.text)}</p>` : ""}
+          ${x.kind === "asg" ? `<div class="td-kinds">${ks.map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div>` : ""}
+          ${x.sub && (x.sub.score || x.sub.comment) ? `<div class="td-grade">🏅 ${x.sub.score ? `<b>${esc(x.sub.score)}</b>` : ""} ${esc(x.sub.comment || "")}</div>` : ""}
           <small>${late ? `<span class="td-late">Quá hạn ${dayLbl(x.due)}</span>` : `Hạn: ${dayLbl(x.due)}`} · ${x.kind === "asg" ? "Thầy cô giao" : "Lộ trình"}${cls ? " · " + esc(cls.name) : ""}${x.sub ? ` · nộp ${esc(fmtAt(x.sub.at))}` : ""}</small></div>
         <div class="td-act">${go}${act}</div></div>`;
     };
@@ -522,24 +614,70 @@
 
   function submitModal(a, sub, done) {
     if (!a) return;
-    let img = "", keep = !!(sub && sub.img);
-    const m = modal(`<h2 style="margin-top:0">${sub ? "Bài em đã nộp" : "Nộp bài"}</h2>
-      <p class="muted" style="margin:-4px 0 12px">${esc(a.title || "Bài tập")} · ${dayLbl(a.date)}</p>
-      ${linkOk(a.link) ? `<p><a class="btn" href="${esc(a.link)}" target="_blank" rel="noopener">↗ Mở bài tập</a></p>` : ""}
-      <label class="td-photo" id="tdPhoto">${keep ? `<span class="muted">Đang tải ảnh đã nộp…</span>` : `<span class="ic">📷</span><b>Chụp / chọn ảnh bài làm</b><small>Không bắt buộc – bài làm trên web thì bấm nộp luôn</small>`}<input type="file" accept="image/*" capture="environment" id="tdFile" hidden></label>
-      <label class="field" style="margin-top:12px">Ghi chú cho thầy cô (không bắt buộc)<input id="tdNote" maxlength="300" value="${esc(sub ? sub.note : "")}" placeholder="VD: Em làm xong phần 1 và 2"></label>
-      <div class="btn-row"><button class="btn primary" id="tdGo">${sub ? "Nộp lại" : "✓ Nộp bài"}</button>${sub ? `<button class="btn danger" id="tdUn">Huỷ nộp</button>` : ""}</div><div class="auth-msg" id="tdMsg"></div>`);
-    const ph = $("tdPhoto");
-    const showImg = (src) => { ph.classList.add("has"); ph.innerHTML = `<img src="${src}" alt="Ảnh bài làm"><small>Bấm để chọn ảnh khác</small><input type="file" accept="image/*" capture="environment" id="tdFile" hidden>`; bindFile(); };
-    const bindFile = () => ($("tdFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; ph.querySelector("small") && (ph.querySelector("small").textContent = "Đang nén ảnh…"); try { img = (await compress(f)) || ""; } catch (err) { img = ""; } if (img) { keep = false; showImg(img); } else { const el = $("tdMsg"); el.className = "auth-msg err"; el.textContent = "Không đọc được ảnh này."; } });
-    bindFile();
-    if (keep) K().api("submissionImg", { sid: sub.id }).then((j) => { if ($("tdPhoto") && j.img) showImg(j.img); }).catch(() => {});
-    $("tdGo").onclick = async () => {
-      const b = $("tdGo"); b.disabled = true; b.textContent = "Đang nộp…";
-      try { const j = await K().api("submit", { aid: a.id, img, keepImg: keep, note: $("tdNote").value }); close(); ding(true); toast(`<span class="big">✅</span><div><b>Đã nộp bài!</b><small>${esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission); }
-      catch (e) { b.disabled = false; b.textContent = sub ? "Nộp lại" : "✓ Nộp bài"; const el = $("tdMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); }
+    const ks = kindsOf(a);
+    let keep = ((sub && sub.files) || []).slice();
+    const add = []; // tệp mới: {file, type, url}
+    const LIM = { image: 10, video: 2, audio: 3 };
+    const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>` : ""}</div>
+      ${a.note ? `<p class="sm-note">📌 ${esc(a.note)}</p>` : ""}
+      ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
+      <p class="sm-ask">Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:</p>
+      ${ks.includes("xong") ? `<div class="sm-drop" style="--kc:${KIND.xong.c};cursor:default">${art("xong")}<span><b>✅ Làm bài trên web</b><small>${linkOk(a.link) ? "Bấm “Bắt đầu ↗” để làm bài, làm xong quay lại bấm Nộp bài" : "Làm xong bài thì bấm Nộp bài"}</small></span></div>` : ""}
+      ${ks.includes("anh") ? `<label class="sm-drop" style="--kc:${KIND.anh.c}">${art("anh")}<span><b>📷 Chụp / chọn ảnh</b><small>Chọn được nhiều ảnh một lúc (tối đa ${LIM.image})</small></span><input type="file" accept="image/*" multiple hidden id="smImg"></label>` : ""}
+      ${ks.includes("video") ? `<label class="sm-drop" style="--kc:${KIND.video.c}">${art("video")}<span><b>🎬 Quay / chọn video</b><small>Nên quay ngắn dưới 2 phút · tối đa 150 MB</small></span><input type="file" accept="video/*" hidden id="smVid"></label>` : ""}
+      ${ks.includes("audio") ? `<div class="sm-drop rec" style="--kc:${KIND.audio.c}">${art("audio")}<span><b>🎙️ Ghi âm</b><small>Bấm nút đỏ, nói, rồi bấm lại để dừng · hoặc <label class="lnk">chọn tệp ghi âm<input type="file" accept="audio/*" hidden id="smAud"></label></small><div id="smRec"></div></span></div>` : ""}
+      ${ks.includes("viet") ? `<label class="field">✍️ Bài viết của em<textarea id="smText" rows="5" maxlength="3000" placeholder="Gõ câu trả lời / bài viết vào đây…">${esc(sub ? sub.text : "")}</textarea></label>` : ""}
+      <div class="sm-files" id="smFiles"></div>
+      <label class="field">Ghi chú cho thầy cô (không bắt buộc)<input id="tdNote" maxlength="300" value="${esc(sub ? sub.note : "")}" placeholder="VD: Em làm xong phần 1 và 2"></label>
+      <div class="sm-prog" id="smProg" hidden><i></i><span></span></div>
+      <div class="btn-row"><button class="btn primary big" id="tdGo">${sub ? "Nộp lại" : "✓ Nộp bài"}</button>${sub ? `<button class="btn danger" id="tdUn">Huỷ nộp</button>` : ""}</div><div class="auth-msg" id="tdMsg"></div>`, "wide");
+    const msg = (t, err) => { const el = $("tdMsg"); el.className = "auth-msg " + (err ? "err" : ""); el.textContent = t; };
+    const count = (type) => keep.filter((f) => f.type === type).length + add.filter((f) => f.type === type).length;
+    const drawFiles = () => {
+      const tile = (f, i, isNew) => { const t = f.type; const prev = isNew ? (t === "image" ? `<img src="${f.url}" alt="">` : t === "video" ? `<video src="${f.url}" muted></video>` : `<audio src="${f.url}" controls></audio>`) : (t === "audio" ? `<span class="sm-ic">${art("audio")}</span>` : `<img src="${driveThumb(f.id, 300)}" alt="">`);
+        return `<div class="sm-file ${t}">${prev}<span class="sm-fn">${t === "image" ? "Ảnh" : t === "video" ? "Video" : "Ghi âm"}${isNew ? ` · ${mb(f.file.size)}` : " · đã nộp"}</span><button type="button" data-rm="${isNew ? "n" : "k"}${i}" aria-label="Bỏ tệp">✕</button></div>`; };
+      $("smFiles").innerHTML = keep.map((f, i) => tile(f, i, false)).join("") + add.map((f, i) => tile(f, i, true)).join("");
+      $("smFiles").querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { const k = b.dataset.rm[0], i = +b.dataset.rm.slice(1); if (k === "n") { URL.revokeObjectURL(add[i].url); add.splice(i, 1); } else keep.splice(i, 1); drawFiles(); }));
     };
-    if ($("tdUn")) $("tdUn").onclick = async () => { if (!confirm("Huỷ bài đã nộp?")) return; try { await K().api("unsubmit", { aid: a.id }); close(); done(null); } catch (e) { const el = $("tdMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); } };
+    const addFiles = async (files, type) => {
+      for (const f0 of files) {
+        if (count(type) >= LIM[type]) { msg(`Tối đa ${LIM[type]} ${type === "image" ? "ảnh" : type === "video" ? "video" : "ghi âm"}.`, true); break; }
+        const f = type === "image" ? await shrinkImage(f0) : f0;
+        add.push({ file: f, type, url: URL.createObjectURL(f) });
+      }
+      drawFiles();
+    };
+    if ($("smImg")) $("smImg").onchange = (e) => { msg("Đang chuẩn bị ảnh…"); addFiles([...e.target.files], "image").then(() => msg("")); e.target.value = ""; };
+    if ($("smVid")) $("smVid").onchange = (e) => { addFiles([...e.target.files], "video"); e.target.value = ""; };
+    if ($("smAud")) $("smAud").onchange = (e) => { addFiles([...e.target.files], "audio"); e.target.value = ""; };
+    if ($("smRec")) recorder($("smRec"), (blob) => addFiles([blob], "audio"));
+    drawFiles();
+    $("tdGo").onclick = async () => {
+      const b = $("tdGo"), text = $("smText") ? $("smText").value.trim() : "";
+      const need = ks.filter((k) => k !== "xong");
+      const has = { anh: count("image") > 0, video: count("video") > 0, audio: count("audio") > 0, viet: !!text };
+      if (need.length && !ks.includes("xong") && !need.some((k) => has[k])) { msg(`Em cần nộp: ${need.map((k) => KIND[k].l.toLowerCase()).join(" hoặc ")}.`, true); return; }
+      b.disabled = true; b.textContent = "Đang nộp…";
+      const pr = $("smProg"), bar = pr.querySelector("i"), lb = pr.querySelector("span");
+      try {
+        const up = [];
+        if (add.length) {
+          pr.hidden = false;
+          const total = add.reduce((t, f) => t + f.file.size, 0); let doneB = 0;
+          for (let i = 0; i < add.length; i++) {
+            const f = add[i];
+            lb.textContent = `Đang tải lên ${i + 1}/${add.length}…`;
+            const got = await uploadOne(a.id, f.file, (p) => { const pct = Math.round(((doneB + p * f.file.size) / total) * 100); bar.style.width = pct + "%"; lb.textContent = `Đang tải lên ${i + 1}/${add.length} · ${pct}%`; });
+            doneB += f.file.size; up.push(got);
+          }
+          lb.textContent = "Đang lưu bài…";
+        }
+        const j = await K().api("submit", { aid: a.id, files: keep.concat(up), text, note: $("tdNote").value, keepImg: !!(sub && sub.img) });
+        add.forEach((f) => URL.revokeObjectURL(f.url));
+        close(); ding(true); toast(`<span class="big">✅</span><div><b>Đã nộp bài!</b><small>${esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission);
+      } catch (e) { b.disabled = false; b.textContent = sub ? "Nộp lại" : "✓ Nộp bài"; pr.hidden = true; msg(srvMsg(e), true); }
+    };
+    if ($("tdUn")) $("tdUn").onclick = async () => { if (!confirm("Huỷ bài đã nộp? Ảnh, video, ghi âm đã nộp sẽ bị xoá.")) return; try { await K().api("unsubmit", { aid: a.id }); close(); done(null); } catch (e) { msg(srvMsg(e), true); } };
   }
 
   /* Giáo viên: giao bài theo ngày, xem ai đã nộp */
@@ -550,55 +688,89 @@
   async function assign(box, cl, sts) {
     const today = K().isoDay(new Date());
     const app = window.IVY_APP, course = app && app.C[cl.course];
-    box.innerHTML = `<div class="card as-mode"><h3>Cách giao bài cho lớp</h3>
-        <label class="as-opt"><input type="radio" name="aMode" value="0" ${cl.auto ? "" : "checked"}><span><b>✋ Giáo viên tự giao</b><small>Học sinh chỉ thấy bài thầy cô giao ở mục “Cần làm”.</small></span></label>
-        <label class="as-opt"><input type="radio" name="aMode" value="1" ${cl.auto ? "checked" : ""} ${course && course.status === "ready" ? "" : "disabled"}><span><b>⚙️ Tự động theo lộ trình</b><small>${course && course.status === "ready" ? `Bài về nhà từng buổi của ${esc(course.name)} tự hiện theo lịch lớp (cần đặt ngày khai giảng + lịch học ở tab Cài đặt). Thầy cô vẫn giao thêm được.` : "Khoá này chưa có lộ trình bài về nhà."}</small></span></label>
-        <div class="auth-msg" id="aModeMsg"></div></div>
-      <form class="card" id="aForm" style="margin-top:14px"><div class="as-fh"><h3>Giao bài mới</h3><span class="sp"></span><button type="button" class="btn" id="aPick">📚 Chọn từ kho bài tập ${esc(course ? course.name : "")}</button></div>
-        <div class="grid g2"><label class="field">Tên bài<input id="aTitle" maxlength="120" placeholder="VD: Ôn từ vựng Unit 4"></label><label class="field">Link bài tập (dán link artifact, Quizlet, Google Form…)<input id="aLink" type="url" placeholder="https://…"></label></div>
-        <div class="grid g3" style="margin-top:12px"><label class="field">Ngày giao<input id="aDate" type="date" value="${today}"></label><label class="field">Hạn nộp<input id="aDue" type="date" value="${nextClassDay(cl, today)}"></label><label class="field">Ghi chú cho học sinh<input id="aNote" maxlength="500" placeholder="VD: Làm phần 1–3, chụp ảnh nộp"></label></div>
-        <div class="btn-row"><button class="btn primary" id="aGo">📋 Giao cho cả lớp</button></div><div class="auth-msg" id="aMsg"></div></form>
-      <div id="aList"><div class="card empty">Đang tải bài đã giao…</div></div>`;
-    $("aDate").onchange = () => { $("aDue").value = nextClassDay(cl, $("aDate").value || today); };
+    let asg = [], subs = [], cur = "all";
+    box.innerHTML = `<div class="pf"><aside class="pf-side">
+        <button class="pf-all on" data-cur="all"><span class="pf-ic all">📥</span><b>Tất cả bài nộp</b></button>
+        <button class="btn primary pf-new" id="pfNew">＋ Giao bài mới</button>
+        <h3>Bài đã giao</h3><div id="pfList"><p class="muted">Đang tải…</p></div>
+        <details class="pf-mode"><summary>⚙️ Cách giao bài: <b id="pfModeLbl">${cl.auto ? "Tự động theo lộ trình" : "Giáo viên tự giao"}</b></summary>
+          <label class="as-opt"><input type="radio" name="aMode" value="0" ${cl.auto ? "" : "checked"}><span><b>✋ Giáo viên tự giao</b><small>Học sinh chỉ thấy bài thầy cô giao.</small></span></label>
+          <label class="as-opt"><input type="radio" name="aMode" value="1" ${cl.auto ? "checked" : ""} ${course && course.status === "ready" ? "" : "disabled"}><span><b>⚙️ Tự động theo lộ trình</b><small>${course && course.status === "ready" ? `Bài về nhà từng buổi của ${esc(course.name)} tự hiện theo lịch lớp.` : "Khoá này chưa có lộ trình."}</small></span></label>
+          <div class="auth-msg" id="aModeMsg"></div></details>
+      </aside><section class="pf-main" id="pfMain"><div class="card empty">Đang tải bài nộp…</div></section></div>`;
     box.querySelectorAll('input[name="aMode"]').forEach((r) => (r.onchange = async () => {
-      const m = $("aModeMsg"), on = r.value === "1";
-      m.className = "auth-msg"; m.textContent = "Đang lưu…";
-      try { await K().api("updateClass", { id: cl.id, auto: on }); cl.auto = on; m.className = "auth-msg ok"; m.textContent = on ? "Đã bật giao bài tự động ✓" : "Đã chuyển sang giáo viên tự giao ✓"; }
+      const m = $("aModeMsg"), on = r.value === "1"; m.className = "auth-msg"; m.textContent = "Đang lưu…";
+      try { await K().api("updateClass", { id: cl.id, auto: on }); cl.auto = on; $("pfModeLbl").textContent = on ? "Tự động theo lộ trình" : "Giáo viên tự giao"; m.className = "auth-msg ok"; m.textContent = "Đã lưu ✓"; }
       catch (e) { m.className = "auth-msg err"; m.textContent = srvMsg(e); box.querySelector(`input[name="aMode"][value="${cl.auto ? 1 : 0}"]`).checked = true; }
     }));
-    $("aPick").onclick = () => pickFromBank(cl, (it) => {
-      $("aTitle").value = it.title || ""; $("aLink").value = it.link || ""; $("aNote").value = it.note || "";
-      if (it.date) { $("aDate").value = it.date; $("aDue").value = it.due || nextClassDay(cl, it.date); }
-      $("aTitle").focus(); const m = $("aMsg"); m.className = "auth-msg"; m.textContent = "Đã điền bài từ kho – kiểm tra ngày rồi bấm “Giao cho cả lớp”.";
-    });
-    let asg = [], subs = [];
+    $("pfNew").onclick = () => newForm();
+    box.querySelector(".pf-all").onclick = () => { cur = "all"; draw(); };
+    const byStu = {}; sts.forEach((x) => (byStu[x.code] = x));
+    const thumb = (x) => { const f = (x.files || []); const im = f.find((y) => y.type === "image") || f.find((y) => y.type === "video");
+      if (im) return `<img src="${driveThumb(im.id, 500)}" alt="" loading="lazy">${im.type === "video" ? `<i class="pf-play">▶</i>` : ""}`;
+      if (f.some((y) => y.type === "audio")) return `<span class="pf-art">${art("audio")}</span>`;
+      if (x.text) return `<span class="pf-txt">${esc(x.text.slice(0, 160))}</span>`;
+      if (x.img) return `<span class="pf-art">${art("anh")}</span>`;
+      return `<span class="pf-art">${art("xong")}</span>`; };
     const draw = () => {
       const list = asg.slice().sort((p, q) => (q.date > p.date ? 1 : q.date < p.date ? -1 : q.at > p.at ? 1 : -1));
-      $("aList").innerHTML = list.length ? `<h2>Bài đã giao</h2>${list.map((a) => {
-        const sb = subs.filter((x) => x.aid === a.id), n = sb.length, late = a.due < today;
-        return `<div class="card as-card"><div class="as-head"><div class="as-date"><b>${dayLbl(a.date)}</b><small>Hạn ${dayLbl(a.due)}</small></div>
-          <div class="as-main">${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener"><b>${esc(a.title || a.link)}</b></a>` : `<b>${esc(a.title)}</b>`}${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}
-            <div class="progress sm ${late && n < sts.length ? "low" : ""}"><i style="width:${sts.length ? (n / sts.length) * 100 : 0}%"></i></div><small>${n}/${sts.length} em đã nộp${late && n < sts.length ? ` · ${sts.length - n} em còn nợ` : ""}</small></div>
-          <div class="as-act"><button class="btn sm" data-open="${esc(a.id)}">Xem</button><button class="btn sm danger" data-adel="${esc(a.id)}">Xoá</button></div></div><div class="as-body" id="ab-${esc(a.id)}" hidden></div></div>`; }).join("")}` : `<div class="card empty">Chưa giao bài nào. Bài giao ở đây sẽ hiện trong mục “Cần làm” của học sinh theo đúng ngày.</div>`;
-      $("aList").querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => { const el = $("ab-" + b.dataset.open); el.hidden = !el.hidden; if (!el.hidden) detail(el, b.dataset.open); }));
-      $("aList").querySelectorAll("[data-adel]").forEach((b) => (b.onclick = async () => { if (!confirm("Xoá bài tập này? Bài nộp của học sinh cũng bị xoá.")) return; b.disabled = true; try { await K().api("deleteAssignment", { aid: b.dataset.adel }); asg = asg.filter((x) => x.id !== b.dataset.adel); draw(); } catch (e) { b.disabled = false; alert(srvMsg(e)); } }));
+      $("pfList").innerHTML = list.length ? list.map((a) => { const n = subs.filter((x) => x.aid === a.id).length, k = kindsOf(a)[0];
+        return `<button class="pf-act ${cur === a.id ? "on" : ""}" data-cur="${esc(a.id)}"><span class="pf-ic" style="--kc:${KIND[k].c}">${art(k)}</span><span class="pf-at"><b>${dayLbl(a.date)}</b><small>${esc(a.title || a.link)}</small><span class="pf-bar"><i style="width:${sts.length ? (n / sts.length) * 100 : 0}%"></i></span></span><em>${n}/${sts.length}</em></button>`; }).join("") : `<p class="muted" style="font-size:14px">Chưa giao bài nào.</p>`;
+      box.querySelectorAll("[data-cur]").forEach((b) => (b.onclick = () => { cur = b.dataset.cur; draw(); }));
+      box.querySelector(".pf-all").classList.toggle("on", cur === "all");
+      const a = asg.find((x) => x.id === cur);
+      const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
+      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div></div><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`
+        : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
+      const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code)) : [];
+      $("pfMain").innerHTML = head + (shown.length ? `<div class="pf-grid">${shown.map((x) => { const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
+          return `<button class="pf-card" data-sid="${esc(x.id)}"><span class="pf-th">${thumb(x)}${x.score || x.comment ? `<i class="pf-badge ok">${x.score ? esc(x.score) : "✓"}</i>` : `<i class="pf-badge">🔔</i>`}</span>
+            <span class="pf-who"><span class="dj-av sm">${monster(st.avatar, st.code)}</span><b>${esc(st.name)}</b><small>${esc(ago(x.at))}</small></span>${!a && aa ? `<span class="pf-of">${esc(aa.title || dayLbl(aa.date))}</span>` : ""}</button>`; }).join("")}</div>`
+        : `<div class="card empty">${a ? "Chưa em nào nộp bài này." : asg.length ? "Chưa có bài nộp nào." : "Bấm “＋ Giao bài mới” để giao bài đầu tiên cho lớp."}</div>`)
+        + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => `<span class="as-chip"><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}</span>`).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "");
+      $("pfMain").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => viewSub(subs.find((x) => x.id === b.dataset.sid))));
+      if ($("pfDel")) $("pfDel").onclick = async (e) => { if (!confirm("Xoá bài tập này? Bài nộp (ảnh, video, ghi âm) của học sinh cũng bị xoá.")) return; e.target.disabled = true; try { await K().api("deleteAssignment", { aid: a.id }); asg = asg.filter((x) => x.id !== a.id); subs = subs.filter((x) => x.aid !== a.id); cur = "all"; draw(); } catch (err) { e.target.disabled = false; alert(srvMsg(err)); } };
     };
-    const detail = (el, aid) => {
-      const sb = {}; subs.filter((x) => x.aid === aid).forEach((x) => (sb[x.code] = x));
-      const yes = sts.filter((x) => sb[x.code]), no = sts.filter((x) => !sb[x.code]);
-      el.innerHTML = `<div class="grid g2"><div><h4>✅ Đã nộp (${yes.length})</h4>${yes.map((x) => `<div class="as-st"><span class="dj-av sm">${monster(x.avatar, x.code)}</span><div><b>${esc(x.name)}</b><small>${esc(fmtAt(sb[x.code].at))}${sb[x.code].note ? " · " + esc(sb[x.code].note) : ""}</small></div>${sb[x.code].img ? `<button class="btn sm" data-img="${esc(sb[x.code].id)}" data-n="${esc(x.name)}">🖼️ Xem ảnh</button>` : ""}</div>`).join("") || `<p class="muted">Chưa em nào nộp.</p>`}</div>
-        <div><h4>⏳ Chưa nộp (${no.length})</h4><div class="as-chips">${no.map((x) => `<span class="as-chip"><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}</span>`).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div></div></div>`;
-      el.querySelectorAll("[data-img]").forEach((b) => (b.onclick = async () => { b.disabled = true; try { const j = await K().api("submissionImg", { sid: b.dataset.img }); modal(`<h2 style="margin-top:0">${esc(b.dataset.n)}</h2>${j.img ? `<img src="${j.img}" alt="Bài làm" style="max-width:100%;border-radius:14px">` : `<p class="muted">Không có ảnh.</p>`}`, "wide"); } catch (e) { alert(srvMsg(e)); } b.disabled = false; }));
+    const viewSub = async (x) => {
+      const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
+      let legacy = "";
+      const m = modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(aa ? aa.title || aa.link : "")} · nộp ${esc(ago(x.at))}</span></div></div>
+        <div id="mvBox">${mediaView(x, "")}</div>
+        <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm<input id="gScore" maxlength="20" value="${esc(x.score)}" placeholder="VD: 9/10, A, ⭐⭐⭐"></label><label class="field">Nhận xét<input id="gCmt" maxlength="600" value="${esc(x.comment)}" placeholder="VD: Phát âm rõ, cần nói to hơn"></label></div>
+        <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>`, "wide");
+      if (x.img) K().api("submissionImg", { sid: x.id }).then((j) => { if (j.img && $("mvBox")) $("mvBox").innerHTML = mediaView(x, j.img); }).catch(() => {});
+      $("gForm").onsubmit = async (e) => {
+        e.preventDefault(); const g = $("gMsg2");
+        try { const j = await K().api("grade", { sid: x.id, score: $("gScore").value, comment: $("gCmt").value }); Object.assign(x, j.submission); g.className = "auth-msg ok"; g.textContent = "Đã lưu ✓ – học sinh thấy trong mục Cần làm."; draw(); }
+        catch (err) { g.className = "auth-msg err"; g.textContent = srvMsg(err); }
+      };
+    };
+    const newForm = (pre) => {
+      pre = pre || {};
+      const sel = new Set(pre.types || ["anh"]);
+      const m = modal(`<div class="as-fh"><h2 style="margin:0">Giao bài mới</h2><span class="sp"></span><button type="button" class="btn" id="aPick">📚 Chọn từ kho bài tập ${esc(course ? course.name : "")}</button></div>
+        <div class="grid g2" style="margin-top:12px"><label class="field">Tên bài<input id="aTitle" maxlength="120" placeholder="VD: Nói về gia đình em (Unit 2)"></label><label class="field">Link bài tập (không bắt buộc)<input id="aLink" type="url" placeholder="https://…"></label></div>
+        <p class="sm-ask" style="margin-top:14px">Học sinh nộp bài bằng: <small class="muted">(chọn một hoặc nhiều)</small></p>
+        <div class="kpick">${KIND_ORDER.map((k) => `<button type="button" class="kp ${sel.has(k) ? "on" : ""}" data-k="${k}" style="--kc:${KIND[k].c}">${art(k)}<b>${KIND[k].l}</b><small>${KIND[k].s}</small><i>✓</i></button>`).join("")}</div>
+        <div class="grid g3" style="margin-top:12px"><label class="field">Ngày giao<input id="aDate" type="date" value="${today}"></label><label class="field">Hạn nộp<input id="aDue" type="date" value="${nextClassDay(cl, today)}"></label><label class="field">Hướng dẫn cho học sinh<input id="aNote" maxlength="500" placeholder="VD: Quay video nói 1 phút về gia đình"></label></div>
+        <div class="btn-row"><button class="btn primary big" id="aGo">📋 Giao cho cả lớp</button></div><div class="auth-msg" id="aMsg"></div>`, "wide");
+      m.querySelectorAll(".kp").forEach((b) => (b.onclick = () => { const k = b.dataset.k; if (sel.has(k) && sel.size > 1) sel.delete(k); else sel.add(k); m.querySelectorAll(".kp").forEach((x) => x.classList.toggle("on", sel.has(x.dataset.k))); }));
+      $("aDate").onchange = () => { $("aDue").value = nextClassDay(cl, $("aDate").value || today); };
+      if (pre.title) $("aTitle").value = pre.title;
+      if (pre.link) $("aLink").value = pre.link;
+      if (pre.note) $("aNote").value = pre.note;
+      if (pre.date) { $("aDate").value = pre.date; $("aDue").value = pre.due || nextClassDay(cl, pre.date); }
+      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.link ? ["xong"] : ["anh"] })));
+      $("aGo").onclick = async () => {
+        const b = $("aGo"), msg = $("aMsg");
+        const types = [...$("djModal").querySelectorAll(".kp.on")].map((x) => x.dataset.k);
+        b.disabled = true; b.textContent = "Đang giao…";
+        try { const j = await K().api("createAssignment", { id: cl.id, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types }); asg.push(j.assignment); cur = j.assignment.id; close(); toast(`<span class="big">📋</span><div><b>Đã giao bài</b><small>${esc(j.assignment.title || "Bài tập")}</small></div>`, true); draw(); }
+        catch (err) { b.disabled = false; b.textContent = "📋 Giao cho cả lớp"; msg.className = "auth-msg err"; msg.textContent = srvMsg(err); }
+      };
     };
     try { const j = await K().api("assignments", { id: cl.id }); asg = j.assignments || []; subs = j.submissions || []; draw(); }
-    catch (e) { $("aList").innerHTML = `<div class="card empty">${esc(srvMsg(e))}</div>`; }
-    $("aForm").onsubmit = async (e) => {
-      e.preventDefault(); const m = $("aMsg"), b = $("aGo");
-      b.disabled = true; b.textContent = "Đang giao…";
-      try { const j = await K().api("createAssignment", { id: cl.id, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value }); asg.push(j.assignment); draw(); $("aTitle").value = ""; $("aLink").value = ""; $("aNote").value = ""; m.className = "auth-msg ok"; m.textContent = "Đã giao ✓ – học sinh thấy bài trong mục “Cần làm”."; }
-      catch (err) { m.className = "auth-msg err"; m.textContent = srvMsg(err); }
-      b.disabled = false; b.textContent = "📋 Giao cho cả lớp";
-    };
+    catch (e) { $("pfMain").innerHTML = `<div class="card empty">${esc(srvMsg(e))}</div>`; $("pfList").innerHTML = ""; }
   }
 
   /* Kho bài tập theo khoá: trạm Phòng thi ảo theo Unit, BTVN từng buổi, kho đề KET/PET */

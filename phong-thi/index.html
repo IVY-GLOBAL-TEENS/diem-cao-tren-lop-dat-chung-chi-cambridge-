@@ -122,6 +122,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .flag.w{background-image:radial-gradient(circle,rgba(11,22,176,.5) 1.5px,transparent 2px),radial-gradient(circle,rgba(11,22,176,.3) 3px,transparent 3.5px);box-shadow:inset 0 0 0 2px #f2c9cc}
 .booths{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;align-items:end}
 .floor{position:relative;height:30px;margin:0 -18px;background:linear-gradient(180deg,#e8d6c7,#d8c2ae);border-top:3px solid #cdb39a}
+.booth.locked{filter:grayscale(.85);opacity:.5}.booth.locked .window{cursor:not-allowed}.booth .mytag{display:inline-block;margin-top:8px;background:#ffc83d;color:#3b2a00;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.85rem}
 .booth{position:relative;background:var(--kraft);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 2px,transparent 2px 9px);border-radius:8px 8px 3px 3px;padding:16px 16px 14px;transform:rotate(var(--tilt,0deg));box-shadow:7px 8px 0 rgba(90,50,20,.15),inset 0 0 0 2px var(--kraft-2);transition:transform .2s}
 .booth:hover{transform:rotate(0) translateY(-4px)}
 .booth .drip{position:absolute;left:0;top:-2px;width:100%;height:46px}
@@ -1350,7 +1351,10 @@ const starRow=(n,max=3,size='')=>Array.from({length:max},(_,i)=>ICON.star(i<n?'#
    ROUTER
    ===================================================================== */
 let V={name:'home'};let tick=null;let E=null;
-function go(name,p={}){if(name==='mock'||name==='checkin'||name==='mockres')name='home';clearInterval(tick);tick=null;stopSpeak();if(typeof REC!=="undefined"&&REC.on)REC.stopNow();V=Object.assign({name},p);render();window.scrollTo({top:0})}
+/* Học sinh chỉ vào được cấp độ của lớp mình */
+const MYLV=(()=>{try{const s=JSON.parse(localStorage.getItem('ivy-acc')||'null');if(s&&s.role==='hs'&&s.cls&&s.cls.course)return({fd:'fd',bu:'a1',ko:'a2',bo:'b1',pi:'pi'})[s.cls.course]||null}catch(e){}return null})();
+const lvOk=id=>!MYLV||id===MYLV;
+function go(name,p={}){if(name==='mock'||name==='checkin'||name==='mockres')name='home';if(p&&p.lv&&!lvOk(p.lv)){name='level';p={lv:MYLV}}clearInterval(tick);tick=null;stopSpeak();if(typeof REC!=="undefined"&&REC.on)REC.stopNow();V=Object.assign({name},p);render();window.scrollTo({top:0})}
 const NAV=[['home','Luyện tập','practice','var(--red)'],['drill','Luyện đề','drill','var(--teal)'],['challenge','Thách đấu','bolt','var(--orange)'],['profile','Hồ sơ','trophy','var(--lime)']];
 function renderNav(){const cur=({level:'home',unit:'home',act:'home',vset:'home',gtopic:'home',room:'drill',ketbank:'drill',petbank:'drill',checkin:'mock',mockres:'mock'})[V.name]||V.name;
   $('#nav').innerHTML=NAV.map(([id,l,ic,c])=>`<button class="stk" style="--c:${c}" data-act="go" data-arg="${id}" aria-current="${cur===id}">${ICON[ic]}${l}${id==='mock'?'<span class="new">MỚI</span>':''}</button>`).join('')}
@@ -1360,7 +1364,7 @@ function renderChips(){
   <span class="chip" title="Chuỗi ngày học"><i style="background:var(--orange)"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#fff"/></svg></i><span><small>Chuỗi</small>${S.streak} ngày</span></span>
   <button class="icon-btn" data-act="sound" aria-label="${S.sound?'Tắt':'Bật'} âm hiệu ứng">${S.sound?ICON.sound:ICON.mute}</button>`}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ketq'){V.q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById('ketq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}});
-function render(){
+function render(){if(V&&V.lv&&!lvOk(V.lv))V={name:'level',lv:MYLV};
   const examMode=['test','speak'].includes(V.name);
   $('#app').hidden=examMode;
   if(examMode){$('#exam').innerHTML=VIEWS[V.name]();$('#main').innerHTML=''}
@@ -1379,9 +1383,9 @@ function missionsHTML(){const M=S.missions;const ms=[['vocab','Trả lời đún
 VIEWS.home=()=>{
   const deco=[doo('leaf','#5fb526','top:58px;right:14px')+doo('heart','#0b16b0','bottom:70px;left:6px'),doo('star','#1b2a6b','top:60px;right:12px')+doo('swirl','#2f9ae0','bottom:74px;right:8px'),doo('rainbow','','top:54px;left:10px')+doo('heart','#f28a1d','bottom:70px;right:10px'),doo('star','#8a4fd6','top:60px;right:14px')+doo('swirl','#0b16b0','bottom:74px;left:8px')];
   return`<div class="sec-title"><h2>Luyện Tập Kỹ Năng</h2><span class="muted">Chọn cấp độ · đi qua từng trạm · gom sao mở rương</span></div>
-  ${porch(`<div class="booths">${LEVELS.map((lv,i)=>{const st=lvStars(lv),max=lvActs(lv).length*3;return`<article class="booth" style="--tilt:${lv.tilt}">${i===0?DRIP:''}${deco[i%deco.length]}
+  ${porch(`<div class="booths">${LEVELS.map((lv,i)=>{const st=lvStars(lv),max=lvActs(lv).length*3,lk=!lvOk(lv.id);return`<article class="booth${lk?' locked':''}${MYLV===lv.id?' mine':''}" style="--tilt:${lv.tilt}">${i===0?DRIP:''}${deco[i%deco.length]}
     <div class="booth-top"><h3>${lv.name}</h3><span class="lvb">${lv.tag}</span></div>
-    <button class="window" data-act="level" data-arg="${lv.id}"><span class="ws">${lv.sub}</span><span class="wsub">${lv.units.length} Unit · ${lvActs(lv).length} trạm · bấm để vào</span></button>
+    ${lk?`<div class="window" aria-disabled="true"><span class="ws">🔒 Khoá học khác</span><span class="wsub">Em học lớp ${(LEVELS.find(x=>x.id===MYLV)||{}).name||''} – bấm vào khoá của em nhé</span></div>`:`<button class="window" data-act="level" data-arg="${lv.id}"><span class="ws">${lv.sub}</span><span class="wsub">${lv.units.length} Unit · ${lvActs(lv).length} trạm · bấm để vào</span>${MYLV===lv.id?'<span class="mytag">⭐ Khoá của em</span>':''}</button>`}
     <div class="shelf"></div>
     <div class="lvtags">${lv.focus.map(f=>`<span>${f}</span>`).join('')}</div>
     <div class="lvstat">${ICON.star('#f4c13d').replace('<svg','<svg width="22" height="22"')}<span>${st}/${max}</span><span class="pbar"><i style="width:${st/max*100}%"></i></span></div></article>`}).join('')}</div>`)}
@@ -1441,7 +1445,7 @@ function errorItems(uid){const g=GRAMMAR.find(x=>x.id===uid+'-g');if(!g)return[]
   return g.items.map(it=>{const wrong=it[1].map((o,j)=>j).filter(j=>j!==it[2]);const wj=wrong[Math.floor(Math.random()*wrong.length)];const [pre,post]=it[0].split('___');
     const toks=[...pre.trim().split(/\s+/).filter(Boolean).map(t=>({t})),{t:it[1][wj],bad:true},...(post||'').trim().split(/\s+/).filter(Boolean).map(t=>({t}))];
     return{toks,fix:it[1][it[2]],ex:it[3]}})}
-function openAct(id){const f=findAct(id);if(!f)return;const{lv,u,a}=f;const base={lv:lv.id,u:u.n,actId:id};const uid=a.uid;
+function openAct(id){const f=findAct(id);if(!f||!lvOk(f.lv.id))return;const{lv,u,a}=f;const base={lv:lv.id,u:u.n,actId:id};const uid=a.uid;
   const mk=(o)=>go('act',Object.assign(o,base));
   if(a.type==='vocab')return openSet(a.set,base);
   if(a.type==='grammar'){const g=GRAMMAR.find(x=>x.id===a.g);return go('gtopic',Object.assign({g:a.g,q:shuffle(g.items),qi:0,qsel:null,qscore:0},base))}

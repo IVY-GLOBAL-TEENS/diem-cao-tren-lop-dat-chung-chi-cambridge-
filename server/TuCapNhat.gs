@@ -30,6 +30,9 @@ function ivyCore_() {
 }
 
 function doGet(e) { return ivyCore_().doGet(e); }
+
+/** Không cần chạy – chỉ để Google hỏi đủ quyền (Sheet, Drive để lưu ảnh/video/ghi âm bài nộp, tải mã từ GitHub). */
+function quyenTruyCap_() { SpreadsheetApp.getActive(); DriveApp.getRootFolder(); UrlFetchApp.getRequest('https://github.com'); ScriptApp.getOAuthToken(); }
 function doPost(e) { return ivyCore_().doPost(e); }
 
 /** Chạy 1 lần lúc cài đặt mới (tạo trang tính + mã quản lý). Đã cài rồi thì không cần. */
@@ -39,6 +42,7 @@ function setup() { return ivyCore_().setup(); }
 function kiemTra() {
   CacheService.getScriptCache().remove('ivy-core');
   var core = ivyCore_();
+  DriveApp.getRootFolder();
   var out = core.doPost({ postData: { contents: JSON.stringify({ action: 'ping' }) } });
   Logger.log('Máy chủ trả lời: ' + out.getContent());
 }

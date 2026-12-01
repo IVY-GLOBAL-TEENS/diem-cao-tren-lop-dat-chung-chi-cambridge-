@@ -18,8 +18,8 @@ const SHEETS = {
   bonus: ['ThuongSao', ['id', 'ma', 'ho_ten', 'lop', 'so_sao', 'ly_do', 'nguoi_thuong', 'luc']],
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
-  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc']],
-  sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc']],
+  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu']],
+  sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
 const COURSES = { fd: 'FD', bu: 'BU', ko: 'KO', bo: 'BO', pi: 'PI' };
@@ -72,8 +72,9 @@ function doPost(e) {
   const fn = ACTIONS[req.action];
   if (!fn) return json_({ ok: false, error: 'Không rõ thao tác: ' + req.action });
   const lock = LockService.getScriptLock();
+  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1 };
   try {
-    lock.waitLock(20000);
+    if (!NOLOCK[req.action]) lock.waitLock(20000);
     const out = fn(req) || {};
     out.ok = true;
     return json_(out);
@@ -311,7 +312,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 4 }; },
+  ping() { return { version: 5 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -408,7 +409,7 @@ const ACTIONS = {
     const day = date_(req.date);
     if (!day) fail_('Chọn ngày.');
     const due = date_(req.due) || day;
-    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_() };
+    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types) };
     writeRow_('asg', o);
     return { assignment: asgOut_(o) };
   },
@@ -419,20 +420,30 @@ const ACTIONS = {
     if (!x) fail_('Không tìm thấy bài tập.');
     if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
     const sh = sheet_('sub');
-    rows_('sub').filter((r) => r.bai === x.id).sort((p, q) => q._row - p._row).forEach((r) => sh.deleteRow(r._row));
+    rows_('sub').filter((r) => r.bai === x.id).sort((p, q) => q._row - p._row).forEach((r) => { trashFiles_(r.tep); sh.deleteRow(r._row); });
     sheet_('asg').deleteRow(x._row);
     return {};
   },
 
-  /** Học sinh nộp bài (đánh dấu xong, kèm ảnh bài làm nếu có). Nộp lại sẽ thay bài cũ. */
+  /** Học sinh nộp bài: nhiều ảnh / video / ghi âm (đã tải lên Drive bằng upStart + upChunk), bài viết, ghi chú. Nộp lại sẽ thay bài cũ. */
   submit(req) {
     const a = auth_(req, ['hs']);
     const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
     if (!x || x.lop !== a.lop) fail_('Không tìm thấy bài tập trong lớp của em.');
     const img = String(req.img || '');
     if (img && (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(img) || img.length > 48000)) fail_('Ảnh không hợp lệ hoặc quá lớn.');
+    const prefix = a.lop + '_' + a.ma + '_' + x.id + '_';
+    const files = (Array.isArray(req.files) ? req.files : []).slice(0, 15).map((f) => {
+      const id = String((f && f.id) || '');
+      if (!/^[\w-]{10,}$/.test(id)) fail_('Tệp không hợp lệ.');
+      let name = '';
+      try { name = DriveApp.getFileById(id).getName(); } catch (e) { fail_('Không tìm thấy tệp đã tải lên.'); }
+      if (name.indexOf(prefix) !== 0) fail_('Tệp không thuộc bài của em.');
+      return { id: id, type: /^(image|video|audio)$/.test(f.type) ? f.type : 'image', mime: String(f.mime || '').slice(0, 60), name: clean_(f.name, 80) };
+    });
     const old = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
-    const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_() });
+    if (old) { const keep = {}; files.forEach((f) => (keep[f.id] = 1)); trashFiles_(old.tep, keep); }
+    const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_(), tep: files.length ? JSON.stringify(files) : '', bai_viet: String(req.text == null ? '' : req.text).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 3000) });
     writeRow_('sub', o);
     return { submission: subOut_(o) };
   },
@@ -440,8 +451,63 @@ const ACTIONS = {
   unsubmit(req) {
     const a = auth_(req, ['hs']);
     const old = rows_('sub').find((r) => r.bai === String(req.aid || '') && r.ma === a.ma);
-    if (old) sheet_('sub').deleteRow(old._row);
+    if (old) { trashFiles_(old.tep); sheet_('sub').deleteRow(old._row); }
     return {};
+  },
+
+  /** Bắt đầu tải một tệp lên Google Drive (tải từng phần để nộp được video lớn). */
+  upStart(req) {
+    const a = auth_(req, ['hs']);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x || x.lop !== a.lop) fail_('Không tìm thấy bài tập trong lớp của em.');
+    const mime = String(req.mime || '').split(';')[0].toLowerCase();
+    const kind = (mime.match(/^(image|video|audio)\//) || [])[1];
+    if (!kind) fail_('Chỉ nộp được ảnh, video hoặc ghi âm.');
+    const size = Math.floor(+req.size || 0), MAX = { image: 15, audio: 40, video: 150 };
+    if (!(size > 0)) fail_('Tệp rỗng.');
+    if (size > MAX[kind] * 1048576) fail_('Tệp quá lớn (tối đa ' + MAX[kind] + ' MB). Em quay ngắn hơn hoặc chọn chất lượng thấp hơn nhé.');
+    const name = a.lop + '_' + a.ma + '_' + x.id + '_' + Date.now() + '_' + clean_(req.name || kind, 60).replace(/[\/\\]/g, '-');
+    const r = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,mimeType,size', {
+      method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) },
+      payload: JSON.stringify({ name: name, mimeType: mime, parents: [uploadFolder_()] }),
+    });
+    const h = r.getAllHeaders(), loc = h.Location || h.location;
+    if (!loc) fail_('Không mở được phiên tải lên Drive (' + r.getResponseCode() + ').');
+    const uid = 'U' + Utilities.getUuid().replace(/-/g, '');
+    CacheService.getScriptCache().put('up:' + uid, JSON.stringify({ loc: loc, size: size, ma: a.ma, kind: kind, mime: mime, name: clean_(req.name || kind, 80) }), 21600);
+    return { uid: uid, chunk: 2621440 };
+  },
+
+  /** Gửi một phần của tệp. Phần cuối trả về thông tin tệp đã lưu. */
+  upChunk(req) {
+    const a = auth_(req, ['hs']);
+    const raw = CacheService.getScriptCache().get('up:' + String(req.uid || ''));
+    if (!raw) fail_('Phiên tải lên đã hết hạn, em thử lại nhé.');
+    const u = JSON.parse(raw);
+    if (u.ma !== a.ma) fail_('Không có quyền.');
+    const bytes = Utilities.base64Decode(String(req.data || ''));
+    const start = Math.floor(+req.start || 0), end = start + bytes.length - 1;
+    if (!bytes.length || end >= u.size) fail_('Dữ liệu tải lên không hợp lệ.');
+    const r = UrlFetchApp.fetch(u.loc, { method: 'put', contentType: 'application/octet-stream', payload: bytes, muteHttpExceptions: true, headers: { 'Content-Range': 'bytes ' + start + '-' + end + '/' + u.size } });
+    const code = r.getResponseCode();
+    if (code === 308) return { done: false, next: end + 1 };
+    if (code !== 200 && code !== 201) fail_('Tải lên Drive bị lỗi (' + code + '), em thử lại nhé.');
+    const meta = JSON.parse(r.getContentText());
+    try { DriveApp.getFileById(meta.id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
+    CacheService.getScriptCache().remove('up:' + req.uid);
+    return { done: true, file: { id: meta.id, type: u.kind, mime: u.mime, name: u.name } };
+  },
+
+  /** Giáo viên chấm bài nộp: điểm + nhận xét. */
+  grade(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const x = rows_('sub').find((r) => r.id === String(req.sid || ''));
+    if (!x) fail_('Không tìm thấy bài nộp.');
+    if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
+    x.diem = clean_(req.score, 20); x.nhan_xet = clean_(req.comment, 600); x.cham_luc = (x.diem || x.nhan_xet) ? now_() : '';
+    writeRow_('sub', x);
+    return { submission: subOut_(x) };
   },
 
   /** Xem ảnh bài nộp. */
@@ -534,8 +600,29 @@ function bonusOut_(b, by) {
   return { id: b.id, code: b.ma, n: +b.so_sao || 0, why: b.ly_do || '', by: by || '', at: str_(b.luc) };
 }
 
-function asgOut_(x) { return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc) }; }
-function subOut_(x) { return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc) }; }
+function asgOut_(x) { return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String) }; }
+function subOut_(x) {
+  let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
+  return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc), files: files, text: x.bai_viet || '', score: x.diem || '', comment: x.nhan_xet || '', graded: str_(x.cham_luc) };
+}
+function kinds_(t) {
+  const ok = { anh: 1, video: 1, audio: 1, viet: 1, xong: 1 };
+  const list = (Array.isArray(t) ? t : String(t || '').split(',')).map(String).filter((k) => ok[k]);
+  return (list.length ? list : ['anh']).filter((k, i, arr) => arr.indexOf(k) === i).join(',');
+}
+/** Thư mục "IVY Teen – Bài nộp" trong Drive của người triển khai. */
+function uploadFolder_() {
+  const p = PropertiesService.getScriptProperties();
+  const id = p.getProperty('UPLOAD_FOLDER');
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return id; } catch (e) {} }
+  const f = DriveApp.createFolder('IVY Teen – Bài nộp của học sinh');
+  p.setProperty('UPLOAD_FOLDER', f.getId());
+  return f.getId();
+}
+function trashFiles_(tep, keep) {
+  let files = []; try { files = tep ? JSON.parse(tep) : []; } catch (e) {}
+  files.forEach((f) => { if (keep && keep[f.id]) return; try { DriveApp.getFileById(f.id).setTrashed(true); } catch (e) {} });
+}
 function ptOut_(x) { return { id: x.id, code: x.ma, skill: x.ky_nang, v: +x.diem || 0, at: str_(x.luc) }; }
 
 function cls_(c) {
