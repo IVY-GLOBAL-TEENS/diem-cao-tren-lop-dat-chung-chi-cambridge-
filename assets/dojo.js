@@ -545,6 +545,12 @@
       ${sub.text ? `<div class="mv-text">${esc(sub.text).replace(/\n/g, "<br>")}</div>` : ""}
       ${sub.note ? `<p class="mv-note">💬 ${esc(sub.note)}</p>` : ""}`;
   }
+  /* Xem ảnh to, chạm để đóng */
+  function lightbox(src) {
+    const el = document.createElement("div"); el.className = "lbx";
+    el.innerHTML = `<img src="${src}" alt="Ảnh bài làm"><button aria-label="Đóng">✕</button>`;
+    el.onclick = () => el.remove(); document.body.appendChild(el);
+  }
   /* Ghi âm ngay trên trình duyệt */
   function recorder(box, onBlob) {
     let rec = null, chunks = [], t0 = 0, tick = null, stream = null;
@@ -622,7 +628,8 @@
     const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>` : ""}</div>
       ${a.note ? `<p class="sm-note">📌 ${esc(a.note)}</p>` : ""}
       ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
-      <p class="sm-ask">Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:</p>
+      ${sub && ((sub.files || []).length || sub.text || sub.img) ? `<details class="sm-mine" open><summary>📎 Bài em đã nộp <small class="muted">· ${esc(ago(sub.at))} · bấm vào ảnh để xem to</small></summary><div id="smMine">${mediaView(sub, "")}</div></details>` : ""}
+      <p class="sm-ask">${sub ? "Muốn sửa bài? Thêm / bỏ tệp rồi bấm Nộp lại." : `Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:`}</p>
       ${ks.includes("xong") ? `<div class="sm-drop" style="--kc:${KIND.xong.c};cursor:default">${art("xong")}<span><b>✅ Làm bài trên web</b><small>${linkOk(a.link) ? "Bấm “Bắt đầu ↗” để làm bài, làm xong quay lại bấm Nộp bài" : "Làm xong bài thì bấm Nộp bài"}</small></span></div>` : ""}
       ${ks.includes("anh") ? `<label class="sm-drop" style="--kc:${KIND.anh.c}">${art("anh")}<span><b>📷 Chụp / chọn ảnh</b><small>Chọn được nhiều ảnh một lúc (tối đa ${LIM.image})</small></span><input type="file" accept="image/*" multiple hidden id="smImg"></label>` : ""}
       ${ks.includes("video") ? `<label class="sm-drop" style="--kc:${KIND.video.c}">${art("video")}<span><b>🎬 Quay / chọn video</b><small>Nên quay ngắn dưới 2 phút · tối đa 150 MB</small></span><input type="file" accept="video/*" hidden id="smVid"></label>` : ""}
@@ -635,9 +642,10 @@
     const msg = (t, err) => { const el = $("tdMsg"); el.className = "auth-msg " + (err ? "err" : ""); el.textContent = t; };
     const count = (type) => keep.filter((f) => f.type === type).length + add.filter((f) => f.type === type).length;
     const drawFiles = () => {
-      const tile = (f, i, isNew) => { const t = f.type; const prev = isNew ? (t === "image" ? `<img src="${f.url}" alt="">` : t === "video" ? `<video src="${f.url}" muted></video>` : `<audio src="${f.url}" controls></audio>`) : (t === "audio" ? `<span class="sm-ic">${art("audio")}</span>` : `<img src="${driveThumb(f.id, 300)}" alt="">`);
+      const tile = (f, i, isNew) => { const t = f.type; const prev = isNew ? (t === "image" ? `<img src="${f.url}" alt="">` : t === "video" ? `<video src="${f.url}" muted></video>` : `<audio src="${f.url}" controls></audio>`) : (t === "audio" ? `<a class="sm-ic" href="${driveView(f.id)}" target="_blank" rel="noopener">${art("audio")}</a>` : t === "video" ? `<a href="${driveView(f.id)}" target="_blank" rel="noopener"><img src="${driveThumb(f.id, 300)}" alt=""></a>` : `<img src="${driveThumb(f.id, 300)}" alt="" data-big="${driveThumb(f.id, 2000)}" style="cursor:zoom-in">`);
         return `<div class="sm-file ${t}">${prev}<span class="sm-fn">${t === "image" ? "Ảnh" : t === "video" ? "Video" : "Ghi âm"}${isNew ? ` · ${mb(f.file.size)}` : " · đã nộp"}</span><button type="button" data-rm="${isNew ? "n" : "k"}${i}" aria-label="Bỏ tệp">✕</button></div>`; };
       $("smFiles").innerHTML = keep.map((f, i) => tile(f, i, false)).join("") + add.map((f, i) => tile(f, i, true)).join("");
+      $("smFiles").querySelectorAll("[data-big]").forEach((im) => (im.onclick = () => lightbox(im.dataset.big)));
       $("smFiles").querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => { const k = b.dataset.rm[0], i = +b.dataset.rm.slice(1); if (k === "n") { URL.revokeObjectURL(add[i].url); add.splice(i, 1); } else keep.splice(i, 1); drawFiles(); }));
     };
     const addFiles = async (files, type) => {
@@ -652,6 +660,8 @@
     if ($("smVid")) $("smVid").onchange = (e) => { addFiles([...e.target.files], "video"); e.target.value = ""; };
     if ($("smAud")) $("smAud").onchange = (e) => { addFiles([...e.target.files], "audio"); e.target.value = ""; };
     if ($("smRec")) recorder($("smRec"), (blob) => addFiles([blob], "audio"));
+    if (sub && sub.img && $("smMine")) K().api("submissionImg", { sid: sub.id }).then((j) => { if (j.img && $("smMine")) $("smMine").innerHTML = mediaView(sub, j.img); }).catch(() => {});
+    if ($("smMine")) $("smMine").addEventListener("click", (e) => { const im = e.target.closest(".mv-imgs img"); if (!im) return; e.preventDefault(); lightbox(im.src.replace(/sz=w\d+/, "sz=w2000")); });
     drawFiles();
     $("tdGo").onclick = async () => {
       const b = $("tdGo"), text = $("smText") ? $("smText").value.trim() : "";
