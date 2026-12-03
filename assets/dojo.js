@@ -676,7 +676,7 @@
         const j = await K().api("submit", { aid: a.id, files: keep.concat(up), text, note: $("tdNote").value, keepImg: !!(sub && sub.img) });
         add.forEach((f) => URL.revokeObjectURL(f.url));
         close(); ding(true); toast(`<span class="big">${j.stars ? "⭐" : "✅"}</span><div><b>Đã nộp bài!${j.stars ? ` +${j.stars} sao` : ""}</b><small>${j.stars ? "Nộp đúng hạn – giỏi lắm!" : esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission);
-      } catch (e) { b.disabled = false; b.textContent = sub ? "Nộp lại" : "✓ Nộp bài"; pr.hidden = true; msg(srvMsg(e), true); }
+      } catch (e) { b.disabled = false; b.textContent = "↻ Thử nộp lại"; pr.hidden = true; msg(srvMsg(e) + " – Ảnh/video em đã chọn vẫn còn, bấm “Thử nộp lại”. Nếu vẫn lỗi, chụp màn hình gửi thầy cô.", true); }
     };
     if ($("tdUn")) $("tdUn").onclick = async () => { if (!confirm("Huỷ bài đã nộp? Ảnh, video, ghi âm đã nộp sẽ bị xoá.")) return; try { await K().api("unsubmit", { aid: a.id }); close(); done(null); } catch (e) { msg(srvMsg(e), true); } };
   }
