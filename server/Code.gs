@@ -63,8 +63,33 @@ function setup() {
 
 /* ============================== HTTP ============================== */
 
-function doGet() {
-  return json_({ ok: true, service: 'ivy-teen', time: now_() });
+function doGet(e) {
+  if (e && e.parameter && e.parameter.test) return json_(selfTest_());
+  return json_({ ok: true, service: 'ivy-teen', version: ACTIONS.ping().version, time: now_() });
+}
+
+/** Mở <URL /exec>?test=1 để kiểm tra máy chủ: Sheet, thư mục Drive, tải tệp 2 phần lên Drive. */
+function selfTest_() {
+  const out = { version: ACTIONS.ping().version, time: now_(), steps: [] };
+  const step = (name, fn) => { try { const r = fn(); out.steps.push({ step: name, ok: true, info: r || '' }); return true; } catch (err) { out.steps.push({ step: name, ok: false, error: String((err && (err.msg || err.message)) || err) }); return false; } };
+  step('Google Sheet', () => rows_('acc').length + ' tài khoản, ' + rows_('cls').length + ' lớp, ' + rows_('sub').length + ' bài nộp');
+  let folder = '';
+  step('Thư mục Drive', () => { folder = uploadFolder_(); return DriveApp.getFolderById(folder).getName(); });
+  step('Tải tệp thử lên Drive (2 phần)', () => {
+    const size = 262144 + 1000, data = Utilities.newBlob(new Array(size + 1).join('a')).getBytes();
+    const r = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', { method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true, followRedirects: false, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': 'text/plain', 'X-Upload-Content-Length': String(size) }, payload: JSON.stringify({ name: 'ivy-test-' + Date.now() + '.txt', parents: [folder] }) });
+    const h = r.getAllHeaders(), loc = h.Location || h.location;
+    if (!loc) throw new Error('Không mở được phiên tải lên (' + r.getResponseCode() + '): ' + r.getContentText().slice(0, 200));
+    const r1 = UrlFetchApp.fetch(loc, { method: 'put', contentType: 'application/octet-stream', payload: data.slice(0, 262144), muteHttpExceptions: true, followRedirects: false, headers: { 'Content-Range': 'bytes 0-262143/' + size } });
+    if (r1.getResponseCode() !== 308) throw new Error('Phần 1 lỗi ' + r1.getResponseCode() + ': ' + r1.getContentText().slice(0, 200));
+    const r2 = UrlFetchApp.fetch(loc, { method: 'put', contentType: 'application/octet-stream', payload: data.slice(262144), muteHttpExceptions: true, followRedirects: false, headers: { 'Content-Range': 'bytes 262144-' + (size - 1) + '/' + size } });
+    if (r2.getResponseCode() !== 200 && r2.getResponseCode() !== 201) throw new Error('Phần 2 lỗi ' + r2.getResponseCode() + ': ' + r2.getContentText().slice(0, 200));
+    const id = JSON.parse(r2.getContentText()).id;
+    DriveApp.getFileById(id).setTrashed(true);
+    return 'OK';
+  });
+  out.ok = out.steps.every((x) => x.ok);
+  return out;
 }
 
 function doPost(e) {
@@ -348,7 +373,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 7 }; },
+  ping() { return { version: 8 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -528,7 +553,7 @@ const ACTIONS = {
     if (size > MAX[kind] * 1048576) fail_('Tệp quá lớn (tối đa ' + MAX[kind] + ' MB). Em quay ngắn hơn hoặc chọn chất lượng thấp hơn nhé.');
     const name = a.lop + '_' + a.ma + '_' + x.id + '_' + Date.now() + '_' + clean_(req.name || kind, 60).replace(/[\/\\]/g, '-');
     const r = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,mimeType,size', {
-      method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true,
+      method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true, followRedirects: false,
       headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) },
       payload: JSON.stringify({ name: name, mimeType: mime, parents: [uploadFolder_()] }),
     });
@@ -549,7 +574,7 @@ const ACTIONS = {
     const bytes = Utilities.base64Decode(String(req.data || ''));
     const start = Math.floor(+req.start || 0), end = start + bytes.length - 1;
     if (!bytes.length || end >= u.size) fail_('Dữ liệu tải lên không hợp lệ.');
-    const r = UrlFetchApp.fetch(u.loc, { method: 'put', contentType: 'application/octet-stream', payload: bytes, muteHttpExceptions: true, headers: { 'Content-Range': 'bytes ' + start + '-' + end + '/' + u.size } });
+    const r = UrlFetchApp.fetch(u.loc, { method: 'put', contentType: 'application/octet-stream', payload: bytes, muteHttpExceptions: true, followRedirects: false, headers: { 'Content-Range': 'bytes ' + start + '-' + end + '/' + u.size } });
     const code = r.getResponseCode();
     if (code === 308) return { done: false, next: end + 1 };
     if (code !== 200 && code !== 201) fail_('Tải lên Drive bị lỗi (' + code + '), em thử lại nhé.');
