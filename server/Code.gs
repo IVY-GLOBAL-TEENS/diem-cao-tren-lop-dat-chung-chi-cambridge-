@@ -98,7 +98,7 @@ function doPost(e) {
   const fn = ACTIONS[req.action];
   if (!fn) return json_({ ok: false, error: 'Không rõ thao tác: ' + req.action });
   const lock = LockService.getScriptLock();
-  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1 };
+  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1, selfTest: 1 };
   try {
     if (!NOLOCK[req.action]) lock.waitLock(20000);
     const out = fn(req) || {};
@@ -371,6 +371,9 @@ const ACTIONS = {
     if (add.length) sh.getRange(sh.getLastRow() + 1, 1, add.length, head.length).setNumberFormat('@').setValues(add);
     return { saved: Object.keys(marks).length };
   },
+
+  /** Quản lý: tự kiểm tra máy chủ (Sheet, Drive, tải tệp). */
+  selfTest(req) { auth_(req, ['ql']); return selfTest_(); },
 
   /** Kiểm tra phiên bản máy chủ. */
   ping() { return { version: 8 }; },

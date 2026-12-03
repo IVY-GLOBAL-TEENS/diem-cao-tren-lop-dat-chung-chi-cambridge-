@@ -520,6 +520,7 @@
       html: `<div class="crumbs"><a href="#/">Tất cả các lớp</a> › Quản lý giáo viên</div>
         <div class="page-head"><div><span class="eyebrow">Quản lý</span><h1>Mã giáo viên</h1><p class="lead">Mỗi giáo viên một mã. Giáo viên dùng mã để kích hoạt, đặt mật khẩu, rồi tạo lớp và cấp mã cho học sinh của mình – chỉ thấy lớp của mình.</p></div></div>
         <form class="card" id="fT"><div class="grid g3"><label class="field">Họ tên giáo viên<input id="tName" maxlength="60" placeholder="VD: Cô Lan" required></label><div class="field" style="justify-content:flex-end"><button class="btn primary" id="tGo">+ Tạo mã giáo viên</button></div></div><div id="tMsg" class="auth-msg"></div></form>
+        <div class="card srv-card" id="srvCard"><div class="as-fh"><h3 style="margin:0">🩺 Tình trạng máy chủ</h3><span class="sp"></span><button class="btn" id="srvGo">Kiểm tra ngay</button></div><div id="srvOut" class="muted" style="margin-top:8px;font-size:14px">Bấm “Kiểm tra ngay” khi học sinh báo không nộp được bài.</div></div>
         <div id="tBox" style="margin-top:16px"><div class="card empty">Đang tải…</div></div>
         <h2>Cố vấn học tập</h2><p class="muted" style="margin-top:-6px">Cố vấn xem được bài nộp, nhận xét – chấm bài và xem báo cáo, tiến độ của <b>tất cả các lớp</b>. Không tạo / sửa lớp, không giao bài, không cộng sao.</p>
         <form class="card" id="fCv"><div class="grid g3"><label class="field">Họ tên cố vấn<input id="cvName" maxlength="60" placeholder="VD: Cô Mai (cố vấn)" required></label><div class="field" style="justify-content:flex-end"><button class="btn primary" id="cvGo">+ Tạo mã cố vấn</button></div></div><div id="cvMsg" class="auth-msg"></div></form>
@@ -544,6 +545,14 @@
           act("[data-cdel]", (b) => K.api("removeTeacher", { code: b.dataset.cdel }), (b) => confirm("Xoá cố vấn " + b.dataset.name + "?"));
           act("[data-cren]", (b, n) => K.api("renameTeacher", { code: b.dataset.cren, name: n }), (b) => { const n = prompt("Tên mới:", b.dataset.name); return n && n.trim() ? n : false; });
         };
+        $("srvGo").addEventListener("click", () => busy($("srvGo"), async () => {
+          const o = $("srvOut");
+          try {
+            const r = await K.api("selfTest");
+            o.innerHTML = r.steps.map((x) => `<div>${x.ok ? "✅" : "❌"} <b>${esc(x.step)}</b> ${x.ok ? esc(String(x.info || "")) : `<span style="color:var(--neg)">${esc(x.error)}</span>`}</div>`).join("") +
+              (r.ok ? `<p style="color:var(--pos);font-weight:700;margin:8px 0 0">Máy chủ hoạt động bình thường (phiên bản ${r.version}).</p>` : `<p style="margin:8px 0 0">Cách sửa: mở Apps Script → chọn hàm <b>kiemTra</b> → ▶ Chạy → <b>Cho phép</b> → Triển khai → Quản lý triển khai → ✏️ → Phiên bản mới → Triển khai.</p>`);
+          } catch (e) { o.innerHTML = `<span style="color:var(--neg)">❌ ${esc(e.message)}</span><p style="margin:8px 0 0">${/Không rõ thao tác/.test(e.message) ? "Máy chủ chưa lấy được bản mới – đợi 5 phút rồi kiểm tra lại." : "Mở Apps Script → chạy hàm <b>kiemTra</b> → Cho phép → triển khai Phiên bản mới."}</p>`; }
+        }));
         try { await draw(true); await drawCv(); } catch (e) { $("tBox").innerHTML = `<div class="card empty">${esc(e.message)}</div>`; }
         $("fCv").addEventListener("submit", async (e) => {
           e.preventDefault();
