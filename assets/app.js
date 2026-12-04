@@ -133,6 +133,7 @@
         <a class="card practice" href="phong-thi/"><span class="pi">🎯</span><div><b>Phòng thi ảo</b><span>Luyện theo Unit, luyện đề, thi thật</span></div></a>
         <a class="card practice" href="phong-thi/?view=ketbank"><span class="pi">📝</span><div><b>Kho đề KET</b><span>50 đề theo 25 chủ điểm</span></div></a>
         <a class="card practice" href="phong-thi/pet/"><span class="pi">📘</span><div><b>Kho đề PET</b><span>8 chủ đề B1 · đề gốc + bài tương tự</span></div></a>
+        <a class="card practice" href="on-chuyen/"><span class="pi">🏆</span><div><b>Ôn thi chuyên Anh</b><span>IVY GIFTED · lộ trình 90 buổi, 9 Mock Test</span></div></a>
         <a class="card practice" href="#/giao-vien"><span class="pi">👩‍🏫</span><div><b>Góc giáo viên</b><span>Lộ trình, giáo án, ngữ pháp, KET</span></div></a>
       </div>
       <h2>Mô hình học tại IVY</h2>

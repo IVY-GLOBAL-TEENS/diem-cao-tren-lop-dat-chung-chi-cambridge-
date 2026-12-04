@@ -12,6 +12,7 @@ Website tĩnh (HTML/CSS/JS thuần) chạy trên GitHub Pages, màu chủ đạo
 | Phòng thi ảo | `phong-thi/` (`?lv=a1` mở thẳng cấp độ) | Học sinh |
 | Kho đề KET | `phong-thi/ket/` | Học sinh |
 | Kho đề PET | `phong-thi/pet/` | Học sinh: 8 chủ đề B1 – phiếu trả lời đề gốc (đề + audio mở từ Drive) và bài tập tương tự tự chấm |
+| Ôn thi chuyên Anh (IVY GIFTED) | `on-chuyen/` | Học sinh lớp 9 ôn chuyên: lộ trình 90 buổi, Mock Test – web riêng, tài khoản riêng (xem `on-chuyen/README.md`) |
 | Tài liệu | `tai-lieu/` | Quản lý |
 | Đăng nhập / kích hoạt mã | `#/dang-nhap` | Mọi người |
 | Góc của em | `#/cua-em` | Học sinh: sao, chuỗi ngày học, bài về nhà, điểm KET |
@@ -47,3 +48,8 @@ Học sinh **không tự mở** được đề. Đề chỉ mở khi giáo viên
 
 Giao một phần (vd. KET Đề 1.1 · Listening) thì chỉ phần đó mở; giao cả đề thì mở mọi phần. Giáo viên, cố vấn, quản lý mở được mọi đề để xem trước. Luyện tập theo Unit, Thách đấu, Hồ sơ vẫn tự do.
 Kiểm tra quyền nằm trong `assets/core.js` (`IVY_CORE.grants()` / `allowed()`), máy chủ lưu thêm cột `khoa`, `che_do` ở trang tính BaiTap.
+
+## Web Ôn thi chuyên Anh (`on-chuyen/`)
+Ghép từ repo `IVYONCHUYEN/ivy-on-chuyen` (12/2026). Vẫn dùng máy chủ Apps Script và tài khoản riêng (`on-chuyen/config.js`).
+`on-chuyen/ns.js` tách dữ liệu trình duyệt (tiền tố `oc:`) để không đè lên IVY Teen – mọi trang HTML mới trong `on-chuyen/` phải nạp `ns.js` đầu tiên.
+Các GitHub Actions của web này nằm ở `.github/workflows/oc-*.yml` (chạy trong thư mục `on-chuyen/`), cần secret `GEMINI_API_KEY`.

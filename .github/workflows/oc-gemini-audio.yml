@@ -1,0 +1,68 @@
+name: "Ôn chuyên · Tạo audio Gemini"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "on-chuyen/**/audio/words.txt"
+      - "on-chuyen/audio/listen/*.txt"
+      - "on-chuyen/tools/gemini_tts.py"
+      - ".github/workflows/oc-gemini-audio.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: oc-gemini-audio
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: on-chuyen
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg
+        timeout-minutes: 10
+        run: |
+          if ! which ffmpeg; then
+            ok=0
+            for n in 1 2 3; do
+              cd /tmp && rm -rf ffmpeg-master-latest-linux64-gpl && curl -fsSL --retry 3 https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz -o ff.tar.xz && tar xJf ff.tar.xz && ok=1 && break
+              sleep 10
+            done
+            if [ $ok = 1 ]; then echo "/tmp/ffmpeg-master-latest-linux64-gpl/bin" >> $GITHUB_PATH
+            else sudo apt-get install -y -qq --no-install-recommends ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); fi
+          fi
+      - run: pip install -q google-genai
+      - name: Gọi Gemini tạo audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "ivy-audio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python tools/gemini_tts.py
+      - name: Lưu audio vào repo
+        run: |
+          git config user.name "ivy-audio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A "*.mp3"
+          if ! git diff --cached --quiet; then
+            git commit -m "Thêm audio Gemini" && git pull --rebase && git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
