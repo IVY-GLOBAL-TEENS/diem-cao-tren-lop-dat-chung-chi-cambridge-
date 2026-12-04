@@ -23,7 +23,7 @@ for b in data["books"]:
     # các "ô" ứng viên: cả trang (dọc) hoặc 2 nửa (ngang)
     cells = []
     for pi, pg in enumerate(doc):
-        R = pg.rect; parts = [fitz.Rect(R.x0, R.y0, R.x0 + R.width / 2, R.y1), fitz.Rect(R.x0 + R.width / 2, R.y0, R.x1, R.y1)] if R.width > R.height * 1.1 else [R]
+        R = pg.rect; parts = [R]  # mỗi trang PDF = 1 trang sách (dọc hoặc ngang)
         words = pg.get_text("words")
         for ci, rc in enumerate(parts):
             ws = [w for w in words if rc.contains(fitz.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2))]
@@ -44,7 +44,8 @@ for b in data["books"]:
         score, c, num, hit, seq = best
         pix = doc[c["pi"]].get_pixmap(clip=c["rect"], matrix=fitz.Matrix(2, 2))
         im = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
-        if im.width > 720: im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
+        W = 900 if im.width > im.height else 720
+        if im.width > W: im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
         im.save(f"{out}/{p['n']}.jpg", "JPEG", quality=78, optimize=True)
         rep[p["n"]] = {"sheet": c["pi"], "half": c["ci"], "num": num, "hit": round(hit, 2), "seq": seq, "pdfpages": len(doc), "size": [round(doc[0].rect.width), round(doc[0].rect.height)]}
     report[b["id"]] = rep; print("ok", b["id"], {k: (v["sheet"], v["half"], v["num"], v["hit"]) for k, v in rep.items()}, flush=True)

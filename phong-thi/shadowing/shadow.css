@@ -126,3 +126,9 @@ header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;paddi
 .err{color:var(--bad);font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14163a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .hidden{display:none!important}
+.pcard{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:20px;align-items:start}
+.pimg{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fafafa}
+.pimg img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#fff}
+.pcard .sent{font-size:clamp(24px,3.2vw,36px)}
+@media (max-width:820px){.pcard{grid-template-columns:1fr}.pimg img{max-height:42vh}}
+.stage{grid-template-columns:minmax(0,1fr) 260px}

@@ -258,7 +258,7 @@
       ${asg.length ? `<p class="note">📋 Bài thầy cô giao: <b>${esc(asg[0].title || "Shadowing")}</b>${asg[0].due ? ` · hạn ${esc(asg[0].due)}` : ""}. Nhại đủ ${b.pages.length} đoạn rồi bấm <b>🤖 Chấm AI & gửi thầy cô</b>.</p>` : ""}
       <div class="dots" id="dots"></div>
       <div class="stage"><div>
-        <div class="card"><div class="plabel">${esc(p.label)} · đoạn ${cur + 1}/${b.pages.length}</div>
+        <div class="card pcard"><figure class="pimg" id="pimg"><img src="${pageImg(b, p)}" alt="${esc(p.label)}" onerror="if(!this.dataset.f&&${p.n ? 0 : 1}){this.dataset.f=1;this.src='${b.cover ? thumb(b.cover, 700) : ""}'}else this.closest('figure').classList.add('hidden')"></figure><div class="ptext"><div class="plabel">${esc(p.label)} · đoạn ${cur + 1}/${b.pages.length}</div>
           <div class="sent" id="sent">${sentHTML(p.t)}</div>
           <div class="ctl">
             <button class="big b-go" id="go">🎧 Nghe & nhại</button>
@@ -272,16 +272,17 @@
           </div>
           <div class="status" id="status"></div>
           <div class="res" id="res"></div>
-        </div>
+        </div></div>
         <div class="nav"><button class="small" id="prev" ${cur ? "" : "disabled"}>← Đoạn trước</button><button class="small pri" id="next">${cur < b.pages.length - 1 ? "Đoạn tiếp →" : "Xem tổng kết ↓"}</button></div>
       </div>
       <aside class="side">
-        <div class="box">${b.cover ? `<img class="cover" src="img/${esc(b.id)}.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${thumb(b.cover, 600)}'}else this.remove()">` : ""}<h3 style="margin-top:10px">Mẹo nhại cho giống</h3>
+        <div class="box"><h3>Mẹo nhại cho giống</h3>
           <ul class="tip"><li>Nghe 2–3 lần trước khi nói.</li><li>Đọc rõ <b>âm cuối</b>: -s, -t, -d, -k.</li><li>Bắt chước cả <b>chỗ lên giọng, xuống giọng</b> và chỗ ngắt.</li><li>Nói cùng tốc độ với mẫu, không đọc từng chữ một.</li><li>Ngồi chỗ yên tĩnh, để micro cách miệng một gang tay.</li></ul></div>
         ${!SR ? `<p class="note">Trình duyệt này chưa có nhận dạng giọng nói nên chưa có điểm máy từng từ. Em vẫn ghi âm bình thường và bấm <b>🤖 Chấm AI</b> nhé (Chrome trên máy tính / Android chấm được ngay).</p>` : ""}
       </aside></div>
       <div class="sumbar" id="sumbar"></div>
       <div class="ai" id="ai"></div>`;
+    const nx = b.pages[cur + 1]; if (nx) new Image().src = pageImg(b, nx);
     drawDots(); drawSum(); if (takes[cur]) showResult(takes[cur]); if (aiRes) drawAI();
     $("prev").onclick = () => go(cur - 1);
     $("next").onclick = () => (cur < b.pages.length - 1 ? go(cur + 1) : $("sumbar").scrollIntoView({ behavior: "smooth" }));
@@ -291,6 +292,7 @@
     $("go").onclick = () => (busy ? stopFn && stopFn() : takeTurn(true));
     $("rec").onclick = () => (busy ? stopFn && stopFn() : takeTurn(false));
   }
+  const pageImg = (b, p) => (p.n ? `pages/${encodeURIComponent(b.id)}/${p.n}.jpg` : `img/${encodeURIComponent(b.id)}.jpg`);
   function go(i) { if (busy) return; stopRef(); cur = Math.max(0, Math.min(B.pages.length - 1, i)); renderBook(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function sentHTML(t, marks) {
     let k = 0;
