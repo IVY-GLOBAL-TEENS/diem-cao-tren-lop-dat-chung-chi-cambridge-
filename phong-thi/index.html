@@ -1494,6 +1494,11 @@ function actResult(pct,extra=''){const r=V.rec||{st:starsOf(pct),gain:0};const n
    <p style="margin:6px 0 2px;font-weight:800">${r.st===3?'Xuất sắc! Trạm này đã đạt tối đa.':r.st===2?'Rất tốt! Thử lại để lấy sao thứ 3 nhé.':r.st===1?'Đã qua trạm. Luyện thêm để nâng sao!':'Chưa đạt sao nào. Thử lại nhé, bạn làm được!'}</p>
    <p class="hint" style="margin:0 0 12px">${r.gain?`+${r.gain} sao mới · `:''}XP và xu đã được cộng.</p>${extra}
    <div class="row" style="justify-content:center"><button class="b3 ghost sm" data-act="open" data-arg="${V.actId}">Làm lại</button>${nx?`<button class="b3 lime" data-act="open" data-arg="${nx}">Trạm tiếp ›</button>`:''}<button class="b3 navy sm" data-act="unit" data-arg="${V.lv}|${V.u}">Về Unit</button></div></div>`}
+let vTimer=null;
+function vAuto(mode){clearInterval(vTimer);vTimer=null;const s=VOCAB.find(x=>x.id===V.set);if(!s)return;Object.assign(V,{mode,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0,spv:'',flip:false,rec:null,cd:0});render();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{const i=$('#spellin');if(i)i.focus()},60)}
+function vCount(){clearInterval(vTimer);V.cd=5;render();const tok=V.set;
+  vTimer=setInterval(()=>{if(V.name!=='vset'||V.set!==tok||V.mode!=='quiz'||V.qi<V.qz.length){clearInterval(vTimer);vTimer=null;return}
+    V.cd--;const e=$('#vcd');if(e)e.textContent=V.cd;if(V.cd<=0)vAuto('spell')},1000)}
 function finishAct(pct){if(V.rec)return;V.rec=recordAct(V.actId,pct);sfx(pct>=40)}
 
 /* rating widget */
@@ -1849,16 +1854,22 @@ ACT.gap=()=>{if(V.done){const sc=V.items.filter((_,i)=>V.res[i]).length;return a
 function openSet(id,base={}){const s=VOCAB.find(x=>x.id===id);go('vset',Object.assign({set:id,mode:'card',ci:0,flip:false,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0},base))}
 function makeVQuiz(s){return shuffle(s.words).map(w=>{const others=shuffle(s.words.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...others]);return{w,opts:opts.map(o=>o[2]),a:opts.indexOf(w)}})}
 VIEWS.vset=()=>{const s=VOCAB.find(x=>x.id===V.set);
-  const tabs=actHead(s.bookName+' · '+s.unit)+`<div class="tabs">${[['card','1 · Thẻ ghi nhớ'],['quiz','2 · Trắc nghiệm'],['spell','3 · Đánh vần']].map(([k,l])=>`<button aria-selected="${V.mode===k}" data-act="vmode" data-arg="${k}">${l}</button>`).join('')}</div>`;
+  const tabs=actHead(s.bookName+' · '+s.unit)+`<div class="tabs">${[['card','1 · Thẻ ghi nhớ'],['quiz','2 · Trắc nghiệm'],['spell','3 · Đánh vần']].map(([k,l])=>`<button aria-selected="${V.mode===k}" data-act="vmode" data-arg="${k}">${(V.vdone||{})[k]?'✓ ':''}${l}</button>`).join('')}</div>`;
   if(V.mode==='card'){const w=s.words[V.ci];const kn=!!S.known[w[0]];
     return tabs+`<div class="flash-wrap"><button class="flash ${V.flip?'flip':''}" data-act="flip" aria-label="Lật thẻ">
       <div class="face front"><span class="pos">${V.ci+1}/${s.words.length} · ${w[1]}</span><span class="w">${esc(w[0])}</span><span class="pos">Chạm để lật</span></div>
       <div class="face back"><span class="w" style="font-size:clamp(1.4rem,5vw,2.2rem)">${esc(w[2])}</span><span class="ex">"${esc(w[3])}"</span></div></button>
      <div class="flash-ctl"><button class="b3 ghost sm" data-act="card" data-arg="-1">${ICON.back}Trước</button><button class="b3 sky sm" data-act="say" data-arg="${esc(w[0])}">${ICON.sound}Nghe</button>
-      <button class="b3 ${kn?'lime':'gold'} sm" data-act="known" data-arg="${esc(w[0])}">${kn?'Đã thuộc ✓':'Đánh dấu đã thuộc'}</button><button class="b3 ghost sm" data-act="card" data-arg="1">Tiếp →</button></div>
-     <p class="hint" style="text-align:center;color:var(--rose)">Học xong thẻ, làm Trắc nghiệm hoặc Đánh vần để nhận sao.</p></div>`}
+      <button class="b3 ${kn?'lime':'gold'} sm" data-act="known" data-arg="${esc(w[0])}">${kn?'Đã thuộc ✓':'Đánh dấu đã thuộc'}</button>${V.ci===s.words.length-1?`<button class="b3 lime sm" data-act="card" data-arg="1">Xong thẻ · Sang Trắc nghiệm ›</button>`:`<button class="b3 ghost sm" data-act="card" data-arg="1">Tiếp →</button>`}</div>
+     <p class="hint" style="text-align:center;color:var(--rose)">Xem hết ${s.words.length} thẻ, bài sẽ tự chuyển sang Trắc nghiệm rồi Đánh vần.</p></div>`}
   const q=V.qz;
-  if(V.qi>=q.length)return tabs+actResult(Math.round(V.qscore/q.length*100));
+  if(V.qi>=q.length){const pct=Math.round(V.qscore/q.length*100);
+    if(V.mode==='quiz')return tabs+`<div class="panel bigres" style="max-width:620px;margin:0 auto"><div class="stars">${starRow(starsOf(pct))}</div>
+      <div style="font-family:var(--display);font-size:2.4rem;font-weight:800;color:var(--red);line-height:1;margin-top:6px">${pct}%</div>
+      <p style="font-weight:800;margin:8px 0 4px">Xong Trắc nghiệm: ${V.qscore}/${q.length} câu đúng.</p>
+      <p class="hint" style="margin:0 0 12px">Tiếp theo là phần 3 · Đánh vần. Tự chuyển sau <b id="vcd">${V.cd||5}</b> giây…</p>
+      <div class="row" style="justify-content:center"><button class="b3 lime" data-act="vmode" data-arg="spell">Sang Đánh vần ngay ›</button><button class="b3 ghost sm" data-act="vmode" data-arg="quiz">Làm lại Trắc nghiệm</button></div></div>`;
+    return tabs+actResult(pct)}
   const it=q[V.qi];
   if(V.mode==='quiz'){
     return tabs+`<div class="panel" style="max-width:640px;margin:0 auto"><div class="prog"><i style="width:${V.qi/q.length*100}%"></i></div>
@@ -2302,13 +2313,14 @@ function act(a,arg,el){
   case'dfinish':V.phase='rate';render();break;
   case'ddone':V.pct=ratePct(DUB_CRIT,V.stars);V.done=true;S.missions.speak++;finishAct(V.pct);render();break;
   /* vocab & grammar stations */
-  case'vmode':{const s=VOCAB.find(x=>x.id===V.set);Object.assign(V,{mode:arg,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0,spv:'',flip:false,rec:null});render();break}
+  case'vmode':{vAuto(arg);break}
+  case'vmode_':{const s=VOCAB.find(x=>x.id===V.set);Object.assign(V,{mode:arg,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0,spv:'',flip:false,rec:null});render();break}
   case'flip':V.flip=!V.flip;$('.flash').classList.toggle('flip',V.flip);break;
-  case'card':{const s=VOCAB.find(x=>x.id===V.set);V.ci=(V.ci+Number(arg)+s.words.length)%s.words.length;V.flip=false;render();break}
+  case'card':{const s=VOCAB.find(x=>x.id===V.set);if(Number(arg)>0&&V.ci===s.words.length-1){V.vdone=Object.assign({},V.vdone,{card:1});V.ci=0;vAuto('quiz');break}V.ci=(V.ci+Number(arg)+s.words.length)%s.words.length;V.flip=false;render();break}
   case'known':if(S.known[arg])delete S.known[arg];else{S.known[arg]=1;reward(2,0);if(Object.keys(S.known).length>=30)badge('words')}save();render();break;
   case'vpick':{const it=V.qz[V.qi];V.qsel=+arg;const ok=V.qsel===it.a;if(ok){V.qscore++;S.missions.vocab++;save()}sfx(ok);render();break}
   case'spellcheck':{const it=V.qz[V.qi];const v=($('#spellin')||{}).value||'';V.spv=v;const ok=norm(v)===norm(it.w[0]);V.qsel=ok;if(ok){V.qscore++;S.missions.vocab++;save()}sfx(ok);render();break}
-  case'vnext':V.qi++;V.qsel=null;V.spv='';if(V.qi>=V.qz.length){const s=VOCAB.find(x=>x.id===V.set);if(V.qscore===V.qz.length)s.words.forEach(w=>S.known[w[0]]=1);if(Object.keys(S.known).length>=30)badge('words');finishAct(Math.round(V.qscore/V.qz.length*100))}render();break;
+  case'vnext':V.qi++;V.qsel=null;V.spv='';if(V.qi>=V.qz.length){const s=VOCAB.find(x=>x.id===V.set);if(V.qscore===V.qz.length)s.words.forEach(w=>S.known[w[0]]=1);if(Object.keys(S.known).length>=30)badge('words');V.vdone=Object.assign({},V.vdone,{[V.mode]:1});if(V.mode==='quiz'){finishAct(Math.round(V.qscore/V.qz.length*100));vCount();break}finishAct(Math.round(V.qscore/V.qz.length*100))}render();break;
   case'gpick':{const it=V.q[V.qi];V.qsel=+arg;const ok=V.qsel===it[2];if(ok){V.qscore++;S.missions.grammar=(S.missions.grammar||0)+1;save()}sfx(ok);render();break}
   case'gnext':V.qi++;V.qsel=null;if(V.qi>=V.q.length)finishAct(Math.round(V.qscore/V.q.length*100));render();break;
   /* luyện đề */
