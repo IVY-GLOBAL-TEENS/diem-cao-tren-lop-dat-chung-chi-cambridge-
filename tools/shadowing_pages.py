@@ -39,7 +39,7 @@ for b in data["books"]:
             hit = sum(1 for t in target if t in toks) / max(1, len(target))
             # câu liền mạch: dãy từ đầu tiên có trong ô
             joined = "".join(toks); seq = "".join(target) in joined
-            score = hit + (1.0 if num else 0) + (0.5 if seq else 0)
+            score = hit + (1.0 if num else 0) + (0.5 if seq else 0) + (0.6 if c["pi"] == p["n"] - 1 else 0)  # sách RAZ: trang PDF thứ n = trang sách n
             if not best or score > best[0]: best = (score, c, num, hit, seq)
         score, c, num, hit, seq = best
         pix = doc[c["pi"]].get_pixmap(clip=c["rect"], matrix=fitz.Matrix(2, 2))
