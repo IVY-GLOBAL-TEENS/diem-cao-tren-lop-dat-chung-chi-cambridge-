@@ -490,10 +490,48 @@ function xpFinishDlg(){
 function xpFinishRun(){
   const p = XP.paper; if(p==="rw") state.doneRW = true; else state.doneL = true;
   state.at = new Date().toLocaleString("vi-VN", {hour:"2-digit", minute:"2-digit", day:"2-digit", month:"2-digit"});
-  save(); saveResult();
+  save(); saveResult(); xpReport();
   const [s,mx] = runScore(state);
   closeExam(); page.tab = p; page.view = state.key; savePage(); showTab(); window.scrollTo(0,0);
   if(mx) toast(`${runLabel(state)}: ${s}/${mx}`);
+}
+
+/* ---------- gửi kết quả từng câu cho bài thầy cô giao (IVY_CORE.reportWork) ---------- */
+function xpQText(paper, n){
+  try{
+    if(paper==="rw"){ const R=cur.reading;
+      if(n<=6){ const it=R.part1.items[n-1]; return `${it.header?it.header+": ":""}${it.text}`; }
+      if(n<=13) return R.part2.items[n-7].q; if(n<=18) return R.part3.items[n-14].q;
+      if(n<=24) return `Part 4 – chỗ trống (${n}): ${R.part4.items[n-19].options.join(" / ")}`;
+      if(n<=30) return `Part 5 – điền từ vào chỗ trống (${n})`;
+      if(n===31) return `Part 6 – ${(cur.writing&&cur.writing.part6&&cur.writing.part6.situation)||"Viết email ngắn"}`;
+      return "Part 7 – Viết truyện theo tranh";
+    }
+    const L=cur.listening;
+    if(n<=5) return L.part1.items[n-1].q; if(n<=10) return `${L.part2.title||"Part 2"} – ${L.part2.items[n-6].label}`;
+    if(n<=15) return L.part3.items[n-11].q; if(n<=20) return L.part4.items[n-16].q; return `Part 5 – ${L.part5.people[n-21]}`;
+  }catch(e){ return ""; }
+}
+function xpGiven(paper, n){
+  const [s,k]=xpKey(paper,n); const v = s==="w" ? state[k] : (state[s]||{})[k];
+  if(v==null || v==="") return "—";
+  if(typeof v==="number"){ try{
+    const R=cur.reading, L=cur.listening, lab=(o)=>LETTERS[v]+" ("+(o&&o.label?o.label:o)+")";
+    if(paper==="rw"){ if(n<=6) return lab(R.part1.items[n-1].options[v]); if(n>=14&&n<=18) return lab(R.part3.items[n-14].options[v]); if(n>=19&&n<=24) return lab(R.part4.items[n-19].options[v]); }
+    else { if(n<=5) return lab(L.part1.items[n-1].options[v]); if(n>=11&&n<=15) return lab(L.part3.items[n-11].options[v]); if(n>=16&&n<=20) return lab(L.part4.items[n-16].options[v]); }
+  }catch(e){} return LETTERS[v]; }
+  return String(v);
+}
+function xpReport(){
+  try{
+    const C=window.IVY_CORE; if(!C || !C.reportWork) return;
+    const p=state.paper, [sc,mx]=runScore(state);
+    const log=runQs(state).map(n=>{
+      if(p==="rw" && n>30) return {q:xpQText(p,n), a:state[n===31?"w6":"w7"]||"—", k:"", ok:null};
+      const c=xpCorrect(p,n); return {q:`Câu ${n} · ${xpQText(p,n)}`, a:xpGiven(p,n), k:c.text, ok:!!c.ok};
+    });
+    C.reportWork({kind:"ket", id:cur.id, part:p}, {key:p+(state.part?"-p"+state.part:""), title:runLabel(state)+(state.mode==="practice"?" · luyện tập":" · kiểm tra"), pct:mx?Math.round(sc/mx*100):0, ok:sc, n:mx, log});
+  }catch(e){}
 }
 
 /* ---------- practice buddy (mascot) ---------- */

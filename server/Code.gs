@@ -21,6 +21,7 @@ const SHEETS = {
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
+  web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
 const COURSES = { fd: 'FD', bu: 'BU', ko: 'KO', bo: 'BO', pi: 'PI' };
@@ -460,7 +461,8 @@ const ACTIONS = {
     if (a.vai_tro !== 'hs') ownClass_(a, id);
     const list = rows_('asg').filter((x) => x.lop === id).map(asgOut_);
     const subs = rows_('sub').filter((x) => x.lop === id && (a.vai_tro !== 'hs' || x.ma === a.ma)).map(subOut_);
-    return { assignments: list, submissions: subs };
+    const web = rows_('web').filter((x) => x.lop === id && (a.vai_tro !== 'hs' || x.ma === a.ma)).map(webOut_);
+    return { assignments: list, submissions: subs, web: web };
   },
 
   createAssignment(req) {
@@ -516,6 +518,8 @@ const ACTIONS = {
     if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
     const sh = sheet_('sub');
     rows_('sub').filter((r) => r.bai === x.id).sort((p, q) => q._row - p._row).forEach((r) => { trashFiles_(r.tep); sh.deleteRow(r._row); });
+    const shw = sheet_('web');
+    rows_('web').filter((r) => r.bai === x.id).sort((p, q) => q._row - p._row).forEach((r) => shw.deleteRow(r._row));
     sheet_('asg').deleteRow(x._row);
     return {};
   },
@@ -598,6 +602,46 @@ const ACTIONS = {
     try { DriveApp.getFileById(meta.id).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (e) {}
     CacheService.getScriptCache().remove('up:' + req.uid);
     return { done: true, file: { id: meta.id, type: u.kind, mime: u.mime, name: u.name } };
+  },
+
+  /** Học sinh làm bài trên web (Phòng thi ảo, Kho đề KET/PET): lưu kết quả từng phần + từng câu trả lời vào bài thầy cô giao.
+   *  Mỗi phần (trạm / phần đề) 1 dòng; làm lại thì ghi đè lần mới nhất, giữ điểm cao nhất và số lần làm. */
+  webResult(req) {
+    const a = auth_(req, ['hs']);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x || x.lop !== a.lop) fail_('Không tìm thấy bài tập trong lớp của em.');
+    const key = clean_(req.key, 80) || 'all';
+    const pct = Math.max(0, Math.min(100, Math.round(+req.pct || 0)));
+    const log = (Array.isArray(req.log) ? req.log : []).slice(0, 120).map((q) => ({
+      q: clean_(q && q.q, 300), a: String((q && q.a) == null ? '' : q.a).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 1500),
+      k: clean_(q && q.k, 300), ok: q && q.ok === true ? 1 : q && q.ok === false ? 0 : null, t: q && q.t ? clean_(q.t, 20) : undefined,
+    }));
+    let det = JSON.stringify(log);
+    while (det.length > 45000 && log.length) { log.pop(); det = JSON.stringify(log); }
+    const old = rows_('web').find((r) => r.bai === x.id && r.ma === a.ma && r.phan === key);
+    const o = Object.assign(old || { id: 'W' + Date.now().toString(36).toUpperCase() + rand_(3), lan: 0, cao_nhat: 0 }, {
+      bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, phan: key, tieu_de: clean_(req.title, 120), diem: pct,
+      dung: Math.max(0, Math.floor(+req.ok || 0)), tong: Math.max(0, Math.floor(+req.n || 0)), so_phan: Math.max(1, Math.min(200, Math.floor(+req.of || 1))),
+      lan: (+(old && old.lan) || 0) + 1, cao_nhat: Math.max(pct, +(old && old.cao_nhat) || 0), luc: now_(), chi_tiet: det,
+    });
+    writeRow_('web', o);
+    const mine = rows_('web').filter((r) => r.bai === x.id && r.ma === a.ma).map(webOut_);
+    const sub = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
+    return { web: mine, submitted: !!sub, assignment: asgOut_(x) };
+  },
+
+  /** Xem chi tiết từng câu trả lời của một học sinh trong một bài (giáo viên lớp đó, hoặc chính học sinh đó). */
+  webDetail(req) {
+    const a = auth_(req);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x) fail_('Không tìm thấy bài tập.');
+    const code = a.vai_tro === 'hs' ? a.ma : String(req.code || '');
+    if (a.vai_tro === 'hs') { if (x.lop !== a.lop) fail_('Không có quyền.'); }
+    else if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
+    const all = a.vai_tro !== 'hs' && code === '*'; // giáo viên: cả lớp (phân tích câu sai nhiều)
+    const list = rows_('web').filter((r) => r.bai === x.id && (all || r.ma === code)).map((r) => {
+      const o = webOut_(r); try { o.log = r.chi_tiet ? JSON.parse(r.chi_tiet) : []; } catch (e) { o.log = []; } return o; });
+    return { web: list };
   },
 
   /** Giáo viên chấm bài nộp: điểm + nhận xét. */
@@ -705,6 +749,9 @@ function bonusOut_(b, by) {
 function asgOut_(x) { return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String), lock: String(x.khoa || '') === '1', mode: mode_(x.che_do) }; }
 /** Chế độ làm bài trong Phòng thi: '' = Luyện tập và Kiểm tra, 'luyen' = chỉ Luyện tập, 'test' = chỉ Kiểm tra. */
 function mode_(m) { m = String(m || ''); return m === 'luyen' || m === 'test' ? m : ''; }
+function webOut_(x) {
+  return { id: x.id, aid: x.bai, code: x.ma, key: x.phan, title: x.tieu_de || '', pct: +x.diem || 0, ok: +x.dung || 0, n: +x.tong || 0, of: +x.so_phan || 1, tries: +x.lan || 1, best: +x.cao_nhat || 0, at: str_(x.luc) };
+}
 function subOut_(x) {
   let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
   return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc), files: files, text: x.bai_viet || '', score: x.diem || '', comment: x.nhan_xet || '', graded: str_(x.cham_luc) };

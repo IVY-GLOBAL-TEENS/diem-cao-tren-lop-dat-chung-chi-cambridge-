@@ -287,15 +287,32 @@
   function maybeFinish() {
     if (S.mode !== "luyen" || S.saved) return;
     const c = counts();
-    if (Object.keys(S.done).length >= c.mx) { S.saved = true; saveResult(S.T.id, S.sec.id, c.ok, c.mx, "practice"); toast(`Hoàn thành! Đúng ${c.ok}/${c.mx} câu.`); }
+    if (Object.keys(S.done).length >= c.mx) { S.saved = true; saveResult(S.T.id, S.sec.id, c.ok, c.mx, "practice"); report(c, "luyen"); toast(`Hoàn thành! Đúng ${c.ok}/${c.mx} câu.`); }
   }
   function submit() {
     const c = counts();
     if (c.ans < c.mx && !confirmBox(`Em còn ${c.mx - c.ans} câu chưa trả lời. Vẫn nộp bài?`)) return;
     S.submitted = true; rerender();
-    if (!S.saved) { S.saved = true; saveResult(S.T.id, S.sec.id, c.ok, c.mx, "test"); }
+    if (!S.saved) { S.saved = true; saveResult(S.T.id, S.sec.id, c.ok, c.mx, "test"); report(c, "test"); }
     const sb = $("#submit"); if (sb) sb.remove();
     toast(`Điểm của em: ${c.ok}/${c.mx}`);
+  }
+  /* Gửi kết quả từng câu cho bài thầy cô giao (giáo viên xem được em trả lời gì) */
+  function given(i) {
+    const s = S.sec, v = S.ans[i];
+    if (v == null || v === "") return "—";
+    if (typeof v === "number") { if (s.kind === "mcq" && s.qs[i].o) return `${L[v]} (${s.qs[i].o[v]})`; if (s.kind === "cloze") return `${L[v]} (${s.opts[i][v]})`; return L[v] || String(v); }
+    return String(v);
+  }
+  function report(c, mode) {
+    try {
+      const C = window.IVY_CORE; if (!IS_HS || !C || !C.reportWork) return;
+      const s = S.sec, T = S.T, log = [];
+      for (let i = 0; i < c.mx; i++) { const qt = (s.kind === "mcq" || s.kind === "short") && s.qs[i] && s.qs[i].q ? " · " + s.qs[i].q : ""; log.push({ q: `Câu ${S.from + i}${qt}`, a: given(i), k: keyText(i), ok: isRight(i) }); }
+      const sc = T.sections.filter((x) => total(x) > 0);
+      C.reportWork({ kind: "pet", topic: T.id, skill: s.skill, ofSkill: sc.filter((x) => x.skill === s.skill).length, ofAll: sc.length },
+        { key: s.id, title: `${SK[s.skill][1]} · ${s.title}${mode === "test" ? " · kiểm tra" : " · luyện tập"}`, pct: c.mx ? Math.round((c.ok / c.mx) * 100) : 0, ok: c.ok, n: c.mx, log });
+    } catch (e) {}
   }
   function confirmBox(msg) { return window.confirm(msg); }
   function toast(msg) {

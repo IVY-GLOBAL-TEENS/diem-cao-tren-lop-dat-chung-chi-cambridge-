@@ -216,6 +216,100 @@
   }
   const LOCK_MSG = "Bài này chưa được thầy cô giao hoặc chưa mở quyền làm. Khi thầy cô giao bài, bài sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, grants, allowed, LOCK_MSG };
+  /* ---------- Kết quả làm bài trên web → bài thầy cô giao ----------
+   * Phòng thi ảo / Kho đề KET / Kho đề PET gọi reportWork(w, res) khi học sinh làm xong một phần:
+   *   w   = {kind:"unit", lv, u, act, ofAll} | {kind:"ket", id, part} | {kind:"pet", topic, skill, ofSkill, ofAll} | {kind:"room", ex, sk}
+   *   res = {key, title, pct, ok, n, log:[{q, a, k, ok}]}  (log: từng câu – câu hỏi, em trả lời, đáp án, đúng/sai)
+   * Kết quả lưu vào mọi bài được giao có link khớp; giáo viên xem điểm từng phần và từng câu. */
+  const BASE = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/core\.js.*$/, "");
+  function parseWork(link) {
+    const t = parseTarget(link); if (t) return t;
+    if (!link) return null; let u; try { u = new URL(link, location.href); } catch (e) { return null; }
+    if (/\/phong-thi\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u")) return { kind: "unit", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), act: u.searchParams.get("act") || "" };
+    return null;
+  }
+  function workMatch(t, w) {
+    if (!t || !w || t.kind !== w.kind) return false;
+    if (w.kind === "unit") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.act || t.act === w.act);
+    if (w.kind === "ket") return t.id === w.id && (!t.part || t.part === w.part);
+    if (w.kind === "pet") return t.topic === w.topic && (!t.skill || t.skill === w.skill);
+    if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
+    return false;
+  }
+  function partsOf(t, w) {
+    if (w.kind === "unit") return t.act ? 1 : w.ofAll || 1;
+    if (w.kind === "ket") return t.part ? 1 : 2;
+    if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
+    return 1;
+  }
+  /* Tổng kết các phần đã làm của 1 học sinh trong 1 bài: {done, of, pct (điểm TB các phần đã làm), prog (% lượng bài đã làm), ok, n} */
+  function workSum(rows) {
+    rows = rows || [];
+    if (!rows.length) return null;
+    const of = Math.max(1, ...rows.map((r) => +r.of || 1)), done = Math.min(of, rows.length);
+    const pct = Math.round(rows.reduce((s, r) => s + (+r.pct || 0), 0) / rows.length);
+    const ok = rows.reduce((s, r) => s + (+r.ok || 0), 0), n = rows.reduce((s, r) => s + (+r.n || 0), 0);
+    const at = rows.map((r) => r.at || "").sort().pop();
+    return { done, of, pct, prog: Math.round((done / of) * 100), ok, n, at, tries: rows.reduce((s, r) => s + (+r.tries || 1), 0) };
+  }
+  let ASG = null, ASGAT = 0;
+  async function myAsg(force) { if (!force && ASG && Date.now() - ASGAT < 60e3) return ASG; ASG = await api("assignments"); ASGAT = Date.now(); return ASG; }
+  async function reportWork(w, res) {
+    const s = session();
+    if (!API || !s || s.role !== "hs" || !w || !res) return [];
+    let j; try { j = await myAsg(); } catch (e) { return []; }
+    const today = isoDay(new Date());
+    const hits = (j.assignments || []).filter((a) => a.date <= today && workMatch(parseWork(a.link), w));
+    const out = [];
+    for (const a of hits) {
+      try {
+        const r = await api("webResult", { aid: a.id, key: res.key, title: res.title, pct: res.pct, ok: res.ok, n: res.n, of: partsOf(parseWork(a.link), w), log: (res.log || []).slice(0, 120) });
+        out.push({ a, res, web: r.web || [], submitted: !!r.submitted || (j.submissions || []).some((x) => x.aid === a.id) });
+      } catch (e) { out.push({ a, res, error: e.message }); }
+    }
+    if (out.length) workPanel(out);
+    return out;
+  }
+  function workPanel(list) {
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    if (!document.getElementById("ivyWpCss")) {
+      const st = document.createElement("style"); st.id = "ivyWpCss";
+      st.textContent = `.ivy-wp{position:fixed;right:16px;bottom:16px;z-index:99999;width:min(360px,calc(100vw - 32px));background:#fff;color:#14163a;border-radius:18px;box-shadow:0 14px 40px rgba(10,20,90,.28);border:3px solid #0b16b0;padding:14px 16px 12px;font:15px/1.45 "Lexend","Be Vietnam Pro",system-ui,sans-serif;animation:ivyWpIn .35s ease}
+        @keyframes ivyWpIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+        .ivy-wp h4{margin:0 26px 6px 0;font-size:15px;color:#0b16b0}.ivy-wp .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:18px;cursor:pointer;color:#666}
+        .ivy-wp .r{display:flex;gap:12px;align-items:center;margin:6px 0}.ivy-wp .ring{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6e9f7 0)}
+        .ivy-wp .ring b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff}.ivy-wp small{color:#5a5f80}.ivy-wp .bar{height:8px;border-radius:9px;background:#e6e9f7;overflow:hidden;margin-top:4px}.ivy-wp .bar i{display:block;height:100%;background:#7a3ff0;border-radius:9px}
+        .ivy-wp .go{display:block;width:100%;margin-top:10px;border:0;border-radius:12px;padding:10px;background:#0b16b0;color:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}.ivy-wp .go.warn{background:#e8a200}.ivy-wp .go:disabled{opacity:.6}
+        .ivy-wp .ok{margin-top:8px;padding:8px 10px;border-radius:10px;background:#e2f7ea;color:#0d7a44;font-size:13.5px}.ivy-wp .err{color:#c62828;font-size:13px;margin-top:6px}`;
+      document.head.appendChild(st);
+    }
+    let el = document.getElementById("ivyWp"); if (el) el.remove();
+    el = document.createElement("div"); el.id = "ivyWp"; el.className = "ivy-wp";
+    const col = (p) => (p >= 80 ? "#13a35a" : p >= 50 ? "#e8a200" : "#e5484d");
+    el.innerHTML = `<button class="x" aria-label="Đóng">✕</button>` + list.map((x, i) => {
+      if (x.error) return `<h4>📋 ${esc(x.a.title || "Bài thầy cô giao")}</h4><div class="err">Chưa lưu được kết quả: ${esc(x.error)}</div>`;
+      const sm = workSum(x.web), r = x.res, needFile = (x.a.types || []).length && !(x.a.types || []).includes("xong");
+      return `<h4>📋 Bài thầy cô giao: ${esc(x.a.title || "Bài tập")}</h4>
+        <div class="r"><span class="ring" style="--p:${r.pct};--c:${col(r.pct)}"><b>${r.pct}%</b></span><div><b>${esc(r.title || "Phần vừa làm")}</b><br><small>${r.n ? `Đúng ${r.ok}/${r.n} câu` : "Đã ghi kết quả"} · đã gửi cho thầy cô</small></div></div>
+        ${sm && sm.of > 1 ? `<div><small>Cả bài: đã làm <b>${sm.done}/${sm.of}</b> phần · điểm TB <b>${sm.pct}%</b></small><div class="bar"><i style="width:${sm.prog}%"></i></div></div>` : ""}
+        ${x.submitted ? `<div class="ok">✓ Em đã nộp bài này – kết quả mới nhất đã cập nhật cho thầy cô.</div>`
+          : needFile ? `<a class="go" href="${esc(BASE)}#/cua-em">📎 Bài này cần nộp thêm ảnh / ghi âm – mở mục Cần làm</a>`
+          : `<button class="go ${sm && sm.done < sm.of ? "warn" : ""}" data-wsub="${i}">${sm && sm.done < sm.of ? `Nộp bài (còn ${sm.of - sm.done} phần chưa làm)` : "✓ Nộp bài cho thầy cô"}</button>`}`;
+    }).join(`<hr style="border:0;border-top:1px dashed #ccd;margin:12px 0">`);
+    document.body.appendChild(el);
+    el.querySelector(".x").onclick = () => el.remove();
+    el.querySelectorAll("[data-wsub]").forEach((b) => (b.onclick = async () => {
+      const x = list[+b.dataset.wsub], sm = workSum(x.web);
+      if (sm && sm.done < sm.of && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = `Em mới làm ${sm.done}/${sm.of} phần. Bấm lần nữa để vẫn nộp`; return; }
+      b.disabled = true; b.textContent = "Đang nộp…";
+      try {
+        const j = await api("submit", { aid: x.a.id, files: [], text: "", note: sm ? `Làm trên web: ${sm.done}/${sm.of} phần · điểm TB ${sm.pct}%` : "" });
+        x.submitted = true; ASG = null;
+        b.outerHTML = `<div class="ok">✓ Đã nộp bài!${j.stars ? ` +${j.stars} ⭐` : ""} ${sm ? `Em làm ${sm.done}/${sm.of} phần, điểm TB ${sm.pct}%.` : ""}</div>`;
+      } catch (e) { b.disabled = false; b.textContent = "↻ Thử nộp lại"; b.insertAdjacentHTML("afterend", `<div class="err">${esc(e.message)}</div>`); }
+    }));
+  }
+
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, grants, allowed, LOCK_MSG, parseWork, workSum, reportWork };
   window.dispatchEvent(new Event("ivy-core"));
 })();

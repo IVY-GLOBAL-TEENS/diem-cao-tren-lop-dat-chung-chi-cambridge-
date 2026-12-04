@@ -53,3 +53,11 @@ Kiểm tra quyền nằm trong `assets/core.js` (`IVY_CORE.grants()` / `allowed(
 Ghép từ repo `IVYONCHUYEN/ivy-on-chuyen` (12/2026). Vẫn dùng máy chủ Apps Script và tài khoản riêng (`on-chuyen/config.js`).
 `on-chuyen/ns.js` tách dữ liệu trình duyệt (tiền tố `oc:`) để không đè lên IVY Teen – mọi trang HTML mới trong `on-chuyen/` phải nạp `ns.js` đầu tiên.
 Các GitHub Actions của web này nằm ở `.github/workflows/oc-*.yml` (chạy trong thư mục `on-chuyen/`), cần secret `GEMINI_API_KEY`.
+
+## Chấm điểm bài làm trên web (12/2026)
+Khi học sinh làm xong một phần trong **Phòng thi ảo** (trạm theo Unit, phòng luyện đề nhanh), **Kho đề KET** hoặc **Kho đề PET**, trang tự gửi kết quả về mọi bài thầy cô giao có link khớp (`IVY_CORE.reportWork` trong `assets/core.js`):
+- Học sinh thấy ngay bảng góc phải: % phần vừa làm, số câu đúng, cả bài đã làm bao nhiêu phần và điểm TB, nút **Nộp bài cho thầy cô**.
+- Giáo viên (tab Giao bài): thẻ bài nộp hiện % và số phần đã làm; bảng **📊 Kết quả làm bài trên web** cho cả lớp (cả em chưa nộp); bấm vào em để xem **từng câu em trả lời / đáp án / đúng sai**; nút **🔎 Phân tích câu sai nhiều** cho cả lớp; nút "Dùng điểm web" khi chấm.
+- Làm lại: lưu lần mới nhất + điểm cao nhất + số lần làm. Bài viết/nói lưu nguyên văn (bài nói lưu lời nhận dạng được) để giáo viên tự chấm.
+- Máy chủ: trang tính **KetQuaWeb**, thao tác `webResult`, `webDetail` (`server/Code.gs`).
+- Đề KET/PET phần Speaking chọn từ kho mặc định nộp bằng **Ghi âm**; PET Writing mặc định **Viết + Ảnh**.

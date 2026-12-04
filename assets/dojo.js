@@ -574,11 +574,50 @@
     };
   }
 
+  /* ---------- Kết quả làm bài trên web (Phòng thi ảo, Kho đề KET/PET): % từng phần + từng câu ---------- */
+  const scCol = (p) => (p >= 80 ? "#13a35a" : p >= 50 ? "#e8a200" : "#e5484d");
+  const ring = (p, sz, inner) => `<span class="wr-ring" style="--p:${p};--c:${scCol(p)};--sz:${sz || 56}px"><b>${inner == null ? p + "%" : inner}</b></span>`;
+  const wsum = (rows) => (K().workSum ? K().workSum(rows) : null);
+  /* Dòng tóm tắt: "Đã làm 3/8 phần · điểm TB 76%" + thanh tiến độ */
+  function wsumLine(sm, who) {
+    if (!sm) return "";
+    return `<div class="wr-line"><span>📊 ${who || "Đã làm"} <b>${sm.done}/${sm.of}</b> phần · điểm TB <b style="color:${scCol(sm.pct)}">${sm.pct}%</b>${sm.n ? ` <small class="muted">(${sm.ok}/${sm.n} câu đúng)</small>` : ""}</span><span class="wr-bar"><i style="width:${sm.prog}%"></i></span></div>`;
+  }
+  /* Bảng từng phần + từng câu: câu hỏi · em trả lời · đáp án · đúng/sai */
+  function webDetailHTML(list, forStudent) {
+    if (!list || !list.length) return `<p class="muted">${forStudent ? "Em chưa làm phần nào trên web." : "Học sinh chưa làm phần nào trên web."}</p>`;
+    const sorted = list.slice().sort((p, q) => (p.at > q.at ? 1 : -1));
+    return sorted.map((w) => {
+      const log = w.log || [], bad = log.filter((q) => q.ok === 0 || q.ok === false).length;
+      const rows = log.map((q, i) => {
+        const st = q.ok === 1 || q.ok === true ? "ok" : q.ok === 0 || q.ok === false ? "bad" : "free";
+        const long = String(q.a || "").length > 120 || /\n/.test(q.a || "");
+        return `<tr class="${st}"><td class="n">${i + 1}</td><td>${esc(q.q)}</td><td class="ans">${long ? `<div class="wr-text">${esc(q.a)}</div>` : esc(q.a)}${q.t ? ` <small class="muted">(${esc(q.t)})</small>` : ""}</td><td>${st === "free" ? `<span class="muted">${q.k ? esc(q.k) : "GV chấm"}</span>` : esc(q.k)}</td><td class="mk">${st === "ok" ? "✓" : st === "bad" ? "✗" : "📝"}</td></tr>`;
+      }).join("");
+      return `<details class="wr-part" ${sorted.length <= 2 || bad ? "open" : ""}><summary>${ring(w.pct, 44)}<span><b>${esc(w.title || w.key)}</b><small class="muted">${w.n ? `Đúng ${w.ok}/${w.n} câu` : "Bài viết / nói"} · làm ${w.tries} lần${w.best > w.pct ? ` · cao nhất ${w.best}%` : ""} · ${esc(ago(w.at))}</small></span>${bad ? `<em class="wr-bad">${bad} câu sai</em>` : ""}</summary>
+        ${log.length ? `<div class="wr-tbl"><table><thead><tr><th>#</th><th>Câu hỏi</th><th>${forStudent ? "Em trả lời" : "Học sinh trả lời"}</th><th>Đáp án</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">Không có chi tiết từng câu.</p>`}</details>`;
+    }).join("");
+  }
+  /* Phân tích cả lớp: câu sai nhiều nhất để cô điều chỉnh bài */
+  function classAnalysisHTML(list, byStu) {
+    const Q = {};
+    list.forEach((w) => (w.log || []).forEach((q) => {
+      if (q.ok !== 0 && q.ok !== 1 && q.ok !== true && q.ok !== false) return;
+      const id = (w.title || w.key) + "¦" + q.q;
+      const o = Q[id] || (Q[id] = { part: w.title || w.key, q: q.q, k: q.k, n: 0, bad: 0, wrong: {} });
+      o.n++; if (!(q.ok === 1 || q.ok === true)) { o.bad++; const a = q.a || "—"; (o.wrong[a] = o.wrong[a] || []).push(byStu[w.code] ? byStu[w.code].name.split(" ").slice(-1)[0] : w.code); }
+    }));
+    const arr = Object.values(Q).filter((o) => o.bad).sort((p, q) => q.bad / q.n - p.bad / p.n || q.bad - p.bad).slice(0, 15);
+    const parts = {}; list.forEach((w) => { const p = parts[w.title || w.key] || (parts[w.title || w.key] = { s: 0, c: 0 }); p.s += w.pct; p.c++; });
+    return `<div class="wr-parts">${Object.entries(parts).map(([t, p]) => { const v = Math.round(p.s / p.c); return `<span class="wr-pchip">${ring(v, 36)}<span><b>${esc(t)}</b><small class="muted">${p.c} em · TB ${v}%</small></span></span>`; }).join("")}</div>
+      ${arr.length ? `<div class="wr-tbl"><table><thead><tr><th>Câu hỏi</th><th>Đáp án</th><th>Sai</th><th>Các em đã chọn sai</th></tr></thead><tbody>${arr.map((o) => `<tr><td><small class="muted">${esc(o.part)}</small><br>${esc(o.q)}</td><td>${esc(o.k)}</td><td><b style="color:${scCol(100 - Math.round((o.bad / o.n) * 100))}">${o.bad}/${o.n}</b></td><td>${Object.entries(o.wrong).sort((p, q) => q[1].length - p[1].length).map(([a, who]) => `<div class="wr-wa"><b>${esc(a)}</b> <small class="muted">· ${who.length} em: ${esc(who.slice(0, 6).join(", "))}${who.length > 6 ? "…" : ""}</small></div>`).join("")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Chưa có câu nào sai 🎉</p>`}`;
+  }
+
   async function todo(box, s, onCount) {
     const cls = s.cls;
     box.innerHTML = `<div class="card empty">Đang tải việc cần làm…</div>`;
-    let asg = [], subs = {};
-    try { const j = await K().api("assignments"); asg = j.assignments || []; (j.submissions || []).forEach((x) => (subs[x.aid] = x)); } catch (e) {}
+    let asg = [], subs = {}, web = {};
+    try { const j = await K().api("assignments"); asg = j.assignments || []; (j.submissions || []).forEach((x) => (subs[x.aid] = x)); (j.web || []).forEach((w) => (web[w.aid] = web[w.aid] || []).push(w)); } catch (e) {}
     const today = K().isoDay(new Date());
     const draw = () => {
       const items = asg.map((a) => ({ kind: "asg", a, key: a.id, date: a.date, due: a.due || a.date, title: a.title || "Bài tập", text: a.note, link: a.link, done: !!subs[a.id], sub: subs[a.id] })).concat(cls && cls.auto ? curriculumItems(cls) : []);
@@ -608,19 +647,21 @@
           ${x.kind === "asg" && linkOk(x.link) ? `<a class="td-link" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title || x.link)}</a>` : `<b class="td-title">${esc(x.title)}</b>`}
           ${x.text ? `<p>${esc(x.text)}</p>` : ""}
           ${x.kind === "asg" ? `<div class="td-kinds">${ks.map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div>` : ""}
+          ${x.kind === "asg" ? wsumLine(wsum(web[x.key]), x.done ? "Em làm" : "Đã làm") : ""}
           ${x.sub && (x.sub.score || x.sub.comment) ? `<div class="td-grade">🏅 ${x.sub.score ? `<b>${esc(x.sub.score)}</b>` : ""} ${esc(x.sub.comment || "")}</div>` : ""}
           <small>${late ? `<span class="td-late">Quá hạn ${dayLbl(x.due)}</span>` : `Hạn: ${dayLbl(x.due)}`} · ${x.kind === "asg" ? "Thầy cô giao" : "Lộ trình"}${cls ? " · " + esc(cls.name) : ""}${x.sub ? ` · nộp ${esc(fmtAt(x.sub.at))}` : ""}</small></div>
         <div class="td-act">${go}${act}</div></div>`;
     };
     const bind = () => {
       box.querySelectorAll("[data-lt]").forEach((b) => (b.onclick = () => { const on = !b.classList.contains("on"); tickCurriculum(b.dataset.course, b.dataset.lt, on); if (on) ding(true); setTimeout(draw, on ? 250 : 0); }));
-      box.querySelectorAll("[data-sub]").forEach((b) => (b.onclick = () => submitModal(asg.find((a) => a.id === b.dataset.sub), subs[b.dataset.sub], (sub) => { if (sub) subs[sub.aid] = sub; else delete subs[b.dataset.sub]; draw(); })));
+      box.querySelectorAll("[data-sub]").forEach((b) => (b.onclick = () => submitModal(asg.find((a) => a.id === b.dataset.sub), subs[b.dataset.sub], web[b.dataset.sub], (sub) => { if (sub) subs[sub.aid] = sub; else delete subs[b.dataset.sub]; draw(); })));
     };
     draw();
   }
 
-  function submitModal(a, sub, done) {
+  function submitModal(a, sub, wrows, done) {
     if (!a) return;
+    const wsm = wsum(wrows);
     const ks = kindsOf(a);
     let keep = ((sub && sub.files) || []).slice();
     const add = []; // tệp mới: {file, type, url}
@@ -628,6 +669,8 @@
     const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? (a.lock ? `<span class="td-go" style="opacity:.65;cursor:not-allowed" title="Thầy cô đang khoá quyền làm bài này">🔒 Đang khoá</span>` : `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>`) : ""}</div>
       ${a.note ? `<p class="sm-note">📌 ${esc(a.note)}</p>` : ""}
       ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
+      ${wsm ? `<div class="wr-box">${ring(wsm.pct, 64)}<div style="flex:1">${wsumLine(wsm, "Em đã làm")}<small class="muted">Kết quả tự gửi cho thầy cô mỗi khi em làm xong một phần trên web. Làm lại thì thầy cô thấy lần mới nhất.</small><div><button type="button" class="btn sm" id="wrMine">🔍 Xem lại bài em đã làm</button></div></div></div><div id="wrMineBox"></div>`
+        : linkOk(a.link) && K().parseWork && K().parseWork(a.link) ? `<p class="sm-note">📊 Làm bài trên web xong, điểm từng phần sẽ tự gửi cho thầy cô.</p>` : ""}
       ${sub && ((sub.files || []).length || sub.text || sub.img) ? `<details class="sm-mine" open><summary>📎 Bài em đã nộp <small class="muted">· ${esc(ago(sub.at))} · bấm vào ảnh để xem to</small></summary><div id="smMine">${mediaView(sub, "")}</div></details>` : ""}
       <p class="sm-ask">${sub ? "Muốn sửa bài? Thêm / bỏ tệp rồi bấm Nộp lại." : `Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:`}</p>
       ${ks.includes("xong") ? `<div class="sm-drop" style="--kc:${KIND.xong.c};cursor:default">${art("xong")}<span><b>✅ Làm bài trên web</b><small>${linkOk(a.link) ? "Bấm “Bắt đầu ↗” để làm bài, làm xong quay lại bấm Nộp bài" : "Làm xong bài thì bấm Nộp bài"}</small></span></div>` : ""}
@@ -663,6 +706,7 @@
     if (sub && sub.img && $("smMine")) K().api("submissionImg", { sid: sub.id }).then((j) => { if (j.img && $("smMine")) $("smMine").innerHTML = mediaView(sub, j.img); }).catch(() => {});
     if ($("smMine")) $("smMine").addEventListener("click", (e) => { const im = e.target.closest(".mv-imgs img"); if (!im) return; e.preventDefault(); lightbox(im.src.replace(/sz=w\d+/, "sz=w2000")); });
     drawFiles();
+    if ($("wrMine")) $("wrMine").onclick = async (e) => { e.target.disabled = true; $("wrMineBox").innerHTML = `<p class="muted">Đang tải…</p>`; try { const j = await K().api("webDetail", { aid: a.id }); $("wrMineBox").innerHTML = webDetailHTML(j.web, true); e.target.remove(); } catch (err) { e.target.disabled = false; $("wrMineBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(err))}</p>`; } };
     $("tdGo").onclick = async () => {
       const b = $("tdGo"), text = $("smText") ? $("smText").value.trim() : "";
       const need = ks.filter((k) => k !== "xong");
@@ -683,9 +727,9 @@
           }
           lb.textContent = "Đang lưu bài…";
         }
-        const j = await K().api("submit", { aid: a.id, files: keep.concat(up), text, note: $("tdNote").value, keepImg: !!(sub && sub.img) });
+        const j = await K().api("submit", { aid: a.id, files: keep.concat(up), text, note: $("tdNote").value || (wsm && !sub ? `Làm trên web: ${wsm.done}/${wsm.of} phần · điểm TB ${wsm.pct}%` : ""), keepImg: !!(sub && sub.img) });
         add.forEach((f) => URL.revokeObjectURL(f.url));
-        close(); ding(true); toast(`<span class="big">${j.stars ? "⭐" : "✅"}</span><div><b>Đã nộp bài!${j.stars ? ` +${j.stars} sao` : ""}</b><small>${j.stars ? "Nộp đúng hạn – giỏi lắm!" : esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission);
+        close(); ding(true); toast(`<span class="big">${j.stars ? "⭐" : "✅"}</span><div><b>Đã nộp bài!${j.stars ? ` +${j.stars} sao` : ""}</b><small>${wsm ? `Em làm ${wsm.done}/${wsm.of} phần · điểm TB ${wsm.pct}%` : j.stars ? "Nộp đúng hạn – giỏi lắm!" : esc(a.title || "Bài tập")}</small></div>`, true); done(j.submission);
       } catch (e) { b.disabled = false; b.textContent = "↻ Thử nộp lại"; pr.hidden = true; msg(srvMsg(e) + " – Ảnh/video em đã chọn vẫn còn, bấm “Thử nộp lại”. Nếu vẫn lỗi, chụp màn hình gửi thầy cô.", true); }
     };
     if ($("tdUn")) $("tdUn").onclick = async () => { if (!confirm("Huỷ bài đã nộp? Ảnh, video, ghi âm đã nộp sẽ bị xoá.")) return; try { await K().api("unsubmit", { aid: a.id }); close(); done(null); } catch (e) { msg(srvMsg(e), true); } };
@@ -701,7 +745,7 @@
     const RO = !!(opt && opt.ro);
     const today = K().isoDay(new Date());
     const app = window.IVY_APP, course = app && app.C[cl.course];
-    let asg = [], subs = [], cur = "all";
+    let asg = [], subs = [], web = [], cur = "all";
     box.innerHTML = `<div class="pf"><aside class="pf-side">
         <button class="pf-all on" data-cur="all"><span class="pf-ic all">📥</span><b>Tất cả bài nộp</b></button>
         ${RO ? "" : `<button class="btn primary pf-new" id="pfNew">＋ Giao bài mới</button>`}
@@ -719,7 +763,12 @@
     if ($("pfNew")) $("pfNew").onclick = () => newForm();
     box.querySelector(".pf-all").onclick = () => { cur = "all"; draw(); };
     const byStu = {}; sts.forEach((x) => (byStu[x.code] = x));
-    const thumb = (x) => { const f = (x.files || []); const im = f.find((y) => y.type === "image") || f.find((y) => y.type === "video");
+    const wrows = (aid, code) => web.filter((w) => w.aid === aid && w.code === code);
+    const wsOf = (aid, code) => wsum(wrows(aid, code));
+    /* Điểm TB cả lớp của 1 bài (các em đã làm trên web) */
+    const classAvg = (aid) => { const ss = sts.map((x) => wsOf(aid, x.code)).filter(Boolean); return ss.length ? { avg: Math.round(ss.reduce((t, m) => t + m.pct, 0) / ss.length), n: ss.length } : null; };
+    const thumb = (x) => { const f = (x.files || []); const sm = wsOf(x.aid, x.code);
+      if (sm && !f.some((y) => y.type === "image" || y.type === "video")) return `<span class="pf-score">${ring(sm.pct, 92)}<small>${sm.of > 1 ? `Làm ${sm.done}/${sm.of} phần` : sm.n ? `Đúng ${sm.ok}/${sm.n} câu` : "Đã làm trên web"}</small></span>`; const im = f.find((y) => y.type === "image") || f.find((y) => y.type === "video");
       if (im) return `<img src="${driveThumb(im.id, 500)}" alt="" loading="lazy">${im.type === "video" ? `<i class="pf-play">▶</i>` : ""}`;
       if (f.some((y) => y.type === "audio")) return `<span class="pf-art">${art("audio")}</span>`;
       if (x.text) return `<span class="pf-txt">${esc(x.text.slice(0, 160))}</span>`;
@@ -728,7 +777,7 @@
     const draw = () => {
       const list = asg.slice().sort((p, q) => (q.date > p.date ? 1 : q.date < p.date ? -1 : q.at > p.at ? 1 : -1));
       $("pfList").innerHTML = list.length ? list.map((a) => { const n = subs.filter((x) => x.aid === a.id).length, k = kindsOf(a)[0];
-        return `<button class="pf-act ${cur === a.id ? "on" : ""}" data-cur="${esc(a.id)}"><span class="pf-ic" style="--kc:${KIND[k].c}">${art(k)}</span><span class="pf-at"><b>${dayLbl(a.date)}</b><small>${esc(a.title || a.link)}</small><span class="pf-bar"><i style="width:${sts.length ? (n / sts.length) * 100 : 0}%"></i></span></span><em>${n}/${sts.length}</em></button>`; }).join("") : `<p class="muted" style="font-size:14px">Chưa giao bài nào.</p>`;
+        return `<button class="pf-act ${cur === a.id ? "on" : ""}" data-cur="${esc(a.id)}"><span class="pf-ic" style="--kc:${KIND[k].c}">${art(k)}</span><span class="pf-at"><b>${dayLbl(a.date)}</b><small>${esc(a.title || a.link)}</small><span class="pf-bar"><i style="width:${sts.length ? (n / sts.length) * 100 : 0}%"></i></span>${(() => { const c = classAvg(a.id); return c ? `<small class="pf-avg" style="color:${scCol(c.avg)}">📊 TB ${c.avg}% · ${c.n} em làm</small>` : ""; })()}</span><em>${n}/${sts.length}</em></button>`; }).join("") : `<p class="muted" style="font-size:14px">Chưa giao bài nào.</p>`;
       box.querySelectorAll("[data-cur]").forEach((b) => (b.onclick = () => { cur = b.dataset.cur; draw(); }));
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
       const a = asg.find((x) => x.id === cur);
@@ -738,21 +787,50 @@
       const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code)) : [];
       $("pfMain").innerHTML = head + (shown.length ? `<div class="pf-grid">${shown.map((x) => { const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
           return `<button class="pf-card" data-sid="${esc(x.id)}"><span class="pf-th">${thumb(x)}${x.score || x.comment ? `<i class="pf-badge ok">${x.score ? esc(x.score) : "✓"}</i>` : `<i class="pf-badge">🔔</i>`}</span>
-            <span class="pf-who"><span class="dj-av sm">${monster(st.avatar, st.code)}</span><b>${esc(st.name)}</b><small>${esc(ago(x.at))}</small></span>${!a && aa ? `<span class="pf-of">${esc(aa.title || dayLbl(aa.date))}</span>` : ""}</button>`; }).join("")}</div>`
+            <span class="pf-who"><span class="dj-av sm">${monster(st.avatar, st.code)}</span><b>${esc(st.name)}</b><small>${esc(ago(x.at))}</small></span>${(() => { const sm = wsOf(x.aid, x.code); return sm ? wsumLine(sm, "Làm") : ""; })()}${!a && aa ? `<span class="pf-of">${esc(aa.title || dayLbl(aa.date))}</span>` : ""}</button>`; }).join("")}</div>`
         : `<div class="card empty">${a ? "Chưa em nào nộp bài này." : asg.length ? "Chưa có bài nộp nào." : "Bấm “＋ Giao bài mới” để giao bài đầu tiên cho lớp."}</div>`)
-        + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => `<span class="as-chip"><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}</span>`).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "");
+        + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => { const sm = wsOf(a.id, x.code); return `<span class="as-chip ${sm ? "wip" : ""}" ${sm ? `data-wcode="${esc(x.code)}" title="Xem bài em đang làm"` : ""}><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}${sm ? ` <b>· đang làm ${sm.done}/${sm.of} · ${sm.pct}%</b>` : ""}</span>`; }).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "")
+        + (a && (web.some((w) => w.aid === a.id) || (K().parseWork && K().parseWork(a.link))) ? webTable(a) : "");
       $("pfMain").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => viewSub(subs.find((x) => x.id === b.dataset.sid))));
+      $("pfMain").querySelectorAll("[data-wst]").forEach((b) => (b.onclick = () => { const sb = subs.find((x) => x.aid === a.id && x.code === b.dataset.wst); if (sb) viewSub(sb); else viewWork(a, byStu[b.dataset.wst]); }));
+      $("pfMain").querySelectorAll("[data-wcode]").forEach((b) => (b.onclick = () => { const sb = subs.find((x) => x.aid === a.id && x.code === b.dataset.wcode); if (sb) viewSub(sb); else viewWork(a, byStu[b.dataset.wcode]); }));
+      if ($("wrAna")) $("wrAna").onclick = async (e) => { e.target.disabled = true; e.target.textContent = "Đang phân tích…"; try { const j = await K().api("webDetail", { aid: a.id, code: "*" }); $("wrAnaBox").innerHTML = classAnalysisHTML((j.web || []).filter((w) => byStu[w.code]), byStu); e.target.remove(); } catch (err) { e.target.disabled = false; e.target.textContent = "🔎 Phân tích câu sai nhiều"; $("wrAnaBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(err))}</p>`; } };
       if ($("pfEdit")) $("pfEdit").onclick = () => newForm(Object.assign({}, a, { edit: a.id }));
       if ($("pfLock")) $("pfLock").onclick = async (e) => { e.target.disabled = true; try { const j = await K().api("lockAssignment", { aid: a.id, lock: !a.lock }); const i = asg.findIndex((x) => x.id === a.id); if (i >= 0) asg[i] = j.assignment; toast(`<span class="big">${j.assignment.lock ? "🔒" : "🔓"}</span><div><b>${j.assignment.lock ? "Đã khoá quyền làm" : "Đã mở quyền làm"}</b><small>${esc(j.assignment.title || "")}</small></div>`, true); draw(); } catch (err) { e.target.disabled = false; alert(srvMsg(err)); } };
       if ($("pfDel")) $("pfDel").onclick = async (e) => { if (!confirm("Xoá bài tập này? Bài nộp (ảnh, video, ghi âm) của học sinh cũng bị xoá.")) return; e.target.disabled = true; try { await K().api("deleteAssignment", { aid: a.id }); asg = asg.filter((x) => x.id !== a.id); subs = subs.filter((x) => x.aid !== a.id); cur = "all"; draw(); } catch (err) { e.target.disabled = false; alert(srvMsg(err)); } };
+    };
+    /* Bảng kết quả làm trên web của cả lớp cho 1 bài */
+    const webTable = (a) => {
+      const rows = sts.map((st) => ({ st, sm: wsOf(a.id, st.code), sub: subs.find((y) => y.aid === a.id && y.code === st.code) }))
+        .sort((p, q) => (q.sm ? q.sm.done * 1000 + q.sm.pct : -1) - (p.sm ? p.sm.done * 1000 + p.sm.pct : -1));
+      const c = classAvg(a.id);
+      return `<div class="card wr-class"><div class="wr-ch"><div><h3 style="margin:0">📊 Kết quả làm bài trên web</h3><p class="muted" style="margin:2px 0 0;font-size:13.5px">Tự cập nhật khi học sinh làm xong từng phần · bấm vào tên để xem từng câu em trả lời</p></div>${c ? `<span class="wr-avg">${ring(c.avg, 58)}<small>TB lớp<br>${c.n}/${sts.length} em làm</small></span>` : ""}</div>
+        <div class="wr-tbl"><table class="wr-st"><thead><tr><th>Học sinh</th><th>Lượng bài đã làm</th><th>Điểm TB</th><th>Câu đúng</th><th>Lần làm</th><th>Nộp bài</th></tr></thead><tbody>
+        ${rows.map(({ st, sm, sub }) => `<tr ${sm || sub ? `class="row-link" data-wst="${esc(st.code)}"` : ""}><td><span class="wr-who"><span class="dj-av sm">${monster(st.avatar, st.code)}</span>${esc(st.name)}</span></td>
+          <td>${sm ? `<span class="wr-prog"><span class="wr-bar"><i style="width:${sm.prog}%"></i></span><b>${sm.done}/${sm.of}</b></span>` : `<span class="muted">Chưa làm</span>`}</td>
+          <td>${sm ? `<b style="color:${scCol(sm.pct)}">${sm.pct}%</b>` : "—"}</td><td>${sm && sm.n ? `${sm.ok}/${sm.n}` : "—"}</td><td>${sm ? sm.tries : "—"}</td>
+          <td>${sub ? `✅ ${esc(ago(sub.at))}${sub.score ? ` · 🏅 ${esc(sub.score)}` : ""}` : `<span class="muted">Chưa nộp</span>`}</td></tr>`).join("")}</tbody></table></div>
+        ${web.some((w) => w.aid === a.id) ? `<div style="margin-top:12px"><button class="btn sm" id="wrAna">🔎 Phân tích câu sai nhiều</button><div id="wrAnaBox"></div></div>` : ""}</div>`;
+    };
+    /* Học sinh chưa nộp nhưng đã làm trên web: xem từng câu */
+    const viewWork = async (a, st) => {
+      if (!st) return;
+      modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(a.title || a.link)} · chưa nộp bài</span></div></div>${wsumLine(wsOf(a.id, st.code), "Em đã làm")}<div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>`, "wide");
+      try { const j = await K().api("webDetail", { aid: a.id, code: st.code }); if ($("wvBox")) $("wvBox").innerHTML = webDetailHTML(j.web); } catch (e) { if ($("wvBox")) $("wvBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(e))}</p>`; }
     };
     const viewSub = async (x) => {
       const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
       let legacy = "";
       const m = modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(aa ? aa.title || aa.link : "")} · nộp ${esc(ago(x.at))}</span></div></div>
         <div id="mvBox">${mediaView(x, "")}</div>
+        ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div><div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
         <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm<input id="gScore" maxlength="20" value="${esc(x.score)}" placeholder="VD: 9/10, A, ⭐⭐⭐"></label><label class="field">Nhận xét<input id="gCmt" maxlength="600" value="${esc(x.comment)}" placeholder="VD: Phát âm rõ, cần nói to hơn"></label></div>
         <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>`, "wide");
+      const smx = wsOf(x.aid, x.code);
+      if (smx) {
+        if (!x.score) { $("gScore").placeholder = `Gợi ý: ${smx.pct}%`; $("gScore").insertAdjacentHTML("afterend", `<button type="button" class="btn sm" id="gUseWeb" style="margin-top:6px">Dùng điểm web: ${smx.pct}%</button>`); $("gUseWeb").onclick = () => { $("gScore").value = smx.pct + "%"; }; }
+        K().api("webDetail", { aid: x.aid, code: x.code }).then((j) => { if ($("wvBox")) $("wvBox").innerHTML = webDetailHTML(j.web); }).catch((e) => { if ($("wvBox")) $("wvBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(e))}</p>`; });
+      }
       if (x.img) K().api("submissionImg", { sid: x.id }).then((j) => { if (j.img && $("mvBox")) $("mvBox").innerHTML = mediaView(x, j.img); }).catch(() => {});
       $("gForm").onsubmit = async (e) => {
         e.preventDefault(); const g = $("gMsg2");
@@ -782,7 +860,7 @@
       $("aModeSel").value = pre.mode || ""; $("aLock").checked = !!pre.lock;
       const syncExam = () => { $("aExamBox").hidden = !K().parseTarget($("aLink").value.trim()); }; $("aLink").oninput = syncExam; syncExam();
       if (pre.date) { $("aDate").value = pre.date; $("aDue").value = pre.due || nextClassDay(cl, pre.date); }
-      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.link ? ["xong"] : ["anh"] }, ed ? { edit: ed, date: $("aDate").value, due: $("aDue").value, lock: $("aLock").checked } : {})));
+      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.types || (it.link ? ["xong"] : ["anh"]) }, ed ? { edit: ed, date: $("aDate").value, due: $("aDue").value, lock: $("aLock").checked } : {})));
       $("aGo").onclick = async () => {
         const b = $("aGo"), msg = $("aMsg");
         const types = [...$("djModal").querySelectorAll(".kp.on")].map((x) => x.dataset.k);
@@ -796,7 +874,7 @@
         catch (err) { b.disabled = false; b.textContent = "📋 Giao cho cả lớp"; msg.className = "auth-msg err"; msg.textContent = srvMsg(err); }
       };
     };
-    try { const j = await K().api("assignments", { id: cl.id }); asg = j.assignments || []; subs = j.submissions || []; draw(); }
+    try { const j = await K().api("assignments", { id: cl.id }); asg = j.assignments || []; subs = j.submissions || []; web = j.web || []; draw(); }
     catch (e) { $("pfMain").innerHTML = `<div class="card empty">${esc(srvMsg(e))}</div>`; $("pfList").innerHTML = ""; }
   }
 
@@ -851,7 +929,7 @@
         const P = [["", "Cả đề"], ["l", "Listening"], ["rw", "Reading & Writing"], ["s", "Speaking"]];
         body.innerHTML = `<div class="pk-grid">${KETCAT.filter((t) => hit(`đề ${+t[1]}.${t[2]} ${t[3]}`)).map((t) => `<div class="pk-test"><b>Đề ${+t[1]}.${t[2]}</b><small>${esc(t[3])}</small><div>${P.map(([k, l]) => `<button class="btn sm" data-t="${esc(t[0])}" data-p="${k}">${l}</button>`).join("")}</div></div>`).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>`;
         body.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { const t = KETCAT.find((x) => x[0] === b.dataset.t), p = b.dataset.p, pl = { l: "Listening", rw: "Reading & Writing", s: "Speaking" }[p];
-          pick({ title: `KET Đề ${+t[1]}.${t[2]} · ${t[3]}${pl ? " · " + pl : ""}`, link: `${base}phong-thi/ket/#${t[0]}${p ? "/" + p : ""}`, note: pl ? `Làm phần ${pl} của đề, nộp bài trên web` : "Làm cả đề KET trên web" }); }));
+          pick({ title: `KET Đề ${+t[1]}.${t[2]} · ${t[3]}${pl ? " · " + pl : ""}`, link: `${base}phong-thi/ket/#${t[0]}${p ? "/" + p : ""}`, note: p === "s" ? "Luyện nói theo câu hỏi trong đề, ghi âm câu trả lời rồi nộp" : pl ? `Làm phần ${pl} của đề, điểm từng câu tự gửi cho thầy cô` : "Làm cả đề KET trên web", types: p === "s" ? ["audio"] : null }); }));
       } else if (tab === "room") {
         const EX = [["ket", "KET · A2 Key for Schools"], ["pet", "PET · B1 Preliminary for Schools"], ["ielts", "Pre-IELTS"]];
         const SK = [["listening", "Nghe"], ["reading", "Đọc"], ["writing", "Viết"], ["speaking", "Nói"]];
@@ -863,7 +941,7 @@
         const SK = [["reading", "Reading"], ["listening", "Listening"], ["writing", "Writing"], ["speaking", "Speaking"]];
         body.innerHTML = `<div class="pk-grid">${PETCAT.filter((t) => hit(t.title + " " + t.vi)).map((t) => `<div class="pk-test"><b>${t.icon || ""} ${esc(t.title)}</b><small>${esc(t.vi)}</small><div>${SK.map(([k, l]) => `<button class="btn sm" data-pt="${esc(t.id)}" data-p="${k}">${l}</button>`).join("")}</div></div>`).join("")}</div>`;
         body.querySelectorAll("[data-pt]").forEach((b) => (b.onclick = () => { const t = PETCAT.find((x) => x.id === b.dataset.pt), l = SK.find((x) => x[0] === b.dataset.p)[1];
-          pick({ title: `PET · ${t.title} · ${l}`, link: `${base}phong-thi/pet/#${t.id}?${b.dataset.p}`, note: `Làm phần ${l} chủ đề ${t.vi}` }); }));
+          pick({ title: `PET · ${t.title} · ${l}`, link: `${base}phong-thi/pet/#${t.id}?${b.dataset.p}`, note: `Làm phần ${l} chủ đề ${t.vi}`, types: b.dataset.p === "speaking" ? ["audio"] : b.dataset.p === "writing" ? ["viet", "anh"] : null }); }));
       }
     };
     m.querySelectorAll("[data-pk]").forEach((b) => (b.onclick = () => { tab = b.dataset.pk; m.querySelectorAll("[data-pk]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
