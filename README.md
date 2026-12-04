@@ -42,6 +42,13 @@ Quản lý tạo mã giáo viên → giáo viên tạo lớp và cấp mã từn
 Khi học sinh đã đăng nhập, bài tập đã tick, sao Phòng thi ảo, điểm đề KET và ngày học tự đồng bộ lên Sheet.
 Khi `assets/config.js` chưa có URL, website vẫn chạy và tiến độ chỉ lưu trên trình duyệt.
 
+## Giao trò chơi theo Unit: cô tự chọn chủ đề và số câu
+
+Trong **Kho bài tập → Phòng thi ảo theo Unit**, các trò Thẻ từ vựng, Listen & Click, Lật thẻ, Đoán chữ, Taboo, Ngữ pháp, Tìm lỗi sai, Mở ô bí mật, Ai là triệu phú, Jeopardy, Speed mở màn chọn:
+chủ đề (một hoặc nhiều Unit cùng cấp độ), rồi tick từng từ vựng / câu ngữ pháp. Số câu = số mục đã tick (có nút lấy ngẫu nhiên N câu cho nhanh).
+Link giao bài mang danh sách đã chọn (`&w=bộ.chỉ-số~…&g=bộ.chỉ-số~…`), cả lớp làm đúng bộ câu đó, chỉ đảo thứ tự.
+Nội dung cho màn chọn nằm ở `phong-thi/content-units.json`; sửa từ vựng/ngữ pháp trong `phong-thi/index.html` thì chạy lại `node tools/dump_unit_content.js`.
+
 ## Quyền làm đề (Luyện đề, Kho đề KET, Kho đề PET)
 Học sinh **không tự mở** được đề. Đề chỉ mở khi giáo viên giao bài có link vào Phòng thi (chọn từ "Kho bài tập": Kho đề KET, Kho đề PET, Phòng luyện đề nhanh) và:
 - hôm nay nằm trong khoảng **ngày giao → hạn nộp**;

@@ -942,7 +942,10 @@
   }
 
   /* Kho bài tập theo khoá: trạm Phòng thi ảo theo Unit, BTVN từng buổi, kho đề KET/PET */
-  let UNITCAT = null, KETCAT = null, PETCAT = null, SHCAT = null, WBCAT = null;
+  let UNITCAT = null, KETCAT = null, PETCAT = null, SHCAT = null, WBCAT = null, UCONTENT = null;
+  /* Trò chơi cho phép giáo viên tự chọn chủ đề + từng câu: w = từ vựng, g = câu ngữ pháp; max = số câu tối đa */
+  const CFG = { vocab: { k: "w", min: 4 }, lw: { k: "w", min: 2, def: 8 }, memory: { k: "w", min: 2, max: 10, def: 6 }, hangman: { k: "w", min: 1, one: true, def: 5 }, taboo: { k: "w", min: 1, def: 5 },
+    grammar: { k: "g", min: 1 }, errorhunt: { k: "g", min: 1 }, mystery: { k: "wg", min: 2, max: 12, def: 7 }, millionaire: { k: "wg", min: 3, max: 15, def: 8 }, jeopardy: { k: "wg", min: 2, maxW: 5, maxG: 5 }, speed: { k: "wg", min: 4, def: 12 } };
   const siteBase = () => location.href.split("#")[0].replace(/[^/]*$/, "");
   async function pickFromBank(cl, onPick) {
     const app = window.IVY_APP, c = app.C[cl.course];
@@ -961,6 +964,66 @@
     const base = siteBase();
     const pick = (it) => { close(); onPick(it); };
     const dates = c && c.sessions && cl.start && (cl.days || []).length ? app.schedule(c, { start: cl.start, days: cl.days , plan: cl.plan }) : null;
+    /* Màn chọn chủ đề (Unit) + từng câu hỏi cho một trò chơi */
+    const configAct = async (lv, u, a) => {
+      const body = $("pkBody"), cfg = CFG[a.type];
+      body.innerHTML = "Đang tải nội dung…"; $("pkQ").hidden = true;
+      UCONTENT = UCONTENT || (await fetch("phong-thi/content-units.json").then((r) => r.json()).catch(() => null));
+      const UL = UCONTENT && UCONTENT.levels[lv.id];
+      if (!UL) { body.innerHTML = `<p class="muted">Chưa tải được nội dung Unit. Cô thử lại sau nhé.</p>`; return; }
+      const useW = cfg.k.includes("w"), useG = cfg.k.includes("g");
+      const okW = (w) => !cfg.one || /^[a-z]+$/i.test(w[0]);
+      const itemsOf = (n) => { const x = UL.find((y) => y.n === n) || { w: [], g: [] }, out = [];
+        if (useW) x.w.forEach((id) => (UCONTENT.sets[id] || { w: [] }).w.forEach((w, i) => okW(w) && out.push({ key: `w:${id}.${i}`, t: "w", en: w[0], vi: w[1] })));
+        if (useG) x.g.forEach((id) => (UCONTENT.gram[id] || { i: [] }).i.forEach((g, i) => out.push({ key: `g:${id}.${i}`, t: "g", en: g[0], vi: g[1] })));
+        return out; };
+      const units = new Set([u.n]), chosen = new Set();
+      const cap = (list) => { let nw = 0, ng = 0, n = 0; const W = list.filter((x) => x.t === "w"), G = list.filter((x) => x.t === "g"), mix = []; for (let i = 0; i < Math.max(W.length, G.length); i++) { if (W[i]) mix.push(W[i]); if (G[i]) mix.push(G[i]); } const lim = cfg.def || cfg.max; return mix.filter((it) => { if (lim && n >= lim) return false; if (it.t === "w" && cfg.maxW && nw >= cfg.maxW) return false; if (it.t === "g" && cfg.maxG && ng >= cfg.maxG) return false; n++; it.t === "w" ? nw++ : ng++; return true; }); };
+      cap(itemsOf(u.n)).forEach((it) => chosen.add(it.key));
+      const uLbl = (n) => { const x = lv.units.find((y) => y.n === n); return x ? `${x.name} · ${x.title}` : "Unit " + n; };
+      const counts = () => { let w = 0, g = 0; chosen.forEach((k) => (k[0] === "w" ? w++ : g++)); return { w, g, n: w + g }; };
+      const limitMsg = () => { const c = counts();
+        if (cfg.max && c.n > cfg.max) return `Trò này tối đa ${cfg.max} câu.`;
+        if (cfg.maxW && c.w > cfg.maxW) return `Bảng Jeopardy tối đa ${cfg.maxW} câu từ vựng.`;
+        if (cfg.maxG && c.g > cfg.maxG) return `Bảng Jeopardy tối đa ${cfg.maxG} câu ngữ pháp.`;
+        if (c.n < cfg.min) return `Cần chọn ít nhất ${cfg.min} ${useG && !useW ? "câu" : useW && !useG ? "từ" : "câu"}.`;
+        return ""; };
+      const render = () => {
+        const all = [...units].sort((p, q) => p - q);
+        body.innerHTML = `<div class="pk-cfg"><div class="pk-cfh"><button class="btn sm" id="cfBack">‹ Kho bài</button><div><b>🎯 ${esc(a.title)}</b><small>${esc(a.label)} · ${esc(uLbl(u.n))}</small></div></div>
+          <p class="pk-step">1 · Chủ đề <small>(chọn một hoặc nhiều Unit)</small></p>
+          <div class="pk-chips">${lv.units.map((x) => `<button class="pk-chip ${units.has(x.n) ? "on" : ""}" data-un="${x.n}">${esc(x.name)}<small>${esc(x.title)}</small></button>`).join("")}</div>
+          <p class="pk-step">2 · Chọn ${useW && useG ? "từ vựng và câu ngữ pháp" : useW ? "từ vựng" : "câu ngữ pháp"} <small>${cfg.one ? "(trò Đoán chữ chỉ dùng từ đơn)" : ""}</small></p>
+          ${all.map((n) => { const its = itemsOf(n), on = its.filter((it) => chosen.has(it.key)).length;
+            return `<div class="pk-src"><div class="pk-srh"><b>${esc(uLbl(n))}</b><small>${on}/${its.length} đã chọn</small><span class="sp"></span><button class="btn sm" data-all="${n}">Chọn hết</button><button class="btn sm" data-none="${n}">Bỏ hết</button></div>
+              ${its.length ? `<div class="pk-its">${its.map((it) => `<label class="pk-it ${it.t}"><input type="checkbox" data-k="${esc(it.key)}" ${chosen.has(it.key) ? "checked" : ""}><span><b>${esc(it.en)}</b><small>${it.t === "g" ? "→ " : ""}${esc(it.vi)}</small></span></label>`).join("")}</div>` : `<p class="muted" style="margin:4px 0">Unit này chưa có nội dung phù hợp cho trò này.</p>`}</div>`; }).join("")}
+          <div class="pk-cff"><span id="cfCount"></span><span class="sp"></span><label class="pk-rnd">Lấy ngẫu nhiên <input type="number" id="cfN" min="1" max="99" value="${Math.min(cfg.max || 10, 10)}"> câu</label><button class="btn sm" id="cfRnd">🎲</button><button class="btn primary" id="cfGo">✓ Dùng bộ câu này</button></div><div class="auth-msg" id="cfMsg"></div></div>`;
+        const upd = () => { const c = counts(), lm = limitMsg();
+          $("cfCount").innerHTML = `Đã chọn <b>${c.n}</b> câu${useW && useG ? ` <small>(${c.w} từ vựng + ${c.g} ngữ pháp)</small>` : ""}`;
+          $("cfMsg").className = "auth-msg" + (lm ? " err" : ""); $("cfMsg").textContent = lm; $("cfGo").disabled = !!lm; };
+        $("cfBack").onclick = () => { $("pkQ").hidden = false; draw(); };
+        body.querySelectorAll("[data-un]").forEach((b) => (b.onclick = () => { const n = +b.dataset.un;
+          if (units.has(n)) { if (units.size === 1) return; units.delete(n); itemsOf(n).forEach((it) => chosen.delete(it.key)); } else units.add(n); render(); }));
+        body.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { itemsOf(+b.dataset.all).forEach((it) => chosen.add(it.key)); render(); }));
+        body.querySelectorAll("[data-none]").forEach((b) => (b.onclick = () => { itemsOf(+b.dataset.none).forEach((it) => chosen.delete(it.key)); render(); }));
+        body.querySelectorAll("[data-k]").forEach((x) => (x.onchange = () => { x.checked ? chosen.add(x.dataset.k) : chosen.delete(x.dataset.k); upd();
+          const sh = x.closest(".pk-src").querySelector(".pk-srh small"), its = x.closest(".pk-src").querySelectorAll("[data-k]"); sh.textContent = `${[...its].filter((y) => y.checked).length}/${its.length} đã chọn`; }));
+        $("cfRnd").onclick = () => { const pool = all.flatMap(itemsOf); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+          let n = Math.max(1, +$("cfN").value || 1); if (cfg.max) n = Math.min(n, cfg.max);
+          chosen.clear(); let nw = 0, ng = 0; pool.forEach((it) => { if (chosen.size >= n) return; if (it.t === "w" && cfg.maxW && nw >= cfg.maxW) return; if (it.t === "g" && cfg.maxG && ng >= cfg.maxG) return; chosen.add(it.key); it.t === "w" ? nw++ : ng++; }); render(); };
+        $("cfGo").onclick = () => {
+          const grp = { w: {}, g: {} };
+          all.flatMap(itemsOf).filter((it) => chosen.has(it.key)).forEach((it) => { const [id, i] = it.key.slice(2).split("."); (grp[it.t][id] = grp[it.t][id] || []).push(i); });
+          const enc = (o) => Object.entries(o).map(([id, ix]) => [id, ...ix].join(".")).join("~");
+          const c = counts(), names = all.map((n) => (lv.units.find((y) => y.n === n) || {}).name || "Unit " + n);
+          let link = `${base}phong-thi/?lv=${lv.id}&u=${u.n}&act=${encodeURIComponent(a.id)}`;
+          if (c.w) link += "&w=" + enc(grp.w); if (c.g) link += "&g=" + enc(grp.g);
+          pick({ title: `${names.join(" + ")} · ${a.title} · ${c.n} câu`.slice(0, 120), link, note: `${a.label} – ${c.n} câu cô chọn${useW && useG ? ` (${c.w} từ vựng, ${c.g} ngữ pháp)` : ""}, chủ đề ${all.map(uLbl).join("; ")}`.slice(0, 500) });
+        };
+        upd();
+      };
+      render();
+    };
     const draw = async () => {
       const q = ($("pkQ").value || "").toLowerCase().trim(), body = $("pkBody");
       const hit = (t) => !q || t.toLowerCase().includes(q);
@@ -974,7 +1037,9 @@
         body.innerHTML = lv.units.map((u) => { const ss = secs(u).filter((x) => hit(u.name + " " + u.title + " " + u.topic + " " + x.n + " " + x.acts.map((a) => a.title + " " + a.label).join(" "))); if (!ss.length && !hit(u.name + " " + u.title + " " + u.topic)) return "";
           return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.name)} · ${esc(u.title)}</b><small>${esc(u.topic)} · ${secs(u).length} phần · ${u.acts.length} trạm</small></summary>
             <button class="pk-item whole" data-u="${u.n}"><span>🗂️</span><b>Cả ${esc(u.name)}</b><small>Mở trang Unit, em làm lần lượt tất cả các phần</small></button>
-            ${ss.map((x) => `<button class="pk-item" data-u="${u.n}" data-sec="${x.k}"><span>${x.ic}</span><b>${esc(x.n)}</b><small>${x.acts.length} trạm: ${esc(x.acts.map((a) => a.label).join(" · "))}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`;
+            ${ss.map((x) => `<button class="pk-item" data-u="${u.n}" data-sec="${x.k}"><span>${x.ic}</span><b>${esc(x.n)}</b><small>${x.acts.length} trạm: ${esc(x.acts.map((a) => a.label).join(" · "))}</small></button>`).join("")}
+            ${u.acts.some((a) => CFG[a.type]) ? `<div class="pk-cfrow"><small>⚙️ Giao một trò chơi với chủ đề và số câu cô tự chọn:</small>${u.acts.filter((a) => CFG[a.type]).map((a) => `<button class="btn sm" data-cu="${u.n}" data-cfa="${esc(a.id)}">${esc(a.title)}</button>`).join("")}</div>` : ""}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`;
+        body.querySelectorAll("[data-cfa]").forEach((b) => (b.onclick = () => { const u = lv.units.find((x) => x.n === +b.dataset.cu); configAct(lv, u, u.acts.find((x) => x.id === b.dataset.cfa)); }));
         body.querySelectorAll("[data-u]").forEach((b) => (b.onclick = () => {
           const u = lv.units.find((x) => x.n === +b.dataset.u), x = b.dataset.sec ? secs(u).find((y) => y.k === b.dataset.sec) : null;
           pick({ title: x ? `${u.name} · ${x.n}` : `${u.name} · ${u.title}`, link: `${base}phong-thi/?lv=${lv.id}&u=${u.n}${x ? "&sec=" + x.k : ""}`, note: x ? `Làm ${x.acts.length} trạm phần ${x.n} của ${u.name} trong Phòng thi ảo: ${x.acts.map((a) => a.label).join(", ")}` : `Làm hết các trạm ${u.name} trong Phòng thi ảo (${u.topic})` });
@@ -1035,7 +1100,7 @@
           pick({ title: `PET · ${t.title} · ${l}`, link: `${base}phong-thi/pet/#${t.id}?${b.dataset.p}`, note: `Làm phần ${l} chủ đề ${t.vi}`, types: b.dataset.p === "speaking" ? ["audio"] : b.dataset.p === "writing" ? ["viet", "anh"] : null }); }));
       }
     };
-    m.querySelectorAll("[data-pk]").forEach((b) => (b.onclick = () => { tab = b.dataset.pk; m.querySelectorAll("[data-pk]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+    m.querySelectorAll("[data-pk]").forEach((b) => (b.onclick = () => { tab = b.dataset.pk; $("pkQ").hidden = false; m.querySelectorAll("[data-pk]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
     $("pkQ").oninput = () => draw();
     draw();
   }

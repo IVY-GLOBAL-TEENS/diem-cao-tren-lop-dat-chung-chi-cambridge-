@@ -932,3 +932,26 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .us-up{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 12px;padding:12px;border:2px dashed #9db0ff;border-radius:14px;background:#f5f7ff}
 .us-up small{flex:1;min-width:220px}.us-up .auth-msg{flex-basis:100%;margin:0}
 .us-in.filled{box-shadow:0 0 0 3px #ffcf3f}
+/* Kho bài: chọn chủ đề + từng câu cho trò chơi */
+.pk-cfh{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.pk-cfh small{display:block;color:var(--muted);font-size:13px}
+.pk-step{font-weight:800;margin:12px 0 6px}
+.pk-step small{font-weight:400;color:var(--muted)}
+.pk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pk-chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;font:inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;color:var(--text)}
+.pk-chip small{color:var(--muted);font-size:12px}
+.pk-chip.on{border-color:var(--blue,#1f4fd1);background:var(--blue-soft,#e8eeff)}
+.pk-src{border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+.pk-srh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.pk-srh small{color:var(--muted);font-size:12.5px}
+.pk-its{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.pk-it{display:flex;gap:8px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:6px 8px;cursor:pointer;font-size:14px}
+.pk-it.g{grid-column:1/-1}
+.pk-it input{margin-top:3px;flex:none}
+.pk-it small{display:block;color:var(--muted);font-size:12.5px}
+.pk-it:has(input:checked){background:var(--blue-soft,#e8eeff)}
+.pk-cff{position:sticky;bottom:0;background:#fff;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0 4px;border-top:1px solid var(--line);margin-top:8px}
+.pk-rnd{font-size:13.5px;color:var(--muted)}
+.pk-rnd input{width:56px;font:inherit;padding:4px 6px;border:2px solid var(--line);border-radius:8px}
+.pk-cfrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 2px 8px}
+.pk-cfrow small{width:100%;color:var(--muted);font-size:12.5px}

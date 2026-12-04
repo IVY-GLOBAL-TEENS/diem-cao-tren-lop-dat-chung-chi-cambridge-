@@ -1468,17 +1468,27 @@ function unitPool(uid){const qs=[];const g=GRAMMAR.find(x=>x.id===uid+'-g');cons
   if(v)v.words.forEach(w=>{const others=shuffle(v.words.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...others]);qs.push({cat:'Từ vựng',q:`"${w[0]}" nghĩa là gì?`,opts:opts.map(o=>o[2]),a:opts.indexOf(w),ex:w[3]})});
   if(v)shuffle(v.words).slice(0,4).forEach(w=>{const others=shuffle(v.words.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...others]);qs.push({cat:'Từ vựng',q:`Từ nào nghĩa là "${w[2]}"?`,opts:opts.map(o=>o[0]),a:opts.indexOf(w),ex:w[3]})});
   return qs}
-function errorItems(uid){const g=GRAMMAR.find(x=>x.id===uid+'-g');if(!g)return[];
+function errorItems(uid,items){const g=items?{items}:GRAMMAR.find(x=>x.id===uid+'-g');if(!g)return[];
   return g.items.map(it=>{const wrong=it[1].map((o,j)=>j).filter(j=>j!==it[2]);const wj=wrong[Math.floor(Math.random()*wrong.length)];const [pre,post]=it[0].split('___');
     const toks=[...pre.trim().split(/\s+/).filter(Boolean).map(t=>({t})),{t:it[1][wj],bad:true},...(post||'').trim().split(/\s+/).filter(Boolean).map(t=>({t}))];
     return{toks,fix:it[1][it[2]],ex:it[3]}})}
-function openAct(id){const f=findAct(id);if(!f||!lvOk(f.lv.id))return;const{lv,u,a}=f;const base={lv:lv.id,u:u.n,actId:id};const uid=a.uid;
+/* ---------- Bộ câu do thầy cô chọn khi giao bài: ?act=…&w=set.0.3~set2.1&g=gram.0.2 ---------- */
+let CUSTOM=null;
+function selList(s,coll){const out=[],src=[];String(s||'').split('~').forEach(p=>{const[id,...ix]=p.split('.');const o=coll.find(x=>x.id===id);if(!o)return;const arr=o.words||o.items||[];ix.forEach(i=>{const it=arr[+i];if(it&&!out.includes(it)){out.push(it);if(!src.includes(o))src.push(o)}})});return{out,src}}
+(function(){try{const q=new URLSearchParams(location.search);const ac=q.get('act');if(!ac||!(q.get('w')||q.get('g')))return;const W=selList(q.get('w'),VOCAB),G=selList(q.get('g'),GRAMMAR);if(W.out.length||G.out.length)CUSTOM={act:ac,w:W.out,g:G.out,ws:W.src,gs:G.src}}catch(e){}})();
+function customFor(id){return CUSTOM&&CUSTOM.act===id?CUSTOM:null}
+function poolFrom(ws,gi,fb){const qs=[];const ex=ws.concat((fb||[]).filter(x=>!ws.includes(x)));
+  gi.forEach(it=>qs.push({cat:'Ngữ pháp',q:it[0],opts:it[1],a:it[2],ex:it[3]}));
+  ws.forEach((w,k)=>{const others=shuffle(ex.filter(x=>x!==w&&x[2]!==w[2]&&x[0]!==w[0])).slice(0,3);const opts=shuffle([w,...others]);
+    qs.push(k%2?{cat:'Từ vựng',q:`Từ nào nghĩa là "${w[2]}"?`,opts:opts.map(o=>o[0]),a:opts.indexOf(w),ex:w[3]}:{cat:'Từ vựng',q:`"${w[0]}" nghĩa là gì?`,opts:opts.map(o=>o[2]),a:opts.indexOf(w),ex:w[3]})});
+  return qs}
+function openAct(id){const f=findAct(id);if(!f||!lvOk(f.lv.id))return;const{lv,u,a}=f;const base={lv:lv.id,u:u.n,actId:id};const uid=a.uid;const CU=customFor(id);const cfb=CU?CU.ws.flatMap(x=>x.words):[];const cpool=()=>poolFrom(CU.w,CU.g,cfb);const CW=CU&&CU.w.length?CU.w:null,CG=CU&&CU.g.length?CU.g:null;
   const mk=(o)=>go('act',Object.assign(o,base));
-  if(a.type==='vocab')return openSet(a.set,base);
+  if(a.type==='vocab'){if(CW){const sid='mix-'+id,o={id:sid,bookName:'Bộ từ thầy cô chọn',title:a.title,unit:CW.length+' từ',words:CW};const k=VOCAB.findIndex(x=>x.id===sid);if(k>=0)VOCAB[k]=o;else VOCAB.push(o);return openSet(sid,base)}return openSet(a.set,base)}
   if(a.type==='lsv'){const ws=VOCAB.find(v=>v.id===a.set).words;return mk({kind:'shk',items:ws.map(w=>({s:w[0],w:w[0],ipa:w[4],vi:w[2],ex:w[3],wo:1})),i:0,res:{},best:{},flip:{},phase:'idle'})}
-  if(a.type==='grammar'){const g=GRAMMAR.find(x=>x.id===a.g);return go('gtopic',Object.assign({g:a.g,q:shuffle(g.items),qi:0,qsel:null,qscore:0},base))}
+  if(a.type==='grammar'){if(CG){const gid='mix-'+id,o={id:gid,title:a.title,tag:'Bộ câu thầy cô chọn · '+CG.length+' câu',rule:CU.gs.map(x=>x.rule).join('<br>'),items:CG};const k=GRAMMAR.findIndex(x=>x.id===gid);if(k>=0)GRAMMAR[k]=o;else GRAMMAR.push(o);return go('gtopic',Object.assign({g:gid,q:shuffle(CG),qi:0,qsel:null,qscore:0},base))}const g=GRAMMAR.find(x=>x.id===a.g);return go('gtopic',Object.assign({g:a.g,q:shuffle(g.items),qi:0,qsel:null,qscore:0},base))}
   if(a.type==='ipa'){const d=IPAS[a.ipa];return mk({kind:'mc',items:shuffle(d.words).map(([w,ip,k])=>({audio:w,prompt:`<span class="bigline">${w}</span>`,opts:d.opts,a:k,explain:`<b>${w}</b> /${ip}/`})),rule:d.rule,ipa:true,i:0,sel:null,score:0})}
-  if(a.type==='lw'){const pool=a.sets.flatMap(s=>VOCAB.find(v=>v.id===s).words);const pick=shuffle(pool).slice(0,8);
+  if(a.type==='lw'){const own=a.sets.flatMap(s=>VOCAB.find(v=>v.id===s).words);const pick=CW?shuffle(CW):shuffle(own).slice(0,8);const pool=CW?CW.concat(cfb.concat(own).filter(x=>!CW.includes(x))):own;
     return mk({kind:'mc',items:pick.map(w=>{const others=shuffle(pool.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...others]);return{audio:w[0],prompt:'<span class="muted" style="font-weight:700">Nghe và chạm vào từ bạn nghe được</span>',opts:opts.map(o=>o[0]),a:opts.indexOf(w),explain:`<b>${esc(w[0])}</b> (${w[1]}) · ${esc(w[2])} — <i>${esc(w[3])}</i>`}}),rule:'Bấm loa để nghe. Có thể nghe lại, nhưng nghe ít lần mà đúng mới là giỏi!',i:0,sel:null,score:0})}
   if(a.bk)return mk({kind:'bk',B:a.bk,pi:0,i:0,sel:null,val:'',res:{},ok:0,scr:false});
   if(a.type==='tfng')return mk({kind:'mc',passage:a.tf.p,ptitle:a.tf.title,items:a.tf.items.map(([q,k])=>({prompt:`<span class="bigline" style="font-size:1.2rem">${esc(q)}</span>`,opts:['TRUE','FALSE','NOT GIVEN'],a:k,explain:['Thông tin khớp với bài đọc.','Thông tin trái với bài đọc.','Bài đọc không nhắc tới thông tin này.'][k]})),rule:'<b>IELTS Reading · True / False / Not Given.</b> TRUE: khớp với bài · FALSE: trái với bài · NOT GIVEN: bài không nói tới. Đừng dùng hiểu biết riêng của bạn!',i:0,sel:null,score:0});
@@ -1488,8 +1498,8 @@ function openAct(id){const f=findAct(id);if(!f||!lvOk(f.lv.id))return;const{lv,u
   if(a.type==='talk'){const T=TALKS[a.talk];return mk({kind:'talk',T:a.talk,ti:0,phase:T.debate?'side':'idle',left:0,side:null,stars:{},recs:[],spctx:spCtx(a.uid||String(a.talk).replace(/-sp$/,''),T.phrases,45)})}
   if(a.type==='dub')return mk({kind:'dub',D:a.dub,mode:null,idx:-1,dubbed:false,stars:{}});
   const words=a.set?VOCAB.find(v=>v.id===a.set).words:[];
-  if(a.type==='memory'){const pairs=(a.pairs||shuffle(words).slice(0,6).map(w=>[w[0],w[2]])).slice(0,6);const cards=shuffle(pairs.flatMap((p,k)=>[{k,t:p[0],en:1},{k,t:p[1]}]));return mk({kind:'memory',cards,open:[],got:{},moves:0,pairs:pairs.length})}
-  if(a.type==='hangman'){const ws=shuffle(words.filter(w=>/^[a-z]+$/i.test(w[0]))).slice(0,5);return mk({kind:'hangman',items:ws,i:0,guess:[],lives:6,won:0,state:'play'})}
+  if(a.type==='memory'){const pairs=CW?shuffle(CW).slice(0,10).map(w=>[w[0],w[2]]):(a.pairs||shuffle(words).slice(0,6).map(w=>[w[0],w[2]])).slice(0,6);const cards=shuffle(pairs.flatMap((p,k)=>[{k,t:p[0],en:1},{k,t:p[1]}]));return mk({kind:'memory',cards,open:[],got:{},moves:0,pairs:pairs.length})}
+  if(a.type==='hangman'){const hw=CW&&CW.filter(w=>/^[a-z]+$/i.test(w[0]));const ws=hw&&hw.length?shuffle(hw):shuffle(words.filter(w=>/^[a-z]+$/i.test(w[0]))).slice(0,5);return mk({kind:'hangman',items:ws,i:0,guess:[],lives:6,won:0,state:'play'})}
   if(a.type==='sort')return mk({kind:'sort',S:a.sort,items:shuffle(a.sort.items),sel:null,placed:{},wrong:0});
   if(a.type==='scramble'){const ss=(DICT[uid]||[]).slice(0,3);return mk({kind:'scramble',items:ss.map(s=>({s,tiles:shuffle(s.split(' ').map((t,i)=>({t,i})))})),i:0,pick:[],tries:0,score:0,res:null})}
   if(a.type==='gapbank'){const v=VOCAB.find(x=>x.id===uid+'-w');const ss=a.gb||DICT[uid]||[];const blanks=[];
@@ -1499,23 +1509,24 @@ function openAct(id){const f=findAct(id);if(!f||!lvOk(f.lv.id))return;const{lv,u
     return mk({kind:'gapbank',text,blanks,bank:shuffle([...blanks,...extra]),fill:{},cur:0,checked:false})}
   if(a.type==='wheel')return mk({kind:'wheel',qs:a.qs,phrases:a.phrases||[],used:[],cur:null,rot:0,phase:'spin',left:0,stars:{},recs:[],spctx:spCtx(a.uid,a.phrases,30)});
   if(a.type==='jam')return mk({kind:'wheel',qs:a.topics,phrases:['Well, let me think…','Another thing is…','For example,…'],used:[],cur:null,rot:0,phase:'spin',left:0,stars:{},jam:true});
-  if(a.type==='mystery'){const pool=shuffle(unitPool(uid)).slice(0,7);const boxes=shuffle([...pool.map(q=>({q})),{bonus:15},{bonus:25}]);return mk({kind:'mystery',boxes,openB:{},cur:null,sel:null,right:0,total:pool.length})}
+  if(a.type==='mystery'){const pool=CU?shuffle(cpool()).slice(0,12):shuffle(unitPool(uid)).slice(0,7);const boxes=shuffle([...pool.map(q=>({q})),{bonus:15},{bonus:25}]);return mk({kind:'mystery',boxes,openB:{},cur:null,sel:null,right:0,total:pool.length})}
+  if(a.type==='millionaire'&&CU){const qs=shuffle(cpool()).slice(0,LADDER.length);return mk({kind:'millionaire',qs,spare:shuffle(unitPool(uid)).slice(0,3),i:0,sel:null,hidden:[],used5050:false,usedSwap:false,state:'play'})}
   if(a.type==='millionaire'){const pool=shuffle(unitPool(uid));const g=pool.filter(q=>q.cat==='Ngữ pháp'),v=pool.filter(q=>q.cat!=='Ngữ pháp');const qs=[...v.slice(0,3),...g.slice(0,3),...v.slice(3,5),...g.slice(3,4)].slice(0,8);return mk({kind:'millionaire',qs,spare:pool.filter(q=>!qs.includes(q)),i:0,sel:null,hidden:[],used5050:false,usedSwap:false,state:'play'})}
-  if(a.type==='errorhunt')return mk({kind:'errorhunt',items:shuffle(errorItems(uid)),i:0,sel:null,score:0});
-  if(a.type==='taboo'){const v=VOCAB.find(x=>x.id===a.set||x.id===uid+'-w');const cards=shuffle(v.words).slice(0,5).map(w=>({w:w[0],vi:w[2],ban:[...new Set(toks(w[3]).filter(t=>t.length>3&&!w[0].toLowerCase().includes(t)&&!['this','that','with','very','have','from','your','they','their','there','when','what','into','about','after'].includes(t)))].slice(0,3)}));return mk({kind:'taboo',cards,i:0,phase:'ready',left:0,ok:0})}
-  if(a.type==='escape'){const pool=shuffle(unitPool(uid));const er=shuffle(errorItems(uid))[0];const sc=(DICT[uid]||[])[0];
+  if(a.type==='errorhunt')return mk({kind:'errorhunt',items:shuffle(CG?errorItems(uid,CG):errorItems(uid)),i:0,sel:null,score:0});
+  if(a.type==='taboo'){const v=VOCAB.find(x=>x.id===a.set||x.id===uid+'-w');const cards=(CW?shuffle(CW):shuffle(v.words).slice(0,5)).map(w=>({w:w[0],vi:w[2],ban:[...new Set(toks(w[3]).filter(t=>t.length>3&&!w[0].toLowerCase().includes(t)&&!['this','that','with','very','have','from','your','they','their','there','when','what','into','about','after'].includes(t)))].slice(0,3)}));return mk({kind:'taboo',cards,i:0,phase:'ready',left:0,ok:0})}
+  if(a.type==='escape'){const pool=CU?shuffle(cpool()).concat(shuffle(unitPool(uid))):shuffle(unitPool(uid));const er=shuffle(CG?errorItems(uid,CG):errorItems(uid))[0];const sc=(DICT[uid]||[])[0];
     const locks=[{type:'mc',...pool.find(q=>q.cat==='Từ vựng')},{type:'scramble',s:sc,tiles:shuffle(sc.split(' ').map((t,i)=>({t,i})))},{type:'mc',...pool.find(q=>q.cat==='Ngữ pháp')},{type:'error',...er}];
     return mk({kind:'escape',locks,i:0,tries:0,digits:shuffle([1,2,3,4,5,6,7,8,9]).slice(0,4),pick:[],sel:null,msg:''})}
-  if(a.type==='jeopardy'){const pool=shuffle(unitPool(uid));const g=pool.filter(q=>q.cat==='Ngữ pháp'),vv=pool.filter(q=>q.cat==='Từ vựng');
-    const er3=shuffle(errorItems(uid)).slice(0,3).map(e=>{const right=e.toks.map(t=>t.bad?e.fix:t.t).join(' ');const wrongS=e.toks.map(t=>t.t).join(' ');const opts=shuffle([right,wrongS]);return{q:'Câu nào ĐÚNG ngữ pháp?',opts,a:opts.indexOf(right),ex:e.ex}});
-    const cols=[['Từ vựng',vv.slice(0,3)],['Ngữ pháp',g.slice(0,3)],['Câu đúng?',er3]];const jmax=cols.reduce((s,c)=>s+c[1].reduce((t,_,r)=>t+(r+1)*200,0),0);
+  if(a.type==='jeopardy'){const pool=shuffle(CU?cpool():unitPool(uid));const g=pool.filter(q=>q.cat==='Ngữ pháp'),vv=pool.filter(q=>q.cat==='Từ vựng');const JN=CU?5:3;
+    const er3=shuffle(CG?errorItems(uid,CG):CU?[]:errorItems(uid)).slice(0,JN).map(e=>{const right=e.toks.map(t=>t.bad?e.fix:t.t).join(' ');const wrongS=e.toks.map(t=>t.t).join(' ');const opts=shuffle([right,wrongS]);return{q:'Câu nào ĐÚNG ngữ pháp?',opts,a:opts.indexOf(right),ex:e.ex}});
+    const cols=[['Từ vựng',vv.slice(0,JN)],['Ngữ pháp',g.slice(0,JN)],['Câu đúng?',er3]].filter(c=>c[1].length);const jmax=cols.reduce((s,c)=>s+c[1].reduce((t,_,r)=>t+(r+1)*200,0),0);
     return mk({kind:'jeopardy',cols,jd:{},cur:null,sel:null,pts:0,jmax})}
-  if(a.type==='speed'){const pool=shuffle(unitPool(uid).concat(unitPool(uid)));return mk({kind:'speed',pool,i:0,right:0,wrong:0,left:60,phase:'ready',flash:null})}
+  if(a.type==='speed'){const pool=CU?shuffle(cpool().concat(cpool())):shuffle(unitPool(uid).concat(unitPool(uid)));return mk({kind:'speed',pool,i:0,right:0,wrong:0,left:60,phase:'ready',flash:null})}
   if(a.type==='gap')return mk({kind:'gap',items:a.items,i:0,res:{},val:''});
 }
 function nextActId(id){const f=findAct(id);const all=lvActs(f.lv);const i=all.indexOf(f.a);return all[i+1]?all[i+1].id:null}
-function actHead(sub){const f=findAct(V.actId);const t=TYPE[f.a.type];
-  return`<div class="roomhead"><button class="b3 ghost sm" data-act="unit" data-arg="${f.lv.id}|${f.u.n}">${ICON.back}${uName(f.u.n)}</button><div><h2>${esc(f.a.title)}</h2><div class="muted" style="font-size:.88rem">${t[0]} · ${f.lv.name} · ${uName(f.u.n)} ${esc(f.u.title)}${sub?' · '+sub:''}</div></div></div>`}
+function actHead(sub){const f=findAct(V.actId);const t=TYPE[f.a.type];const cu=customFor(V.actId);
+  return(cu?`<div class="panel" style="padding:8px 14px;margin-bottom:10px;border-left:6px solid var(--teal)"><b>📋 Bộ câu thầy cô chọn</b> · ${[cu.w.length?cu.w.length+' từ vựng':'',cu.g.length?cu.g.length+' câu ngữ pháp':''].filter(Boolean).join(' + ')}</div>`:'')+`<div class="roomhead"><button class="b3 ghost sm" data-act="unit" data-arg="${f.lv.id}|${f.u.n}">${ICON.back}${uName(f.u.n)}</button><div><h2>${esc(f.a.title)}</h2><div class="muted" style="font-size:.88rem">${t[0]} · ${f.lv.name} · ${uName(f.u.n)} ${esc(f.u.title)}${sub?' · '+sub:''}</div></div></div>`}
 function actResult(pct,extra=''){const r=V.rec||{st:starsOf(pct),gain:0};const nx=nextActId(V.actId);
   return`<div class="panel bigres" style="max-width:620px;margin:0 auto"><div class="stars">${starRow(r.st)}</div>
    <div style="font-family:var(--display);font-size:2.6rem;font-weight:800;color:var(--red);line-height:1;margin-top:6px">${pct}%</div>
@@ -1904,7 +1915,7 @@ ACT.mystery=()=>{if(V.done)return actHead()+actResult(V.pct);const b=V.cur!=null
     <div class="panel">${b?(b.bonus?`<div class="bigq">Ô thưởng! +${b.bonus} xu</div><button class="b3 gold" data-act="mclose">Nhận</button>`:qBox(b.q,V.sel,'mpick')+(V.sel!=null?`<button class="b3 lime" style="margin-top:12px" data-act="mclose">Đóng ô</button>`:'')):'<div class="bigq muted">Chọn một ô để mở</div>'}</div></div>`};
 
 /* --- MILLIONAIRE --- */
-const LADDER=[100,200,500,1000,2000,5000,10000,50000];
+const LADDER=[100,200,500,1000,2000,5000,10000,50000,100000,200000,500000,1000000,2000000,5000000,10000000];
 ACT.millionaire=()=>{if(V.done)return actHead()+actResult(V.pct);const q=V.qs[V.i];
   return actHead()+`<div class="cols"><div class="panel mill">${V.state==='play'||V.sel!=null?`<div class="muted" style="font-weight:800">Câu ${V.i+1}/${V.qs.length} · ${LADDER[V.i].toLocaleString('vi-VN')} điểm</div>
      <div class="bigq" style="font-size:1.3rem">${esc(q.q).replace('___','<span style="color:var(--gold)">_____</span>')}</div>
@@ -1946,7 +1957,7 @@ function xSolve(ok){if(ok){V.solved=true;V.msg='';sfx(true)}else{V.tries++;V.msg
 ACT.jeopardy=()=>{if(V.done)return actHead()+actResult(V.pct,`<p style="font-weight:800">${V.pts} / ${V.jmax} điểm</p>`);
   const c=V.cur;const q=c?V.cols[c[0]][1][c[1]]:null;
   return actHead()+`<div class="rule"><b>Cách chơi:</b> chọn chủ đề và mức điểm. Câu càng nhiều điểm càng khó. Hết bảng là xong!</div>
-   <div class="cols"><div class="panel"><div class="jboard">${V.cols.map(([name])=>`<div class="jhead">${name}</div>`).join('')}${[0,1,2].map(r=>V.cols.map((col,ci)=>{const k=ci+'-'+r;if(!col[1][r])return'<span></span>';return`<button class="jcell ${V.jd[k]?(V.jd[k]==='ok'?'ok':'bad'):''}" data-act="jopen" data-arg="${ci}|${r}" ${V.jd[k]||c?'disabled':''}>${V.jd[k]?(V.jd[k]==='ok'?'✓':'✗'):(r+1)*100*2}</button>`}).join('')).join('')}</div><p style="font-family:var(--display);font-weight:800;font-size:1.3rem;margin:10px 0 0">Điểm: ${V.pts}</p></div>
+   <div class="cols"><div class="panel"><div class="jboard" style="grid-template-columns:repeat(${V.cols.length},1fr)">${V.cols.map(([name])=>`<div class="jhead">${name}</div>`).join('')}${[...Array(Math.max(...V.cols.map(c=>c[1].length)))].map((_,r)=>V.cols.map((col,ci)=>{const k=ci+'-'+r;if(!col[1][r])return'<span></span>';return`<button class="jcell ${V.jd[k]?(V.jd[k]==='ok'?'ok':'bad'):''}" data-act="jopen" data-arg="${ci}|${r}" ${V.jd[k]||c?'disabled':''}>${V.jd[k]?(V.jd[k]==='ok'?'✓':'✗'):(r+1)*100*2}</button>`}).join('')).join('')}</div><p style="font-family:var(--display);font-weight:800;font-size:1.3rem;margin:10px 0 0">Điểm: ${V.pts}</p></div>
     <div class="panel">${q?`<div class="muted" style="font-weight:800">${V.cols[c[0]][0]} · ${(c[1]+1)*200} điểm</div>${qBox(q,V.sel,'jpick')}${V.sel!=null?`<button class="b3 lime" style="margin-top:12px" data-act="jclose">Về bảng</button>`:''}`:'<div class="bigq muted">Chọn một ô trên bảng</div>'}</div></div>`};
 
 /* --- SPEED CHALLENGE 60s --- */
