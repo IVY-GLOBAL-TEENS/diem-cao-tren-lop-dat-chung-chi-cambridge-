@@ -281,6 +281,25 @@ TTS.init();
 
 /* ---------- routing ---------- */
 function go(h){ location.hash = h ? h : ""; if(!h) route(); }
+/* ---------- quyền làm đề: học sinh chỉ làm được đề/phần thầy cô đã giao và đang mở ---------- */
+const IS_HS = (()=>{ try{ const s=JSON.parse(localStorage.getItem("ivy-acc")||"null"); return !!(s && s.role==="hs"); }catch(e){ return false; } })();
+let GRANTS = null;
+const MODEMAP = { practice:"luyen", test:"test" };
+function whenCore(){ return new Promise(r=>{ if(window.IVY_CORE) return r(window.IVY_CORE); window.addEventListener("ivy-core", ()=>r(window.IVY_CORE), {once:true}); setTimeout(()=>r(window.IVY_CORE||null), 8000); }); }
+function kGrant(id, part, mode){ if(!IS_HS) return { staff:true, mode:"" }; const C=window.IVY_CORE; if(!C || !GRANTS) return null; return C.allowed({kind:"ket", id, part:part||""}, mode) || null; }
+const LOCK_TXT = "Đề này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, đề sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
+function lockBox(t){ return `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2 style="margin:6px 0">Chưa được giao</h2><p style="max-width:520px;margin:0 auto">${t||LOCK_TXT}</p>${GRANTS && GRANTS.error ? `<p class="muted">${esc(GRANTS.error)}</p>` : ""}<p style="margin-top:14px"><a class="primary" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; }
+function lockPage(id){
+  const c = cache[id], topic = (TOPICS.find(t=>t.id===c.topic)||{});
+  $("#app").innerHTML = `<div class="testhead"><button class="back" onclick="go('')">← Chủ điểm</button><div><div class="sub">${topic.icon||""} Chủ điểm ${+c.topic}: ${esc(topic.en||"")} · Đề ${c.testNo}</div><h1>${esc(c.title)}</h1></div></div>${lockBox()}`;
+}
+function grantStrip(){
+  if(!IS_HS) return "";
+  if(!GRANTS) return `<div class="box"><b>Đang kiểm tra đề thầy cô giao…</b></div>`;
+  const L = GRANTS.list.filter(g=>g.kind==="ket" && cache[g.id]);
+  const PL = {l:"Listening", rw:"Reading & Writing", s:"Speaking"};
+  return `<section class="box"><h2>📋 Đề thầy cô giao đang mở</h2>${L.length ? `<div class="books">${L.map(g=>`<a class="book" style="text-decoration:none" href="#${g.id}${g.part?"/"+g.part:""}"><b>${esc(g.title)}</b><span>${g.part?PL[g.part]:"Cả đề"} · hạn ${esc(g.due.split("-").reverse().join("/"))}${g.mode==="test"?" · chỉ Test":g.mode==="luyen"?" · chỉ Luyện tập":""}</span></a>`).join("")}</div>` : `<p class="muted" style="margin:0">Hiện chưa có đề KET nào được giao. Các đề bên dưới đang khoá 🔒.</p>`}</section>`;
+}
 window.addEventListener("hashchange", route);
 
 async function boot(){
@@ -295,6 +314,7 @@ async function boot(){
   await Promise.all(ids.map(async id => {
     try { const r = await fetch(`tests/${id}.json`); if(r.ok){ cache[id] = await r.json(); } } catch(e){}
   }));
+  if(IS_HS){ const C = await whenCore(); GRANTS = C ? await C.grants() : { list:[], error:"Không kiểm tra được bài được giao. Em tải lại trang nhé." }; }
   route();
 }
 
@@ -303,7 +323,7 @@ function route(){
   TTS.stop(); clearInterval(timerInt);
   const h = location.hash.replace("#","");
   const mt = h.match(/^(t\d\d-\d)(?:\/(rw|l|s|v))?$/);
-  if(mt && cache[mt[1]]) openTest(mt[1], mt[2]);
+  if(mt && cache[mt[1]]){ if(kGrant(mt[1])) openTest(mt[1], mt[2]); else lockPage(mt[1]); }
   else home();
   window.scrollTo(0,0);
 }
@@ -330,6 +350,7 @@ function home(){
     <p>25 chủ điểm theo danh sách từ vựng chính thức của Cambridge, mỗi chủ điểm 2 đề full theo định dạng thi 2020: Reading & Writing (7 phần), Listening (5 phần) và Speaking (2 phần). Chọn chủ điểm rồi bấm Đề 1 hoặc Đề 2 để làm bài.</p>
     <div class="stats"><span class="chip">📚 ${nTests} đề sẵn sàng</span><span class="chip">📝 R&W 60 phút · 30 câu + 2 bài viết</span><span class="chip">🎧 Listening ~30 phút · 25 câu</span><span class="chip">🗣️ Speaking 2 phần</span><span class="chip">🧩 Luyện từng Part hoặc cả bài</span></div>
   </div><div class="hero-m">${mascot("wave","bob")}<div class="bubble">Xin chào! Mình là bạn Gấu trúc đỏ của IVY 🐾 Chọn một chủ điểm để luyện cùng mình nhé!</div></div></div></div>
+  ${grantStrip()}
   <div class="search"><input id="q" placeholder="Tìm chủ điểm hoặc từ vựng (ví dụ: weather, hairdryer, thời tiết)…"></div>
   <div class="grid" id="grid"></div>
   <section class="box"><h2>Cách làm bài</h2>
@@ -352,8 +373,8 @@ function home(){
         <div class="t"><div class="ic">${t.icon}</div><div><div class="num">Chủ điểm ${+t.id}</div><h3>${esc(t.en)}</h3><div class="vi">${esc(t.vi)}</div></div></div>
         <div class="vocab" data-id="${t.id}">▸ Xem từ vựng (${t.words.split(",").length} từ)</div>
         <div class="vocab-list" id="v${t.id}">${esc(t.words)}</div>
-        <div class="btns">${[1,2].map(n=>{const id=`t${t.id}-${n}`; const ok=!!cache[id];
-          return `<button class="tbtn" ${ok?"":"disabled"} onclick="go('${id}')">Đề ${n}<span class="sc">${ok? (lastScore(id)||esc(cache[id].title)) : "đang cập nhật"}</span></button>`}).join("")}</div>
+        <div class="btns">${[1,2].map(n=>{const id=`t${t.id}-${n}`; const ok=!!cache[id], gr=ok && !!kGrant(id);
+          return `<button class="tbtn" ${gr?"":"disabled"} onclick="go('${id}')">${gr?"":"🔒 "}Đề ${n}<span class="sc">${!ok ? "đang cập nhật" : !gr ? "chưa được giao" : (lastScore(id)||esc(cache[id].title))}</span></button>`}).join("")}</div>
       </div>`).join("") || `<p>Không tìm thấy chủ điểm phù hợp.</p>`;
     grid.querySelectorAll(".vocab").forEach(v => v.onclick = () => { const l=$("#v"+v.dataset.id); l.classList.toggle("show"); v.textContent = (l.classList.contains("show")?"▾ Ẩn":"▸ Xem")+` từ vựng (${l.textContent.split(",").length} từ)`; });
   };
@@ -397,6 +418,7 @@ function openTest(id, tab){
   cur = cache[id]; state = null;
   page = store.get("page:"+id, null) || {tab:"rw", view:null};
   if(tab){ page.tab = tab; page.view = null; }
+  if(["rw","l","s"].includes(page.tab) && !kGrant(id, page.tab)){ const ft = ["rw","l","s"].find(x=>kGrant(id,x)); if(ft){ page.tab = ft; page.view = null; } }
   if(typeof loadExp==="function") loadExp(id).then(()=>{ if(cur && cur.id===id && !document.getElementById("xp")) showTab(); });
   const topic = TOPICS.find(t=>t.id===cur.topic) || {};
   document.title = `${topic.en} – Đề ${cur.testNo} · KET for Schools`;
@@ -406,9 +428,9 @@ function openTest(id, tab){
     <div><div class="sub">${topic.icon||""} Chủ điểm ${+cur.topic}: ${esc(topic.en)} (${esc(topic.vi)}) · Đề ${cur.testNo}</div><h1>${esc(cur.title)}</h1></div>
   </div>
   <div class="tabs">
-    <button class="tab" data-t="rw">📖 Reading & Writing</button>
-    <button class="tab" data-t="l">🎧 Listening</button>
-    <button class="tab" data-t="s">🗣️ Speaking</button>
+    <button class="tab" data-t="rw">${kGrant(id,"rw")?"":"🔒 "}📖 Reading & Writing</button>
+    <button class="tab" data-t="l">${kGrant(id,"l")?"":"🔒 "}🎧 Listening</button>
+    <button class="tab" data-t="s">${kGrant(id,"s")?"":"🔒 "}🗣️ Speaking</button>
     <button class="tab" data-t="v">📚 Từ vựng</button>
     <button class="tab" data-t="res">🏆 Kết quả</button>
   </div>
@@ -420,6 +442,7 @@ function showTab(){
   TTS.stop();
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.t===page.tab));
   const p = $("#pane"); const t = page.tab;
+  if(["rw","l","s"].includes(t) && !kGrant(cur.id, t)){ p.innerHTML = lockBox("Phần này của đề chưa được thầy cô giao. Em làm phần thầy cô đã giao nhé."); return; }
   if(t==="rw" || t==="l"){
     const r = page.view && page.view.startsWith(t+"-") ? getRunByKey(page.view) : null;
     if(r && runDone(r)){ state = r; p.innerHTML = reviewHead() + (t==="rw" ? renderRW() : renderL()); }
@@ -432,6 +455,8 @@ function showTab(){
 }
 function chooserHTML(paper){
   const rw = paper==="rw", tot = rw ? 60 : 35;
+  const gr = kGrant(cur.id, paper) || {}, only = gr.mode==="test" ? "test" : gr.mode==="luyen" ? "practice" : null;
+  if(only && page) page.mode = only;
   const m = (page && page.mode) || "practice", test = m==="test";
   const row = pt => { const r = getRun(paper,pt,m); let st = "", btn = test ? "📝 Bắt đầu Test" : "📘 Luyện tập";
     if(r && runDone(r)){ const [s,mx] = runScore(r); const v = runViol(r).filter(x=>x.v).length;
@@ -451,8 +476,9 @@ function chooserHTML(paper){
     : (rw ? "Hôm nay em muốn luyện gì nào? Làm <b>từng Part</b> để quen dạng bài, hoặc thử <b>cả bài</b>. Luyện tập có giải thích và từ vựng!"
           : "Đeo tai nghe vào nhé! 🎧 <b>Luyện tập</b> được nghe lại thoải mái và xem lời thoại sau khi kiểm tra.");
   return `<div class="modeswitch" role="tablist">
-      <button class="msw practice ${test?"":"on"}" data-act="mode" data-mode="practice">📘 Luyện tập<small>có giải thích, không tính giờ</small></button>
-      <button class="msw test ${test?"on":""}" data-act="mode" data-mode="test">📝 Test<small>tính giờ như thi thật</small></button></div>
+      ${only==="test"?"":`<button class="msw practice ${test?"":"on"}" data-act="mode" data-mode="practice">📘 Luyện tập<small>có giải thích, không tính giờ</small></button>`}
+      ${only==="practice"?"":`<button class="msw test ${test?"on":""}" data-act="mode" data-mode="test">📝 Test<small>tính giờ như thi thật</small></button>`}</div>
+    ${only?`<p class="muted" style="text-align:center;margin:-4px 0 10px">Thầy cô giao bài này ở chế độ <b>${only==="test"?"Test":"Luyện tập"}</b>.</p>`:""}
     <div class="chooser-hero">${mascot(test?"run":"wave","bob")}<div class="bubble">${bubble}</div></div>
     <div class="pgrid">${card(0)}${partNums(paper).map(card).join("")}</div>`;
 }
@@ -660,11 +686,11 @@ function bindPane(){
     const tr = e.target.closest("[data-tr]"); if(tr){ $("#tr-"+tr.dataset.tr).classList.toggle("show"); return; }
     const act = e.target.closest("[data-act]"); if(!act) return;
     const A = act.dataset.act;
-    if(A==="run"){ const {paper, part, mode} = act.dataset; let r = getRun(paper, +part, mode);
+    if(A==="run"){ const {paper, part, mode} = act.dataset; if(!kGrant(cur.id, paper, MODEMAP[mode])){ toast("Bài này chưa được thầy cô giao ở chế độ này."); return; } let r = getRun(paper, +part, mode);
       if(!r || runDone(r)) r = newRun(paper, +part, mode);
       state = r; save(); startExam(paper); return; }
     if(A==="review"){ const k = act.dataset.key; page.tab = k.split("-")[0]; page.view = k; savePage(); showTab(); window.scrollTo(0,0); return; }
-    if(A==="mode"){ page.mode = act.dataset.mode; savePage(); showTab(); return; }
+    if(A==="mode"){ if(!kGrant(cur.id, page.tab, MODEMAP[act.dataset.mode])) return; page.mode = act.dataset.mode; savePage(); showTab(); return; }
     if(A==="back"){ page.view = null; savePage(); showTab(); window.scrollTo(0,0); return; }
     if(A==="copy"){ const txt=$("#restext"); txt.value=resultText();
       const fallback = () => { txt.focus(); txt.select(); try{ document.execCommand("copy"); toast("Đã sao chép!"); }catch(e){ toast("Hãy bôi đen ô kết quả và sao chép thủ công."); } };

@@ -19,7 +19,7 @@ const SHEETS = {
   att: ['DiemDanh', ['id', 'lop', 'ngay', 'ma', 'ho_ten', 'tt', 'ghi_chu', 'luc']],
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
-  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu']],
+  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
@@ -376,7 +376,7 @@ const ACTIONS = {
   selfTest(req) { auth_(req, ['ql']); return selfTest_(); },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 8 }; },
+  ping() { return { version: 9 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -473,7 +473,7 @@ const ACTIONS = {
     const day = date_(req.date);
     if (!day) fail_('Chọn ngày.');
     const due = date_(req.due) || day;
-    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types) };
+    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode) };
     writeRow_('asg', o);
     return { assignment: asgOut_(o) };
   },
@@ -492,6 +492,19 @@ const ACTIONS = {
     if (!day) fail_('Chọn ngày giao.');
     const due = date_(req.due) || day;
     Object.assign(x, { tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), kieu: kinds_(req.types) });
+    if (req.mode != null) x.che_do = mode_(req.mode);
+    if (req.lock != null) x.khoa = req.lock ? '1' : '';
+    writeRow_('asg', x);
+    return { assignment: asgOut_(x) };
+  },
+
+  /** Khoá / mở quyền làm một bài đã giao (bài trong Phòng thi chỉ làm được khi đang mở). */
+  lockAssignment(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x) fail_('Không tìm thấy bài tập.');
+    if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
+    x.khoa = req.lock ? '1' : '';
     writeRow_('asg', x);
     return { assignment: asgOut_(x) };
   },
@@ -689,7 +702,9 @@ function bonusOut_(b, by) {
   return { id: b.id, code: b.ma, n: +b.so_sao || 0, why: b.ly_do || '', by: by || '', at: str_(b.luc) };
 }
 
-function asgOut_(x) { return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String) }; }
+function asgOut_(x) { return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String), lock: String(x.khoa || '') === '1', mode: mode_(x.che_do) }; }
+/** Chế độ làm bài trong Phòng thi: '' = Luyện tập và Kiểm tra, 'luyen' = chỉ Luyện tập, 'test' = chỉ Kiểm tra. */
+function mode_(m) { m = String(m || ''); return m === 'luyen' || m === 'test' ? m : ''; }
 function subOut_(x) {
   let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
   return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc), files: files, text: x.bai_viet || '', score: x.diem || '', comment: x.nhan_xet || '', graded: str_(x.cham_luc) };

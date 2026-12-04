@@ -11,6 +11,15 @@
   const cache = {};
   let TOPICS = [];
 
+  /* ---------- quyền làm đề: học sinh chỉ làm được phần thầy cô đã giao và đang mở ---------- */
+  const IS_HS = (() => { try { const s = JSON.parse(localStorage.getItem("ivy-acc") || "null"); return !!(s && s.role === "hs"); } catch (e) { return false; } })();
+  let GR = null;
+  function whenCore() { return new Promise((r) => { if (window.IVY_CORE) return r(window.IVY_CORE); window.addEventListener("ivy-core", () => r(window.IVY_CORE), { once: true }); setTimeout(() => r(window.IVY_CORE || null), 8000); }); }
+  async function ensureGrants() { if (!IS_HS || GR) return; const C = await whenCore(); GR = C ? await C.grants() : { list: [], error: "Không kiểm tra được bài được giao. Em tải lại trang nhé." }; }
+  function pGrant(topic, skill, mode) { if (!IS_HS) return { staff: true, mode: "" }; const C = window.IVY_CORE; if (!C || !GR) return null; return C.allowed({ kind: "pet", topic, skill: skill || "" }, mode) || null; }
+  const LOCK_TXT = "Phần này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, bài sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
+  const lockBox = (back) => `<div class="crumb"><a href="${back}">← Quay lại</a></div><div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2>Chưa được giao</h2><p>${LOCK_TXT}</p>${GR && GR.error ? `<p class="muted">${esc(GR.error)}</p>` : ""}<p><a class="btn pri" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`;
+
   /* ---------- lưu kết quả ---------- */
   const rkey = (tid) => "ketbank:res:pet-" + tid;
   function results(tid) { try { return JSON.parse(localStorage.getItem(rkey(tid)) || "{}") || {}; } catch (e) { return {}; } }
@@ -56,7 +65,9 @@
       <div class="chips"><span class="chip">${TOPICS.length} chủ đề</span><span class="chip">${nSec} bài luyện</span><span class="chip">Reading · Listening · Writing · Speaking</span></div></section>
       <div class="grid">${TOPICS.map((t) => {
         const r = results(t.id), done = Object.keys(r).filter((k) => t.graded.includes(k)).length, pct = t.graded.length ? Math.round((done / t.graded.length) * 100) : 0;
-        return `<a class="topic" href="#${t.id}"><span class="ic">${t.icon}</span><h3>${esc(t.title)}</h3><span class="vi">${esc(t.vi)}</span>
+        const gr = pGrant(t.id);
+        if (!gr) return `<div class="topic" style="opacity:.55" title="Chưa được giao"><span class="ic">🔒</span><h3>${esc(t.title)}</h3><span class="vi">${esc(t.vi)}</span><span class="meta">Chưa được thầy cô giao</span></div>`;
+        return `<a class="topic" href="#${t.id}"><span class="ic">${t.icon}</span><h3>${esc(t.title)}</h3><span class="vi">${esc(t.vi)}</span>${IS_HS ? `<span class="meta">📋 Thầy cô đã giao</span>` : ""}
           <span class="meta">${t.n} bài · đã làm ${done}/${t.graded.length} bài chấm điểm<div class="bar"><i style="width:${pct}%"></i></div></span></a>`;
       }).join("")}</div>`;
   }
@@ -76,7 +87,7 @@
         const sub = goc ? `Phiếu trả lời ${mx} câu · cần mở đề gốc${s.skill === "listening" ? " và file nghe" : ""}` : s.kind === "speak" ? "Gợi ý, từ vựng, bài mẫu" : `${mx} câu · có ${s.exp ? "giải thích" : "đáp án"}`;
         return `<div class="sec ${goc ? "goc" : ""}"><span class="si">${goc ? "📄" : s.kind === "speak" ? "💬" : "✏️"}</span>
           <div><b>${esc(s.title)}</b><small>${sub}</small>${r ? `<div class="res">✓ Lần gần nhất ${r.s}/${r.mx}${r.best != null ? ` · cao nhất ${r.best}/${r.mx}` : ""}</div>` : ""}</div>
-          <div class="act">${mx ? `<a class="btn" href="#${id}/${s.id}/luyen">Luyện tập</a><a class="btn pri" href="#${id}/${s.id}/test">Kiểm tra</a>` : `<a class="btn pri" href="#${id}/${s.id}/luyen">Mở</a>`}</div></div>`;
+          <div class="act">${!pGrant(id, s.skill) ? `<span class="btn" style="opacity:.6;cursor:not-allowed">🔒 Chưa được giao</span>` : mx ? `${pGrant(id, s.skill, "luyen") ? `<a class="btn" href="#${id}/${s.id}/luyen">Luyện tập</a>` : ""}${pGrant(id, s.skill, "test") ? `<a class="btn pri" href="#${id}/${s.id}/test">Kiểm tra</a>` : ""}` : `<a class="btn pri" href="#${id}/${s.id}/luyen">Mở</a>`}</div></div>`;
       }).join("") || `<p class="empty">Chưa có bài.</p>`}
       ${T.audio && T.audio.length ? `<div class="box" style="margin-top:18px"><h2>🎧 File nghe của chủ đề</h2>${audioList(T.audio)}</div>` : ""}`;
     app.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => (location.hash = `#${id}?${b.dataset.sk}`)));
@@ -97,6 +108,8 @@
   async function viewSection(id, sid, mode) {
     const T = await loadTopic(id), sec = T.sections.find((s) => s.id === sid);
     if (!sec) { location.hash = "#" + id; return; }
+    if (!pGrant(id, sec.skill)) { app.innerHTML = lockBox(`#${id}?${sec.skill}`); return; }
+    if (total(sec) && !pGrant(id, sec.skill, mode === "test" ? "test" : "luyen")) { const other = mode === "test" ? "luyen" : "test"; if (pGrant(id, sec.skill, other)) { location.hash = `#${id}/${sid}/${other}`; return; } app.innerHTML = lockBox(`#${id}?${sec.skill}`); return; }
     document.title = sec.title + " – " + T.title;
     S = { T, sec, mode: mode === "test" ? "test" : "luyen", ans: {}, done: {}, submitted: false, from: startOf(sec), saved: false };
     const hasDoc = sec.doc && T.docs && T.docs[sec.doc];
@@ -106,7 +119,7 @@
     const mx = total(sec);
     app.innerHTML = `<div class="crumb"><a href="#${id}?${sec.skill}">← ${esc(T.title)}</a><span class="muted">/ ${SK[sec.skill][1]}</span></div>
       <h1 style="font-size:23px;margin:6px 0 10px">${esc(sec.title)}</h1>
-      ${mx ? `<div class="modebar"><div class="seg"><button data-m="luyen" class="${S.mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button><button data-m="test" class="${S.mode === "test" ? "on" : ""}">📝 Kiểm tra</button></div>
+      ${mx ? `<div class="modebar"><div class="seg">${pGrant(id, sec.skill, "luyen") ? `<button data-m="luyen" class="${S.mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${pGrant(id, sec.skill, "test") ? `<button data-m="test" class="${S.mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div>
         <span class="muted" style="font-size:13.5px">${S.mode === "luyen" ? "Chọn xong là biết đúng/sai ngay, có giải thích." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : ""}
       ${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ""}
       ${sec.instr ? `<p class="muted" style="margin:0 0 12px">${esc(sec.instr)}</p>` : ""}
@@ -298,6 +311,7 @@
     const h = decodeURIComponent(location.hash.slice(1));
     const [path, q] = h.split("?");
     const p = path.split("/").filter(Boolean);
+    await ensureGrants();
     try {
       if (!p.length) return viewHome();
       if (!TOPICS.some((t) => t.id === p[0])) return viewHome();

@@ -179,5 +179,43 @@
     setTimeout(refreshMe, 800);
   }
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass };
+  /* ---------- Quyền làm đề: học sinh chỉ mở được bài thầy cô đã giao và đang mở ----------
+   * Bài giao có link vào Phòng thi (phong-thi/ket/#đề/phần, phong-thi/pet/#chủ-đề?kỹ-năng, phong-thi/?room=đề|kỹ-năng)
+   * là "giấy phép": còn trong khoảng ngày giao → hạn nộp, thầy cô chưa khoá, đúng chế độ (luyen / test). */
+  function isStaff() { const s = session(); return !!(s && s.role && s.role !== "hs"); }
+  function parseTarget(link) {
+    if (!link) return null; let u; try { u = new URL(link, location.href); } catch (e) { return null; }
+    const p = u.pathname, h = decodeURIComponent((u.hash || "").slice(1));
+    if (/\/phong-thi\/ket\/(index\.html)?$/.test(p) && h) { const [id, part] = h.split("/"); return { kind: "ket", id, part: part || "" }; }
+    if (/\/phong-thi\/pet\/(index\.html)?$/.test(p) && h) { const [topic, skill] = h.split("?"); return { kind: "pet", topic: topic.split("/")[0], skill: skill || "" }; }
+    if (/\/phong-thi\/(index\.html)?$/.test(p)) { const r = u.searchParams.get("room"); if (r) { const [ex, sk] = r.split("|"); return { kind: "room", ex, sk: sk || "" }; } }
+    return null;
+  }
+  let G = null, GP = null;
+  function grants(force) {
+    if (isStaff()) return Promise.resolve({ staff: true, list: [] });
+    if (G && !force) return Promise.resolve(G);
+    if (GP) return GP;
+    GP = (async () => {
+      const today = isoDay(new Date());
+      try {
+        const j = await api("assignments");
+        const list = (j.assignments || []).filter((a) => !a.lock && a.date <= today && today <= (a.due || a.date))
+          .map((a) => { const t = parseTarget(a.link); return t ? Object.assign(t, { aid: a.id, title: a.title || "Bài thầy cô giao", due: a.due || a.date, mode: a.mode || "", link: a.link }) : null; }).filter(Boolean);
+        G = { list, at: Date.now() };
+      } catch (e) { G = { list: [], error: e.message || "Không kiểm tra được bài được giao." }; }
+      GP = null; window.dispatchEvent(new Event("ivy-grants")); return G;
+    })();
+    return GP;
+  }
+  /* q: {kind, id/part | topic/skill | ex/sk}; trường trống trong q = "bất kỳ"; trường trống trong bài giao = "cả đề". mode: "luyen" | "test" */
+  function allowed(q, mode) {
+    if (isStaff()) return { staff: true, mode: "" };
+    if (!G) return null;
+    return G.list.find((g) => g.kind === q.kind && Object.keys(q).every((k) => k === "kind" || !q[k] || !g[k] || g[k] === q[k]) && (!mode || !g.mode || g.mode === mode)) || null;
+  }
+  const LOCK_MSG = "Bài này chưa được thầy cô giao hoặc chưa mở quyền làm. Khi thầy cô giao bài, bài sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
+
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, grants, allowed, LOCK_MSG };
+  window.dispatchEvent(new Event("ivy-core"));
 })();

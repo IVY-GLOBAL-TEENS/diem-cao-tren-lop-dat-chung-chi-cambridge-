@@ -625,7 +625,7 @@
     let keep = ((sub && sub.files) || []).slice();
     const add = []; // tệp mới: {file, type, url}
     const LIM = { image: 10, video: 2, audio: 3 };
-    const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>` : ""}</div>
+    const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? (a.lock ? `<span class="td-go" style="opacity:.65;cursor:not-allowed" title="Thầy cô đang khoá quyền làm bài này">🔒 Đang khoá</span>` : `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>`) : ""}</div>
       ${a.note ? `<p class="sm-note">📌 ${esc(a.note)}</p>` : ""}
       ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
       ${sub && ((sub.files || []).length || sub.text || sub.img) ? `<details class="sm-mine" open><summary>📎 Bài em đã nộp <small class="muted">· ${esc(ago(sub.at))} · bấm vào ảnh để xem to</small></summary><div id="smMine">${mediaView(sub, "")}</div></details>` : ""}
@@ -691,6 +691,7 @@
     if ($("tdUn")) $("tdUn").onclick = async () => { if (!confirm("Huỷ bài đã nộp? Ảnh, video, ghi âm đã nộp sẽ bị xoá.")) return; try { await K().api("unsubmit", { aid: a.id }); close(); done(null); } catch (e) { msg(srvMsg(e), true); } };
   }
 
+  const MODE_LBL = { "": "Luyện tập + Kiểm tra", test: "Chỉ Kiểm tra", luyen: "Chỉ Luyện tập" };
   /* Giáo viên: giao bài theo ngày, xem ai đã nộp */
   function nextClassDay(cl, from) {
     const d = dOf(from); for (let i = 1; i <= 7; i++) { d.setDate(d.getDate() + 1); if ((cl.days || []).includes(String(d.getDay()))) return K().isoDay(d); }
@@ -732,7 +733,7 @@
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
       const a = asg.find((x) => x.id === cur);
       const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
-      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div></div>${RO ? "" : `<div class="pf-hb"><button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
+      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)} · hạn ${dayLbl(a.due)}</span><h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}${K().parseTarget(a.link) ? `<span style="--kc:${a.lock ? "#e5484d" : "#13a35a"}">${a.lock ? "🔒 Đang khoá quyền làm" : "🔓 Đang mở quyền làm"} · ${MODE_LBL[a.mode || ""]}</span>` : ""}</div></div>${RO ? "" : `<div class="pf-hb">${K().parseTarget(a.link) ? `<button class="btn sm" id="pfLock">${a.lock ? "🔓 Mở quyền làm" : "🔒 Khoá quyền làm"}</button>` : ""}<button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
         : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
       const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code)) : [];
       $("pfMain").innerHTML = head + (shown.length ? `<div class="pf-grid">${shown.map((x) => { const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
@@ -742,6 +743,7 @@
         + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => `<span class="as-chip"><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}</span>`).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "");
       $("pfMain").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => viewSub(subs.find((x) => x.id === b.dataset.sid))));
       if ($("pfEdit")) $("pfEdit").onclick = () => newForm(Object.assign({}, a, { edit: a.id }));
+      if ($("pfLock")) $("pfLock").onclick = async (e) => { e.target.disabled = true; try { const j = await K().api("lockAssignment", { aid: a.id, lock: !a.lock }); const i = asg.findIndex((x) => x.id === a.id); if (i >= 0) asg[i] = j.assignment; toast(`<span class="big">${j.assignment.lock ? "🔒" : "🔓"}</span><div><b>${j.assignment.lock ? "Đã khoá quyền làm" : "Đã mở quyền làm"}</b><small>${esc(j.assignment.title || "")}</small></div>`, true); draw(); } catch (err) { e.target.disabled = false; alert(srvMsg(err)); } };
       if ($("pfDel")) $("pfDel").onclick = async (e) => { if (!confirm("Xoá bài tập này? Bài nộp (ảnh, video, ghi âm) của học sinh cũng bị xoá.")) return; e.target.disabled = true; try { await K().api("deleteAssignment", { aid: a.id }); asg = asg.filter((x) => x.id !== a.id); subs = subs.filter((x) => x.aid !== a.id); cur = "all"; draw(); } catch (err) { e.target.disabled = false; alert(srvMsg(err)); } };
     };
     const viewSub = async (x) => {
@@ -767,6 +769,9 @@
         <div class="grid g2" style="margin-top:12px"><label class="field">Tên bài<input id="aTitle" maxlength="120" placeholder="VD: Nói về gia đình em (Unit 2)"></label><label class="field">Link bài tập (không bắt buộc)<input id="aLink" type="url" placeholder="https://…"></label></div>
         <p class="sm-ask" style="margin-top:14px">Học sinh nộp bài bằng: <small class="muted">(chọn một hoặc nhiều)</small></p>
         <div class="kpick">${KIND_ORDER.map((k) => `<button type="button" class="kp ${sel.has(k) ? "on" : ""}" data-k="${k}" style="--kc:${KIND[k].c}">${art(k)}<b>${KIND[k].l}</b><small>${KIND[k].s}</small><i>✓</i></button>`).join("")}</div>
+        <div class="as-exam" id="aExamBox" hidden><label class="field">Chế độ làm bài trong Phòng thi<select id="aModeSel"><option value="">Luyện tập và Kiểm tra</option><option value="test">Chỉ Kiểm tra</option><option value="luyen">Chỉ Luyện tập</option></select></label>
+          <label class="as-opt" style="margin-top:8px"><input type="checkbox" id="aLock"><span><b>🔒 Giao trước nhưng tạm khoá</b><small>Học sinh thấy bài nhưng chưa bắt đầu được, đến lúc cô bấm "Mở quyền làm".</small></span></label>
+          <p class="muted" style="font-size:13px;margin:6px 0 0">Học sinh chỉ mở được đề này từ ngày giao đến hết hạn nộp. Ngoài khoảng đó, hoặc khi cô khoá, đề bị khoá.</p></div>
         <div class="grid g3" style="margin-top:12px"><label class="field">Ngày giao<input id="aDate" type="date" value="${today}"></label><label class="field">Hạn nộp<input id="aDue" type="date" value="${nextClassDay(cl, today)}"></label><label class="field">Hướng dẫn cho học sinh<input id="aNote" maxlength="500" placeholder="VD: Quay video nói 1 phút về gia đình"></label></div>
         <div class="btn-row"><button class="btn primary big" id="aGo">${ed ? "💾 Lưu thay đổi" : "📋 Giao cho cả lớp"}</button></div><div class="auth-msg" id="aMsg"></div>`, "wide");
       m.querySelectorAll(".kp").forEach((b) => (b.onclick = () => { const k = b.dataset.k; if (sel.has(k) && sel.size > 1) sel.delete(k); else sel.add(k); m.querySelectorAll(".kp").forEach((x) => x.classList.toggle("on", sel.has(x.dataset.k))); }));
@@ -774,18 +779,20 @@
       if (pre.title) $("aTitle").value = pre.title;
       if (pre.link) $("aLink").value = pre.link;
       if (pre.note) $("aNote").value = pre.note;
+      $("aModeSel").value = pre.mode || ""; $("aLock").checked = !!pre.lock;
+      const syncExam = () => { $("aExamBox").hidden = !K().parseTarget($("aLink").value.trim()); }; $("aLink").oninput = syncExam; syncExam();
       if (pre.date) { $("aDate").value = pre.date; $("aDue").value = pre.due || nextClassDay(cl, pre.date); }
-      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.link ? ["xong"] : ["anh"] }, ed ? { edit: ed, date: $("aDate").value, due: $("aDue").value } : {})));
+      $("aPick").onclick = () => pickFromBank(cl, (it) => newForm(Object.assign({}, it, { types: it.link ? ["xong"] : ["anh"] }, ed ? { edit: ed, date: $("aDate").value, due: $("aDue").value, lock: $("aLock").checked } : {})));
       $("aGo").onclick = async () => {
         const b = $("aGo"), msg = $("aMsg");
         const types = [...$("djModal").querySelectorAll(".kp.on")].map((x) => x.dataset.k);
         b.disabled = true; b.textContent = ed ? "Đang lưu…" : "Đang giao…";
         if (ed) {
-          try { const j = await K().api("updateAssignment", { aid: ed, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types }); const i = asg.findIndex((x) => x.id === ed); if (i >= 0) asg[i] = j.assignment; cur = ed; close(); toast(`<span class="big">✏️</span><div><b>Đã lưu bài tập</b><small>Hạn mới: ${dayLbl(j.assignment.due)}</small></div>`, true); draw(); }
+          try { const j = await K().api("updateAssignment", { aid: ed, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types, mode: $("aModeSel").value, lock: $("aLock").checked }); const i = asg.findIndex((x) => x.id === ed); if (i >= 0) asg[i] = j.assignment; cur = ed; close(); toast(`<span class="big">✏️</span><div><b>Đã lưu bài tập</b><small>Hạn mới: ${dayLbl(j.assignment.due)}</small></div>`, true); draw(); }
           catch (err) { b.disabled = false; b.textContent = "💾 Lưu thay đổi"; msg.className = "auth-msg err"; msg.textContent = srvMsg(err); }
           return;
         }
-        try { const j = await K().api("createAssignment", { id: cl.id, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types }); asg.push(j.assignment); cur = j.assignment.id; close(); toast(`<span class="big">📋</span><div><b>Đã giao bài</b><small>${esc(j.assignment.title || "Bài tập")}</small></div>`, true); draw(); }
+        try { const j = await K().api("createAssignment", { id: cl.id, title: $("aTitle").value, link: $("aLink").value.trim(), date: $("aDate").value, due: $("aDue").value, note: $("aNote").value, types, mode: $("aModeSel").value, lock: $("aLock").checked }); asg.push(j.assignment); cur = j.assignment.id; close(); toast(`<span class="big">📋</span><div><b>Đã giao bài</b><small>${esc(j.assignment.title || "Bài tập")}</small></div>`, true); draw(); }
         catch (err) { b.disabled = false; b.textContent = "📋 Giao cho cả lớp"; msg.className = "auth-msg err"; msg.textContent = srvMsg(err); }
       };
     };
@@ -802,6 +809,7 @@
     if (c && c.sessions) tabs.push(["buoi", "📘 Bài về nhà theo buổi"]);
     if (["bu", "ko"].includes(cl.course)) tabs.push(["ket", "📝 Kho đề KET"]);
     if (cl.course === "bo") tabs.push(["pet", "📗 Kho đề PET"]);
+    tabs.push(["room", "⚡ Phòng luyện đề nhanh"]);
     let tab = tabs[0][0];
     const m = modal(`<h2 style="margin-top:0">📚 Kho bài tập · ${esc(c ? c.name + " " + c.cefr : cl.course)}</h2>
       <div class="dj-tabs pk-tabs">${tabs.map(([k, l]) => `<button data-pk="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
@@ -844,6 +852,12 @@
         body.innerHTML = `<div class="pk-grid">${KETCAT.filter((t) => hit(`đề ${+t[1]}.${t[2]} ${t[3]}`)).map((t) => `<div class="pk-test"><b>Đề ${+t[1]}.${t[2]}</b><small>${esc(t[3])}</small><div>${P.map(([k, l]) => `<button class="btn sm" data-t="${esc(t[0])}" data-p="${k}">${l}</button>`).join("")}</div></div>`).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>`;
         body.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { const t = KETCAT.find((x) => x[0] === b.dataset.t), p = b.dataset.p, pl = { l: "Listening", rw: "Reading & Writing", s: "Speaking" }[p];
           pick({ title: `KET Đề ${+t[1]}.${t[2]} · ${t[3]}${pl ? " · " + pl : ""}`, link: `${base}phong-thi/ket/#${t[0]}${p ? "/" + p : ""}`, note: pl ? `Làm phần ${pl} của đề, nộp bài trên web` : "Làm cả đề KET trên web" }); }));
+      } else if (tab === "room") {
+        const EX = [["ket", "KET · A2 Key for Schools"], ["pet", "PET · B1 Preliminary for Schools"], ["ielts", "Pre-IELTS"]];
+        const SK = [["listening", "Nghe"], ["reading", "Đọc"], ["writing", "Viết"], ["speaking", "Nói"]];
+        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Đề luyện nhanh theo kỹ năng trong Phòng thi ảo (có tính giờ).</p><div class="pk-grid">${EX.filter(([, l]) => hit(l)).map(([e, l]) => `<div class="pk-test"><b>${esc(l)}</b><small>Phòng luyện nhanh</small><div>${SK.map(([k, n]) => `<button class="btn sm" data-re="${e}" data-rs="${k}">${n}</button>`).join("")}</div></div>`).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>`;
+        body.querySelectorAll("[data-re]").forEach((b) => (b.onclick = () => { const e = EX.find((x) => x[0] === b.dataset.re), n = SK.find((x) => x[0] === b.dataset.rs)[1];
+          pick({ title: `Luyện đề nhanh · ${e[1].split(" · ")[0]} · ${n}`, link: `${base}phong-thi/?room=${e[0]}|${b.dataset.rs}`, note: `Làm phòng luyện ${n} ${e[1].split(" · ")[0]} trong Phòng thi ảo` }); }));
       } else if (tab === "pet") {
         PETCAT = PETCAT || (await fetch("phong-thi/pet/topics.json").then((r) => r.json()).catch(() => []));
         const SK = [["reading", "Reading"], ["listening", "Listening"], ["writing", "Writing"], ["speaking", "Speaking"]];

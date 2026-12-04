@@ -1392,7 +1392,7 @@ VIEWS.home=()=>{
   <div class="dock">
    <div class="panel mascot">${MASCOT}<div class="bubble">${TIPS[Math.floor(Math.random()*TIPS.length)]}</div></div>
    <div class="panel dockcard"><h3>Nhiệm vụ hôm nay</h3>${missionsHTML()}</div>
-   <div class="panel dockcard"><h3>Sắp đi thi?</h3><p class="muted" style="margin:0 0 10px;font-size:.92rem"><b>Luyện đề</b> theo kỹ năng KET, PET, Pre-IELTS, hoặc làm trọn bộ trong Kho đề KET / Kho đề PET.</p>
+   <div class="panel dockcard"><h3>Sắp đi thi?</h3><p class="muted" style="margin:0 0 10px;font-size:.92rem"><b>Luyện đề</b> theo kỹ năng KET, PET, Pre-IELTS, Kho đề KET / Kho đề PET.${ISHS?' Em làm được đề khi thầy cô đã giao bài.':''}</p>
     <div class="row"><button class="b3 teal sm" data-act="go" data-arg="drill">Luyện đề</button></div><a class="b3 gold sm" href="ket/" style="margin-top:10px;text-decoration:none;width:100%">📝 Kho đề KET theo chủ điểm · 50 đề</a><a class="b3 gold sm" href="pet/" style="margin-top:8px;text-decoration:none;width:100%">📘 Kho đề PET theo chủ đề · 8 chủ đề</a></div>
   </div>`};
 
@@ -1895,14 +1895,30 @@ VIEWS.gtopic=()=>{const g=GRAMMAR.find(x=>x.id===V.g);const q=V.q;
    LUYỆN ĐỀ (exam-skill rooms)
    ===================================================================== */
 function bestPct(ex,sk){const b=S.best[ex+'.'+sk];return b?b.pct:0}
+/* ---------- Quyền làm đề: học sinh chỉ làm bài thầy cô đã giao và đang mở ---------- */
+const ISHS=(()=>{try{const s=JSON.parse(localStorage.getItem('ivy-acc')||'null');return!!(s&&s.role==='hs')}catch(e){return false}})();
+let GR=null,PEND_ROOM=null;
+function grOk(q){if(!ISHS)return true;const C=window.IVY_CORE;return!!(C&&GR&&C.allowed(q))}
+const LOCKTXT='Bài này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, bài sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.';
+function loadGrants(){const C=window.IVY_CORE;if(!ISHS||!C)return;C.grants(true).then(g=>{GR=g;
+  if(PEND_ROOM){const[ex,sk]=PEND_ROOM;PEND_ROOM=null;if(grOk({kind:'room',ex,sk}))startRoom(ex,sk);else{toast(LOCKTXT);go('drill')}return}
+  if(['drill','ketbank','petbank','home'].includes(V.name))render()})}
+if(window.IVY_CORE)setTimeout(loadGrants,0);else window.addEventListener('ivy-core',loadGrants,{once:true});
+const KTAB={listening:'l',reading:'rw',writing:'rw',speaking:'s'};
+function grantsPanel(){if(!ISHS)return'';
+  if(!GR)return`<div class="panel" style="margin-bottom:14px"><b>Đang kiểm tra bài thầy cô giao…</b></div>`;
+  const L=GR.list;const roomLbl=g=>{const e=EXAMS[g.ex];return e?`${e.name} · ${(SKILLS.find(s=>s.id===g.sk)||{vi:'cả 4 kỹ năng'}).vi}`:''};
+  return`<div class="panel" style="margin-bottom:14px"><h3 style="color:var(--red);margin-bottom:6px">📋 Bài thầy cô giao đang mở</h3>
+   ${GR.error?`<p class="muted" style="margin:0">${esc(GR.error)}</p>`:L.length?`<div style="display:grid;gap:8px">${L.map(g=>`<${g.kind==='room'?'button':'a'} class="ticket" style="--c:var(--teal);text-decoration:none;width:100%" ${g.kind==='room'?`data-act="room2" data-arg="${esc(g.ex)}|${esc(g.sk||'listening')}"`:`href="${esc(g.link)}"`}><span class="ti">${ICON.drill}</span><span><b>${esc(g.title)}</b><small>${g.kind==='room'?esc(roomLbl(g))+' · ':''}hạn ${esc(g.due.split('-').reverse().join('/'))}${g.mode==='test'?' · chỉ Kiểm tra':g.mode==='luyen'?' · chỉ Luyện tập':''}</small></span><span class="go">Làm bài ›</span></${g.kind==='room'?'button':'a'}>`).join('')}</div>`
+   :`<p class="muted" style="margin:0">Hiện chưa có bài Luyện đề nào được giao. Các đề bên dưới đang khoá 🔒. Trong lúc chờ, em vào <b>Luyện tập</b> và <b>Thách đấu</b> nhé!</p>`}</div>`}
 VIEWS.drill=()=>{const deco=[DRIP+doo('heart','#0b16b0','top:60px;right:14px'),doo('rainbow','','top:58px;left:10px'),doo('leaf','#5fb526','top:62px;right:16px')];
-  return`<div class="sec-title"><h2>Luyện Đề Theo Kỹ Năng</h2><span class="muted">Dạng bài sát đề thi, có đồng hồ</span></div>
-  ${porch(`<div class="booths">${EXAM_ORDER.map((k,i)=>{const e=EXAMS[k];return`<article class="booth" style="--tilt:${e.tilt}">${deco[i]}
+  return`<div class="sec-title"><h2>Luyện Đề Theo Kỹ Năng</h2><span class="muted">${ISHS?'Chỉ làm được bài thầy cô đã giao':'Dạng bài sát đề thi, có đồng hồ'}</span></div>
+  ${grantsPanel()}${porch(`<div class="booths">${EXAM_ORDER.map((k,i)=>{const e=EXAMS[k];return`<article class="booth" style="--tilt:${e.tilt}">${deco[i]}
     <div class="booth-top"><h3>${e.name}</h3><span class="lvb">${e.level}</span></div>
     <button class="window" data-act="room" data-arg="${e.id}|listening"><span class="ws">${e.sub}</span><span class="wsub">${e.id==='ket'?'50 đề theo 25 chủ điểm · bấm để chọn đề':e.id==='pet'?'8 chủ đề · đề gốc + bài tương tự · bấm để chọn':'Bấm để vào phòng luyện'}</span></button>
     <div class="shelf"></div>
-    <div class="bskills">${SKILLS.map(s=>{const p=bestPct(e.id,s.id);return`<button class="bsk" style="--c:${s.c}" data-act="room" data-arg="${e.id}|${s.id}">${ICON[s.id]}${s.vi}<small>${p?p+'%':'—'}</small></button>`}).join('')}</div></article>`}).join('')}</div>`)}`};
-function startRoom(ex,sk){go('room',{ex,sk,ans:{},done:false,plays:{},left:EXAMS[ex].time[sk]*60,wi:0,sp:{i:0,phase:'idle',left:0,stars:{}}})}
+    <div class="bskills">${SKILLS.map(s=>{const p=bestPct(e.id,s.id);const ok=e.id==='ket'?grOk({kind:'ket',part:KTAB[s.id]}):e.id==='pet'?grOk({kind:'pet',skill:s.id}):grOk({kind:'room',ex:e.id,sk:s.id});return`<button class="bsk" style="--c:${s.c};${ok?'':'filter:grayscale(.8);opacity:.7'}" data-act="room" data-arg="${e.id}|${s.id}">${ok?ICON[s.id]:'🔒'}${s.vi}<small>${ok?(p?p+'%':'—'):'chưa giao'}</small></button>`}).join('')}</div></article>`}).join('')}</div>`)}`};
+function startRoom(ex,sk){if(!grOk({kind:'room',ex,sk})){toast(GR?LOCKTXT:'Đang kiểm tra bài thầy cô giao, em thử lại sau vài giây nhé.');return}go('room',{ex,sk,ans:{},done:false,plays:{},left:EXAMS[ex].time[sk]*60,wi:0,sp:{i:0,phase:'idle',left:0,stars:{}}})}
 /* ---------- KET: kho 50 đề theo chủ điểm (phong-thi/ket/) ---------- */
 let KETCAT=null,KETTOP=null;
 (async()=>{try{const[c,t]=await Promise.all([fetch('ket/catalog.json').then(r=>r.json()),fetch('ket/topics.json').then(r=>r.json())]);KETCAT=c;KETTOP=t;if(V.name==='ketbank')render()}catch(e){KETCAT=[];KETTOP=[]}})();
@@ -1919,9 +1935,9 @@ VIEWS.petbank=()=>{const sk=V.sk||'reading';
    <div class="tabs" role="tablist">${SKILLS.map(s=>`<button role="tab" aria-selected="${s.id===sk}" data-act="room" data-arg="pet|${s.id}">${ICON[s.id]}${s.vi}</button>`).join('')}</div>`;
   if(!PETTOP)return head+`<div class="panel">Đang tải kho đề…</div>`;
   const done=PETTOP.filter(t=>Object.keys(petRes(t.id)).length).length;
-  return head+`<div class="panel" style="margin-bottom:14px"><div class="row"><div><b style="font-family:var(--display);font-size:1.15rem">${PSK[sk]||''}</b><div class="hint">Bấm một chủ đề để mở phần ${SKILLS.find(s=>s.id===sk).vi}. Phần đề gốc cần mở đề và file nghe (link có sẵn trong bài).</div></div><span class="sp"></span>
+  return head+grantsPanel()+`<div class="panel" style="margin-bottom:14px"><div class="row"><div><b style="font-family:var(--display);font-size:1.15rem">${PSK[sk]||''}</b><div class="hint">Bấm một chủ đề để mở phần ${SKILLS.find(s=>s.id===sk).vi}. Phần đề gốc cần mở đề và file nghe (link có sẵn trong bài).</div></div><span class="sp"></span>
     <span class="tag" style="background:var(--lime)">Đã làm ${done}/${PETTOP.length} chủ đề</span></div></div>
-   <div class="ugrid">${PETTOP.map((t,i)=>{const n=(PETSEC[t.id]||{})[sk]||0,r=petRes(t.id),k=Object.keys(r).length;return n?`<a class="ucard" style="--tilt:${[-1,.8,-.4,1.1,-.7][i%5]}deg;text-decoration:none" href="pet/#${t.id}?${sk}"><span class="unum" style="background:var(--navy);font-size:1.5rem">${t.icon||''}</span><span class="ubody"><small>${n} bài ${SKILLS.find(s=>s.id===sk).vi}</small><b>${esc(t.title)}</b><span class="utopic">${esc(t.vi)}</span>${k?`<span class="best" style="display:block;margin-top:4px">✓ đã làm ${k} bài</span>`:''}</span></a>`
+   <div class="ugrid">${PETTOP.map((t,i)=>{const n=(PETSEC[t.id]||{})[sk]||0,r=petRes(t.id),k=Object.keys(r).length;return n&&!grOk({kind:'pet',topic:t.id,skill:sk})?`<div class="ucard" style="--tilt:${[-1,.8,-.4,1.1,-.7][i%5]}deg;opacity:.55" title="Chưa được giao"><span class="unum" style="background:var(--muted,#888);font-size:1.5rem">🔒</span><span class="ubody"><small>Chưa được giao</small><b>${esc(t.title)}</b><span class="utopic">${esc(t.vi)}</span></span></div>`:n?`<a class="ucard" style="--tilt:${[-1,.8,-.4,1.1,-.7][i%5]}deg;text-decoration:none" href="pet/#${t.id}?${sk}"><span class="unum" style="background:var(--navy);font-size:1.5rem">${t.icon||''}</span><span class="ubody"><small>${n} bài ${SKILLS.find(s=>s.id===sk).vi}</small><b>${esc(t.title)}</b><span class="utopic">${esc(t.vi)}</span>${k?`<span class="best" style="display:block;margin-top:4px">✓ đã làm ${k} bài</span>`:''}</span></a>`
      :`<div class="ucard" style="--tilt:${[-1,.8,-.4,1.1,-.7][i%5]}deg;opacity:.55"><span class="unum" style="background:var(--muted,#888);font-size:1.5rem">${t.icon||''}</span><span class="ubody"><small>Chưa có bài ${SKILLS.find(s=>s.id===sk).vi}</small><b>${esc(t.title)}</b><span class="utopic">${esc(t.vi)}</span></span></div>`}).join('')}</div>`};
 VIEWS.ketbank=()=>{const sk=V.sk||'listening',K=KSK[sk];
   const head=`<div class="roomhead"><button class="b3 ghost sm" data-act="go" data-arg="drill">${ICON.back}Luyện đề</button>
@@ -1931,12 +1947,12 @@ VIEWS.ketbank=()=>{const sk=V.sk||'listening',K=KSK[sk];
   const q=(V.q||'').toLowerCase().trim();
   const tops=KETTOP.filter(t=>!q||(t.en+' '+t.vi+' '+t.words).toLowerCase().includes(q));
   const done=KETCAT.filter(c=>ketDone(c[0])).length;
-  return head+`<div class="panel" style="margin-bottom:14px"><div class="row"><div><b style="font-family:var(--display);font-size:1.15rem">${K.parts}</b><div class="hint">${K.hint} Bấm một đề để mở đúng phần ${SKILLS.find(s=>s.id===sk).vi}.</div></div><span class="sp"></span>
+  return head+grantsPanel()+`<div class="panel" style="margin-bottom:14px"><div class="row"><div><b style="font-family:var(--display);font-size:1.15rem">${K.parts}</b><div class="hint">${K.hint} Bấm một đề để mở đúng phần ${SKILLS.find(s=>s.id===sk).vi}.</div></div><span class="sp"></span>
     <span class="tag" style="background:var(--lime)">Đã làm ${done}/${KETCAT.length} đề</span></div>
     <input id="ketq" class="codein" style="width:100%;letter-spacing:0;text-transform:none;font-family:var(--body);font-weight:700;margin-top:10px" placeholder="Tìm chủ điểm hoặc từ vựng (vd: weather, food, sport)…" value="${esc(V.q||'')}"></div>
    <div class="ugrid">${tops.map((t,i)=>{const ts=KETCAT.filter(c=>c[1]===t.id);return`<div class="ucard" style="--tilt:${[-1,.8,-.4,1.1,-.7][i%5]}deg;flex-direction:column;gap:10px">
      <div style="display:flex;gap:12px;align-items:center"><span class="unum" style="background:var(--navy);font-size:1.5rem">${t.icon||''}</span><span class="ubody"><small>Chủ điểm ${+t.id}</small><b>${esc(t.en)}</b><span class="utopic">${esc(t.vi)}</span></span></div>
-     <div style="display:grid;gap:6px;width:100%">${ts.map(c=>`<a class="ticket" style="--c:var(--red);text-decoration:none" href="ket/#${c[0]}/${K.tab}"><span class="ti">${c[2]}</span><span><b>Đề ${c[2]}</b><small>${esc(c[3])}</small>${ketDone(c[0])?'<span class="best">✓ đã làm</span>':''}</span><span class="go">›</span></a>`).join('')}</div></div>`}).join('')||'<div class="panel">Không tìm thấy chủ điểm phù hợp.</div>'}</div>
+     <div style="display:grid;gap:6px;width:100%">${ts.map(c=>grOk({kind:'ket',id:c[0],part:K.tab})?`<a class="ticket" style="--c:var(--red);text-decoration:none" href="ket/#${c[0]}/${K.tab}"><span class="ti">${c[2]}</span><span><b>Đề ${c[2]}</b><small>${esc(c[3])}</small>${ketDone(c[0])?'<span class="best">✓ đã làm</span>':''}${ISHS?'<span class="best">📋 Thầy cô đã giao</span>':''}</span><span class="go">›</span></a>`:`<div class="ticket" style="--c:var(--muted);opacity:.6" title="Chưa được giao"><span class="ti">🔒</span><span><b>Đề ${c[2]}</b><small>${esc(c[3])} · chưa được giao</small></span></div>`).join('')}</div></div>`}).join('')||'<div class="panel">Không tìm thấy chủ điểm phù hợp.</div>'}</div>
    <p class="hint" style="color:var(--rose);margin-top:16px">Muốn làm thử nhanh 1 đề mẫu ngắn? <button class="b3 ghost sm" data-act="room2" data-arg="ket|${sk}">Phòng luyện nhanh</button></p>`};
 VIEWS.room=()=>{const e=EXAMS[V.ex];
   return`<div class="roomhead"><button class="b3 ghost sm" data-act="go" data-arg="drill">${ICON.back}Luyện đề</button>
@@ -2409,7 +2425,7 @@ document.addEventListener('dragleave',e=>{const b=e.target.closest('[data-drop]'
 document.addEventListener('drop',e=>{const b=e.target.closest('[data-drop]');if(b&&V.kind==='sort'){e.preventDefault();act('sdrop',b.dataset.drop)}});
 (function(){try{const q=new URLSearchParams(location.search);const lv=q.get('lv'),vw=q.get('view'),un=q.get('u'),ac=q.get('act');const L=lv&&typeof LEVELS!=='undefined'&&LEVELS.find(x=>x.id===lv);
   if(L&&un!=null&&L.units.find(x=>x.n===+un)){V={name:'unit',lv,u:+un};if(ac&&L.units.find(x=>x.n===+un).acts.some(a=>a.id===ac))setTimeout(()=>{try{openAct(ac)}catch(e){}},60);}
-  else if(L)V={name:'level',lv};else if(vw&&VIEWS[vw]&&!/^(mock|checkin|mockres)$/.test(vw))V={name:vw};}catch(e){}})();
+  else if(L)V={name:'level',lv};else if(q.get('room')){const[ex,sk]=q.get('room').split('|');if(EXAMS[ex]&&SKILLS.some(s=>s.id===sk)){V={name:'drill'};if(!ISHS)setTimeout(()=>startRoom(ex,sk),60);else if(GR)setTimeout(()=>{if(grOk({kind:'room',ex,sk}))startRoom(ex,sk);else toast(LOCKTXT)},60);else PEND_ROOM=[ex,sk]}}else if(vw&&VIEWS[vw]&&!/^(mock|checkin|mockres)$/.test(vw))V={name:vw};}catch(e){}})();
 render();
 </script>
 

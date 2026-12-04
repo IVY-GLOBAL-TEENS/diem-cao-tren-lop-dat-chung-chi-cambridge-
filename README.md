@@ -38,3 +38,12 @@ Lưu trong Google Sheet riêng của trung tâm qua Google Apps Script – xem [
 Quản lý tạo mã giáo viên → giáo viên tạo lớp và cấp mã từng học sinh → học sinh kích hoạt mã, đặt mật khẩu.
 Khi học sinh đã đăng nhập, bài tập đã tick, sao Phòng thi ảo, điểm đề KET và ngày học tự đồng bộ lên Sheet.
 Khi `assets/config.js` chưa có URL, website vẫn chạy và tiến độ chỉ lưu trên trình duyệt.
+
+## Quyền làm đề (Luyện đề, Kho đề KET, Kho đề PET)
+Học sinh **không tự mở** được đề. Đề chỉ mở khi giáo viên giao bài có link vào Phòng thi (chọn từ "Kho bài tập": Kho đề KET, Kho đề PET, Phòng luyện đề nhanh) và:
+- hôm nay nằm trong khoảng **ngày giao → hạn nộp**;
+- bài **không bị khoá** (nút 🔒 Khoá quyền làm / 🔓 Mở quyền làm trong mục Giao bài; có thể giao trước rồi mở sau);
+- đúng **chế độ** giáo viên chọn: Luyện tập + Kiểm tra, chỉ Kiểm tra, hoặc chỉ Luyện tập.
+
+Giao một phần (vd. KET Đề 1.1 · Listening) thì chỉ phần đó mở; giao cả đề thì mở mọi phần. Giáo viên, cố vấn, quản lý mở được mọi đề để xem trước. Luyện tập theo Unit, Thách đấu, Hồ sơ vẫn tự do.
+Kiểm tra quyền nằm trong `assets/core.js` (`IVY_CORE.grants()` / `allowed()`), máy chủ lưu thêm cột `khoa`, `che_do` ở trang tính BaiTap.
