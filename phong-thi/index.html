@@ -1561,7 +1561,7 @@ ACT.shadow=()=>{
     <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="b3 lime" data-act="shnext" ${r>=2?'':'disabled'}>${V.i<V.items.length-1?'Câu tiếp':'Hoàn thành'}</button></div>
     ${r<2?'<p class="hint" style="text-align:right;margin:6px 0 0">Shadow ít nhất 2 lần để mở câu tiếp.</p>':''}</div>`};
 /* --- SHADOWING TỪ KHÓA BÀI NGHE: nghe câu trong bài nghe, ghi âm, máy chấm (≥90% mới qua) --- */
-const SHK_PASS=90;
+const SHK_PASS=90,SHK_CONF=90;
 const SHK_C={"it's":"it is","that's":"that is","there's":"there is","he's":"he is","she's":"she is","what's":"what is","where's":"where is","who's":"who is","here's":"here is","i'm":"i am","you're":"you are","we're":"we are","they're":"they are","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'll":"i will","you'll":"you will","we'll":"we will","they'll":"they will","she'll":"she will","he'll":"he will","it'll":"it will","i'd":"i would","he'd":"he would","she'd":"she would","don't":"do not","doesn't":"does not","didn't":"did not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","can't":"can not","cannot":"can not","couldn't":"could not","won't":"will not","haven't":"have not","hasn't":"has not","let's":"let us","mustn't":"must not","shouldn't":"should not","o'clock":"oclock","its":"it is"};
 const SHK_N=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],SHK_T=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 function shkNum(n){if(n<20)return SHK_N[n];if(n<100)return SHK_T[Math.floor(n/10)]+(n%10?' '+SHK_N[n%10]:'');if(n<1000)return SHK_N[Math.floor(n/100)]+' hundred'+(n%100?' '+shkNum(n%100):'');return String(n).split('').map(d=>SHK_N[+d]).join(' ')}
@@ -1574,14 +1574,15 @@ function shkTokW(w){w=String(w).toLowerCase().replace(/(\d)[.](\d)/g,'$1 $2');co
     out.push(w.replace(/'s$/,'s').replace(/'/g,'').replace(/our$/,'or').replace(/([^aeiou])re(s?)$/,'$1er$2').replace(/ll(ed|ing)$/,'l$1'))});
   return out}
 function shkTok(t){return shkPre(t).split(/\s+/).flatMap(shkTokW)}
-function shkScore(target,said){const tw=shkPre(target).split(/\s+/);const a=[],opt=[];
-  tw.forEach((w,k)=>{const name=k>0&&/^[A-Z][a-z]/.test(w.replace(/^[^A-Za-z]+/,''))&&!/^I\b/.test(w);shkTokW(w).forEach(t=>{a.push(t);opt.push(name)})});
-  const b=shkTok(said),n=a.length,m=b.length;if(!n)return{pct:0,hit:new Set()};
+function shkScore(target,said,keyW){const tw=shkPre(target).split(/\s+/);const a=[],opt=[],key=[];const ks=new Set(shkTok(keyW||''));
+  tw.forEach((w,k)=>{const name=k>0&&/^[A-Z][a-z]/.test(w.replace(/^[^A-Za-z]+/,''))&&!/^I\b/.test(w);shkTokW(w).forEach(t=>{a.push(t);opt.push(name);key.push(ks.has(t))})});
+  const b=shkTok(said),n=a.length,m=b.length;if(!n)return{pct:0,hit:new Set(),keyOk:true};
   const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
   const hit=new Set();let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){hit.add(i);i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
-  const need=a.filter((_,k)=>!opt[k]||hit.has(k)).length;opt.forEach((o,k)=>{if(o)hit.add(k)});
-  return{pct:Math.round(dp[0][0]/Math.max(1,need)*100),hit}}
+  const L=dp[0][0];const need=a.filter((_,k)=>!opt[k]||hit.has(k)).length;const extra=Math.max(0,m-L-1);
+  const keyOk=key.every((x,k)=>!x||hit.has(k));opt.forEach((o,k)=>{if(o)hit.add(k)});
+  return{pct:Math.round(L/Math.max(1,need+extra)*100),hit,keyOk}}
 function shkWords(s,hit){let k=0;return shkPre(s).split(/\s+/).map(w=>{const n=shkTokW(w).length;let ok=true;for(let x=0;x<n;x++)if(hit&&!hit.has(k+x))ok=false;k+=n;return{w,ok:n?ok:true}})}
 ACT.shk=()=>{if(V.done)return actHead()+actResult(V.pct);
   const it=V.items[V.i],r=V.res[V.i],passed=(V.best[V.i]||0)>=SHK_PASS||(r&&r.nosr);
@@ -1592,8 +1593,10 @@ ACT.shk=()=>{if(V.done)return actHead()+actResult(V.pct);
   const recBtn=V.phase==='rec'?`<button class="b3 navy sm" data-act="shkrec">⏹ Dừng & chấm</button>`:V.phase==='saving'?`<button class="b3 sm" disabled>Đang chấm…</button>`:`<button class="b3 sm" data-act="shkrec">${sicon('speaking')}${r?'Ghi âm lại':'Ghi âm'}</button>`;
   const res=!r?'':r.nosr?`<div class="explain bad">Trình duyệt này chưa chấm được giọng nói. Em nghe lại bản ghi của mình rồi bấm Từ tiếp. Nên mở bằng Chrome để được chấm điểm.</div>`
     :r.pct===null?`<div class="explain bad">Máy chưa nghe được giọng em. Em nói to, rõ hơn và kiểm tra micro nhé.</div>`
-    :`<div class="explain ${r.pct>=SHK_PASS?'ok':'bad'}"><b style="font-size:1.25rem">${r.pct}%</b> · ${r.pct>=SHK_PASS?'Đạt! Phát âm rất tốt.':'Chưa đạt (cần ≥ '+SHK_PASS+'%). Nghe lại mẫu, chú ý các từ màu đỏ rồi ghi âm lại.'}<div class="muted" style="margin-top:6px;font-size:.9rem">Máy nghe được: <i>"${esc(r.said||'')}"</i></div></div>`;
-  return actHead()+`<div class="rule"><b>Cách luyện:</b> nghe câu trong bài nghe (có thể nghe chậm), bấm <b>Ghi âm</b> và đọc lại cả câu thật rõ, xong bấm <b>Dừng & chấm</b>. Đạt từ <b>${SHK_PASS}%</b> trở lên mới sang được từ tiếp theo. Từ khóa được gạch chân vàng.</div>
+    :`<div class="explain ${r.pct>=SHK_PASS?'ok':'bad'}"><b style="font-size:1.25rem">${r.pct}%</b> · ${r.pct>=SHK_PASS?'Đạt! Phát âm rõ và chuẩn.':!r.keyOk?'Chưa đạt: máy chưa nhận ra đúng <b>từ khóa</b>. Nghe chậm, bắt chước từng âm của từ khóa rồi ghi âm lại.':'Chưa đạt (cần ≥ '+SHK_PASS+'%). Nghe lại mẫu, chú ý các từ màu đỏ, đọc rõ từng âm cuối rồi ghi âm lại.'}
+     <div class="muted" style="margin-top:6px;font-size:.9rem">Đúng từ: <b>${r.word}%</b>${r.conf!=null?` · Độ rõ phát âm: <b>${r.conf}%</b>${r.conf<SHK_CONF?' (cần ≥ '+SHK_CONF+'%)':''}`:''} · Từ khóa: <b>${r.keyOk?'đúng':'chưa đúng'}</b></div>
+     <div class="muted" style="margin-top:4px;font-size:.9rem">Máy nghe được: <i>"${esc(r.said||'')}"</i></div></div>`;
+  return actHead()+`<div class="rule"><b>Cách luyện:</b> nghe câu trong bài nghe (có thể nghe chậm), bấm <b>Ghi âm</b> và đọc lại cả câu thật rõ, xong bấm <b>Dừng & chấm</b>. Máy chấm 3 điều: đọc <b>đúng và đủ từ</b> (không thừa, không thiếu), <b>đọc chuẩn từ khóa</b>, và <b>độ rõ phát âm</b>. Đạt từ <b>${SHK_PASS}%</b> mới sang được từ tiếp theo. Từ khóa được gạch chân vàng.</div>
    <div class="panel" style="max-width:760px;margin:0 auto"><div class="prog"><i style="width:${V.i/V.items.length*100}%"></i></div><span class="muted">Từ ${V.i+1}/${V.items.length}</span>
     <div style="margin:10px 0 4px"><b style="font-size:1.4rem;color:var(--red)">${esc(it.w)}</b> <span style="font-size:1.05rem">${esc(it.ipa||'')}</span> <span class="muted">· ${esc(it.vi)}</span></div>
     <div class="bigline" id="kara">${line}</div>
@@ -1607,8 +1610,10 @@ async function shkRec(){if(V.kind!=='shk')return;const i=V.i;
     if(!r){render();return}
     if(!SRC||!r.sr){V.res[i]={nosr:true,url:r.url};sfx(true);render();return}
     if(!r.text){V.res[i]={pct:null,url:r.url};sfx(false);render();return}
-    const sc=shkScore(it.s,r.text);V.res[i]={pct:sc.pct,hit:sc.hit,said:r.text,url:r.url};V.best[i]=Math.max(V.best[i]||0,sc.pct);
-    QL('shk'+i,'Shadowing: '+it.s,r.text,it.s,sc.pct>=SHK_PASS);sfx(sc.pct>=SHK_PASS);render();return}
+    const sc=shkScore(it.s,r.text,it.w);const cs=(r.conf||[]).filter(c=>c>0);const conf=cs.length?Math.round(cs.reduce((x,y)=>x+y,0)/cs.length*100):null;
+    let pct=sc.pct;if(conf!=null)pct=Math.round(pct*Math.min(1,conf/SHK_CONF));if(!sc.keyOk)pct=Math.min(pct,SHK_PASS-1);
+    V.res[i]={pct,word:sc.pct,conf,keyOk:sc.keyOk,hit:sc.hit,said:r.text,url:r.url};V.best[i]=Math.max(V.best[i]||0,pct);
+    QL('shk'+i,'Shadowing: '+it.s,r.text,it.s,pct>=SHK_PASS);sfx(pct>=SHK_PASS);render();return}
   stopSpeak();await REC.start();if(V.micErr){render();return}V.phase='rec';render();
   const n=V.items[i].s.split(' ').length;V.shkT=setTimeout(()=>{if(V.kind==='shk'&&V.i===i&&V.phase==='rec')shkRec()},Math.min(20000,4000+n*800))}
 function karaoke(text,rate,onEnd){const el=$('#kara');const spans=el?[...el.querySelectorAll('.kw')]:[];const starts=[];let p=0;text.split(' ').forEach(w=>{starts.push(p);p+=w.length+1});
