@@ -1,0 +1,22 @@
+name: "Shadowing · Cắt ảnh trang sách từ PDF"
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/shadowing_pages.py', '.github/workflows/shadowing-pages.yml', 'phong-thi/shadowing/books.json']
+permissions:
+  contents: write
+concurrency:
+  group: shadowing-pages
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pymupdf pillow
+      - run: python3 tools/shadowing_pages.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add phong-thi/shadowing/pages
+          git commit -m "Shadowing: ảnh từng trang sách từ PDF" || exit 0
+          git pull --rebase && git push
