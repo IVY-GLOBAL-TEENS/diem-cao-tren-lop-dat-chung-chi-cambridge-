@@ -19,7 +19,7 @@ const SHEETS = {
   att: ['DiemDanh', ['id', 'lop', 'ngay', 'ma', 'ho_ten', 'tt', 'ghi_chu', 'luc']],
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
-  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do']],
+  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
   web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet']],
 };
@@ -377,7 +377,7 @@ const ACTIONS = {
   selfTest(req) { auth_(req, ['ql']); return selfTest_(); },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 9 }; },
+  ping() { return { version: 10 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -475,7 +475,8 @@ const ACTIONS = {
     const day = date_(req.date);
     if (!day) fail_('Chọn ngày.');
     const due = date_(req.due) || day;
-    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode) };
+    const guide = guide_(req.guide, c.ma_lop);
+    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode), anh_hd: guide.length ? JSON.stringify(guide) : '' };
     writeRow_('asg', o);
     return { assignment: asgOut_(o) };
   },
@@ -494,6 +495,7 @@ const ACTIONS = {
     if (!day) fail_('Chọn ngày giao.');
     const due = date_(req.due) || day;
     Object.assign(x, { tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), kieu: kinds_(req.types) });
+    if (req.guide != null) { const g = guide_(req.guide, x.lop), keep = {}; g.forEach((f) => (keep[f.id] = 1)); trashFiles_(x.anh_hd, keep); x.anh_hd = g.length ? JSON.stringify(g) : ''; }
     if (req.mode != null) x.che_do = mode_(req.mode);
     if (req.lock != null) x.khoa = req.lock ? '1' : '';
     writeRow_('asg', x);
@@ -520,6 +522,7 @@ const ACTIONS = {
     rows_('sub').filter((r) => r.bai === x.id).sort((p, q) => q._row - p._row).forEach((r) => { trashFiles_(r.tep); sh.deleteRow(r._row); });
     const shw = sheet_('web');
     rows_('web').filter((r) => r.bai === x.id).sort((p, q) => q._row - p._row).forEach((r) => shw.deleteRow(r._row));
+    trashFiles_(x.anh_hd);
     sheet_('asg').deleteRow(x._row);
     return {};
   },
@@ -562,16 +565,24 @@ const ACTIONS = {
 
   /** Bắt đầu tải một tệp lên Google Drive (tải từng phần để nộp được video lớn). */
   upStart(req) {
-    const a = auth_(req, ['hs']);
-    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
-    if (!x || x.lop !== a.lop) fail_('Không tìm thấy bài tập trong lớp của em.');
+    const a = auth_(req, ['hs', 'gv', 'ql']);
+    let pre;
+    if (a.vai_tro === 'hs') {
+      const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+      if (!x || x.lop !== a.lop) fail_('Không tìm thấy bài tập trong lớp của em.');
+      pre = a.lop + '_' + a.ma + '_' + x.id + '_';
+    } else {
+      const c = ownClass_(a, req.cls);
+      pre = 'GV_' + c.ma_lop + '_' + a.ma + '_';
+    }
     const mime = String(req.mime || '').split(';')[0].toLowerCase();
     const kind = (mime.match(/^(image|video|audio)\//) || [])[1];
     if (!kind) fail_('Chỉ nộp được ảnh, video hoặc ghi âm.');
+    if (a.vai_tro !== 'hs' && kind !== 'image') fail_('Ảnh hướng dẫn chỉ nhận tệp ảnh.');
     const size = Math.floor(+req.size || 0), MAX = { image: 15, audio: 40, video: 150 };
     if (!(size > 0)) fail_('Tệp rỗng.');
     if (size > MAX[kind] * 1048576) fail_('Tệp quá lớn (tối đa ' + MAX[kind] + ' MB). Em quay ngắn hơn hoặc chọn chất lượng thấp hơn nhé.');
-    const name = a.lop + '_' + a.ma + '_' + x.id + '_' + Date.now() + '_' + clean_(req.name || kind, 60).replace(/[\/\\]/g, '-');
+    const name = pre + Date.now() + '_' + clean_(req.name || kind, 60).replace(/[\/\\]/g, '-');
     const r = UrlFetchApp.fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,mimeType,size', {
       method: 'post', contentType: 'application/json; charset=UTF-8', muteHttpExceptions: true, followRedirects: false,
       headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), 'X-Upload-Content-Type': mime, 'X-Upload-Content-Length': String(size) },
@@ -586,7 +597,7 @@ const ACTIONS = {
 
   /** Gửi một phần của tệp. Phần cuối trả về thông tin tệp đã lưu. */
   upChunk(req) {
-    const a = auth_(req, ['hs']);
+    const a = auth_(req, ['hs', 'gv', 'ql']);
     const raw = CacheService.getScriptCache().get('up:' + String(req.uid || ''));
     if (!raw) fail_('Phiên tải lên đã hết hạn, em thử lại nhé.');
     const u = JSON.parse(raw);
@@ -746,7 +757,18 @@ function bonusOut_(b, by) {
   return { id: b.id, code: b.ma, n: +b.so_sao || 0, why: b.ly_do || '', by: by || '', at: str_(b.luc) };
 }
 
-function asgOut_(x) { return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String), lock: String(x.khoa || '') === '1', mode: mode_(x.che_do) }; }
+function asgOut_(x) { let g = []; try { g = x.anh_hd ? JSON.parse(x.anh_hd) : []; } catch (e) {} return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String), lock: String(x.khoa || '') === '1', mode: mode_(x.che_do), guide: g }; }
+/** Ảnh hướng dẫn giáo viên đính kèm bài tập (đã tải lên Drive bằng upStart + upChunk, tên bắt đầu bằng GV_<lớp>_). */
+function guide_(arr, lop) {
+  return (Array.isArray(arr) ? arr : []).slice(0, 10).map((f) => {
+    const id = String((f && f.id) || '');
+    if (!/^[\w-]{10,}$/.test(id)) fail_('Ảnh hướng dẫn không hợp lệ.');
+    let name = '';
+    try { name = DriveApp.getFileById(id).getName(); } catch (e) { fail_('Không tìm thấy ảnh hướng dẫn đã tải lên.'); }
+    if (name.indexOf('GV_' + lop + '_') !== 0) fail_('Ảnh hướng dẫn không thuộc lớp này.');
+    return { id: id, type: 'image', mime: String(f.mime || '').slice(0, 60), name: clean_(f.name, 80) };
+  });
+}
 /** Chế độ làm bài trong Phòng thi: '' = Luyện tập và Kiểm tra, 'luyen' = chỉ Luyện tập, 'test' = chỉ Kiểm tra. */
 function mode_(m) { m = String(m || ''); return m === 'luyen' || m === 'test' ? m : ''; }
 function webOut_(x) {

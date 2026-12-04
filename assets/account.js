@@ -322,6 +322,7 @@
     };
   }
 
+  const shq = () => new URLSearchParams(location.hash.split("?")[1] || "").get("shadow");
   function pageClass(id, q) {
     const stop = needLogin(["gv", "ql", "cv"]); if (stop != null) return { html: stop };
     const isCv = (K.session() || {}).role === "cv";
@@ -425,7 +426,7 @@
       if (tab === "lop-hoc") D.classroom($("djBox"), cl, sts, pts, refresh);
       else if (tab === "bang-tin") D.story($("djBox"), cl, true);
       else if (tab === "diem-danh") D.attend($("djBox"), cl, sts);
-      else if (tab === "giao-bai") D.assign($("djBox"), cl, sts, { ro: s.role === "cv" });
+      else if (tab === "giao-bai") { D.assign($("djBox"), cl, sts, { ro: s.role === "cv", pre: shq() && window.IVY_SHADOW ? window.IVY_SHADOW.item(shq()) : null }); if (shq()) history.replaceState(null, "", location.hash.replace(/&shadow=[^&]*/, "")); }
       else if (tab === "cong-cu") D.tools($("djBox"), cl, sts);
       else D.report($("djBox"), cl, sts, pts);
     } else if (tab === "hoc-sinh") {

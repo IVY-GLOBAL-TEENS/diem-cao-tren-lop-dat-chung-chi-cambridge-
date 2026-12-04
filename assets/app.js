@@ -356,15 +356,15 @@
 
   /* ---------- giao diện theo vai trò ---------- */
   const NAV = {
-    hs: (a) => [["#/", "home", "🏠", "Trang chủ"], [a.cls ? `#/hoc-sinh/${a.cls.course}` : "#/", "hoc-sinh", "🎒", "Bài tập"], [a.cls && C[a.cls.course] ? examLink(C[a.cls.course]) : "phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["#/huong-dan", "huong-dan", "❓", "Hướng dẫn"]],
-    gv: () => [["#/", "home", "🏠", "Lớp của tôi"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/giao-vien/game", "game", "🎲", "Game"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
+    hs: (a) => [["#/", "home", "🏠", "Trang chủ"], [a.cls ? `#/hoc-sinh/${a.cls.course}` : "#/", "hoc-sinh", "🎒", "Bài tập"], [a.cls && C[a.cls.course] ? examLink(C[a.cls.course]) : "phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["#/huong-dan", "huong-dan", "❓", "Hướng dẫn"]],
+    gv: () => [["#/", "home", "🏠", "Lớp của tôi"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/giao-vien/game", "game", "🎲", "Game"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
     cv: () => [["#/", "home", "🏠", "Các lớp"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"]],
-    ql: () => [["#/", "home", "🏠", "Các lớp"], ["#/quan-ly", "quan-ly", "🗝️", "Giáo viên"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/hoc-sinh", "hoc-sinh", "🎒", "Xem như HS"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
+    ql: () => [["#/", "home", "🏠", "Các lớp"], ["#/quan-ly", "quan-ly", "🗝️", "Giáo viên"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/hoc-sinh", "hoc-sinh", "🎒", "Xem như HS"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"]],
   };
   const ALLOW = {
-    hs: ["", "hoc-sinh", "cua-em", "tai-khoan", "huong-dan", "dang-nhap"],
-    gv: ["", "giao-vien", "lop-cua-toi", "tai-khoan", "huong-dan", "dang-nhap"],
-    ql: ["", "giao-vien", "lop-cua-toi", "quan-ly", "hoc-sinh", "tai-khoan", "huong-dan", "dang-nhap"],
+    hs: ["", "hoc-sinh", "cua-em", "shadowing", "tai-khoan", "huong-dan", "dang-nhap"],
+    gv: ["", "giao-vien", "lop-cua-toi", "shadowing", "tai-khoan", "huong-dan", "dang-nhap"],
+    ql: ["", "giao-vien", "lop-cua-toi", "quan-ly", "shadowing", "hoc-sinh", "tai-khoan", "huong-dan", "dang-nhap"],
     cv: ["", "lop-cua-toi", "tai-khoan", "huong-dan", "dang-nhap"],
   };
   const ROLE_LABEL = { hs: "Học sinh", gv: "Giáo viên", cv: "Cố vấn học tập", ql: "Quản lý" };
