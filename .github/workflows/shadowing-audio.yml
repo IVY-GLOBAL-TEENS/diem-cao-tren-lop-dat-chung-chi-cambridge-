@@ -1,0 +1,22 @@
+name: "Shadowing · Tải audio mẫu từ Drive"
+on:
+  workflow_dispatch:
+  push:
+    paths: ['phong-thi/shadowing/books.json', 'tools/fetch_shadowing.py', '.github/workflows/shadowing-audio.yml']
+permissions:
+  contents: write
+concurrency:
+  group: shadowing-audio
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_shadowing.py
+        continue-on-error: true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add phong-thi/shadowing/audio phong-thi/shadowing/img
+          git commit -m "Shadowing: tải audio mẫu + ảnh bìa từ Drive" || exit 0
+          git pull --rebase && git push

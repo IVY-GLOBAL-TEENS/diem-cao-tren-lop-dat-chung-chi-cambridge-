@@ -595,7 +595,8 @@
       const rows = log.map((q, i) => {
         const st = q.ok === 1 || q.ok === true ? "ok" : q.ok === 0 || q.ok === false ? "bad" : "free";
         const long = String(q.a || "").length > 120 || /\n/.test(q.a || "");
-        return `<tr class="${st}"><td class="n">${i + 1}</td><td>${esc(q.q)}</td><td class="ans">${long ? `<div class="wr-text">${esc(q.a)}</div>` : esc(q.a)}${q.t ? ` <small class="muted">(${esc(q.t)})</small>` : ""}</td><td>${st === "free" ? `<span class="muted">${q.k ? esc(q.k) : "GV chấm"}</span>` : esc(q.k)}</td><td class="mk">${st === "ok" ? "✓" : st === "bad" ? "✗" : "📝"}</td></tr>`;
+        const au = q.au && /^[\w-]{20,80}$/.test(q.au) ? `<div class="wr-au"><audio controls preload="none" src="https://drive.google.com/uc?export=download&id=${encodeURIComponent(q.au)}"></audio><a href="${driveView(q.au)}" target="_blank" rel="noopener">↗ Mở ghi âm</a></div>` : "";
+        return `<tr class="${st}"><td class="n">${i + 1}</td><td>${esc(q.q)}</td><td class="ans">${long ? `<div class="wr-text">${esc(q.a)}</div>` : esc(q.a)}${q.t ? ` <small class="muted">(${esc(q.t)})</small>` : ""}${au}${q.x ? `<div class="wr-x">${esc(q.x)}</div>` : ""}</td><td>${st === "free" ? `<span class="muted">${q.k ? esc(q.k) : "GV chấm"}</span>` : esc(q.k)}</td><td class="mk">${st === "ok" ? "✓" : st === "bad" ? "✗" : "📝"}</td></tr>`;
       }).join("");
       return `<details class="wr-part" ${sorted.length <= 2 || bad ? "open" : ""}><summary>${ring(w.pct, 44)}<span><b>${esc(w.title || w.key)}</b><small class="muted">${w.n ? `Đúng ${w.ok}/${w.n} câu` : "Bài viết / nói"} · làm ${w.tries} lần${w.best > w.pct ? ` · cao nhất ${w.best}%` : ""} · ${esc(ago(w.at))}</small></span>${bad ? `<em class="wr-bad">${bad} câu sai</em>` : ""}</summary>
         ${log.length ? `<div class="wr-tbl"><table><thead><tr><th>#</th><th>Câu hỏi</th><th>${forStudent ? "Em trả lời" : "Học sinh trả lời"}</th><th>Đáp án</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">Không có chi tiết từng câu.</p>`}</details>`;
@@ -894,7 +895,7 @@
   }
 
   /* Kho bài tập theo khoá: trạm Phòng thi ảo theo Unit, BTVN từng buổi, kho đề KET/PET */
-  let UNITCAT = null, KETCAT = null, PETCAT = null;
+  let UNITCAT = null, KETCAT = null, PETCAT = null, SHCAT = null;
   const siteBase = () => location.href.split("#")[0].replace(/[^/]*$/, "");
   async function pickFromBank(cl, onPick) {
     const app = window.IVY_APP, c = app.C[cl.course];
@@ -903,7 +904,7 @@
     if (["bu", "ko"].includes(cl.course)) tabs.push(["ket", "📝 Kho đề KET"]);
     if (cl.course === "bo") tabs.push(["pet", "📗 Kho đề PET"]);
     tabs.push(["room", "⚡ Phòng luyện đề nhanh"]);
-    if (window.IVY_SHADOW) tabs.push(["shadow", "🎙️ Shadowing"]);
+    tabs.push(["shadow", "🗣️ Shadowing"]);
     let tab = tabs[0][0];
     const m = modal(`<h2 style="margin-top:0">📚 Kho bài tập · ${esc(c ? c.name + " " + c.cefr : cl.course)}</h2>
       <div class="dj-tabs pk-tabs">${tabs.map(([k, l]) => `<button data-pk="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
@@ -953,9 +954,13 @@
         body.querySelectorAll("[data-re]").forEach((b) => (b.onclick = () => { const e = EX.find((x) => x[0] === b.dataset.re), n = SK.find((x) => x[0] === b.dataset.rs)[1];
           pick({ title: `Luyện đề nhanh · ${e[1].split(" · ")[0]} · ${n}`, link: `${base}phong-thi/?room=${e[0]}|${b.dataset.rs}`, note: `Làm phòng luyện ${n} ${e[1].split(" · ")[0]} trong Phòng thi ảo` }); }));
       } else if (tab === "shadow") {
+        SHCAT = SHCAT || (await fetch("phong-thi/shadowing/books.json").then((r) => r.json()).catch(() => ({ books: [] })));
+        const list = (SHCAT.books || []).filter((b) => hit(b.title + " " + b.pages.map((x) => x.t).join(" ")));
         const S = window.IVY_SHADOW;
-        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Học sinh nghe mẫu, đọc nhại theo rồi ghi âm cả bài ngay trên web. Cô nghe lại bản ghi âm trong tab Giao bài.</p><div class="pk-grid">${S.LESSONS.filter((L) => hit(L.title + " " + L.topic + " " + L.level)).map((L) => `<button class="pk-test sh-pk" data-sh="${esc(L.id)}"><img src="${S.dir(L) + L.cover}" alt=""><b>${esc(L.title)}</b><small>${esc(L.level)} · ${L.pages.length} trang</small></button>`).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>`;
-        body.querySelectorAll("[data-sh]").forEach((b) => (b.onclick = () => pick(S.item(b.dataset.sh))));
+        body.innerHTML = `${S && S.LESSONS ? `<p class="muted" style="margin:0 0 6px"><b>Bài có ảnh trang sách</b></p><div class="pk-grid">${S.LESSONS.filter((L) => hit(L.title + " " + L.topic + " " + L.level)).map((L) => `<button class="pk-test sh-pk" data-shl="${esc(L.id)}"><img src="${S.dir(L) + L.cover}" alt=""><b>${esc(L.title)}</b><small>${esc(L.level)} · ${L.pages.length} trang</small></button>`).join("")}</div><p class="muted" style="margin:14px 0 6px"><b>Kho 39 sách – AI chấm phát âm</b></p>` : ""}<p class="muted" style="margin:0 0 10px">Sách Reading A–Z (level B) có audio mẫu: học sinh nghe – nhại từng trang, ghi âm; máy chấm ngay từng từ, AI chấm chặt phát âm. Kết quả và <b>bản ghi âm từng trang</b> tự gửi về bài giao.</p><div class="pk-grid">${list.map((b) => `<div class="pk-test"><b>🗣️ ${esc(b.title)}</b><small>${b.pages.length - 1} trang · ${b.words} từ · “${esc(b.pages[1].t)}”</small><div><button class="btn sm" data-sh="${esc(b.id)}">Giao sách này</button></div></div>`).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>`;
+        body.querySelectorAll("[data-sh]").forEach((x) => (x.onclick = () => { const b = SHCAT.books.find((y) => y.id === x.dataset.sh);
+          pick({ title: `Shadowing · ${b.title}`, link: `${base}phong-thi/shadowing/#${b.id}`, note: `Nghe mẫu rồi nhại lại từng trang sách "${b.title}" (${b.pages.length} đoạn), ghi âm đủ các trang rồi bấm "Chấm AI & gửi thầy cô".` }); }));
+        body.querySelectorAll("[data-shl]").forEach((b) => (b.onclick = () => pick(S.item(b.dataset.shl))));
       } else if (tab === "pet") {
         PETCAT = PETCAT || (await fetch("phong-thi/pet/topics.json").then((r) => r.json()).catch(() => []));
         const SK = [["reading", "Reading"], ["listening", "Listening"], ["writing", "Writing"], ["speaking", "Speaking"]];

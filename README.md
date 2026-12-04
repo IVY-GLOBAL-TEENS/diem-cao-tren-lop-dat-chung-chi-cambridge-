@@ -12,6 +12,7 @@ Website tĩnh (HTML/CSS/JS thuần) chạy trên GitHub Pages, màu chủ đạo
 | Phòng thi ảo | `phong-thi/` (`?lv=a1` mở thẳng cấp độ) | Học sinh |
 | Kho đề KET | `phong-thi/ket/` | Học sinh |
 | Kho đề PET | `phong-thi/pet/` | Học sinh: 8 chủ đề B1 – phiếu trả lời đề gốc (đề + audio mở từ Drive) và bài tập tương tự tự chấm |
+| Kho Shadowing | `phong-thi/shadowing/` (`#<mã sách>` mở thẳng 1 quyển) | Học sinh: 39 sách Reading A–Z level B, nghe mẫu – nhại – ghi âm; máy chấm từng từ, AI (Gemini) chấm chặt phát âm; khi được giao, ghi âm từng trang + điểm tự gửi thầy cô. Dữ liệu: `phong-thi/shadowing/books.json` (audio mẫu phát từ Drive). Cài khoá AI: `server/HUONG-DAN.md` |
 | Ôn thi chuyên Anh (IVY GIFTED) | `on-chuyen/` | Học sinh lớp 9 ôn chuyên: lộ trình 90 buổi, Mock Test – web riêng, tài khoản riêng (xem `on-chuyen/README.md`) |
 | Tài liệu | `tai-lieu/` | Quản lý |
 | Đăng nhập / kích hoạt mã | `#/dang-nhap` | Mọi người |

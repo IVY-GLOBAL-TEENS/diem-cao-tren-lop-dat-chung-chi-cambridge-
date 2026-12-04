@@ -1,0 +1,2677 @@
+{
+ "v": 1,
+ "source": "https://drive.google.com/drive/folders/1veMOKBSMEyF0d9uzFvO0gS79qzbipS9m",
+ "books": [
+  {
+   "id": "animalcoverings",
+   "title": "Animal Coverings",
+   "level": "B",
+   "author": "Kira Freed",
+   "illus": "",
+   "cover": "1Gp8Y7mN_mbtw5bA_bb5NCmbHusj-cW3y",
+   "pdf": "1kShctSJ25phIa0dHM-oJXrz4S9aif64p",
+   "file": "raz_lb25_animalcoverings.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Animal Coverings. Written by Kira Freed.",
+     "a": "1-19_9BoIPckbMPhG69tcBpnZgAwP4ykn"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "We have scales.",
+     "a": "1lb3ZpG6DObD2vb1eQHI_vrww_cBgoFvm"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "We have feathers.",
+     "a": "1631GffmePYXSbbTxHme-EOou6V6SzmoU"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "We have shells.",
+     "a": "1-z0uMple8NrOxfYRRpNYDNXM3dHiOp9s"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "We have spines.",
+     "a": "1PW8U1IVCSeki8k94NFYtkpmLsp6qHvoZ"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "We have armor.",
+     "a": "11TJooS1ie_mOZD7Q1C5KFTbpp8SOA__v"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "We have fur.",
+     "a": "1snfu-SLOyLW58oqg_zn3csRw8nl9u5_l"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "We have hair.",
+     "a": "11S7Pz-3RMl0k_QuvvPcYkQ6vE7t5DZW9"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "We just have skin.",
+     "a": "1N3pPza-y6AsHDOXws6oQ5si3-gEXAZ1f"
+    }
+   ],
+   "words": 25
+  },
+  {
+   "id": "animalsounds",
+   "title": "Animal Sounds",
+   "level": "B",
+   "author": "Ned Jensen",
+   "illus": "",
+   "cover": "12eyuyqTJhwWd3TaAP0qKKbtaULux8xeY",
+   "pdf": "1KXOm1cOYLyf0bAF7L6OyVqqP3mZ3NPUo",
+   "file": "raz_lb47_animalsounds.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Animal Sounds. Written by Ned Jensen.",
+     "a": "1D4_UxdTI9i-QfBZqDkaG3mJSrDwGf7wV"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Dogs bark.",
+     "a": "1trrsO2-pRtVhmq1nCh3cYDWYW0pvYZtA"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Cats meow.",
+     "a": "1Nx25jRlri7xGhr95omj940rwjkyhxjcR"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Cows moo.",
+     "a": "1Vj3sYXS7NfjROJq3vguVBubm0vFnM4w2"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Pigs oink.",
+     "a": "1akH0yRbmE2osgNfYP0e5AUihurOzreme"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Birds chirp.",
+     "a": "10osjBItWVedZwFR9kiCxbahU74pJeTlj"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Ducks quack.",
+     "a": "1PPrDuAO-7gJZPA4aHnSAsBodEMEp9jOe"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Snakes hiss.",
+     "a": "1vRi5zbxdinjiJJSnN-t--UE1c7jF3Qbg"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Bees buzz.",
+     "a": "1iEBqnyDguTOIU1WYwknG4gd_dDOUU6V3"
+    },
+    {
+     "n": 11,
+     "label": "Trang 11",
+     "t": "Lions roar.",
+     "a": "1Ktdd5Qe5szB3eqY2zQAO9LQmri1fPicd"
+    },
+    {
+     "n": 12,
+     "label": "Trang 12",
+     "t": "Dads snore.",
+     "a": "1DNQrjDgNbhAJk44LtA_mN2GFbEAQhXmK"
+    }
+   ],
+   "words": 20
+  },
+  {
+   "id": "animalscanmove",
+   "title": "Animals Can Move",
+   "level": "B",
+   "author": "Pam Bull",
+   "illus": "",
+   "cover": "1BuerLYBReivJqwvjzH3mIoSZUCtSa9Ws",
+   "pdf": "1kmFB_A-P4w3CPOnLDes7Ss9CTJ2Oym5v",
+   "file": "raz_lb18_animalscanmove.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Animals Can Move. Written by Pam Bull.",
+     "a": "1TvTLcOTEj9u4rOrcU0efUF7iW5W9URpG"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "The camel can walk.",
+     "a": "1VXL6qwylzMUv-UohIxb4EILrymw9mWg4"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "The horse can run.",
+     "a": "10zphDUJHFOaMvtvjqhaPSLBzh7u6jqUh"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "The snake can slither.",
+     "a": "13injyQ53cc7VLUPlGR-YBTxHQXNtid5L"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "The rabbit can hop.",
+     "a": "1SP0uxBcrJqU-_lOhAh1clHqlM1LjzLpq"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "The polar bear can swim.",
+     "a": "1ZYoZadkL3TcBGr3sWX3pmvxE_UqLVVdI"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "The bird can fly.",
+     "a": "1jiOcFe2Lt39Qu37HXKIBoL1qfN1K0hg5"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "The bug can crawl.",
+     "a": "1ylB1NmwuXYVAjkN4hZnyKVPPpTUetI__"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "How can these animals move?",
+     "a": "11YlOlEZaas2yu050XXti9Ju2C64u5i2k"
+    }
+   ],
+   "words": 34
+  },
+  {
+   "id": "applesauce",
+   "title": "Applesauce",
+   "level": "B",
+   "author": "Katherine P. Burdick",
+   "illus": "Patrick Girouard",
+   "cover": "1kpB0BDhNTCPkaEMMy626M4B16xrgA-bV",
+   "pdf": "1YSKgavcuaU38WUAC1Y01LtzDilzNQyHw",
+   "file": "raz_lb44_applesauce.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Applesauce. Written by Katherine P. Burdick. Illustrated by Patrick Girouard.",
+     "a": "1HpMu5hm6EsmIaLwKjj6Og5zljySHM8oJ"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Some are red.",
+     "a": "1vZR_gFv_KMvjGooHk-NuNpKVu9DDgEGu"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Some are green.",
+     "a": "1TydSVGBrMGxSwrdzCKMgOF6gJoNfCR16"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Some are yellow.",
+     "a": "1PYV4oS7I3TsOVymbrA2esnQ5fiAgsYoW"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Cut the apples.",
+     "a": "131cc3Y9eku6y5jyQ29t34Ec6hEcSMwQc"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Cook the apples.",
+     "a": "1M-dvuMmJOV-f8NoCOhvhvnU6wsM7rDV9"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Mash the apples.",
+     "a": "10NYjMdj1tMxhif8f9XUGrck9vKXC9IAT"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Add cinnamon?",
+     "a": "15hpGS9W9eIK97i1BdYXoWWtZ21T9oGFo"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Applesauce!",
+     "a": "1KzWiDYj7vXz6_Rn3PydevpOehbChPYwS"
+    }
+   ],
+   "words": 21
+  },
+  {
+   "id": "bananassometimes",
+   "title": "Bananas Sometimes",
+   "level": "B",
+   "author": "Elizabeth Strauss",
+   "illus": "",
+   "cover": "1hRykiTL2mAPL97GhAHxQibSOMoWt4OLu",
+   "pdf": "1IOxl7gh--wxNPl4tnEPAnedZBbltt3MJ",
+   "file": "raz_lb47_bananassometimes.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Bananas Sometimes. Written by Elizabeth Strauss.",
+     "a": "1P35mOS_oibH-Edi3cbdiQ88skgh0FLIJ"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Bananas sometimes look like hands.",
+     "a": "1wOhtNsojWBNL4i0IFHIlxhe8EfHyJeIs"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Bananas sometimes look like boats.",
+     "a": "1WWMcC5uAlgpjVshTH8uCu1neHdVQFgOu"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Bananas sometimes look like pencils.",
+     "a": "1SgLQksQl8LVgmrURLa3pA4l7OtAXwNxV"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Bananas sometimes look like spiders.",
+     "a": "1wTcc3Nls9h5B7gjKl199HDSDfFBEj9nK"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Bananas sometimes look like telephones.",
+     "a": "1-E67F30UGdWDD2aiW46X_6WXK_0wXUEz"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Bananas sometimes look like smiles.",
+     "a": "1jLJw49NkTzItTNfCC3ighJBaE2U1AUoo"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Bananas sometimes look like frowns.",
+     "a": "1-JS5EVMXBJWkpXIfaAYJdt2_T93ksPBX"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Bananas always look good to eat.",
+     "a": "1oo_DxO7OW0cdnEz2bZhqI2YNVJFoZXy0"
+    }
+   ],
+   "words": 41
+  },
+  {
+   "id": "carlosandhisteacher",
+   "title": "Carlos and His Teacher",
+   "level": "B",
+   "author": "Lorena F. Di Bello",
+   "illus": "Angela Kamstra-Jacobson",
+   "cover": "1n9JG_WSsEE44laR9pp4gAVgRI6WPlWge",
+   "pdf": "1sCRZLQb_QlQntYacRZbdg65s9aW7Gt_o",
+   "file": "raz_lb32_carlosandhisteacher.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Carlos and His Teacher. Written by Lorena F. Di Bello. Illustrated by Angela Kamstra-Jacobson.",
+     "a": "1ZOVb9IlCHwl46nE3vmOFSp4o25Y0AymY"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Carlos and his teacher talk.",
+     "a": "1sUFaEh0K5aeKZwBJfs-nAtOqWE-KgyzW"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Carlos and his teacher write.",
+     "a": "1ScDFDacPCSXUJA3zVTwY1sbaZFc9clmC"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Carlos and his teacher read.",
+     "a": "1raAfUTOEz3n00oTB63odQCPFOHAr3wF5"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Carlos and his teacher add.",
+     "a": "1aqupuTiAGeFf44ukRq9_idrRmNJ70x-U"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Carlos and his teacher share.",
+     "a": "1DnlfdTU7R5wkhlhOXUPI71-G6pPH0VH8"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Carlos and his teacher paint.",
+     "a": "1M-HYbIMJOSBYeBFKUnFwHiHY-lwzI84j"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Carlos and his teacher clean.",
+     "a": "1FFJqQg8l67faVj9PCMzYYQxg2NG62KfE"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Carlos and his teacher play.",
+     "a": "1Z0cnzzH25b1uvCkeIKzMtS5H5MDKtH5x"
+    }
+   ],
+   "words": 40
+  },
+  {
+   "id": "gamesweplay",
+   "title": "Games We Play",
+   "level": "B",
+   "author": "Noy Saetia",
+   "illus": "Signe Nordin",
+   "cover": "16g6orKApD6X42YusbfkhKvES7Aw0WMW3",
+   "pdf": "1kPo1B0MpvmWuXSHs1I_KaNpqTFtuelu5",
+   "file": "raz_lb03_gamesweplay.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Games We Play. Written by Noy Saetia. Illustrated by Signe Nordin.",
+     "a": "1yKLgL9F6NRVGRA4ysSYG-aFejLzRINSF"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "We like to play tag.",
+     "a": "1YIpEWg9Ykd0mJLxkm_wGWe3UBUbOHmuz"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "We like to play baseball.",
+     "a": "1fxcNZ88FqvOktHiVTt7WBulKGT7Lt41C"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "We like to play soccer.",
+     "a": "1OPJ-GCbH9rH5ZFlqOJSD3OohjDXI82fr"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "We like to play dress-up.",
+     "a": "1EH_u1PKOPb6SvN4cKN7I8q6PmeFFN_5a"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "We like to play house.",
+     "a": "1yR3Oog-i1Xu9CXA_wZzodMHGbyxohYO0"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "We like to play hide and seek.",
+     "a": "1HLfnHb-7m_ES3i-XI8EOl0IYgqS8GvFn"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "We like to play video games.",
+     "a": "15eADP3gsZ5LLHfiPFkyutI9H3hkxq5sA"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "But we do not play with fire.",
+     "a": "1hoBMbh67Dzzz1_GAuyEgmlstfNVeF4xo"
+    }
+   ],
+   "words": 45
+  },
+  {
+   "id": "goanimalsgo",
+   "title": "Go Animals Go",
+   "level": "B",
+   "author": "Brian Roberts",
+   "illus": "Nora Voutas",
+   "cover": "1zGywUyTc40KYtp_v77eTTr2FLDEcyDYL",
+   "pdf": "1PmmptTl2E0z5f5xxR0_Sl92cG7cpx-b5",
+   "file": "raz_lb39_goanimalsgo.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Go Animals Go. Written by Brian Roberts. Illustrated by Nora Voutas.",
+     "a": "1WrkWzp0Bfg2-alLd1xbFrV91d9e93k4_"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "The cow is in a car.",
+     "a": "1z4MZDP5hD7jKf6x_JMXcveqWr4w1GefR"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "The pig is on a bike.",
+     "a": "1TMnnn27osUKuO_j8XCA9McnyxI4JZVRk"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "The goat is in a boat.",
+     "a": "1cBaN2aGebJaV6DCcS3akWF1rBHR88fGw"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "The dog is on a train.",
+     "a": "1OwTT3VsScgK1qCG9yHV5ZViIUP49_O9G"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "The bird is on skates.",
+     "a": "1rUhLEdMUb3Pl8dPhRvp_I6fbcZV1OljX"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "The duck is in a plane.",
+     "a": "1sfGy2VJSHUon0h8CAUmGSyiJoQ_7h2CN"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "The cat is on a horse.",
+     "a": "1I7eYmy_Z3QBSD5aShJLMd9lPVgwiNkAI"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Go animals go.",
+     "a": "1TK-gbK4k0_ToExMEEWsS8pgsOPYIIqCJ"
+    }
+   ],
+   "words": 44
+  },
+  {
+   "id": "graciesnose",
+   "title": "Gracie's Nose",
+   "level": "B",
+   "author": "Beverly Osborn",
+   "illus": "Leighanne Dees",
+   "cover": "1pW1jkFzuyxlr_1_E1zZEqPZ6g0e_c9u9",
+   "pdf": "1f3oEVuyCp-d0pzWCkyvqR5d2g_BYp9l7",
+   "file": "raz_lb38_graciesnose.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Gracie's Nose. Written by Beverly Osborn. Illustrated by Leighanne Dees.",
+     "a": "1g5Br5a0k3akeIDTzwEA4lCFdNnWJBET-"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Gracie's nose is very busy.",
+     "a": "1QetFSq_LIPelQYddgIbFY_Wr8Xs0FZV_"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Gracie's nose sniffs everything.",
+     "a": "1W76bTH0XpZaXcvc3udIGdnkEMBGacQgP"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Gracie sniffs roses.",
+     "a": "1tZ2lFyAS6gmO0jI0E46kTM791hqrZ9qp"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Gracie sniffs bugs.",
+     "a": "1OYN2lO6UjvoXi9zD4j870GslsqpwWBWt"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Gracie sniffs birds.",
+     "a": "1S_9LBy7hRYRN9B8J-Sww_qJjsElHdcwU"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Gracie sniffs my lunch.",
+     "a": "1D80-fZTqacnYkfW_y3BY_rWhJo4CenPm"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Gracie sniffs my ear.",
+     "a": "1NJ4mvgZeiDWvFT69ZiQK8WuC13dhGO-Z"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Gracie sniffs my toes!",
+     "a": "15e5KwXbG5u7LiK4DPDVi-ZrdoydRqohh"
+    }
+   ],
+   "words": 30
+  },
+  {
+   "id": "howmanylegs",
+   "title": "How Many Legs?",
+   "level": "B",
+   "author": "Ned Jensen",
+   "illus": "",
+   "cover": "1XmXdi9X8G414Z-5Sd2mAeZTlIRSpy0kE",
+   "pdf": "1KLgriQqGq4IogxjeXnRzHoVYdpTLq4gs",
+   "file": "raz_lb47_howmanylegs.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "How Many Legs? Written by Ned Jensen.",
+     "a": "1ZU-aamVZ5v3SauyJAHOdUD2wAifJ6DUN"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Many animals have legs.",
+     "a": "1tEFDrQREidGFIG1_z35XCfc2oBlCCUNV"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "These animals have two legs.",
+     "a": "1wPfBF771npuKEyH7FuyIr2RLhxF4zfr3"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "These animals have four legs.",
+     "a": "1KIMXv04j6w-ca4nYZJLFfP5kNssb7vaF"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "These animals have six legs.",
+     "a": "1ume7mAuyqMMwtfT8lks603FcdQ2gYfM9"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "These animals have eight legs.",
+     "a": "1JPRoz7H3vfJ-aRnN3Vlbc2etSuUZ5Svk"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "These animals have ten legs.",
+     "a": "127Qmje2ujueR7XJiWDUf_Hr1xSEjFLd5"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "These animals have many legs.",
+     "a": "1YlczL82XCLGlEC9tJZWJANS1XCp1CJsr"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "How many legs do these animals have?",
+     "a": "1a2mcLPuPTiD4VbSrZkRAwKTdNrnENJiE"
+    }
+   ],
+   "words": 41
+  },
+  {
+   "id": "iloveearth",
+   "title": "I Love the Earth",
+   "level": "B",
+   "author": "Beverly Osborn",
+   "illus": "",
+   "cover": "1KcXOpeA-bu34i0cqnIqFlZpuUPfHEg1H",
+   "pdf": "13t1sOf_HBhNbyXgicq6k9kRGrl4Rf4aD",
+   "file": "raz_lb46_iloveearth.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "I Love the Earth. Written by Beverly Osborn.",
+     "a": "1ncOcnUUneAH9AhJwhvtKaYk0o7rZDOKt"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "I love the Earth.",
+     "a": "1Vl-QNKpswxmMzZ-pQb8Q5giv_Eh6PFqQ"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "I love the tall trees.",
+     "a": "1nZp7r9kfjNEJbICqPlCWorr8bEGRKUzu"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "I love the bright flowers.",
+     "a": "1TJ8YYH3TCCZtBpsPqnZxVpv5gzkrzT8e"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "I love the green hills.",
+     "a": "1sBv7R9c8GibSibAc3lpkEgZsL4g6FBGS"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "I love the high mountains.",
+     "a": "1T2O8CjPLsS6Um3GLg32L9dVNaMXatVPf"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "I love the long rivers.",
+     "a": "1_RTH7q12FNAadQ_tSR6320Snlx0-4q7N"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "I love the deep lakes.",
+     "a": "1K0N1GTGjsSV9OP2Fk_0uPcDZ4H11poY_"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I love the big oceans.",
+     "a": "1KDSrIq4hOIJ_8O0QZSbQNxBObSajgN_J"
+    },
+    {
+     "n": 11,
+     "label": "Trang 11",
+     "t": "I love the dry deserts.",
+     "a": "1a1hRyXr8RquqSsNUPHjTBCakOSA9Fdq0"
+    },
+    {
+     "n": 12,
+     "label": "Trang 12",
+     "t": "I love the Earth!",
+     "a": "1uHvApsBCrOn6swl3c4niNKwtpXFd97LQ"
+    }
+   ],
+   "words": 48
+  },
+  {
+   "id": "ipickup",
+   "title": "I Pick Up",
+   "level": "B",
+   "author": "Pam Bull",
+   "illus": "Angela Kamstra-Jacobson",
+   "cover": "1Daq5j7TFZBm9tGUaEmfOV-XsK_rA3Bmu",
+   "pdf": "1pSVjSwCv-KS02nGC10-hkX1AiS7KIkD1",
+   "file": "raz_lb19_ipickup.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "I Pick Up. Written by Pam Bull. Illustrated by Angela Kamstra-Jacobson.",
+     "a": "1rZ9vnkpAflPMKprT5ayb8VOv7UbBQ9-L"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "I pick up my ball.",
+     "a": "1Qw1FAW-q9h7k_mUErOgLu_v3w44ElP-k"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "I pick up my book.",
+     "a": "1ZWEUi8B4dO-u4PRnY9jT0226iN0BHGJC"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "I pick up my shoes.",
+     "a": "1Vn7T65Qxgzy3v8PATent5Eqo1THz_PGQ"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "I pick up my hat.",
+     "a": "1rWmX6f0Pj_bHuv_jpmXeiv6rdYUIYfYZ"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "I pick up my teddy bear.",
+     "a": "1JNA84Ik_Hjjm1kV0m_SMO5I-2mxd8sy_"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "I pick up my cars.",
+     "a": "1IBG0QO-FLDLApKfJTwygDnpG2Ma5BaBn"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "I pick up my blanket.",
+     "a": "19oZW_XdcW6MMlOInnbvUP1VTFvQk7go2"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "My room is all picked up!",
+     "a": "1wYlECkrm3iSYncd7nXNrBB-bj7v-wwhH"
+    }
+   ],
+   "words": 42
+  },
+  {
+   "id": "iread",
+   "title": "I Read a Book",
+   "level": "B",
+   "author": "Ned Jensen",
+   "illus": "John Kastner",
+   "cover": "1iGnTzPLcLm7I_IfADmlMjWob7ARFl6F4",
+   "pdf": "1lBvqLyRvMmrR3X3NxBWv4awl_404hxN-",
+   "file": "raz_lb05_iread.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "I Read a Book. Written by Ned Jensen. Illustrated by John Kastner.",
+     "a": "1c-MRmWErVVMtu7GKQ4EAMfXktS3YLysR"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "I read with my mom.",
+     "a": "1esGpKp6Np4qTLRwWJCR69f_AUWNDJXgH"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "I read with my dad.",
+     "a": "1tiAP9GpJM6plu3PDNQ-F3KwD7UHkjV3Q"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "I read with my grandma.",
+     "a": "17lX9EEJw8X-4gozr5uexDKxv-J3hFbiq"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "I read with my grandpa.",
+     "a": "1_rCGFqEAPeBMcVSE6eP1fq117YmavHrf"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "I read with my aunt.",
+     "a": "1SPbc7BAymSW4BXo5OXVUxxnE7V43ZD3g"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "I read with my sister.",
+     "a": "1pdthD0M_ylTA4uwUeIfEgBuvZcjOGNuu"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "I read with my brother.",
+     "a": "1pu_qpTYIJn18NqYPWqx1cyIlfVSjGhho"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I read to my dog.",
+     "a": "15ZPDeKsEM7fCQ0PlfxUJ-i9OlAvWw_z4"
+    }
+   ],
+   "words": 40
+  },
+  {
+   "id": "itisschooltime",
+   "title": "It Is School Time",
+   "level": "B",
+   "author": "Tina Watcher",
+   "illus": "",
+   "cover": "1zuXzC3aMKGm_7YnXOtKelC8wdfcLPTGQ",
+   "pdf": "1BFibR-FLcjFmviV1VNgIuvc0jujnp14h",
+   "file": "raz_lb20_itisschooltime.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "It Is School Time. Written by Tina Watcher.",
+     "a": "1yfweO5ANYu483Ij61rxvXeGE6uRIQDiI"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "It is time for breakfast.",
+     "a": "15S482DrCN6N5koKbNJA3SMrVjLabQKRK"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "It is time for the bus.",
+     "a": "1Lyi2V12m865qKnKdRxh2O4JTH2QuGM62"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "It is school time.",
+     "a": "17FkqX6R1k6Cf2PQapE7v5nSSBXAaBNO5"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "It is time for reading.",
+     "a": "1TYgt5uJjR5NVV95VufxWyJdkxOEXSIFO"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "It is recess time.",
+     "a": "1bgdrGKjE35doi6tnCu4-QGP_YdI6oYPM"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "It is time for math.",
+     "a": "1qF5_mtRRN5lXUWLyr4KaHqzIs-L9ZQBP"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "It is time for lunch.",
+     "a": "18Y9pr4uzxppG3qDUQ6Wy9OYA0zdjXbM6"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "It is music time.",
+     "a": "1drLVm0IMK_mQpyDAtsQKIPPbDTMvRGBw"
+    },
+    {
+     "n": 11,
+     "label": "Trang 11",
+     "t": "It is time for science.",
+     "a": "1sNbEyzqUjQeQDVkZ5R-HX7Wx2iEJj5XC"
+    },
+    {
+     "n": 12,
+     "label": "Trang 12",
+     "t": "It is time for home!",
+     "a": "1RbVLGdXiL8el4U3S0aGMNFOkJnWdpY_a"
+    }
+   ],
+   "words": 48
+  },
+  {
+   "id": "itisspring",
+   "title": "It Is Spring",
+   "level": "B",
+   "author": "Cheryl Ryan",
+   "illus": "A. Spencer",
+   "cover": "1vlOF3HTef0I0BRg8EssTEKBKrSebSuDi",
+   "pdf": "1d5zg2vrwzxGDi5EWtpYuYWDCSW0hWDPw",
+   "file": "raz_lb06_itisspring.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "It Is Spring. Written by Cheryl Ryan. Illustrated by A. Spencer.",
+     "a": "1PI8fE_osAJjWUAHC0NSuM1kRGal9zrhm"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "The sun pops up.",
+     "a": "1B7ZRvUwpWZNNkFgHv_eM9LbmbaLUamNc"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "The flowers pop out.",
+     "a": "1Ttn3R5WfISDq8jpEtYUiwo74HmZgYeE6"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "The worms pop up.",
+     "a": "1vYZzmkeR3jLiv7y-O7lJkEAnwNYC6at7"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "The plants pop up.",
+     "a": "1oqvk2Y_I-5SY7Kjf-q46xs6fFSnqoYJy"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "The leaves pop out.",
+     "a": "1AJeNcKuHaRE3sn-QV5kVTxGiIQZuTlga"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "The birds pop out.",
+     "a": "1ZE2rzEtQ9Tux-dMzUd_QFpnB41PS97w9"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "The animals pop out.",
+     "a": "15B3egr67iCuKcJBe9CrOPPYmnIC162n2"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Spring pops out everywhere. Pop, pop, pop.",
+     "a": "1qteIQNKms9bofbv9_Fz0fqAMAjfct6zR"
+    }
+   ],
+   "words": 35
+  },
+  {
+   "id": "lightandheavy",
+   "title": "Light and Heavy",
+   "level": "B",
+   "author": "Rus Buyok",
+   "illus": "",
+   "cover": "18E1S44rXwEKJaSRpCvh5EUFy0qHvQWuq",
+   "pdf": "13EHHKbOk01LU6XTRpwycUiHLQd41Sqrs",
+   "file": "raz_lb47_lightandheavy.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Light and Heavy. Written by Rus Buyok.",
+     "a": "1_rMkIUlJ3pFMa8_0WkK8pdAg27ldXdJd"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "This dog is heavy. I cannot lift it.",
+     "a": "1VMD1hI_XnjGGVWbz1ltNvfY-SewpEnFb"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "This dog is light. I can lift it.",
+     "a": "15sLKiy1TwNVIXrXCGDSJgbqDBvABlPkv"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "This rock is heavy. I cannot lift it.",
+     "a": "1Ax0pWH-Y3EoR6JZA6kBWP-UBjRwz-4Bm"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "This rock is light. I can lift it.",
+     "a": "10uZLl8I7pIyy5gNCz_NQDPi9Ie49dScv"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "This log is heavy. I cannot lift it.",
+     "a": "1vJHjI07sBmBvBNjb8kIIHqe1gMn63jW2"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "This stick is light. I can lift it.",
+     "a": "1jq6K8m-kzrobDKg5mWYueZYsbkaPdKL5"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Dad is heavy. I cannot lift him.",
+     "a": "1U_HWs2jqcafqDe10REz7QSUo1GPgA6Sr"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I am light. Dad can lift me!",
+     "a": "19ivSm85z__BimAKFiq9-eJO9AMppTe8S"
+    }
+   ],
+   "words": 62
+  },
+  {
+   "id": "mariateacher",
+   "title": "Maria and Her Teacher",
+   "level": "B",
+   "author": "Elizabeth Strauss",
+   "illus": "Angela Kamstra-Jacobson",
+   "cover": "19mI7I1qWoe9X4upEqUvh4L00jy6NzO2z",
+   "pdf": "1r6iCNCanTHVlfPEN_yu6O_6EIxoZ54d_",
+   "file": "raz_lb24_mariateacher.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Maria and Her Teacher. Written by Elizabeth Strauss. Illustrated by Angela Kamstra-Jacobson.",
+     "a": "1sDfsdXx8bZKbdCw1uTxOVhe9gGMpyjrR"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Maria and her teacher talk.",
+     "a": "1fxAkOMvR1oggX_HyDqLdMXp4_wCjz1UH"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Maria and her teacher write.",
+     "a": "1lW8ASnHL807HXXs8CB3uVk7Js_1eXYTA"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Maria and her teacher read.",
+     "a": "1cpqP_kihaSt04NvLCjv2zm3ajQdq9Tfh"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Maria and her teacher add.",
+     "a": "1wRJJo-COF8AmObDvHW9SwM5JGYEUwELj"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Maria and her teacher smile.",
+     "a": "1RB0Nnbp7JyBs0dRFDq17OEISmKr51VFp"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Maria and her teacher paint.",
+     "a": "1NZ328uzCjChHvTF6yGk6d21loU9_lgiQ"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Maria and her teacher clean.",
+     "a": "1mQqm758NUitCmvnglKUSK-BlZnFX2LR4"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Maria and her teacher play.",
+     "a": "1zSIb6UpdHOvwY6F-Lm3dZGzwWXBDW19Z"
+    }
+   ],
+   "words": 40
+  },
+  {
+   "id": "nearandfaraway",
+   "title": "Near and Far Away",
+   "level": "B",
+   "author": "Cheryl Ryan",
+   "illus": "",
+   "cover": "1T6SxBYP3ktJrRTploiN2kY5kDAb8YonD",
+   "pdf": "1JZWWhdBzpH8c9uFyfZxC5sec1tO28WgP",
+   "file": "raz_lb14_nearandfaraway.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Near and Far Away. Written by Cheryl Ryan.",
+     "a": "18HCkV9u8-9rjEkMyv1liCGWhtRYVq8mG"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "This lion is near.",
+     "a": "1BHcX-KS55mjs0tXjs8z4lANmHjWCFFKq"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "That lion is far away.",
+     "a": "1VqF7ED6MflUx9W00f_RlepEd-dAefYWe"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "This owl is near.",
+     "a": "1uWTg45oKfJfG80JcgeIQxAAjPOpfap5J"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "That owl is far away.",
+     "a": "1TVW7LtySJsW-EUGD1m5jjcSXQSCWUXBn"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "This wolf is near.",
+     "a": "13cRQ1wRxAxlpuvFrxmXR6RY1FYdF9pKc"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "That wolf is far away.",
+     "a": "1klPqbAnvv-yhFTaOzdOsiWFNOBwajf3S"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "This deer is near.",
+     "a": "1Xsq5suNVnC_KHqXDB4meJDkVOQsNYJxU"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "That deer is far away.",
+     "a": "1ZWSnTOEpOjViWilCAneX9n5pCeO1tV9D"
+    }
+   ],
+   "words": 36
+  },
+  {
+   "id": "onfarm",
+   "title": "On the Farm",
+   "level": "B",
+   "author": "Cheryl Ryan",
+   "illus": "Nora Voutas",
+   "cover": "114Em_5edi44wQ4gzirWzQdqR02Dn8Mvu",
+   "pdf": "1dqkAvXVDQYeEcD_RzcaZ-XZ5USghJ608",
+   "file": "raz_lb36_onfarm.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "On the Farm. Written by Cheryl Ryan. Illustrated by Nora Voutas.",
+     "a": "1RBGkHn2KOBU6VT2p9MSmA-HB4uij_0ON"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "A dog is in a house.",
+     "a": "1uSsldxW3gysQkIDaUr5t1DreZ1KoddOS"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "A cow is in a barn.",
+     "a": "137I7EeyToQ1usRX25N_5IQEA4OvbwkTI"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "A pig is in the mud.",
+     "a": "1SdCKEwOqI2No8QIJc77Ps98dAsFfUgdg"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "A chicken is in the hay.",
+     "a": "1mVfOdeiC0BkIPU1ANGXWGbfn_TxXkPlq"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "A goat is in a field.",
+     "a": "1C8ayWAnUoXQD12pKES7-zD8uLXstE6aG"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "A duck is on a pond.",
+     "a": "1MAKQJmH67iDcJ-jprQf6peDYyOqc1wDb"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "A sheep is on a hill.",
+     "a": "1alMDMKH_hbRf7xhQHYyzxU7Tqd2t0Wdk"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Animals are on a farm.",
+     "a": "1WE4FswMjZC3hRz4meJIYLfw1sYUBFLEx"
+    }
+   ],
+   "words": 47
+  },
+  {
+   "id": "paintitpurple",
+   "title": "Paint It Purple",
+   "level": "B",
+   "author": "Katherine Follett",
+   "illus": "Signe Nordin",
+   "cover": "1osPYMMom0DVWl20UGlqJTNewntRcRlNY",
+   "pdf": "1OJXloPYc8THldeXx3i70pLYN3flmEOPj",
+   "file": "raz_lb40_paintitpurple.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Paint It Purple. Written by Katherine Follett. Illustrated by Signe Nordin.",
+     "a": "16qXnycop1kg-Xk-LwOnzYxmoGtcNsvMl"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "I like purple paint.",
+     "a": "1Lx2wgcbFY9FjmlErUe8o0UfE5g8atp8M"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "I paint my swing purple.",
+     "a": "1FWXfx8P-VsC7WfQc30-04rJ-LJmxhjqx"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "I paint the fence purple.",
+     "a": "1AYnXDP-jCLhK3g0fijrVghwR6s8_jEJn"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "I paint the hose purple.",
+     "a": "1ZnreDkQfv9JJ7fKoM_ebAHz5oYOWVxVu"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "I paint my shoes purple.",
+     "a": "1bD8BWQftuexs078ywwdhthZUhME_o9dc"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "I paint the grass purple.",
+     "a": "1r2Wg84Uz-_G6MiGoq3bBZT-EjAv3J04o"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "I paint the door purple.",
+     "a": "1rB2E6vg-QW_QRnZd3_uPr67QcaKZgWwf"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I paint my mom purple. Mom does not like purple paint.",
+     "a": "1im3B06BuGpl6fRd2hFI_A6lofaLoYbsY"
+    }
+   ],
+   "words": 45
+  },
+  {
+   "id": "playfulpuppy",
+   "title": "Playful Puppy",
+   "level": "B",
+   "author": "Joe Slade",
+   "illus": "Catalina Rankin",
+   "cover": "1EHexCWTyITdcKky-taRFYY_S22oGIpUu",
+   "pdf": "1ObEhugNOxtlLW77lovIotFn2_mAp7B-f",
+   "file": "raz_lb41_playfulpuppy.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Playful Puppy. Written by Joe Slade. Illustrated by Catalina Rankin.",
+     "a": "146mdKImNzBeLnaxWTt1Eibk1TvPvAgMq"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Puppy sees a little mouse.",
+     "a": "12TLTvPOxkn2DHUeCdFrDQqUu7IyE8SPL"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Let it be, Puppy.",
+     "a": "16n6W8-Hb4kTdDHXufUSc8iwBRYwMsmB7"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Puppy sees a little frog.",
+     "a": "1t_99cEc5TQRgb3HIRlyDsRyceFisg5-M"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Let it be, Puppy.",
+     "a": "1foWH25lZo1psvz9czJZfkSKcmAdi1aJv"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Puppy sees a little turtle.",
+     "a": "1EGpkXCN4AvTckiUsJjqXgmRWe1xn_FDh"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Let it be, Puppy.",
+     "a": "1CjkZFr660R5gIr60vAIW6omcS35MWTo4"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Puppy sees a little ball.",
+     "a": "1r3EQ2pcDcpPYlfNdjNzna1rX2X0RfN0h"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Get the ball, Puppy.",
+     "a": "1EbS6bnS6yIHitmEw42TDCX2sEuaB87cw"
+    }
+   ],
+   "words": 36
+  },
+  {
+   "id": "pondlife",
+   "title": "Pond Life",
+   "level": "B",
+   "author": "Susan Hartley",
+   "illus": "",
+   "cover": "11bUBjATnQpWl8OSuktT_ltNybvFN6G43",
+   "pdf": "16-4r77pJ_N1PdCLnGUJGjww7nha2fvj8",
+   "file": "raz_lb15_pondlife.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Pond Life. Written by Susan Hartley.",
+     "a": "1nXqh2ADOF8KH7j2lrrVYNtlpeAsfO56u"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "There are plants in the pond.",
+     "a": "1oHluqfLB03E-s8PGMaJYW0X4KM6Gf1Ij"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "There are fish in the pond.",
+     "a": "1EcOX4hk0okrhJgd9CePGVORuGGXsIklo"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "There are snails in the pond.",
+     "a": "1pEdLiJjv0pyaHkh30bUtOlq8hRoV6lDa"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "There are bugs in the pond.",
+     "a": "1KB2g7KSUPDAQqy4qYxt5-Vw0Mt27n_Gg"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "There are ducks in the pond.",
+     "a": "1G2XSrUk5DaSFYxzjdUTekh40GIERLGBm"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "There are turtles in the pond.",
+     "a": "1asak8QhkB_cuDiPg14smaJNNVYauQUBX"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "There are beavers in the pond.",
+     "a": "14ROI8P8exlPwYIWhLlePib0V5ktpPdsw"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "There are boys in the pond.",
+     "a": "1Bk_zDgupOWSsLcEVraBw2BuBLFRisveW"
+    }
+   ],
+   "words": 48
+  },
+  {
+   "id": "rainincity",
+   "title": "Rain in the City",
+   "level": "B",
+   "author": "Anthony Curran",
+   "illus": "",
+   "cover": "1cOnB5F0dVEzKz5C7mQvKELL8B-vLNzVZ",
+   "pdf": "1-6q1l_CTYLuJWRavFbzOfudgWoBHDlM3",
+   "file": "raz_lb47_rainincity.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Rain in the City. Written by Anthony Curran.",
+     "a": "1C5A9KofW_iSY84qGRvMy0nIyg2bdHdyf"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "I see the clouds.",
+     "a": "1kDgOvqWjj7I72lx_fwVdkPVavR6A0-z9"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "I see the rain.",
+     "a": "1tVgmyXOOXwwJiW5aY3SIiO6d8oxJ6Fbm"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "I see the lightning.",
+     "a": "1pjisfXyLeGJiNWTMMLJZpi3UTMqMnkHH"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "I see the umbrellas.",
+     "a": "1CmyAi2JprEv6UwWO8Y_hkug98_3frR8n"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "I see the puddle.",
+     "a": "1bnNTooxOB1yDRzrh4i7n4E9U7uuIBzZv"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "I see the drain.",
+     "a": "1ET2vD1T1mCJdhPE0v75S4ZvzgAQbvZhW"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "I see the rainbow.",
+     "a": "1ErlglkoMAZaLTv4r202qWfEzZDMnzsbn"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I see the Sun.",
+     "a": "1NCsZdBNGCtHSIcy54U7Ya8C56pjjWBlm"
+    }
+   ],
+   "words": 32
+  },
+  {
+   "id": "takingthebus",
+   "title": "Taking the Bus",
+   "level": "B",
+   "author": "Elizabeth Strauss",
+   "illus": "",
+   "cover": "11hhQS3PxCUwvnLB2GN8VY5fO7i-DyKvP",
+   "pdf": "1f2BaywU8Vbbht782dY5hrZ0KINvjJIeU",
+   "file": "raz_lb26_takingthebus.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Taking the Bus. Written by Elizabeth Strauss.",
+     "a": "1AyUscIJa4bAUPJgj3W-7a3088nk4WJgT"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "I walk to the bus stop.",
+     "a": "1qAzcRff2c35M-r33v5wwoDosDBSZ7KLZ"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "I wait for the bus.",
+     "a": "1IB-qgz5LDbB5uqg14XzPTUM1E6SenFEV"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "I see the bus come.",
+     "a": "1DIi8mfBdJPrdrKgloDflp6x_EcqMKJJ5"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "I get on the bus.",
+     "a": "1d250h5oinaTciSMV55y_QL5d_iV0ZAti"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "I pay for the bus ride.",
+     "a": "1geM_ZOuUjLWL_LNmPwyYVRLQAGDw6f1z"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "I ride on the bus.",
+     "a": "1pZpNBdIZpjmUnUPxNuG10fU8N9BRljXb"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "I get off the bus.",
+     "a": "1ZFX22WdLHMdG-GHgV-oLEcTXZ-zTtQ0o"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I walk the rest of the way to school.",
+     "a": "18iCD-WgVb9NDPVQvZpRa0BjffUdE0vsN"
+    }
+   ],
+   "words": 46
+  },
+  {
+   "id": "newforestpath",
+   "title": "The New Forest Path",
+   "level": "B",
+   "author": "Maribeth Boelts",
+   "illus": "",
+   "cover": "1vpKiJK5qDTUWBz4Z2W5YB4r5JfaO62GS",
+   "pdf": "19cH5rcwzSiTlS9mYgsev9XLQ4kCMxyNB",
+   "file": "raz_lb46_newforestpath.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "The New Forest Path. Written by Maribeth Boelts.",
+     "a": "1JXHj_GVV8sUZMXoG0X1S81z_YE1ICZbu"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "We see a new forest path.",
+     "a": "1UGUwRaEK6R5SPR2w3l__kG8KpVBW5NrX"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "We see big trees by the path.",
+     "a": "1cF2MrZgfkx05-vY-4j0htn_ZilmFvdYM"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "We see small bugs by the path.",
+     "a": "1x3A1AjF0US9etWHxPZ85Ni2-KfT8IUEV"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "We see green moss by the path.",
+     "a": "1EDcGbE9hYl73pnuRnmnoIUBV7ME3k-rl"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "We see brown birds by the path.",
+     "a": "1F5IyIiuBtdP-yBwudnHNaH3T_tTZxaU_"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "We see old leaves by the path.",
+     "a": "1gHj1SeWBl6X--cwAiZy8mZ-KxvaMchl3"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "We see new flowers by the path.",
+     "a": "1Nw1e6DCeE-8FZ_FW9pfN9PxMptYyfJkB"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "We see our dog by the path.",
+     "a": "1NJRbzxEmaQfq2w2xZLQ5h18Ts2emF8Tt"
+    }
+   ],
+   "words": 55
+  },
+  {
+   "id": "picnic",
+   "title": "The Picnic",
+   "level": "B",
+   "author": "Ned Jensen",
+   "illus": "Signe Nordin",
+   "cover": "1WqE7HWTloIzCBagB_S05TZFxYm-GxEfU",
+   "pdf": "1t-cc9nTD7_9jcd2d8N7MXDtAIgC7Seb7",
+   "file": "raz_lb42_picnic.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "The Picnic. Written by Ned Jensen. Illustrated by Signe Nordin.",
+     "a": "1TNx4I6v25dq-2ZCeyyx2QbWBP8LXwHIN"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Ted and Peg go on a picnic. Peg gets a picnic basket.",
+     "a": "1tFqtut2Z-dG6tNBh1OACc40zZlD5o429"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Ted puts in cheese.",
+     "a": "18wcdC_SQafj0DxsuPV2Fpng8_iSi0Eoa"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Peg puts in sandwiches.",
+     "a": "1VYVBf9ZBeHYsbhhWLsUWf8prTK8Ir59y"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Ted puts in chips.",
+     "a": "1cHhLVc_kLdO3rMw4qgsIQkCdaFKnT_0H"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Peg puts in soda pop.",
+     "a": "1Jc7cRV1SaHWrvnyOzmKdWapkV9K3JyAs"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Ted puts in apples.",
+     "a": "1cM0ALKdXuMXSUxjIbNiUrElzN0VOpjSu"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Peg puts in cookies.",
+     "a": "1GBvE8VloDoVu5EGX27WcRQHFlazSgcZv"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Who put the mouse in the basket?",
+     "a": "1E5cwctGdyXmoQ3bGxcQAOdOCumugUbyl"
+    }
+   ],
+   "words": 44
+  },
+  {
+   "id": "threebabybirds",
+   "title": "Three Baby Birds",
+   "level": "B",
+   "author": "Rus Buyok",
+   "illus": "Linda Silvestri",
+   "cover": "1zZHAzvhXo0ucU1paP05MR8l7lSEdgy1M",
+   "pdf": "1G9geGIeI9mRts1Xft-zZslvqClaJMJOw",
+   "file": "raz_lb45_threebabybirds.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Three Baby Birds. Written by Rus Buyok. Illustrated by Linda Silvestri.",
+     "a": "17556QfCC4WX468M_2XO90Ka8xETDXauI"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "There were three baby birds.",
+     "a": "1wAaDh6iWBwWbO_NGTVpXAsb1T69gk3l8"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "The baby birds grew and grew.",
+     "a": "1I0CctX8m5Sz_5t22A88TgM1F1_AMtpES"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "One baby bird flew away.",
+     "a": "1gMa2HtQuwWwTpXs9ex24UsmnGniX1VmQ"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Two baby birds grew and grew.",
+     "a": "1gLiuRFakPX_SzD7jJ7jalzSqfJsGsD6W"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "One baby bird flew away.",
+     "a": "1LnRqyqSbdnfG2qCa2XWiWyyrQp43m9Oz"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "The last baby bird grew and grew.",
+     "a": "1P60GLyb4mSrOc_DzitLbpaYtBm3hf_qh"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "The last baby bird flew away.",
+     "a": "1qi81yaMrXog7ze3pGwcH8e6m8l7KYUgw"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "The mama bird could rest.",
+     "a": "19SOE5k7dzuEkV4SN696J6XeWv6t3CJRK"
+    }
+   ],
+   "words": 45
+  },
+  {
+   "id": "twolittledickybirds",
+   "title": "Two Little Dicky Birds",
+   "level": "B",
+   "author": "Author unknown",
+   "illus": "Nora Voutas",
+   "cover": "19r2jL2t3cYS9_u8m6r102Tz77bQ79ddu",
+   "pdf": "1B5foTIfv3Svmsw1ptQIWlQwnT1uRLOw3",
+   "file": "raz_lb46_twolittledickybirds.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Two Little Dicky Birds.  Illustrated by Nora Voutas.",
+     "a": "1wJbWlKDd9_da8yThKxCXXVg2on5wgYca"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "There were two little dicky birds.",
+     "a": "1QKMslVuOLNZ6IZ9lfWLZqAyC4ZTFnEWN"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "They met on a hill.",
+     "a": "1mvA9lPgN1kqVUhferF-k-_1G9uMmdNqJ"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "One was named Jack.",
+     "a": "15L-TPFKLpBpKi_UyxLJuS1yx4rXIxLTw"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "The other was named Jill.",
+     "a": "1a9HsociGK26OWCYcBLrEoo_WJ4bgjio-"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Fly away, Jack!",
+     "a": "1HOdifTGXTN7an1A4FZSGD9pOfT-r881M"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Fly away, Jill!",
+     "a": "1LDTf_HI3Ga-eHQhNpqVi8NfDKIEEQw4y"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Come back, Jack!",
+     "a": "1S0rqx8v6pf5kruPyfEIUmQHzru0rzX50"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Come back, Jill!",
+     "a": "1RGKRLfJspKS4A8d3aWFXwHpVHbZpr9ZY"
+    }
+   ],
+   "words": 32
+  },
+  {
+   "id": "makecookies",
+   "title": "We Make Cookies",
+   "level": "B",
+   "author": "Cheryl Ryan",
+   "illus": "John Kastner",
+   "cover": "1-_FsBFATbbYjhjrjzfHilq7cay-NT27c",
+   "pdf": "1_1PcexIfAAHYHyyKDGrBYixrgIFGzdH6",
+   "file": "raz_lb37_makecookies.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "We Make Cookies. Written by Cheryl Ryan. Illustrated by John Kastner.",
+     "a": "1Avv9N1WTqHLkctiqFqcr_VQIOJ35lG-g"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "We put in some flour.",
+     "a": "1WouaPKC27cZpnVv5PfFIzTXN4LguNxtE"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "We put in some sugar.",
+     "a": "1mDvULLA9lbuKK95f4SFi1nSKXbpku8Hp"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "We put in a little salt.",
+     "a": "1loxF_iHrPs_66bUZtnGYlvN9rimOMgZb"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "We put in two eggs.",
+     "a": "1CkGL4zJA-cG8-X4F-FhZml_Ny7BWT8vE"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "We put in some milk.",
+     "a": "1NOuikvCBD8PhsQvjilbhJq7T2m8_zZNi"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "We put in some butter.",
+     "a": "1TJ7Th3D4nLhKgLMhKUmif6tQ-5PXCHWE"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "We mix it up.",
+     "a": "13EihjAlnvQVbknCxvety5Hw1WeLNq7fo"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Dad puts it in the oven. Yum, yum.",
+     "a": "1ZRR9v_oP8elC8U9nN4wy_lOkBXwPpUb-"
+    }
+   ],
+   "words": 43
+  },
+  {
+   "id": "packpicnic",
+   "title": "We Pack a Picnic",
+   "level": "B",
+   "author": "Alyse Sweeney",
+   "illus": "Angela Kamstra-Jacobson",
+   "cover": "1wlt8_COexhBiuLPdBc66Gmib1-1tCls6",
+   "pdf": "13TbKeC_EkYINPxabRh-fCa3lgLlPxfrQ",
+   "file": "raz_lb47_packpicnic.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "We Pack a Picnic. Written by Alyse Sweeney. Illustrated by Angela Kamstra-Jacobson.",
+     "a": "15ltZj57KnhA2wb6bB8fhbOeIQHlUe1We"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "We pack grapes.",
+     "a": "1AMHfatozq3X5mGKweR_HwjeJR-IHEgUT"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "We pack sandwiches.",
+     "a": "1dFOscG4lyx67XUbMsfQPGFpmmH6WTmVu"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "We pack drinks.",
+     "a": "19N4_GvI7Bx7inpek3JwDjDPZoKlPNuvD"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "We pack apples.",
+     "a": "1YmE7oWNMewB0uF9hfykQuFvjOkbNYXA2"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "We pack cheese.",
+     "a": "1WqcVBob2zdiQD7zvqWJIijaT5jP4hUYR"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "We pack carrots.",
+     "a": "1nw7w0TUUxtXwxyoh4ltFjI9VY6m8MJrd"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "We pack crackers.",
+     "a": "13asb0EAiH5lnq9r2b4NK-t9gPnmtIMOI"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "We pack a picnic!",
+     "a": "1RMJvkI5jCIoNTlIDMNQU9PlHowKvCylQ"
+    }
+   ],
+   "words": 25
+  },
+  {
+   "id": "whathasfeet",
+   "title": "What Has These Feet?",
+   "level": "B",
+   "author": "Kira Freed",
+   "illus": "",
+   "cover": "1KihwQcOn3M9pC1Fld7VGXXkCdVJCIdYC",
+   "pdf": "1-oIom7pgOMlqlHP-fhsC-gAGDDpBosX2",
+   "file": "raz_lb16_whathasfeet.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "What Has These Feet? Written by Kira Freed.",
+     "a": "1Pu50sxmNoQ8kM0MDsMu5ryAzz1xRZ_8E"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "What kind of animal has these feet?",
+     "a": "1iilPe_calDuZOKtJz9ziH1vpw33bGeBK"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "A duck has these little feet.",
+     "a": "1GBBc4qcLXqjRgGycqfdYtgeIc6uWncLe"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "What kind of animal has these feet?",
+     "a": "1X3o0RE6dbe-CNWr8ugKziBJUKXfOlsgR"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "An elephant has these big feet.",
+     "a": "1Jkd3FqJIwQCKAABdTGs6hhPI-07mz3wo"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "What kind of animal has these feet?",
+     "a": "1TKashErRhcJUzPB1vddkEx2Dpx0S9UPC"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "A tiger has these soft feet.",
+     "a": "1auBjfat55XdbZYKYpnvAI0AG-19bJiQ5"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "What kind of animal has no feet?",
+     "a": "1bMsZIFDs3QUAfDDBecpVbg_yn54wy8B3"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "A shark has no feet.",
+     "a": "1Os1OtKrGNU8QQ_SEHyh4Q8uF0zCBcfZA"
+    }
+   ],
+   "words": 51
+  },
+  {
+   "id": "whathasspots",
+   "title": "What Has These Spots?",
+   "level": "B",
+   "author": "Kira Freed",
+   "illus": "",
+   "cover": "1XkOeuDLiU1dLytUbo9l-EFWKRTd0u4I7",
+   "pdf": "1pMzLx2onM1aODXv2XNTGcdeZQ8FIDGqO",
+   "file": "raz_lb30_whathasspots.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "What Has These Spots? Written by Kira Freed.",
+     "a": "1zKQsMuqJV1UJhS8LxmphKLkqiVgoVoK9"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "What kind of animal has these spots?",
+     "a": "1wnGbLEBiWTIcP1FUqrNjKU2qIPopbzW3"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "A cheetah has these black spots.",
+     "a": "1HvMK9yz12QsMRzC6lH1UziAJagRTKlcX"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "What kind of animal has these spots?",
+     "a": "1riKNDocme-KS2L8K_Mn7EZM9w6B-2jOO"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "A fawn has these white spots.",
+     "a": "1M25kzqDnbcd8n9BEneZMkZY6YYYJn3ZI"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "What kind of animal has these spots?",
+     "a": "1K_asuZYs4nCnrZuArg8_M5Hm2lfVVgkk"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "A bug has these tiny spots.",
+     "a": "1KgLy5U8iX-VTeInAelopJgGfE49E8sbv"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "What kind of animal has no spots?",
+     "a": "1r2WqzqAUOirCr357WEgUvA-mdiIS7LZG"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "A lemur has no spots.",
+     "a": "1ONMnWoBgzlqZPgpJwFgmpqonNZXUzvzK"
+    }
+   ],
+   "words": 51
+  },
+  {
+   "id": "whathasstripes",
+   "title": "What Has These Stripes?",
+   "level": "B",
+   "author": "Kira Freed",
+   "illus": "",
+   "cover": "1akWRSJW-SP4b1T988ULU-nq49Hyj2cAB",
+   "pdf": "1ByVJ3CQ86CilE_ZyWuNUcfljLtje44bv",
+   "file": "raz_lb28_whathasstripes.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "What Has These Stripes? Written by Kira Freed.",
+     "a": "1YW5Pa2cBoMYRPBVz1I2SnPK9tQ3eDbSO"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "What kind of animal has these stripes?",
+     "a": "1ehf62AVFI2gktJSEYb_5_fl1s55AKQko"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "A zebra has these smooth stripes.",
+     "a": "1ye4c1_fO1Yh735jzJP43yVGTpLGWlkoL"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "What kind of animal has these stripes?",
+     "a": "1zTFXbSwvw_9gfN8QgerqWQWT9tmeyMhd"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "A fish has these thin stripes.",
+     "a": "1FfABHuSjFygJ1sSkjGjSFyt7np3bLKgS"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "What kind of animal has these stripes?",
+     "a": "1pQ8ds1ewO0t6rbt9WJ_P380cGx13cnBH"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "A snake has these long stripes.",
+     "a": "1DfX-fB4GNzZXQ86AR5mRDzIxMctK2tdM"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "What kinds of animals have no stripes?",
+     "a": "1-Tmtmkr53_DhduU7Rh1ttrNhg8rM1h0h"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "These animals have no stripes. What other animals have no stripes?",
+     "a": "10UOCstx0QSS81kQHCBIvbnY4oBgOY1g9"
+    }
+   ],
+   "words": 57
+  },
+  {
+   "id": "whathastail",
+   "title": "What Has This Tail?",
+   "level": "B",
+   "author": "Kira Freed",
+   "illus": "",
+   "cover": "1gGkeoHaYgFAkfuJhXtzV1jNpDNNY0DrU",
+   "pdf": "1vbdCxCNoIx-QSgzeO5e8m-Jy_yaG4o84",
+   "file": "raz_lb31_whathastail.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "What Has This Tail? Written by Kira Freed.",
+     "a": "1n37lkyM0zMuECjqeGh6VMuWyOhpxQL4B"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "What animal has this tail?",
+     "a": "1C7b_cnjMxkjecCreeN0-Jay1r-IzVAgN"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "A pig has this curly tail.",
+     "a": "1thXKAvcxo-vuiigxo7DoKOHhcIfmw1Lo"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "What animal has this tail?",
+     "a": "1YgXPl3TrN1Pm4iBAdLyzhmZmjnSg3u6R"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "A horse has this long tail.",
+     "a": "1Ihrg-mgNUmfT_mX5y2jCz07CADAPs0-z"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "What animal has this tail?",
+     "a": "168q3Sv3iARBBN_IjrGU9lZSzYWPrzB-7"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "A rabbit has this short tail.",
+     "a": "1qph8iffS8FzuFCfho0wPVC0sfxSckQjk"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "What animal has no tail?",
+     "a": "1ZYwyNnXKPNSLzU5WyaXbxb956WHyAKvT"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "A person has no tail.",
+     "a": "1lJxTlUoy9Xs56sb_a4ef3f8ZPXZYAqx6"
+    }
+   ],
+   "words": 43
+  },
+  {
+   "id": "whereiswater",
+   "title": "Where Is Water?",
+   "level": "B",
+   "author": "Felicia Brown",
+   "illus": "",
+   "cover": "1Yacm-pMUX6hCc-UjilfKWFGrefq70Wm2",
+   "pdf": "1yp7SVxO_LphDiun9yiLBJDSZohGsbdwY",
+   "file": "raz_lb13_whereiswater.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Where Is Water? Written by Felicia Brown.",
+     "a": "1bVNExz6C8sFsJzQeu6VHb1vhAm1TdasA"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "Water is all around us.",
+     "a": "12z8g8HKixEYTHz_eWMQsTJIY9Y_lsfTJ"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "Water is in rivers.",
+     "a": "1hozmNLuE9T6Ea2D5MnuTdpHvOefcjgti"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "Water is in lakes.",
+     "a": "1PX5tfN2pRTAnmlfpFt6NH79rvVTn7yjF"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "Water is in the ocean.",
+     "a": "19FQrnNpHr3lwnMf3hUjVpOWzm7kYE7Vo"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "Water is in the sky.",
+     "a": "17zim1yOgJAWE8KQfuLPlZ8Jsp4mu2fJ2"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "Water is in the pool.",
+     "a": "1dc3ST15KiBlI4BwpjYHFr8PXxjpDDm-5"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "Water is under the ground.",
+     "a": "141RlWG0mVNdQC1Dg5dfbKCjIXrstMod2"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "Where do you see water?",
+     "a": "1elGGElKuwmhLAwLjIyg62l9XVrorr3_X"
+    }
+   ],
+   "words": 38
+  },
+  {
+   "id": "where",
+   "title": "Where?",
+   "level": "B",
+   "author": "Cheryl Ryan",
+   "illus": "Nora Voutas",
+   "cover": "13KIKRLOfVa8UZkAMwrESwSdo_i4aQrfT",
+   "pdf": "1UZEtA4ylYFKFFbBdRnpRYPULIUFRMlqv",
+   "file": "raz_lb09_where.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Where? Written by Cheryl Ryan. Illustrated by Nora Voutas.",
+     "a": "1Re6v9FhnmMvtLQX1qknq10bV8YT3kSXN"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "\"Where?\" asked the little brown bear.",
+     "a": "1MPC3nitMjSkX4RdcOgg4YI8qQPeiLrt4"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "\"Where is my mother?\"",
+     "a": "1dZLAy4p63YQBvPbNqfvFaYhIyAbPgsKd"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "\"Where is my father?\"",
+     "a": "1pGdJS3dsNPO6ujDgl6ymQv3jPomlEH_j"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "\"Where is my house?\"",
+     "a": "10H0e7pKNMOzoxrLFPp7jzmrPl70LY4J0"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "\"Where is my bed?\"",
+     "a": "1Mkztr3FSnRYDr4bdzHtDsVqBsfLPF4ki"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "\"Where is my pot of honey?\"",
+     "a": "1YUYOpqz0xjcKA3pH1KAumyMQTqggK34P"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "\"Where am I?\"",
+     "a": "1E3BBdFh4wZdHa-A4Hd8Tv_ZOacsBqUc1"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "\"I am lost. Can you help me?\"",
+     "a": "1mqBNPqQvHwHh9ZvmQaYxi4O4zQjT-HBk"
+    }
+   ],
+   "words": 38
+  },
+  {
+   "id": "winterfun",
+   "title": "Winter Fun",
+   "level": "B",
+   "author": "Katalina Page",
+   "illus": "",
+   "cover": "1KEyVHPFHzhDx8P9OgbXYNV9P8WYsLhzw",
+   "pdf": "1bNg-od4bMdDrnTimwS9GyaDton6p1GFH",
+   "file": "raz_lb27_winterfun.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "Winter Fun. Written by Katalina Page.",
+     "a": "1PGTftnM6qleHPPRD5uMT1C_TnvzAdAiZ"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "These are winter hats.",
+     "a": "132iOtzubY8JB9adiYzyhlvJhfW8mUNqB"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "These are winter boots.",
+     "a": "1o9k_Wc6D9RSlRVMU2_yYTiAsX2JJ-UoP"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "These are winter scarves.",
+     "a": "1Iq2EPA0sMN3BtKAIIT2sc6d_J10Ov5ZH"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "These are winter mittens.",
+     "a": "1SJMLle-v_JiwMQAk6SPfIEsQseH80Itd"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "These are winter pants.",
+     "a": "1eiDzYcKlCVIJz2YZRur7kRX8bhclmn6i"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "These are winter coats.",
+     "a": "1UYi11sLUI0E-lUzBtocJnFhKXTsTsY_V"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "These are winter sleds.",
+     "a": "10o8dLI39Rl9m1t-OsOkxPXf5RfE0wPbe"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "This is winter fun.",
+     "a": "1sKj1xzpOxK047wfOCQKb2Cpx95BF_Cw_"
+    }
+   ],
+   "words": 32
+  },
+  {
+   "id": "youandi",
+   "title": "You and I",
+   "level": "B",
+   "author": "Elizabeth Strauss",
+   "illus": "John Kastner",
+   "cover": "1Ry9t5V6BzUpfkwe1MmY7IqDs98zb43UP",
+   "pdf": "1yd2bGkj1l58wkQdBEvaEU77RUT5g71wm",
+   "file": "raz_lb21_youandi.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "You and I. Written by Elizabeth Strauss. Illustrated by John Kastner.",
+     "a": "11nKbDbDt8_IoWUCm80qhuvbYZdJYOg0P"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "You and I swing.",
+     "a": "1VyDMmM_aY4WK_Hba6Sbt861Mh0e3ozg0"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "You and I slide.",
+     "a": "1mFZFJ5tT9sMs9RtxoNGrND2XBgFrgNlf"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "You and I ride.",
+     "a": "10XGZG5y7LcFjbs3ShRVg3V0hKMGk7H0n"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "You and I hike.",
+     "a": "1Z57eozhNt1u2BAOHI-0J6THNwI-sw533"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "You and I bike.",
+     "a": "1Dh_ZJYTMTkw9PVgiXhBv-0_NkfxePlnt"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "You and I run.",
+     "a": "1AElk-GXjK5p-O6JZ__iAi8fh47TR6-RE"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "You and I dance.",
+     "a": "1rJUObb9FJx-aoG9S3L9lejMF-068QPeU"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "You and I have lots of fun.",
+     "a": "13r9Vkspm_zByGoqXEoWJG-2wAbhIb2nT"
+    }
+   ],
+   "words": 35
+  },
+  {
+   "id": "youcango",
+   "title": "You Can Go",
+   "level": "B",
+   "author": "Elizabeth Strauss",
+   "illus": "Nora Voutas",
+   "cover": "1IYGp2Gpqag3lntCXS3mDUKjFR79tXq0v",
+   "pdf": "1MYGFM76Uob2k4bdo0pXlUN5zAaWvIn1f",
+   "file": "raz_lb23_youcango.pdf",
+   "pages": [
+    {
+     "n": 0,
+     "label": "Bìa",
+     "t": "You Can Go. Written by Elizabeth Strauss. Illustrated by Nora Voutas.",
+     "a": "1u-rZz5-AtFEVmAq7mv3EaOWsuLJ53S7x"
+    },
+    {
+     "n": 3,
+     "label": "Trang 3",
+     "t": "You can go over.",
+     "a": "1LOpXOcrDVpYC2jjyrYYYT-g98N18Uzh-"
+    },
+    {
+     "n": 4,
+     "label": "Trang 4",
+     "t": "You can go under.",
+     "a": "13I97QC40UFqk7h781UZDXu3IyxsUGWTq"
+    },
+    {
+     "n": 5,
+     "label": "Trang 5",
+     "t": "You can go around.",
+     "a": "1jnq8cK3CuO-3IUq972oBBvDK5eUyQ17I"
+    },
+    {
+     "n": 6,
+     "label": "Trang 6",
+     "t": "You can go through.",
+     "a": "1KH8lbpCuCV1xgyB5UfAUvhLvUHtEDXHL"
+    },
+    {
+     "n": 7,
+     "label": "Trang 7",
+     "t": "You can go forward.",
+     "a": "1GCzy0iOzyW04QkTg0tjDp1QXfl5ShEoA"
+    },
+    {
+     "n": 8,
+     "label": "Trang 8",
+     "t": "You can go backward.",
+     "a": "1K9cp2mF7MAoVGW5t50tDIwMngMdhfmvB"
+    },
+    {
+     "n": 9,
+     "label": "Trang 9",
+     "t": "You can go across.",
+     "a": "1R3djTta7MDz-2PDxwtu4GU2LFCbMoUff"
+    },
+    {
+     "n": 10,
+     "label": "Trang 10",
+     "t": "I can go with you.",
+     "a": "1jR7Zjvif3CzvYiRbZ5xtF-vSC1P6gYQi"
+    }
+   ],
+   "words": 33
+  }
+ ],
+ "noAudio": [
+  {
+   "file": "raz_lb49_iloveartclass.pdf",
+   "pdf": "1K57D8JexZC_i6V4v2klqXMhZNgxyw6Co"
+  },
+  {
+   "file": "raz_lb48_hungrygoat.pdf",
+   "pdf": "1qXe2GgE1VRGY_upQure04p9vTDpRPGCd"
+  },
+  {
+   "file": "raz_lb47_ten.pdf",
+   "pdf": "1oG8krhlvL1k3lbMDCNCoI9Wqg4BsveMo"
+  },
+  {
+   "file": "raz_lb34_thisturtle.pdf",
+   "pdf": "1OwnSW82Ax_pMwEVDuALiFcREjjGmtpfg"
+  },
+  {
+   "file": "raz_lb33_sandwich.pdf",
+   "pdf": "15BbymgEZssd6NjZZ9DAyzXfajhFndulw"
+  }
+ ]
+}

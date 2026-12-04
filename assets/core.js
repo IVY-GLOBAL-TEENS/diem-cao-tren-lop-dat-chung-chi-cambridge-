@@ -218,7 +218,7 @@
 
   /* ---------- Kết quả làm bài trên web → bài thầy cô giao ----------
    * Phòng thi ảo / Kho đề KET / Kho đề PET gọi reportWork(w, res) khi học sinh làm xong một phần:
-   *   w   = {kind:"unit", lv, u, act, ofAll} | {kind:"ket", id, part} | {kind:"pet", topic, skill, ofSkill, ofAll} | {kind:"room", ex, sk}
+   *   w   = {kind:"unit", lv, u, act, ofAll} | {kind:"ket", id, part} | {kind:"pet", topic, skill, ofSkill, ofAll} | {kind:"room", ex, sk} | {kind:"shadow", book}
    *   res = {key, title, pct, ok, n, log:[{q, a, k, ok}]}  (log: từng câu – câu hỏi, em trả lời, đáp án, đúng/sai)
    * Kết quả lưu vào mọi bài được giao có link khớp; giáo viên xem điểm từng phần và từng câu. */
   const BASE = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/core\.js.*$/, "");
@@ -226,6 +226,7 @@
     const t = parseTarget(link); if (t) return t;
     if (!link) return null; let u; try { u = new URL(link, location.href); } catch (e) { return null; }
     if (/\/phong-thi\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u")) return { kind: "unit", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), act: u.searchParams.get("act") || "" };
+    if (/\/phong-thi\/shadowing\/(index\.html)?$/.test(u.pathname) && u.hash.length > 1) return { kind: "shadow", book: decodeURIComponent(u.hash.slice(1)).split(/[/?]/)[0] };
     return null;
   }
   function workMatch(t, w) {
@@ -234,6 +235,7 @@
     if (w.kind === "ket") return t.id === w.id && (!t.part || t.part === w.part);
     if (w.kind === "pet") return t.topic === w.topic && (!t.skill || t.skill === w.skill);
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
+    if (w.kind === "shadow") return t.book === w.book;
     return false;
   }
   function partsOf(t, w) {
@@ -310,6 +312,6 @@
     }));
   }
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, grants, allowed, LOCK_MSG, parseWork, workSum, reportWork };
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, grants, allowed, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork };
   window.dispatchEvent(new Event("ivy-core"));
 })();

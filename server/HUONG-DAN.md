@@ -81,3 +81,13 @@ Mã, họ tên và tiến độ chỉ nằm trong Google Sheet của bạn, **kh
 **Sửa `Code.gs` sau này?** Dán bản mới → Lưu → **Triển khai → Quản lý triển khai** → ✏️ → *Phiên bản: Phiên bản mới* → **Triển khai**. URL giữ nguyên.
 
 **Máy dùng chung?** Khi một em khác đăng nhập trên cùng máy, tiến độ của em trước được xoá khỏi máy (đã lưu trên Sheet). Nhắc các em bấm **Đăng xuất** khi dùng máy chung.
+
+## AI chấm Shadowing (Gemini) – cài 1 lần
+Trang `phong-thi/shadowing/` gửi ghi âm của học sinh lên máy chủ để Gemini chấm chặt phát âm, so với audio mẫu.
+1. Lấy khoá miễn phí tại https://aistudio.google.com/apikey (dùng chung khoá với GitHub Actions cũng được).
+2. Mở Apps Script của máy chủ → ⚙️ **Cài đặt dự án** → **Thuộc tính tập lệnh** → Thêm: `GEMINI_API_KEY` = khoá vừa lấy.
+3. (Tuỳ chọn) `GEMINI_MODEL` = tên model muốn dùng cố định; để trống thì máy chủ tự chọn bản Flash mới nhất.
+4. Mở `<URL /exec>?test=1` – dòng "Khoá Gemini (AI chấm Shadowing)" báo "Đã có khoá" là xong.
+
+Chưa có khoá thì trang vẫn chạy: học sinh vẫn ghi âm, máy chấm từng từ bằng nhận dạng giọng nói, ghi âm vẫn gửi cho thầy cô.
+Mỗi học sinh tối đa 40 lượt chấm AI/ngày (1 lượt = cả quyển sách). Lưu ý: khoá miễn phí của Gemini cho phép Google dùng dữ liệu gửi lên để cải thiện sản phẩm; muốn tránh điều đó, dùng khoá có bật thanh toán.

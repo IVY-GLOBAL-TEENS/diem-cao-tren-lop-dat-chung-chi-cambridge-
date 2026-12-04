@@ -1,0 +1,472 @@
+/* IVY Teen – Kho luyện Shadowing (sách Reading A–Z level B có audio mẫu trên Drive).
+ * Học sinh nghe mẫu từng trang → nhại lại → máy nhận dạng giọng nói chấm ngay từng từ
+ * → "Chấm AI" gửi bản ghi âm lên máy chủ (Gemini) chấm chặt phát âm, mức độ nhại so với mẫu.
+ * Nếu thầy cô giao sách này (link phong-thi/shadowing/#<id>), ghi âm từng trang được tải lên Drive
+ * và điểm + lỗi từng trang tự gửi về bài giao (IVY_CORE.reportWork) để thầy cô nghe lại. */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const app = $("app");
+  const LS = "ivy-shadow-v1";
+  const PASS = 80; // từ 80 điểm mới tính là "đạt" (chấm chặt)
+  const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const sess = () => ls.get("ivy-acc", null);
+  const IS_HS = !!(sess() && sess().role === "hs");
+  const core = () => window.IVY_CORE || null;
+  const whenCore = () => new Promise((r) => { if (window.IVY_CORE) return r(window.IVY_CORE); window.addEventListener("ivy-core", () => r(window.IVY_CORE), { once: true }); setTimeout(() => r(window.IVY_CORE || null), 8000); });
+  const audioUrl = (id) => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
+  const audioUrl2 = (id) => `https://docs.google.com/uc?export=open&id=${encodeURIComponent(id)}`;
+  const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w || 400}`;
+  const pdfUrl = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+  const col = (p) => (p >= PASS ? "#13a35a" : p >= 60 ? "#e8a200" : "#e5484d");
+  const cls = (p) => (p >= PASS ? "ok" : p >= 60 ? "mid" : "bad");
+  const ring = (p, sm) => `<span class="ring ${sm ? "sm" : ""}" style="--p:${p};--c:${col(p)}"><b>${p}</b></span>`;
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+
+  let DATA = null, ASG = [];
+  const store = () => ls.get(LS, {});
+  function saveBest(bookId, n, score, ai) {
+    const s = store(), b = s[bookId] || (s[bookId] = { pages: {}, ai: null });
+    if (n != null) { const cur = b.pages[n] || 0; if (score > cur) b.pages[n] = score; }
+    if (ai) b.ai = { pct: ai.pct, at: Date.now() };
+    b.at = Date.now(); ls.set(LS, s);
+  }
+  function bookBest(b) {
+    const s = store()[b.id]; if (!s) return null;
+    if (s.ai && s.ai.pct != null) return s.ai.pct;
+    const v = b.pages.map((p) => s.pages[p.n] || 0); const done = v.filter(Boolean).length;
+    return done ? Math.round(v.reduce((a, x) => a + x, 0) / v.length) : null;
+  }
+
+  /* ---------------- bài thầy cô giao ---------------- */
+  async function loadAssignments() {
+    if (!IS_HS) return;
+    const C = await whenCore(); if (!C || !C.API) return;
+    try {
+      const j = await C.myAsg(); const today = C.isoDay(new Date());
+      ASG = (j.assignments || []).filter((a) => a.date <= today).map((a) => ({ a, t: C.parseWork(a.link) })).filter((x) => x.t && x.t.kind === "shadow");
+    } catch (e) { ASG = []; }
+  }
+  const assignedFor = (id) => ASG.filter((x) => x.t.book === id).map((x) => x.a);
+
+  /* ---------------- chữ & so khớp ---------------- */
+  const NUM = { 0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve" };
+  function words(s) {
+    return String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”"]/g, " ").replace(/-/g, " ").replace(/[^a-z0-9' ]+/g, " ")
+      .split(/\s+/).filter(Boolean).map((w) => (NUM[w] ? NUM[w] : w.replace(/^'+|'+$/g, ""))).filter(Boolean);
+  }
+  /* căn hàng từ mẫu với lời nhận dạng (Levenshtein): mỗi từ mẫu → ok / bad / miss; đếm từ thừa */
+  function align(target, said) {
+    const n = target.length, m = said.length, D = [];
+    for (let i = 0; i <= n; i++) { D[i] = [i]; for (let j = 1; j <= m; j++) D[i][j] = i === 0 ? j : 0; }
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (target[i - 1] === said[j - 1] ? 0 : 1));
+    const marks = new Array(n).fill("miss"); let extra = 0, i = n, j = m;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && D[i][j] === D[i - 1][j - 1] + (target[i - 1] === said[j - 1] ? 0 : 1)) { marks[i - 1] = target[i - 1] === said[j - 1] ? "ok" : "bad"; i--; j--; }
+      else if (i > 0 && D[i][j] === D[i - 1][j] + 1) { marks[i - 1] = "miss"; i--; }
+      else { extra++; j--; }
+    }
+    const ok = marks.filter((x) => x === "ok").length;
+    return { marks, ok, extra, dist: D[n][m] };
+  }
+  /* Điểm máy (sơ bộ): đúng từ + độ tin cậy nhận dạng + tốc độ so với mẫu. Thiếu/sai 1 từ là không quá 89. */
+  function quickScore(text, alts, conf, dur, refDur) {
+    const tw = words(text); let best = null;
+    (alts.length ? alts : [""]).forEach((a) => { const r = align(tw, words(a)); r.said = a; if (!best || r.ok - r.extra * 0.5 > best.ok - best.extra * 0.5) best = r; });
+    const acc = Math.max(0, (best.ok - 0.5 * best.extra) / Math.max(1, tw.length));
+    const c = conf > 0 ? Math.max(0, Math.min(1, (conf - 0.55) / 0.4)) : 0.8;
+    let flu = 1;
+    if (refDur > 0 && dur > 0) { const r = dur / Math.max(0.8, refDur - 0.6); flu = r < 0.75 ? Math.max(0.4, r / 0.75) : r > 1.35 ? Math.max(0.3, 1 - (r - 1.35) * 0.9) : 1; }
+    let score = Math.round(100 * (0.55 * acc + 0.3 * acc * c + 0.15 * flu));
+    if (best.ok < tw.length) score = Math.min(score, 89);
+    if (!words(best.said).length) score = 0;
+    return { score, acc: Math.round(acc * 100), marks: best.marks, said: best.said, extra: best.extra, flu: Math.round(flu * 100), conf };
+  }
+
+  /* ---------------- âm thanh ---------------- */
+  let AC = null;
+  const ac = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
+  function beep() { try { const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 0.12); } catch (e) {} }
+  const refEl = new Audio(); refEl.preload = "auto";
+  let refDurs = {};
+  let refCancel = null;
+  const localAudio = (id) => { for (const b of (DATA ? DATA.books : [])) { const p = b.pages.find((x) => x.a === id); if (p) return `audio/${b.id}/${p.n}.mp3`; } return ""; };
+  function playRef(id, rate) {
+    if (refCancel) refCancel();
+    return new Promise((resolve, reject) => {
+      const urls = [localAudio(id), audioUrl(id), audioUrl2(id)].filter(Boolean); let k = 0;
+      refCancel = () => { cleanup(); refCancel = null; reject(new Error("")); };
+      const go = (url) => { const at = k; refEl.src = url; refEl.playbackRate = rate || 1; refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); }); };
+      const fail = (at) => { if (typeof at === "number" && at !== k) return; if (++k < urls.length) go(urls[k]); else { cleanup(); reject(new Error("Không mở được audio mẫu.")); } };
+      const onErr = () => fail(k);
+      const done = () => { cleanup(); resolve(refEl.duration || 0); };
+      const meta = () => { if (refEl.duration && isFinite(refEl.duration)) refDurs[id] = refEl.duration; };
+      const cleanup = () => { if (refCancel) refCancel = null; refEl.removeEventListener("ended", done); refEl.removeEventListener("error", onErr); refEl.removeEventListener("loadedmetadata", meta); };
+      refEl.addEventListener("ended", done); refEl.addEventListener("error", onErr); refEl.addEventListener("loadedmetadata", meta);
+      go(urls[0]);
+    });
+  }
+  function stopRef() { try { refEl.pause(); } catch (e) {} if (refCancel) refCancel(); }
+
+  let STREAM = null;
+  async function mic() {
+    if (STREAM && STREAM.active) return STREAM;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Trình duyệt này không ghi âm được. Em dùng Chrome / Safari bản mới nhé.");
+    try { STREAM = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { throw new Error("Em chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ web → cho phép Micro, rồi thử lại."); }
+    return STREAM;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let srBroken = false;
+
+  /* Ghi âm 1 lượt: MediaRecorder + nhận dạng giọng nói song song; tự dừng khi em im lặng sau khi đã nói. */
+  function recordTake(opts) {
+    return new Promise(async (resolve, reject) => {
+      let stream; try { stream = await mic(); } catch (e) { return reject(e); }
+      const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+      let rec; try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { return reject(new Error("Không bật được ghi âm trên trình duyệt này.")); }
+      const chunks = [], finals = [], alts = []; let conf = 0, interim = "";
+      let sr = null, srDone = Promise.resolve();
+      if (SR && !srBroken && opts.asr !== false) {
+        try {
+          sr = new SR(); sr.lang = "en-US"; sr.continuous = true; sr.interimResults = true; sr.maxAlternatives = 5;
+          srDone = new Promise((r) => { sr.onend = r; setTimeout(r, (opts.max || 12) * 1000 + 4000); });
+          sr.onresult = (ev) => {
+            interim = "";
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const res = ev.results[i];
+              if (res.isFinal) { finals.push([...res].map((x) => x.transcript)); conf = Math.max(conf, res[0].confidence || 0); }
+              else interim += res[0].transcript;
+            }
+            opts.onWords && opts.onWords(finals.map((f) => f[0]).join(" ") + " " + interim);
+          };
+          sr.onerror = (ev) => { if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(ev.error)) srBroken = true; };
+          sr.start();
+        } catch (e) { sr = null; }
+      }
+      // đo âm lượng để vẽ thanh và tự dừng
+      const c = ac(); try { await c.resume(); } catch (e) {}
+      const src = c.createMediaStreamSource(stream), an = c.createAnalyser(); an.fftSize = 1024; src.connect(an);
+      const buf = new Float32Array(an.fftSize); let spoke = false, quietSince = 0, t0 = performance.now(), raf = 0, stopped = false;
+      const loop = () => {
+        an.getFloatTimeDomainData(buf); let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        const rms = Math.sqrt(s / buf.length), now = performance.now(), el = (now - t0) / 1000;
+        opts.onLevel && opts.onLevel(Math.min(1, rms * 9), el);
+        if (rms > 0.03) { spoke = true; quietSince = 0; } else if (spoke) { quietSince = quietSince || now; }
+        if (!opts.manual && ((spoke && quietSince && now - quietSince > (opts.quiet || 1300)) || el > (opts.max || 12))) return stop();
+        if (!spoke && el > (opts.max || 12)) return stop();
+        raf = requestAnimationFrame(loop);
+      };
+      const stop = () => { if (stopped) return; stopped = true; cancelAnimationFrame(raf); try { rec.stop(); } catch (e) {} try { sr && sr.stop(); } catch (e) {} try { src.disconnect(); } catch (e) {} };
+      rec.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
+      rec.onstop = async () => {
+        await Promise.race([srDone, new Promise((r) => setTimeout(r, 2500))]);
+        const blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+        const list = finals.length ? finals : interim ? [[interim]] : [];
+        // ghép các câu nhận dạng: phương án 1 = ghép các lựa chọn tốt nhất; thêm các lựa chọn khác của từng đoạn
+        const joined = list.map((f) => f[0]).join(" ").trim();
+        const variants = [joined]; list.forEach((f, k) => f.slice(1).forEach((alt) => variants.push(list.map((g, q) => (q === k ? alt : g[0])).join(" ").trim())));
+        alts.push(...variants.filter(Boolean));
+        resolve({ blob, alts, conf, asr: !!sr && !srBroken, spoke });
+      };
+      opts.bindStop && opts.bindStop(stop);
+      rec.start(); loop();
+    });
+  }
+  /* WAV 16 kHz mono, cắt khoảng lặng đầu/cuối (để AI chấm + thầy cô nghe; đo thời lượng nói) */
+  async function toWav(blob) {
+    const ab = await blob.arrayBuffer();
+    const dec = await new Promise((res, rej) => { try { const p = ac().decodeAudioData(ab.slice(0), res, rej); if (p && p.then) p.then(res, rej); } catch (e) { rej(e); } });
+    const ch = dec.getChannelData(0), sr = dec.sampleRate, fr = Math.round(sr * 0.02);
+    let peak = 0; const rms = [];
+    for (let i = 0; i < ch.length; i += fr) { let s = 0; const e = Math.min(ch.length, i + fr); for (let k = i; k < e; k++) s += ch[k] * ch[k]; const v = Math.sqrt(s / Math.max(1, e - i)); rms.push(v); peak = Math.max(peak, v); }
+    const th = Math.max(0.012, peak * 0.12);
+    let a = rms.findIndex((v) => v > th), b = rms.length - 1 - [...rms].reverse().findIndex((v) => v > th);
+    if (a < 0) { a = 0; b = rms.length - 1; }
+    const start = Math.max(0, (a - 8) * fr), end = Math.min(ch.length, (b + 9) * fr);
+    const dur = Math.max(0, (b - a + 1) * 0.02);
+    const len = Math.max(1, Math.ceil(((end - start) / sr) * 16000));
+    const off = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, len, 16000);
+    const nb = off.createBuffer(1, end - start, sr); nb.copyToChannel ? nb.copyToChannel(ch.subarray(start, end), 0) : nb.getChannelData(0).set(ch.subarray(start, end));
+    const s = off.createBufferSource(); s.buffer = nb; s.connect(off.destination); s.start();
+    const out = await off.startRendering(); const pcm = out.getChannelData(0);
+    const view = new DataView(new ArrayBuffer(44 + pcm.length * 2));
+    const wr = (o, str) => { for (let i = 0; i < str.length; i++) view.setUint8(o + i, str.charCodeAt(i)); };
+    wr(0, "RIFF"); view.setUint32(4, 36 + pcm.length * 2, true); wr(8, "WAVE"); wr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); wr(36, "data"); view.setUint32(40, pcm.length * 2, true);
+    for (let i = 0; i < pcm.length; i++) { const v = Math.max(-1, Math.min(1, pcm[i])); view.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+    return { wav: new Blob([view], { type: "audio/wav" }), dur, peak };
+  }
+  const toB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(blob); });
+
+  /* ================= THƯ VIỆN ================= */
+  let filter = "all", q = "";
+  function library() {
+    document.title = "Shadowing – Nghe & nhại theo sách";
+    const books = DATA.books, staff = !!(sess() && sess().role !== "hs");
+    const asgIds = new Set(ASG.map((x) => x.t.book));
+    app.innerHTML = `<section class="hero"><img src="../../assets/img/panda-hello.png" alt=""><div><h1>Kho luyện Shadowing 🗣️</h1>
+      <p>${books.length} quyển sách tranh có giọng đọc mẫu của người bản ngữ. Em nghe từng trang rồi <b>nhại lại thật giống</b>: đúng từng âm, đúng nhịp, đúng ngữ điệu. Máy chấm ngay từng từ, AI chấm chặt phát âm.</p></div></section>
+      <div class="steps"><div class="step"><b>1</b><span>Bấm <b>🎧 Nghe & nhại</b>: nghe mẫu, sau tiếng “bíp” em nói lại.</span></div>
+        <div class="step"><b>2</b><span>Từ <span style="color:#13a35a;font-weight:700">xanh</span> là đúng, <span style="color:#e5484d;font-weight:700">đỏ</span> là sai, xám là em bỏ sót.</span></div>
+        <div class="step"><b>3</b><span>Làm hết các trang, bấm <b>🤖 Chấm AI</b> để biết lỗi phát âm và cách sửa.</span></div>
+        <div class="step"><b>4</b><span>Đạt từ <b>${PASS}</b> điểm mỗi trang mới tính là qua. Làm lại bao nhiêu lần cũng được!</span></div></div>
+      ${ASG.length ? `<p class="note">📋 Thầy cô đã giao <b>${asgIds.size}</b> quyển – có nhãn <b>Được giao</b>. Bản ghi âm của em sẽ gửi cho thầy cô nghe.</p>` : ""}
+      <div class="tools"><input id="q" placeholder="Tìm sách hoặc từ trong sách… (vd: apple, bus, rain)" value="${esc(q)}">
+        <div class="seg">${[["all", "Tất cả"], ["asg", "Được giao"], ["todo", "Chưa đạt"], ["done", "Đã đạt"]].map(([k, l]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
+      <div class="grid" id="grid"></div>
+      ${staff && DATA.noAudio && DATA.noAudio.length ? `<div class="box miss"><b>Ghi chú cho thầy cô:</b> ${DATA.noAudio.length} file PDF trong thư mục chưa có audio nên chưa đưa vào kho: <ul>${DATA.noAudio.map((m) => `<li><a href="${pdfUrl(m.pdf)}" target="_blank" rel="noopener">${esc(m.file)}</a></li>`).join("")}</ul>Giao bài: vào <b>Lớp của tôi → Giao bài → Chọn từ kho bài tập → 🗣️ Shadowing</b>.</div>` : ""}`;
+    const draw = () => {
+      const qq = q.toLowerCase().trim();
+      const list = books.filter((b) => {
+        if (qq && !(b.title + " " + b.pages.map((p) => p.t).join(" ")).toLowerCase().includes(qq)) return false;
+        const best = bookBest(b);
+        if (filter === "asg") return asgIds.has(b.id);
+        if (filter === "done") return best != null && best >= PASS;
+        if (filter === "todo") return best == null || best < PASS;
+        return true;
+      }).sort((x, y) => (asgIds.has(y.id) ? 1 : 0) - (asgIds.has(x.id) ? 1 : 0));
+      $("grid").innerHTML = list.map((b) => {
+        const best = bookBest(b);
+        return `<a class="bk" href="#${esc(b.id)}">${asgIds.has(b.id) ? `<span class="badge">📋 Được giao</span>` : ""}
+          <div class="cv">${b.cover ? `<img src="img/${esc(b.id)}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${thumb(b.cover, 400)}'}else this.remove()">` : "📗"}</div>
+          <div class="bd"><h3>${esc(b.title)}</h3><span class="s1">“${esc(b.pages[1].t)}”</span>
+          <span class="mt">${b.pages.length - 1} trang · ${b.words} từ${best != null ? `<span class="best sc-${cls(best)}">${best}</span>` : ""}</span></div></a>`;
+      }).join("") || `<p class="muted">Không có sách nào khớp.</p>`;
+    };
+    $("q").oninput = (e) => { q = e.target.value; draw(); };
+    app.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { filter = b.dataset.f; app.querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }));
+    draw();
+  }
+
+  /* ================= MỘT QUYỂN SÁCH ================= */
+  let B = null, cur = 0, takes = {}, busy = false, stopFn = null, aiRes = null;
+  const optEcho = () => ls.get("ivy-shadow-opt", { mode: "echo", rate: 1 });
+  function openBook(id) {
+    B = DATA.books.find((b) => b.id === id);
+    if (!B) { location.hash = ""; return; }
+    document.title = `Shadowing · ${B.title}`;
+    cur = 0; takes = {}; aiRes = null; refDurs = {};
+    renderBook();
+  }
+  function renderBook() {
+    const b = B, p = b.pages[cur], o = optEcho(), asg = assignedFor(b.id);
+    app.innerHTML = `<div class="crumb"><a href="#">← Kho Shadowing</a><span class="muted">/</span><b>${esc(b.title)}</b></div>
+      <div class="bhead"><h1>${esc(b.title)}</h1><span class="muted">Reading A–Z · Level ${esc(b.level)}</span><span class="sp"></span>
+        <a class="small" href="${pdfUrl(b.pdf)}" target="_blank" rel="noopener">📖 Xem sách (PDF)</a></div>
+      ${asg.length ? `<p class="note">📋 Bài thầy cô giao: <b>${esc(asg[0].title || "Shadowing")}</b>${asg[0].due ? ` · hạn ${esc(asg[0].due)}` : ""}. Nhại đủ ${b.pages.length} đoạn rồi bấm <b>🤖 Chấm AI & gửi thầy cô</b>.</p>` : ""}
+      <div class="dots" id="dots"></div>
+      <div class="stage"><div>
+        <div class="card"><div class="plabel">${esc(p.label)} · đoạn ${cur + 1}/${b.pages.length}</div>
+          <div class="sent" id="sent">${sentHTML(p.t)}</div>
+          <div class="ctl">
+            <button class="big b-go" id="go">🎧 Nghe & nhại</button>
+            <button class="big b-listen" id="listen">▶ Nghe mẫu</button>
+            <button class="big b-rec" id="rec">🎙️ Ghi âm</button>
+          </div>
+          <div class="opts">
+            <label><input type="radio" name="md" value="echo" ${o.mode !== "shadow" ? "checked" : ""}> Nghe xong rồi nhại</label>
+            <label><input type="radio" name="md" value="shadow" ${o.mode === "shadow" ? "checked" : ""}> Nhại cùng lúc <small>(đeo tai nghe)</small></label>
+            <label>Tốc độ mẫu <select id="rate">${[[1, "1×"], [0.85, "0.85×"], [0.7, "0.7×"]].map(([v, l]) => `<option value="${v}" ${+o.rate === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+          </div>
+          <div class="status" id="status"></div>
+          <div class="res" id="res"></div>
+        </div>
+        <div class="nav"><button class="small" id="prev" ${cur ? "" : "disabled"}>← Đoạn trước</button><button class="small pri" id="next">${cur < b.pages.length - 1 ? "Đoạn tiếp →" : "Xem tổng kết ↓"}</button></div>
+      </div>
+      <aside class="side">
+        <div class="box">${b.cover ? `<img class="cover" src="img/${esc(b.id)}.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${thumb(b.cover, 600)}'}else this.remove()">` : ""}<h3 style="margin-top:10px">Mẹo nhại cho giống</h3>
+          <ul class="tip"><li>Nghe 2–3 lần trước khi nói.</li><li>Đọc rõ <b>âm cuối</b>: -s, -t, -d, -k.</li><li>Bắt chước cả <b>chỗ lên giọng, xuống giọng</b> và chỗ ngắt.</li><li>Nói cùng tốc độ với mẫu, không đọc từng chữ một.</li><li>Ngồi chỗ yên tĩnh, để micro cách miệng một gang tay.</li></ul></div>
+        ${!SR ? `<p class="note">Trình duyệt này chưa có nhận dạng giọng nói nên chưa có điểm máy từng từ. Em vẫn ghi âm bình thường và bấm <b>🤖 Chấm AI</b> nhé (Chrome trên máy tính / Android chấm được ngay).</p>` : ""}
+      </aside></div>
+      <div class="sumbar" id="sumbar"></div>
+      <div class="ai" id="ai"></div>`;
+    drawDots(); drawSum(); if (takes[cur]) showResult(takes[cur]); if (aiRes) drawAI();
+    $("prev").onclick = () => go(cur - 1);
+    $("next").onclick = () => (cur < b.pages.length - 1 ? go(cur + 1) : $("sumbar").scrollIntoView({ behavior: "smooth" }));
+    app.querySelectorAll('input[name="md"]').forEach((r) => (r.onchange = () => ls.set("ivy-shadow-opt", Object.assign(optEcho(), { mode: r.value }))));
+    $("rate").onchange = (e) => ls.set("ivy-shadow-opt", Object.assign(optEcho(), { rate: +e.target.value }));
+    $("listen").onclick = () => listenOnly();
+    $("go").onclick = () => (busy ? stopFn && stopFn() : takeTurn(true));
+    $("rec").onclick = () => (busy ? stopFn && stopFn() : takeTurn(false));
+  }
+  function go(i) { if (busy) return; stopRef(); cur = Math.max(0, Math.min(B.pages.length - 1, i)); renderBook(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function sentHTML(t, marks) {
+    let k = 0;
+    return esc(t).split(/(\s+)/).map((tok) => {
+      if (!tok.trim()) return tok;
+      const ws = words(tok.replace(/&#39;/g, "'").replace(/&quot;/g, ""));
+      if (!ws.length) return tok;
+      const ms = ws.map(() => (marks ? marks[k++] : null));
+      const m = ms.includes("miss") ? "miss" : ms.includes("bad") ? "bad" : ms[0] === "ok" ? "ok" : "";
+      return `<span class="w ${m}">${tok}</span>`;
+    }).join("");
+  }
+  function drawDots() {
+    $("dots").innerHTML = B.pages.map((p, i) => { const t = takes[i], a = aiRes && aiRes.byN[p.n], sc = a ? a.score : t && t.quick ? t.quick.score : null;
+      return `<button class="dot ${i === cur ? "cur" : ""} ${sc != null ? cls(sc) : t ? "rec" : ""}" data-i="${i}" title="${esc(p.label)}">${p.n ? p.n : "Bìa"}</button>`; }).join("");
+    $("dots").querySelectorAll("[data-i]").forEach((d) => (d.onclick = () => go(+d.dataset.i)));
+  }
+  function setStatus(html) { $("status").innerHTML = html; }
+  function lockBtns(on, mode) {
+    busy = on;
+    $("listen").disabled = on; $("prev").disabled = on || !cur; $("next").disabled = on;
+    $("go").textContent = on && mode === "go" ? "■ Dừng" : "🎧 Nghe & nhại";
+    $("rec").textContent = on && mode === "rec" ? "■ Dừng ghi" : "🎙️ Ghi âm";
+    $("rec").classList.toggle("on", on); $("go").disabled = on && mode !== "go"; $("rec").disabled = on && mode !== "rec";
+  }
+  async function listenOnly() {
+    const p = B.pages[cur]; setStatus("🔊 Đang phát mẫu…"); $("listen").disabled = true;
+    try { await playRef(p.a, +optEcho().rate || 1); setStatus(""); } catch (e) { if (!e.message) { setStatus(""); $("listen").disabled = false; return; } setStatus(`<span class="err">${esc(e.message)} <a href="https://drive.google.com/file/d/${esc(p.a)}/view" target="_blank" rel="noopener">Mở audio trên Drive</a></span>`); }
+    $("listen").disabled = false;
+  }
+  async function takeTurn(withModel) {
+    const p = B.pages[cur], o = optEcho(), idx = cur;
+    lockBtns(true, withModel ? "go" : "rec");
+    let cancelled = false; stopFn = () => { cancelled = true; stopRef(); };
+    try {
+      await mic();
+      const refDur = refDurs[p.a] || 0;
+      const maxDur = Math.max(6, (refDur || 4) * 2.2 + 2);
+      let takeP;
+      const meter = () => setStatus(`<span>🎙️ Em nói đi…</span><span class="meter"><i id="lv"></i></span><small class="muted" id="tm"></small>`);
+      const recOpts = { max: maxDur, manual: false, onLevel: (v, t) => { const l = $("lv"); if (l) l.style.width = Math.round(v * 100) + "%"; const tm = $("tm"); if (tm) tm.textContent = t.toFixed(1) + "s"; }, onWords: (w) => { const r = $("res"); if (r) { r.classList.add("show"); r.innerHTML = `<div class="heard">Máy đang nghe: <q>${esc(w.trim())}</q></div>`; } }, bindStop: (f) => (stopFn = () => { stopRef(); f(); }) };
+      if (withModel && o.mode === "shadow") {
+        meter(); takeP = recordTake(Object.assign(recOpts, { manual: true, asr: true }));
+        await playRef(p.a, +o.rate || 1).catch(() => {});
+        await new Promise((r) => setTimeout(r, 1200)); stopFn && stopFn();
+      } else {
+        if (withModel) {
+          setStatus("🔊 Nghe kỹ nhé…");
+          try { await playRef(p.a, +o.rate || 1); } catch (e) { throw e; }
+          if (cancelled) throw new Error("");
+          beep(); await new Promise((r) => setTimeout(r, 180));
+        }
+        meter(); takeP = recordTake(recOpts);
+      }
+      const r = await takeP;
+      if (!r.spoke && !r.blob.size) throw new Error("Máy chưa nghe thấy tiếng em. Em nói to hơn và gần micro hơn nhé.");
+      setStatus("⏳ Đang chấm…");
+      let w = null; try { w = await toWav(r.blob); } catch (e) {}
+      if (w && w.peak < 0.01) { if (r.asr) { srBroken = true; throw new Error("Máy này không vừa ghi âm vừa nhận dạng được. Em bấm ghi âm lại nhé – điểm sẽ do AI chấm."); } throw new Error("Bản ghi gần như không có tiếng. Em kiểm tra micro rồi thử lại nhé."); }
+      const quick = r.asr ? quickScore(p.t, r.alts, r.conf, w ? w.dur : 0, (refDurs[p.a] || 0) / 1) : null;
+      const t = { blob: r.blob, url: URL.createObjectURL(r.blob), wav: w ? w.wav : null, dur: w ? w.dur : 0, quick, at: Date.now() };
+      if (takes[idx] && takes[idx].url) URL.revokeObjectURL(takes[idx].url);
+      takes[idx] = t; if (aiRes && aiRes.byN[p.n]) delete aiRes.byN[p.n];
+      if (quick) saveBest(B.id, p.n, quick.score);
+      setStatus(""); if (idx === cur) { showResult(t); drawDots(); drawSum(); }
+    } catch (e) { setStatus(e.message ? `<span class="err">${esc(e.message)}</span>` : ""); }
+    finally { stopFn = null; lockBtns(false); }
+  }
+  function showResult(t) {
+    const p = B.pages[cur], q = t.quick, a = aiRes && aiRes.byN[p.n], el = $("res");
+    $("sent").innerHTML = sentHTML(p.t, q ? q.marks : null);
+    el.classList.add("show");
+    const sc = a ? a.score : q ? q.score : null;
+    el.innerHTML = `<div class="rrow">${sc != null ? ring(sc) : `<span class="ring" style="--p:0;--c:#ccd"><b>?</b></span>`}
+        <div style="flex:1;min-width:200px"><b>${a ? "Điểm AI" : q ? "Điểm máy (sơ bộ)" : "Đã ghi âm"}</b>${sc != null ? ` · ${sc >= PASS ? "Đạt 🎉" : sc >= 60 ? "Gần đạt – nhại lại cho giống hơn nhé" : "Chưa đạt – nghe kỹ rồi thử lại"}` : ""}
+          <div class="heard">${q ? `Máy nghe được: <q>${esc(q.said || "…")}</q>${q.extra ? ` · thừa ${q.extra} từ` : ""}` : a ? "" : `Bấm <b>🤖 Chấm AI</b> ở cuối trang để có điểm.`}</div>
+          ${a ? `<div class="heard">AI nghe được: <q>${esc(a.heard)}</q></div>` : ""}</div>
+        <div class="ctl"><button class="small" id="pMe">▶ Giọng em</button><button class="small" id="pAB">⇄ Mẫu rồi em</button></div></div>
+      ${a ? aiDetail(a) : q ? `<div class="subs"><div class="sub">Đúng từ<b>${q.acc}%</b></div><div class="sub">Tốc độ so với mẫu<b>${q.flu}%</b></div>${q.conf ? `<div class="sub">Độ rõ (máy nghe)<b>${Math.round(q.conf * 100)}%</b></div>` : ""}</div><p class="muted" style="font-size:13px;margin:4px 0 0">Điểm máy chỉ xét đúng từ và tốc độ. <b>AI</b> chấm chặt từng âm, trọng âm, ngữ điệu so với mẫu.</p>` : ""}`;
+    const me = new Audio(t.url);
+    $("pMe").onclick = () => { stopRef(); me.currentTime = 0; me.play(); };
+    $("pAB").onclick = async () => { me.pause(); try { await playRef(p.a, 1); } catch (e) {} me.currentTime = 0; me.play(); };
+  }
+  function aiDetail(a) {
+    return `<div class="subs"><div class="sub">Đúng từ<b>${a.accuracy}</b></div><div class="sub">Phát âm<b>${a.pronunciation}</b></div><div class="sub">Trôi chảy<b>${a.fluency}</b></div><div class="sub">Giống mẫu (nhịp, ngữ điệu)<b>${a.prosody}</b></div></div>
+      ${a.errors && a.errors.length ? `<ul class="errs">${a.errors.map((e) => `<li><b>${esc(e.word)}</b>${e.ipa ? `<span class="ipa">${esc(e.ipa)}</span>` : ""} – ${esc(e.issue)}${e.tip ? `<br><small>👉 ${esc(e.tip)}</small>` : ""}</li>`).join("")}</ul>` : ""}
+      ${a.comment ? `<div class="cmt">💬 ${esc(a.comment)}</div>` : ""}`;
+  }
+  function drawSum() {
+    const n = B.pages.length, got = Object.keys(takes).length, asg = assignedFor(B.id);
+    $("sumbar").innerHTML = `<span><b>${got}/${n}</b> đoạn đã ghi âm</span><span class="meter" style="max-width:180px"><i style="width:${Math.round((got / n) * 100)}%;background:var(--brand)"></i></span><span class="sp"></span>
+      <button class="big b-go" id="aiGo" ${got ? "" : "disabled"}>${asg.length ? "🤖 Chấm AI & gửi thầy cô" : "🤖 Chấm AI"}</button>`;
+    $("aiGo").onclick = () => runAI();
+  }
+
+  /* ================= AI CHẤM + GỬI THẦY CÔ ================= */
+  async function runAI() {
+    if (busy) return;
+    const C = await whenCore();
+    const n = B.pages.length, idx = Object.keys(takes).map(Number).sort((x, y) => x - y), asg = assignedFor(B.id);
+    if (!C || !C.API || !sess()) { toast("Em cần đăng nhập để chấm AI."); return; }
+    if (idx.length < n && !confirm(`Em mới ghi âm ${idx.length}/${n} đoạn. ${asg.length ? "Các đoạn chưa ghi sẽ tính 0 điểm. " : ""}Vẫn chấm AI?`)) return;
+    busy = true; $("aiGo").disabled = true;
+    const box = $("ai");
+    box.innerHTML = `<div class="box"><h2 style="margin:0 0 6px">🤖 Đang chấm…</h2><div class="prog"><i id="pg"></i></div><p class="muted" id="pgT">Chuẩn bị bản ghi âm…</p></div>`;
+    box.scrollIntoView({ behavior: "smooth" });
+    const prog = (v, t) => { const g = $("pg"); if (g) g.style.width = Math.round(v * 100) + "%"; const tt = $("pgT"); if (tt && t) tt.textContent = t; };
+    try {
+      const items = [];
+      for (const i of idx) { const t = takes[i]; if (!t.wav) { try { const w = await toWav(t.blob); t.wav = w.wav; t.dur = w.dur; } catch (e) { continue; } } const p = B.pages[i]; items.push({ i, n: p.n, text: p.t, ref: p.a, data: await toB64(t.wav) }); }
+      if (!items.length) throw new Error("Chưa đọc được bản ghi âm nào. Em ghi âm lại nhé.");
+      // 1) tải ghi âm lên Drive cho thầy cô (khi có bài giao)
+      const fileIds = {};
+      if (asg.length && IS_HS) {
+        let done = 0;
+        const up = async (it) => { const t = takes[it.i]; const f = await uploadOne(asg[0].id, new File([t.wav], `${B.id}_trang${it.n || "bia"}.wav`, { type: "audio/wav" })); fileIds[it.i] = f.id; prog((++done / items.length) * 0.45, `Gửi ghi âm cho thầy cô: ${done}/${items.length}`); };
+        for (let k = 0; k < items.length; k += 3) await Promise.all(items.slice(k, k + 3).map((it) => up(it).catch(() => {})));
+      }
+      // 2) AI chấm
+      prog(asg.length ? 0.5 : 0.15, "AI đang nghe và so với giọng mẫu… (khoảng 20–40 giây)");
+      let ai = null, aiErr = "";
+      const tick = setInterval(() => { const g = $("pg"); if (g) { const w = parseFloat(g.style.width) || 0; if (w < 92) g.style.width = w + 1.2 + "%"; } }, 700);
+      try { ai = await C.api("shadowScore", { book: B.id, items: items.map(({ n, text, ref, data }) => ({ n, text, ref, data })) }); } catch (e) { aiErr = e.message || "Lỗi chấm AI"; }
+      clearInterval(tick); prog(1, "");
+      const byN = {}; (ai && ai.pages || []).forEach((p) => (byN[p.n] = p));
+      aiRes = { byN, summary: ai ? ai.summary : "", err: aiErr, left: ai ? ai.left : null };
+      // 3) điểm cả sách
+      const scoreOf = (i) => { const p = B.pages[i]; return byN[p.n] ? byN[p.n].score : takes[i] && takes[i].quick ? takes[i].quick.score : null; };
+      const scored = B.pages.map((p, i) => scoreOf(i));
+      const pct = asg.length ? Math.round(scored.reduce((s, v) => s + (v || 0), 0) / n) : Math.round(scored.filter((v) => v != null).reduce((s, v) => s + v, 0) / Math.max(1, scored.filter((v) => v != null).length));
+      aiRes.pct = pct;
+      B.pages.forEach((p, i) => { const v = scoreOf(i); if (v != null) saveBest(B.id, p.n, v); });
+      if (ai) saveBest(B.id, null, 0, { pct });
+      // 4) gửi kết quả về bài giao
+      if (asg.length && IS_HS && C.reportWork) {
+        const log = B.pages.map((p, i) => {
+          const a = byN[p.n], t = takes[i], q = t && t.quick, v = scoreOf(i);
+          return { q: `${p.label}: ${p.t}`, k: p.t, a: !t ? "(chưa ghi âm)" : a ? a.heard : q ? q.said || "(máy chưa nghe rõ)" : "(đã ghi âm – chưa có điểm)", ok: v == null ? null : v >= PASS, t: v == null ? "" : `${v}/100`, au: fileIds[i] || undefined,
+            x: a ? `Đúng từ ${a.accuracy} · Phát âm ${a.pronunciation} · Trôi chảy ${a.fluency} · Giống mẫu ${a.prosody}${a.errors && a.errors.length ? " · Lỗi: " + a.errors.map((e) => e.word + (e.issue ? " (" + e.issue + ")" : "")).join("; ") : ""}` : q ? `Điểm máy: đúng từ ${q.acc}%, tốc độ ${q.flu}%` : "" };
+        });
+        await C.reportWork({ kind: "shadow", book: B.id }, { key: "book", title: `Shadowing · ${B.title}${ai ? " · AI chấm" : ""}`, pct, ok: scored.filter((v) => v != null && v >= PASS).length, n, log });
+        aiRes.sent = true;
+      }
+      drawAI(); drawDots(); if (takes[cur]) showResult(takes[cur]);
+    } catch (e) { box.innerHTML = `<div class="box"><p class="err">${esc(e.message || "Có lỗi khi chấm.")}</p></div>`; }
+    finally { busy = false; const g = $("aiGo"); if (g) g.disabled = false; }
+  }
+  function drawAI() {
+    const r = aiRes, box = $("ai"); if (!r || !box) return;
+    const rows = B.pages.map((p, i) => ({ p, i, a: r.byN[p.n], t: takes[i] }));
+    box.innerHTML = `<div class="box"><div class="rrow">${ring(r.pct || 0)}<div style="flex:1;min-width:220px"><h2>Kết quả “${esc(B.title)}”</h2>
+        <div class="muted">${r.err ? `⚠️ ${esc(r.err)}` : `AI chấm chặt phát âm · đạt từ ${PASS} điểm mỗi đoạn${r.left != null ? ` · còn ${r.left} lượt chấm AI hôm nay` : ""}`}${r.sent ? " · ✓ đã gửi kết quả và ghi âm cho thầy cô" : ""}</div></div></div>
+      ${r.summary ? `<div class="cmt" style="margin-top:12px">🧑‍🏫 ${esc(r.summary)}</div>` : ""}</div>
+      ${rows.map(({ p, i, a, t }) => { const v = a ? a.score : t && t.quick ? t.quick.score : null;
+        return `<div class="ai-page"><div class="hd">${v != null ? ring(v, 1) : `<span class="ring sm" style="--p:0;--c:#ccd"><b>–</b></span>`}<div class="t"><b>${esc(p.label)}: ${esc(p.t)}</b><span class="heard">${!t ? "Chưa ghi âm" : a ? `AI nghe: <q>${esc(a.heard)}</q>` : t.quick ? `Máy nghe: <q>${esc(t.quick.said)}</q> (điểm máy)` : "Đã ghi âm"}</span></div><button class="small" data-goto="${i}">${t ? "Luyện lại" : "Ghi âm"}</button></div>${a ? aiDetail(a) : ""}</div>`; }).join("")}`;
+    box.querySelectorAll("[data-goto]").forEach((b) => (b.onclick = () => go(+b.dataset.goto)));
+  }
+  /* tải 1 tệp lên Drive qua máy chủ (cùng cách nộp bài ghi âm) */
+  async function uploadOne(aid, file) {
+    const C = core(); const st = await C.api("upStart", { aid, name: file.name, mime: file.type, size: file.size });
+    const CH = st.chunk || 2621440;
+    for (let off = 0; off < file.size; off += CH) {
+      const part = file.slice(off, Math.min(file.size, off + CH));
+      let r, tries = 0;
+      for (;;) { try { r = await C.api("upChunk", { uid: st.uid, start: off, data: await toB64(part) }); break; } catch (e) { if (++tries >= 3) throw e; await new Promise((z) => setTimeout(z, 1500 * tries)); } }
+      if (r.done) return r.file;
+    }
+    throw new Error("Tải lên chưa xong.");
+  }
+
+  /* ================= khởi động ================= */
+  function route() { stopRef(); if (busy && stopFn) stopFn(); busy = false; const h = decodeURIComponent(location.hash.slice(1)).split(/[/?]/)[0]; if (h) openBook(h); else library(); window.scrollTo(0, 0); }
+  window.addEventListener("beforeunload", (e) => { if (B && Object.keys(takes).length && !(aiRes && aiRes.sent) && assignedFor(B.id).length) { e.preventDefault(); e.returnValue = ""; } });
+  fetch("books.json?v=202612042130").then((r) => r.json()).then(async (d) => {
+    DATA = d; route(); window.addEventListener("hashchange", route);
+    await loadAssignments(); if (!ASG.length) return; if (!location.hash) library(); else if (B && !busy) renderBook();
+  }).catch(() => { app.innerHTML = `<p class="err" style="padding:40px 0">Không tải được kho sách. Em tải lại trang nhé.</p>`; });
+  window.IVY_SHADOW = { words, align, quickScore }; // để kiểm thử
+})();

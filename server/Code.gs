@@ -89,6 +89,7 @@ function selfTest_() {
     DriveApp.getFileById(id).setTrashed(true);
     return 'OK';
   });
+  out.steps.push({ step: 'Khoá Gemini (AI chấm Shadowing)', ok: true, info: PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') ? 'Đã có khoá' : 'Chưa có – AI chấm Shadowing tạm tắt (xem HUONG-DAN.md)' });
   out.ok = out.steps.every((x) => x.ok);
   return out;
 }
@@ -99,7 +100,7 @@ function doPost(e) {
   const fn = ACTIONS[req.action];
   if (!fn) return json_({ ok: false, error: 'Không rõ thao tác: ' + req.action });
   const lock = LockService.getScriptLock();
-  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1, selfTest: 1 };
+  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1 };
   try {
     if (!NOLOCK[req.action]) lock.waitLock(20000);
     const out = fn(req) || {};
@@ -376,8 +377,70 @@ const ACTIONS = {
   /** Quản lý: tự kiểm tra máy chủ (Sheet, Drive, tải tệp). */
   selfTest(req) { auth_(req, ['ql']); return selfTest_(); },
 
+  /** Shadowing: AI (Gemini) chấm mức độ nhại + phát âm từng trang, so với audio mẫu trên Drive.
+   *  req.items = [{n, text, ref: id audio mẫu Drive, data: WAV base64 (16 kHz mono)}], tối đa 14 trang / lần. */
+  shadowScore(req) {
+    const a = auth_(req);
+    const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+    if (!key) fail_('Máy chủ chưa có khoá Gemini nên chưa chấm AI được. Điểm nhận dạng giọng nói trên máy vẫn được tính.');
+    const items = (Array.isArray(req.items) ? req.items : []).slice(0, 14).map((it) => ({
+      n: Math.floor(+it.n || 0), text: clean_(it.text, 400), ref: /^[\w-]{20,80}$/.test(String(it.ref || '')) ? String(it.ref) : '',
+      data: String(it.data || ''),
+    })).filter((it) => it.text && it.data && it.data.length < 2200000 && /^[A-Za-z0-9+\/=]+$/.test(it.data));
+    if (!items.length) fail_('Chưa có bản ghi âm nào để chấm.');
+    const cache = CacheService.getScriptCache(), day = now_().slice(0, 10), ck = 'shq:' + a.ma + ':' + day;
+    const used = +(cache.get(ck) || 0), LIM = a.vai_tro === 'hs' ? 40 : 200;
+    if (used >= LIM) fail_('Hôm nay em đã dùng hết ' + LIM + ' lượt chấm AI. Mai em chấm tiếp nhé – điểm nhận dạng trên máy vẫn dùng được.');
+    cache.put(ck, String(used + 1), 21600);
+
+    const parts = [{ text: SHADOW_PROMPT_ }];
+    items.forEach((it) => {
+      parts.push({ text: '### PAGE ' + it.n + '\nTARGET TEXT: "' + it.text + '"' });
+      const ref = it.ref ? refAudio_(it.ref) : '';
+      if (ref) { parts.push({ text: 'MODEL RECORDING (native reference) for page ' + it.n + ':' }); parts.push({ inline_data: { mime_type: 'audio/mpeg', data: ref } }); }
+      parts.push({ text: 'STUDENT RECORDING for page ' + it.n + ':' });
+      parts.push({ inline_data: { mime_type: 'audio/wav', data: it.data } });
+    });
+    const body = {
+      contents: [{ role: 'user', parts: parts }],
+      generationConfig: { temperature: 0.1, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: SHADOW_SCHEMA_ },
+    };
+    let res = null, lastErr = '';
+    for (const m of geminiModels_(key)) {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body),
+      });
+      const code = r.getResponseCode();
+      if (code === 200) {
+        try {
+          const j = JSON.parse(r.getContentText());
+          const txt = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || '').join('');
+          res = JSON.parse(txt); res.model = m; break;
+        } catch (e) { lastErr = 'AI trả lời không đúng dạng'; continue; }
+      }
+      lastErr = 'Gemini ' + code + ': ' + r.getContentText().slice(0, 160);
+      if (code === 400 && !/not found|not supported/i.test(r.getContentText())) break;
+    }
+    if (!res) fail_('Chưa chấm AI được (' + lastErr + '). Em thử lại sau ít phút nhé.');
+    const cl = (v) => Math.max(0, Math.min(100, Math.round(+v || 0)));
+    const byN = {}; (res.pages || []).forEach((p) => (byN[Math.floor(+p.n || 0)] = p));
+    const pages = items.map((it) => {
+      const p = byN[it.n] || {};
+      const acc = cl(p.accuracy), pron = cl(p.pronunciation), flu = cl(p.fluency), pros = cl(p.prosody);
+      let score = Math.round(0.2 * acc + 0.45 * pron + 0.15 * flu + 0.2 * pros);
+      if (acc < 60) score = Math.min(score, acc);
+      if (pron < 50) score = Math.min(score, pron + 10);
+      return {
+        n: it.n, score: score, accuracy: acc, pronunciation: pron, fluency: flu, prosody: pros, heard: clean_(p.heard, 400),
+        errors: (Array.isArray(p.errors) ? p.errors : []).slice(0, 8).map((e) => ({ word: clean_(e.word, 40), issue: clean_(e.issue, 160), ipa: clean_(e.ipa, 60), tip: clean_(e.tip, 220) })),
+        comment: clean_(p.comment, 400),
+      };
+    });
+    return { pages: pages, summary: clean_(res.summary, 600), model: res.model, left: LIM - used - 1 };
+  },
+
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 10 }; },
+  ping() { return { version: 11 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -626,6 +689,7 @@ const ACTIONS = {
     const log = (Array.isArray(req.log) ? req.log : []).slice(0, 120).map((q) => ({
       q: clean_(q && q.q, 300), a: String((q && q.a) == null ? '' : q.a).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 1500),
       k: clean_(q && q.k, 300), ok: q && q.ok === true ? 1 : q && q.ok === false ? 0 : null, t: q && q.t ? clean_(q.t, 20) : undefined,
+      au: q && /^[\w-]{20,80}$/.test(String(q.au || '')) ? String(q.au) : undefined, x: q && q.x ? clean_(q.x, 700) : undefined,
     }));
     let det = JSON.stringify(log);
     while (det.length > 45000 && log.length) { log.pop(); det = JSON.stringify(log); }
@@ -935,3 +999,66 @@ function writeRow_(k, o) {
   if (o._row) sh.getRange(o._row, 1, 1, head.length).setNumberFormat('@').setValues(vals);
   else { const r = sh.getLastRow() + 1; sh.getRange(r, 1, 1, head.length).setNumberFormat('@').setValues(vals); o._row = r; }
 }
+
+/* ============================== Shadowing · AI chấm ============================== */
+const SHADOW_PROMPT_ = [
+  'You are a strict English pronunciation examiner for Vietnamese children (ages 9-15) doing SHADOWING practice:',
+  'they listen to a native MODEL RECORDING and must imitate it as exactly as possible (same words, same sounds, same rhythm, stress and intonation).',
+  'For every PAGE you get the TARGET TEXT, usually the MODEL RECORDING, then the STUDENT RECORDING. Judge ONLY the student recording against the target text and the model.',
+  'Score each 0-100, STRICTLY (a typical Vietnamese learner should land 50-75; above 90 only if it is near-native and almost identical to the model):',
+  '- accuracy: are exactly the target words said, in order? Missing, added, repeated or replaced words lower it a lot. Missing plural/past endings count as wrong words.',
+  '- pronunciation: phoneme-level correctness. Penalise hard: dropped or unclear final consonants (/s z t d k ks ts dz/, -s/-es/-ed endings), /θ ð/ said as /t d z/, /ʃ ʒ tʃ dʒ/ confusion, /r/ vs /l/, /v/ vs /b/ or /j/, /z/ said as /s/ or /j/, missing consonant clusters (str, spl, -nds), short vs long vowels (ship/sheep), /æ/ vs /e/, schwa reduction, adding an extra vowel after a final consonant, Vietnamese tone-like pitch on single words.',
+  '- fluency: smooth, no restarts, no long pauses inside phrases, speed close to the model (much slower or rushed = lower).',
+  '- prosody: how closely rhythm, word/sentence stress, linking and intonation copy the MODEL RECORDING (this is the shadowing score).',
+  'If the student recording is silent, unrelated, in Vietnamese, or just noise, give 0 for everything.',
+  'heard = what the student actually said, written in English letters (mark unclear words with ?).',
+  'errors = up to 6 most important problems: word, issue (short, in Vietnamese), ipa (correct IPA of the word), tip (one concrete fix in Vietnamese for a child).',
+  'comment = 1-2 short sentences in Vietnamese, kind but honest, addressed to the student as "em".',
+  'summary = 2-3 sentences in Vietnamese about the whole recording set: biggest repeated problem and what to practise next.',
+  'Return one entry in pages for every PAGE, using the same page number n.',
+].join('\n');
+const SHADOW_SCHEMA_ = {
+  type: 'OBJECT', required: ['pages', 'summary'],
+  properties: {
+    summary: { type: 'STRING' },
+    pages: { type: 'ARRAY', items: { type: 'OBJECT', required: ['n', 'heard', 'accuracy', 'pronunciation', 'fluency', 'prosody', 'errors', 'comment'], properties: {
+      n: { type: 'INTEGER' }, heard: { type: 'STRING' },
+      accuracy: { type: 'INTEGER' }, pronunciation: { type: 'INTEGER' }, fluency: { type: 'INTEGER' }, prosody: { type: 'INTEGER' },
+      errors: { type: 'ARRAY', items: { type: 'OBJECT', required: ['word', 'issue'], properties: { word: { type: 'STRING' }, issue: { type: 'STRING' }, ipa: { type: 'STRING' }, tip: { type: 'STRING' } } } },
+      comment: { type: 'STRING' },
+    } } },
+  },
+};
+/** Audio mẫu (mp3 trên Drive, chia sẻ "bất kỳ ai có đường liên kết") → base64, có bộ nhớ đệm. */
+function refAudio_(id) {
+  const cache = CacheService.getScriptCache(), k = 'ref:' + id, hit = cache.get(k);
+  if (hit) return hit;
+  let b64 = '';
+  try {
+    const r = UrlFetchApp.fetch('https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id), { muteHttpExceptions: true, followRedirects: true });
+    const ct = String(r.getHeaders()['Content-Type'] || r.getHeaders()['content-type'] || '');
+    if (r.getResponseCode() === 200 && !/text\/html/i.test(ct)) b64 = Utilities.base64Encode(r.getContent());
+  } catch (e) {}
+  if (!b64) { try { b64 = Utilities.base64Encode(DriveApp.getFileById(id).getBlob().getBytes()); } catch (e) {} }
+  if (b64 && b64.length < 95000) { try { cache.put(k, b64, 21600); } catch (e) {} }
+  return b64;
+}
+/** Các model Gemini Flash mới nhất (đặt GEMINI_MODEL trong Thuộc tính tập lệnh để chọn cố định). */
+function geminiModels_(key) {
+  const fixed = PropertiesService.getScriptProperties().getProperty('GEMINI_MODEL');
+  const cache = CacheService.getScriptCache();
+  let list = [];
+  try { list = JSON.parse(cache.get('gm-list') || '[]'); } catch (e) {}
+  if (!list.length) {
+    try {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { muteHttpExceptions: true, headers: { 'x-goog-api-key': key } });
+      const names = (JSON.parse(r.getContentText()).models || []).filter((m) => (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0).map((m) => String(m.name).replace('models/', ''));
+      const ver = (n) => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? +m[1] : 0; };
+      list = names.filter((n) => /flash/.test(n) && !/tts|image|live|embed|lite|exp|preview|audio|thinking/.test(n)).sort((x, y) => ver(y) - ver(x)).slice(0, 3);
+      if (list.length) cache.put('gm-list', JSON.stringify(list), 21600);
+    } catch (e) {}
+  }
+  if (!list.length) list = ['gemini-flash-latest', 'gemini-2.5-flash'];
+  return (fixed ? [fixed] : []).concat(list.filter((m) => m !== fixed));
+}
+
