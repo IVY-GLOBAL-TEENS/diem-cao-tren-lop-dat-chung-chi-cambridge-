@@ -1414,6 +1414,10 @@ VIEWS.level=()=>{const lv=LEVELS.find(x=>x.id===V.lv);const acts=lvActs(lv);cons
      <span class="lvstat" style="margin-top:6px">${ICON.star('#f4c13d').replace('<svg','<svg width="18" height="18"')}<span>${s}/${m}</span><span class="pbar"><i style="width:${s/m*100}%"></i></span></span></span>${done?'<span class="ubadge">HOÀN THÀNH</span>':''}</button>`}).join('')}</div>`};
 const SEC_OF={rd:'R',ls:'L',lsv:'L',wp:'W',vocab:'V',memory:'V',hangman:'V',lw:'L',taboo:'V',grammar:'G',sort:'G',errorhunt:'G',gapbank:'V',scramble:'R',dict:'L',shadow:'L',wheel:'S',talk:'S',letter:'W',millionaire:'C',mystery:'C'};
 const SEC_NAME={R:'Reading',G:'Grammar',V:'Vocabulary',L:'Listening',S:'Speaking',W:'Writing',SW:'Switch on',C:'Unit check'};
+let ASEC=null; /* phần được giao qua link ?sec= */
+function secBanner(u,lvId){if(!ASEC||ASEC.lv!==lvId||ASEC.u!==u.n)return'';const acts=u.acts.filter(a=>SEC_OF[a.type]===ASEC.sec);if(!acts.length)return'';const done=acts.filter(a=>(S.act[a.id]||{}).stars).length;
+  return`<div class="panel" style="border:3px solid var(--gold);margin-bottom:12px"><b>📋 Bài thầy cô giao: ${SEC_NAME[ASEC.sec]}</b> <span class="muted">· làm lần lượt ${acts.length} trạm (đã xong ${done}/${acts.length})</span>
+   <div class="row" style="margin-top:10px;flex-wrap:wrap">${acts.map((a,i)=>{const st=(S.act[a.id]||{}).stars||0;return`<button class="b3 ${st?'lime':'gold'} sm" data-act="open" data-arg="${a.id}">${i+1}. ${esc(a.chip||TYPE[a.type][0])}${st?' ✓':''}</button>`}).join('')}</div></div>`}
 function bookPanel(u){const b=u.book,lo=b.lo||{};
   const chip=a=>`<button class="bm-chip" style="--c:${TYPE[a.type][2]}" data-act="open" data-arg="${a.id}">${esc(a.chip||TYPE[a.type][0])}${(S.act[a.id]||{}).stars?' ★':''}</button>`;
   const row=(k,body,acts)=>`<div class="bm-row"><span class="bm-k">${SEC_NAME[k]}</span><span class="bm-v">${body}</span><span class="bm-acts">${acts.map(chip).join('')}</span></div>`;
@@ -1431,7 +1435,7 @@ VIEWS.unit=()=>{const lv=LEVELS.find(x=>x.id===V.lv);const u=lv.units.find(x=>x.
   const nextIdx=u.acts.findIndex(a=>!(S.act[a.id]||{}).stars);const xs=[0,14,26,32,26,14];const ui=lv.units.indexOf(u);
   return`<div class="roomhead"><button class="b3 ghost sm" data-act="level" data-arg="${lv.id}">${ICON.back}${lv.name}</button><div><h2>${uName(u.n)} · ${esc(u.title)}</h2><div class="muted" style="font-size:.88rem">${LV_BOOK[lv.id]} · ${esc(u.topic)}</div></div>
     <span class="tag" style="background:var(--gold);color:var(--ink);margin-left:auto">${s}/${m} sao</span></div>
-   ${u.book?bookPanel(u):''}
+   ${secBanner(u,lv.id)}${u.book?bookPanel(u):''}
    ${u.book?'':`<div class="map">${u.acts.map((a,i)=>{const t=TYPE[a.type];const st=(S.act[a.id]||{}).stars||0;const x=xs[i%xs.length];
      return`${i?`<div class="link" style="--x:${x}%"></div>`:''}<div class="node" style="--x:${x}%"><button class="stkr ${st?'done':''} ${i===nextIdx?'next':''}" style="--c:${t[2]}" data-act="open" data-arg="${a.id}" aria-label="${esc(a.title)}">${ICON[t[1]]}${i===nextIdx?'<span class="go-flag">TIẾP THEO</span>':''}</button>
       <div class="nlabel" style="--c:${t[2]}"><small>${t[0]}</small><b>${esc(a.title)}</b><div class="nstars">${starRow(st)}</div></div></div>`}).join('')}</div>`}
@@ -1511,7 +1515,7 @@ function reportAct(pct){try{const C=window.IVY_CORE;if(!ISHS||!C||!C.reportWork)
   if(V.recs&&V.recs.length)log=log.concat(V.recs.map(r=>({q:stripH(r.q||'Bài nói'),a:r.text?r.text:'(đã ghi âm – không nhận dạng được lời)',k:'',ok:null})));
   if(V.kind==='letter'){const t=LETTERS[V.L];log=[{q:'Bài viết: '+stripH((t&&(t.kind+' '+(t.from||'')))||''),a:S.drafts['L.'+V.L]||'',k:'',ok:null,t:'tự chấm '+pct+'%'}]}
   const sc=log.filter(x=>x.ok===true||x.ok===false);
-  C.reportWork({kind:'unit',lv:f.lv.id,u:f.u.n,act:V.actId,ofAll:f.u.acts.length},{key:V.actId,title:f.a.title,pct:Math.round(pct),ok:sc.filter(x=>x.ok).length,n:sc.length,log})}catch(e){}}
+  const sec=SEC_OF[f.a.type]||'';C.reportWork({kind:'unit',lv:f.lv.id,u:f.u.n,act:V.actId,sec,ofSec:f.u.acts.filter(a=>(SEC_OF[a.type]||'')===sec).length,ofAll:f.u.acts.length},{key:V.actId,title:f.a.title,pct:Math.round(pct),ok:sc.filter(x=>x.ok).length,n:sc.length,log})}catch(e){}}
 function reportRoom(pct,ok,n,log,key,title){try{const C=window.IVY_CORE;if(!ISHS||!C||!C.reportWork)return;const e=EXAMS[V.ex];
   C.reportWork({kind:'room',ex:V.ex,sk:V.sk},{key:key||V.sk,title:title||((e.short||e.name||V.ex)+' · '+V.sk),pct:Math.round(pct),ok,n,log})}catch(err){}}
 
@@ -2510,7 +2514,7 @@ document.addEventListener('dragover',e=>{const b=e.target.closest('[data-drop]')
 document.addEventListener('dragleave',e=>{const b=e.target.closest('[data-drop]');if(b)b.classList.remove('over')});
 document.addEventListener('drop',e=>{const b=e.target.closest('[data-drop]');if(b&&V.kind==='sort'){e.preventDefault();act('sdrop',b.dataset.drop)}});
 (function(){try{const q=new URLSearchParams(location.search);const lv=q.get('lv'),vw=q.get('view'),un=q.get('u'),ac=q.get('act');const L=lv&&typeof LEVELS!=='undefined'&&LEVELS.find(x=>x.id===lv);
-  if(L&&un!=null&&L.units.find(x=>x.n===+un)){V={name:'unit',lv,u:+un};if(ac&&L.units.find(x=>x.n===+un).acts.some(a=>a.id===ac))setTimeout(()=>{try{openAct(ac)}catch(e){}},60);}
+  if(L&&un!=null&&L.units.find(x=>x.n===+un)){V={name:'unit',lv,u:+un};const sc=q.get('sec');if(sc&&SEC_NAME[sc])ASEC={lv,u:+un,sec:sc};if(ac&&L.units.find(x=>x.n===+un).acts.some(a=>a.id===ac))setTimeout(()=>{try{openAct(ac)}catch(e){}},60);}
   else if(L)V={name:'level',lv};else if(q.get('room')){const[ex,sk]=q.get('room').split('|');if(EXAMS[ex]&&SKILLS.some(s=>s.id===sk)){V={name:'drill'};if(!ISHS)setTimeout(()=>startRoom(ex,sk),60);else if(GR)setTimeout(()=>{if(grOk({kind:'room',ex,sk}))startRoom(ex,sk);else toast(LOCKTXT)},60);else PEND_ROOM=[ex,sk]}}else if(vw&&VIEWS[vw]&&!/^(mock|checkin|mockres)$/.test(vw))V={name:vw};}catch(e){}})();
 render();
 </script>
