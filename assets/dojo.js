@@ -26,7 +26,7 @@
   const ACC = [
     () => "",
     (u) => `<path d="M23 37Q25 15 50 14Q75 15 77 37Q50 31 23 37Z" fill="url(#${u}cap)"/><path d="M60 35Q83 32 91 40Q76 44 58 40Z" fill="#070e7a"/><circle cx="50" cy="15" r="2.6" fill="#d7192a"/><text x="50" y="30" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Arial,sans-serif">IVY</text>`,
-    (u) => `<path d="M15 57Q14 18 50 17Q86 18 85 57" stroke="#2c2f48" stroke-width="5.5" fill="none" stroke-linecap="round"/><rect x="8" y="49" width="13" height="20" rx="6" fill="url(#${u}hp)"/><rect x="79" y="49" width="13" height="20" rx="6" fill="url(#${u}hp)"/>`,
+    (u) => `<path d="M10 59Q9 18 50 17Q91 18 90 59" stroke="#2c2f48" stroke-width="5.5" fill="none" stroke-linecap="round"/><rect x="3" y="51" width="13" height="20" rx="6" fill="url(#${u}hp)"/><rect x="84" y="51" width="13" height="20" rx="6" fill="url(#${u}hp)"/>`,
     () => `<g fill="#fff" fill-opacity=".22" stroke="#1d2a6b" stroke-width="2.3"><circle cx="-12.5" cy="0" r="8.6"/><circle cx="12.5" cy="0" r="8.6"/></g><path d="M-4 -.5Q0 -3 4 -.5" stroke="#1d2a6b" stroke-width="2.1" fill="none"/>`,
     () => `<g transform="translate(71 26) rotate(20)"><path d="M0 0L-12 -8Q-15 0 -12 8Z" fill="#ff5c8d"/><path d="M0 0L12 -8Q15 0 12 8Z" fill="#ff5c8d"/><path d="M-10 -5L-3 -1M10 -5L3 -1" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><circle r="3.6" fill="#d81b60"/></g>`,
     () => `<path d="M50 8L85 20L50 32L15 20Z" fill="#23232f"/><path d="M50 8L85 20L50 24Z" fill="#3a3a4d"/><path d="M33 26V34Q50 41 67 34V26L50 32Z" fill="#2c2c3c"/><path d="M81 21V34" stroke="#ffc83d" stroke-width="2"/><circle cx="81" cy="36" r="2.8" fill="#ffc83d"/>`,
@@ -41,7 +41,7 @@
     const u = "rp" + (++AVN), dx = turn * 5.5;
     const near = turn >= 0 ? 1 : -1; // bên mặt gần người xem (to hơn)
     const sL = 1 - Math.max(0, turn) * 0.12, sR = 1 - Math.max(0, -turn) * 0.12; // co phía xa
-    const ear = (side) => { const sc = side < 0 ? sL : sR; const x = 50 + side * 31; return `<g transform="translate(${x} 22) scale(${side * sc} ${sc})"><path d="M-14 22Q-17 -4 0 -9Q12 -3 13 14Z" fill="url(#${u}ear)"/><path d="M-10 18Q-12 -1 0 -4Q8 0 9 12Z" fill="#fff4ea"/><path d="M-7 16Q-8 2 0 0Q5 3 6 11Z" fill="#5b2a14"/></g>`; };
+    const ear = (side) => { const sc = side < 0 ? sL : sR; const x = 50 + side * 33; return `<g transform="translate(${x} 24) scale(${side * sc * 0.92} ${sc * 0.92})"><path d="M-14 22Q-17 -4 0 -9Q12 -3 13 14Z" fill="url(#${u}ear)"/><path d="M-10 18Q-12 -1 0 -4Q8 0 9 12Z" fill="#fff4ea"/><path d="M-7 16Q-8 2 0 0Q5 3 6 11Z" fill="#5b2a14"/></g>`; };
     const eyeAt = (side) => `<g transform="translate(${50 + side * 12.5 * (side < 0 ? sL : sR) + dx} 57)">${EXPR[ex](u)}</g>`;
     const patch = (side) => { const sc = side < 0 ? sL : sR; return `<g transform="translate(${50 + dx + side * 15 * sc} 60) scale(${side * sc} 1)"><path d="M-8 -9C-2 -12 7 -10 9 -2C11 7 6 13 -1 13C-8 13 -12 7 -11 0C-11 -4 -10 -7 -8 -9Z" fill="url(#${u}w)"/><path d="M-3 -6C2 -8 6 -4 5 2C4 8 0 14 -4 16C-5 10 -6 2 -3 -6Z" fill="url(#${u}tear)"/></g>`; };
     return `<svg viewBox="0 0 100 100" class="mon" aria-hidden="true"><defs>
@@ -56,21 +56,21 @@
       <linearGradient id="${u}hp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a68"/><stop offset="1" stop-color="#b3101e"/></linearGradient>
       <filter id="${u}sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
       <circle cx="50" cy="50" r="50" fill="url(#${u}bg)"/>
-      <ellipse cx="50" cy="96" rx="30" ry="6" fill="#000" opacity=".12" filter="url(#${u}sh)"/>
-      <path d="M20 100Q22 80 50 78Q78 80 80 100Z" fill="url(#${u}body)"/><path d="M34 100Q37 86 50 85Q63 86 66 100Z" fill="#5a2a12" opacity=".55"/>
+      <ellipse cx="50" cy="97" rx="38" ry="6" fill="#000" opacity=".12" filter="url(#${u}sh)"/>
+      <path d="M10 100Q11 74 50 72Q89 74 90 100Z" fill="url(#${u}body)"/><ellipse cx="50" cy="98" rx="20" ry="13" fill="#5a2a12" opacity=".5"/>
       <g transform="rotate(${tilt} 50 60)">
-        <ellipse cx="${50 + dx * 0.4}" cy="86" rx="24" ry="5" fill="#000" opacity=".18" filter="url(#${u}sh)"/>
+        <ellipse cx="${50 + dx * 0.4}" cy="90" rx="28" ry="5.5" fill="#000" opacity=".18" filter="url(#${u}sh)"/>
         ${ear(-1)}${ear(1)}
-        <path d="M50 28C74 28 87 41 87 57C87 63 85 67 82 70L86 73L79 74L81 78L73 77L72 82L64 80Q57 84 50 84Q43 84 36 80L28 82L27 77L19 78L21 74L14 73L18 70C15 67 13 63 13 57C13 41 26 28 50 28Z" fill="url(#${u}fur)"/>
-        <path d="M18 70L14 73L21 74L19 78L27 77L28 82L36 80Q30 76 26 70Q22 70 18 70Z" fill="#fff8f0"/><path d="M82 70L86 73L79 74L81 78L73 77L72 82L64 80Q70 76 74 70Q78 70 82 70Z" fill="#fff8f0"/>
+        <path d="M50 29C77 29 92 43 92 61C92 67 90 71 87 74L91 77L84 78L86 82L78 81L76 86L67 84Q59 89 50 89Q41 89 33 84L24 86L22 81L14 82L16 78L9 77L13 74C10 71 8 67 8 61C8 43 23 29 50 29Z" fill="url(#${u}fur)"/>
+        <path d="M13 72L9 77L16 78L14 82L22 81L24 86L33 84Q26 80 23 73Q18 71 13 72Z" fill="#fff8f0"/><path d="M87 72L91 77L84 78L86 82L78 81L76 86L67 84Q74 80 77 73Q82 71 87 72Z" fill="#fff8f0"/>
         <ellipse cx="${38 + dx}" cy="38" rx="13" ry="6" fill="#fff" opacity=".22"/>
         <ellipse cx="${36 + dx}" cy="44" rx="4.4" ry="2.4" fill="#fff"/><ellipse cx="${64 + dx}" cy="44" rx="4.4" ry="2.4" fill="#fff"/>
         ${patch(-1)}${patch(1)}
-        <ellipse cx="${50 + dx * 1.15}" cy="69" rx="${11.5 - Math.abs(turn) * 1.5}" ry="8.6" fill="url(#${u}w)"/>
+        <ellipse cx="${50 + dx * 1.15}" cy="69" rx="${13 - Math.abs(turn) * 1.5}" ry="9.4" fill="url(#${u}w)"/>
         ${eyeAt(-1)}${eyeAt(1)}
         <g transform="translate(${50 + dx * 1.3} 64.5)"><path d="M-3.8 -.6Q0 -2.6 3.8 -.6Q2.6 3 0 3.6Q-2.6 3 -3.8 -.6Z" fill="#241510"/><ellipse cx="-1" cy="-.4" rx="1.3" ry=".7" fill="#fff" opacity=".6"/></g>
         <g transform="translate(${50 + dx * 1.3} 66.5)">${MOUTH[ex]()}</g>
-        <ellipse cx="${27 + dx * 0.6}" cy="71" rx="4.2" ry="2.4" fill="#ff7f97" opacity=".4"/><ellipse cx="${73 + dx * 0.6}" cy="71" rx="4.2" ry="2.4" fill="#ff7f97" opacity=".4"/>
+        <ellipse cx="${25 + dx * 0.6}" cy="72" rx="6" ry="3.6" fill="#ff7f97" opacity=".45"/><ellipse cx="${75 + dx * 0.6}" cy="72" rx="6" ry="3.6" fill="#ff7f97" opacity=".45"/>
         ${ac === 3 ? `<g transform="translate(${50 + dx} 57)">${ACC[3](u)}</g>` : ACC[ac](u)}
       </g></svg>`;
   }
