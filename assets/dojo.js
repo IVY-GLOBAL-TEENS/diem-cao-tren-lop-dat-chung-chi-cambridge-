@@ -919,13 +919,16 @@
         UNITCAT = UNITCAT || (await fetch("phong-thi/catalog-units.json").then((r) => r.json()).catch(() => []));
         const lv = UNITCAT.find((l) => l.id === (c && c.exam)) || null;
         if (!lv) { body.innerHTML = `<p class="muted">Chưa có trạm luyện cho khoá này.</p>`; return; }
-        body.innerHTML = lv.units.map((u) => { const acts = u.acts.filter((a) => hit(u.name + " " + u.title + " " + u.topic + " " + a.title + " " + a.label)); if (!acts.length) return "";
-          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.name)} · ${esc(u.title)}</b><small>${esc(u.topic)} · ${u.acts.length} trạm</small></summary>
-            <button class="pk-item whole" data-u="${u.n}"><span>🗂️</span><b>Cả ${esc(u.name)}</b><small>Mở trang Unit, em làm lần lượt các trạm</small></button>
-            ${acts.map((a) => `<button class="pk-item" data-u="${u.n}" data-a="${esc(a.id)}"><span>🎯</span><b>${esc(a.title)}</b><small>${esc(a.label)}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`;
+        const SECS = [["V", "Vocabulary", "📚"], ["G", "Grammar", "🧩"], ["R", "Reading", "📖"], ["L", "Listening", "🎧"], ["S", "Speaking", "🗣️"], ["W", "Writing", "✍️"], ["C", "Unit check", "🏁"]];
+        const SEC_OF = { rd: "R", ls: "L", lsv: "L", wp: "W", vocab: "V", memory: "V", hangman: "V", lw: "L", taboo: "V", grammar: "G", sort: "G", errorhunt: "G", gapbank: "V", scramble: "R", dict: "L", shadow: "L", wheel: "S", talk: "S", letter: "W", millionaire: "C", mystery: "C", ipa: "S", tfng: "R", gap: "V", escape: "C", jeopardy: "C", speed: "C" };
+        const secs = (u) => SECS.map(([k, n, ic]) => ({ k, n, ic, acts: u.acts.filter((a) => SEC_OF[a.type] === k) })).filter((x) => x.acts.length);
+        body.innerHTML = lv.units.map((u) => { const ss = secs(u).filter((x) => hit(u.name + " " + u.title + " " + u.topic + " " + x.n + " " + x.acts.map((a) => a.title + " " + a.label).join(" "))); if (!ss.length && !hit(u.name + " " + u.title + " " + u.topic)) return "";
+          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.name)} · ${esc(u.title)}</b><small>${esc(u.topic)} · ${secs(u).length} phần · ${u.acts.length} trạm</small></summary>
+            <button class="pk-item whole" data-u="${u.n}"><span>🗂️</span><b>Cả ${esc(u.name)}</b><small>Mở trang Unit, em làm lần lượt tất cả các phần</small></button>
+            ${ss.map((x) => `<button class="pk-item" data-u="${u.n}" data-sec="${x.k}"><span>${x.ic}</span><b>${esc(x.n)}</b><small>${x.acts.length} trạm: ${esc(x.acts.map((a) => a.label).join(" · "))}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`;
         body.querySelectorAll("[data-u]").forEach((b) => (b.onclick = () => {
-          const u = lv.units.find((x) => x.n === +b.dataset.u), a = b.dataset.a ? u.acts.find((x) => x.id === b.dataset.a) : null;
-          pick({ title: a ? `${u.name} · ${a.title}` : `${u.name} · ${u.title}`, link: `${base}phong-thi/?lv=${lv.id}&u=${u.n}${a ? "&act=" + encodeURIComponent(a.id) : ""}`, note: a ? `${a.label} – Phòng thi ảo, ${u.title}` : `Làm hết các trạm ${u.name} trong Phòng thi ảo (${u.topic})` });
+          const u = lv.units.find((x) => x.n === +b.dataset.u), x = b.dataset.sec ? secs(u).find((y) => y.k === b.dataset.sec) : null;
+          pick({ title: x ? `${u.name} · ${x.n}` : `${u.name} · ${u.title}`, link: `${base}phong-thi/?lv=${lv.id}&u=${u.n}${x ? "&sec=" + x.k : ""}`, note: x ? `Làm ${x.acts.length} trạm phần ${x.n} của ${u.name} trong Phòng thi ảo: ${x.acts.map((a) => a.label).join(", ")}` : `Làm hết các trạm ${u.name} trong Phòng thi ảo (${u.topic})` });
         }));
       } else if (tab === "buoi") {
         const today = K().isoDay(new Date());
