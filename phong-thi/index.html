@@ -1498,10 +1498,10 @@ function actResult(pct,extra=''){const r=V.rec||{st:starsOf(pct),gain:0};const n
    <p class="hint" style="margin:0 0 12px">${r.gain?`+${r.gain} sao mới · `:''}XP và xu đã được cộng.</p>${extra}
    <div class="row" style="justify-content:center"><button class="b3 ghost sm" data-act="open" data-arg="${V.actId}">Làm lại</button>${nx?`<button class="b3 lime" data-act="open" data-arg="${nx}">Trạm tiếp ›</button>`:''}<button class="b3 navy sm" data-act="unit" data-arg="${V.lv}|${V.u}">Về Unit</button></div></div>`}
 let vTimer=null;
-function vAuto(mode){clearInterval(vTimer);vTimer=null;const s=VOCAB.find(x=>x.id===V.set);if(!s)return;Object.assign(V,{mode,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0,spv:'',flip:false,rec:null,cd:0});render();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{const i=$('#spellin');if(i)i.focus()},60)}
-function vCount(){clearInterval(vTimer);V.cd=5;render();const tok=V.set;
-  vTimer=setInterval(()=>{if(V.name!=='vset'||V.set!==tok||V.mode!=='quiz'||V.qi<V.qz.length){clearInterval(vTimer);vTimer=null;return}
-    V.cd--;const e=$('#vcd');if(e)e.textContent=V.cd;if(V.cd<=0)vAuto('spell')},1000)}
+function vAuto(mode){clearInterval(vTimer);vTimer=null;if(REC.on)REC.stop();stopSpeak();const s=VOCAB.find(x=>x.id===V.set);if(!s)return;Object.assign(V,{mode,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0,spv:'',flip:false,rec:null,cd:0,done:false});if(mode==='shk')Object.assign(V,{items:s.words.filter(w=>w[3]).map(w=>({s:w[3],w:w[0],ipa:w[4]||'',vi:w[2]})),i:0,res:{},best:{},phase:'idle'});render();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{const i=$('#spellin');if(i)i.focus()},60)}
+function vCount(){clearInterval(vTimer);V.cd=5;render();const tok=V.set,from=V.mode,to=from==='quiz'?'spell':'shk';
+  vTimer=setInterval(()=>{if(V.name!=='vset'||V.set!==tok||V.mode!==from||V.qi<V.qz.length){clearInterval(vTimer);vTimer=null;return}
+    V.cd--;const e=$('#vcd');if(e)e.textContent=V.cd;if(V.cd<=0)vAuto(to)},1000)}
 function finishAct(pct){if(V.rec)return;V.rec=recordAct(V.actId,pct);sfx(pct>=40);reportAct(pct)}
 /* Ghi từng câu trả lời (lần trả lời đầu tiên) để thầy cô xem lại bài làm */
 const stripH=x=>String(x==null?'':x).replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
@@ -1584,7 +1584,9 @@ function shkScore(target,said,keyW){const tw=shkPre(target).split(/\s+/);const a
   const keyOk=key.every((x,k)=>!x||hit.has(k));opt.forEach((o,k)=>{if(o)hit.add(k)});
   return{pct:Math.round(L/Math.max(1,need+extra)*100),hit,keyOk}}
 function shkWords(s,hit){let k=0;return shkPre(s).split(/\s+/).map(w=>{const n=shkTokW(w).length;let ok=true;for(let x=0;x<n;x++)if(hit&&!hit.has(k+x))ok=false;k+=n;return{w,ok:n?ok:true}})}
-ACT.shk=()=>{if(V.done)return actHead()+actResult(V.pct);
+const shkOn=()=>V.kind==='shk'||(V.name==='vset'&&V.mode==='shk');
+ACT.shk=()=>V.done?actHead()+actResult(V.pct):actHead()+shkBody();
+function shkBody(){
   const it=V.items[V.i],r=V.res[V.i],passed=(V.best[V.i]||0)>=SHK_PASS||(r&&r.nosr);
   const keys=new Set(shkTok(it.w));
   const ws=r&&r.hit?shkWords(it.s,r.hit):null;
@@ -1596,16 +1598,17 @@ ACT.shk=()=>{if(V.done)return actHead()+actResult(V.pct);
     :`<div class="explain ${r.pct>=SHK_PASS?'ok':'bad'}"><b style="font-size:1.25rem">${r.pct}%</b> · ${r.pct>=SHK_PASS?'Đạt! Phát âm rõ và chuẩn.':!r.keyOk?'Chưa đạt: máy chưa nhận ra đúng <b>từ khóa</b>. Nghe chậm, bắt chước từng âm của từ khóa rồi ghi âm lại.':'Chưa đạt (cần ≥ '+SHK_PASS+'%). Nghe lại mẫu, chú ý các từ màu đỏ, đọc rõ từng âm cuối rồi ghi âm lại.'}
      <div class="muted" style="margin-top:6px;font-size:.9rem">Đúng từ: <b>${r.word}%</b>${r.conf!=null?` · Độ rõ phát âm: <b>${r.conf}%</b>${r.conf<SHK_CONF?' (cần ≥ '+SHK_CONF+'%)':''}`:''} · Từ khóa: <b>${r.keyOk?'đúng':'chưa đúng'}</b></div>
      <div class="muted" style="margin-top:4px;font-size:.9rem">Máy nghe được: <i>"${esc(r.said||'')}"</i></div></div>`;
-  return actHead()+`<div class="rule"><b>Cách luyện:</b> nghe câu trong bài nghe (có thể nghe chậm), bấm <b>Ghi âm</b> và đọc lại cả câu thật rõ, xong bấm <b>Dừng & chấm</b>. Máy chấm 3 điều: đọc <b>đúng và đủ từ</b> (không thừa, không thiếu), <b>đọc chuẩn từ khóa</b>, và <b>độ rõ phát âm</b>. Đạt từ <b>${SHK_PASS}%</b> mới sang được từ tiếp theo. Từ khóa được gạch chân vàng.</div>
+  return`<div class="rule"><b>Cách luyện:</b> nghe câu ${V.name==='vset'?'ví dụ của từ':'trong bài nghe'} (có thể nghe chậm), bấm <b>Ghi âm</b> và đọc lại cả câu thật rõ, xong bấm <b>Dừng & chấm</b>. Máy chấm 3 điều: đọc <b>đúng và đủ từ</b> (không thừa, không thiếu), <b>đọc chuẩn từ khóa</b>, và <b>độ rõ phát âm</b>. Đạt từ <b>${SHK_PASS}%</b> mới sang được từ tiếp theo. Từ khóa được gạch chân vàng.</div>
    <div class="panel" style="max-width:760px;margin:0 auto"><div class="prog"><i style="width:${V.i/V.items.length*100}%"></i></div><span class="muted">Từ ${V.i+1}/${V.items.length}</span>
     <div style="margin:10px 0 4px"><b style="font-size:1.4rem;color:var(--red)">${esc(it.w)}</b> <span style="font-size:1.05rem">${esc(it.ipa||'')}</span> <span class="muted">· ${esc(it.vi)}</span></div>
     <div class="bigline" id="kara">${line}</div>
     <div class="row" style="margin-top:14px"><button class="b3 sky sm" data-act="shkplay" data-arg="0.9">${ICON.sound}Nghe mẫu</button><button class="b3 ghost sm" data-act="shkplay" data-arg="0.65">${ICON.slow}Nghe chậm</button>${recBtn}
      ${r&&r.url?`<audio controls src="${r.url}" style="height:36px;max-width:220px"></audio>`:''}</div>
     ${res}
-    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="b3 lime" data-act="shknext" ${passed&&V.phase!=='rec'?'':'disabled'}>${V.i<V.items.length-1?'Từ tiếp':'Hoàn thành'}</button></div></div>`};
-async function shkRec(){if(V.kind!=='shk')return;const i=V.i;
-  if(V.phase==='rec'){clearTimeout(V.shkT);V.phase='saving';render();const r=await REC.stop();if(V.kind!=='shk'||V.i!==i)return;V.phase='idle';
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="b3 lime" data-act="shknext" ${passed&&V.phase!=='rec'?'':'disabled'}>${V.i<V.items.length-1?'Từ tiếp':'Hoàn thành'}</button></div></div>`}
+
+async function shkRec(){if(!shkOn())return;const i=V.i;
+  if(V.phase==='rec'){clearTimeout(V.shkT);V.phase='saving';render();const r=await REC.stop();if(!shkOn()||V.i!==i)return;V.phase='idle';
     const it=V.items[i];
     if(!r){render();return}
     if(!SRC||!r.sr){V.res[i]={nosr:true,url:r.url};sfx(true);render();return}
@@ -1615,7 +1618,7 @@ async function shkRec(){if(V.kind!=='shk')return;const i=V.i;
     V.res[i]={pct,word:sc.pct,conf,keyOk:sc.keyOk,hit:sc.hit,said:r.text,url:r.url};V.best[i]=Math.max(V.best[i]||0,pct);
     QL('shk'+i,'Shadowing: '+it.s,r.text,it.s,pct>=SHK_PASS);sfx(pct>=SHK_PASS);render();return}
   stopSpeak();await REC.start();if(V.micErr){render();return}V.phase='rec';render();
-  const n=V.items[i].s.split(' ').length;V.shkT=setTimeout(()=>{if(V.kind==='shk'&&V.i===i&&V.phase==='rec')shkRec()},Math.min(20000,4000+n*800))}
+  const n=V.items[i].s.split(' ').length;V.shkT=setTimeout(()=>{if(shkOn()&&V.i===i&&V.phase==='rec')shkRec()},Math.min(20000,4000+n*800))}
 function karaoke(text,rate,onEnd){const el=$('#kara');const spans=el?[...el.querySelectorAll('.kw')]:[];const starts=[];let p=0;text.split(' ').forEach(w=>{starts.push(p);p+=w.length+1});
   spans.forEach(s=>s.classList.remove('on'));
   speakSentence(text,rate,ci=>{let k=0;for(let i=0;i<starts.length;i++)if(starts[i]<=ci)k=i;spans.forEach((s,i)=>s.classList.toggle('on',i===k))},()=>{spans.forEach(s=>s.classList.remove('on'));onEnd&&onEnd()})}
@@ -1924,14 +1927,15 @@ ACT.gap=()=>{if(V.done){const sc=V.items.filter((_,i)=>V.res[i]).length;return a
 function openSet(id,base={}){const s=VOCAB.find(x=>x.id===id);go('vset',Object.assign({set:id,mode:'card',ci:0,flip:false,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0},base))}
 function makeVQuiz(s){return shuffle(s.words).map(w=>{const others=shuffle(s.words.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...others]);return{w,opts:opts.map(o=>o[2]),a:opts.indexOf(w)}})}
 VIEWS.vset=()=>{const s=VOCAB.find(x=>x.id===V.set);
-  const tabs=actHead(s.bookName+' · '+s.unit)+`<div class="tabs">${[['card','1 · Thẻ ghi nhớ'],['quiz','2 · Trắc nghiệm'],['spell','3 · Đánh vần']].map(([k,l])=>`<button aria-selected="${V.mode===k}" data-act="vmode" data-arg="${k}">${(V.vdone||{})[k]?'✓ ':''}${l}</button>`).join('')}</div>`;
+  const tabs=actHead(s.bookName+' · '+s.unit)+`<div class="tabs">${[['card','1 · Thẻ ghi nhớ'],['quiz','2 · Trắc nghiệm'],['spell','3 · Đánh vần'],['shk','4 · Shadowing']].map(([k,l])=>`<button aria-selected="${V.mode===k}" data-act="vmode" data-arg="${k}">${(V.vdone||{})[k]?'✓ ':''}${l}</button>`).join('')}</div>`;
   if(V.mode==='card'){const w=s.words[V.ci];const kn=!!S.known[w[0]];
     return tabs+`<div class="flash-wrap"><button class="flash ${V.flip?'flip':''}" data-act="flip" aria-label="Lật thẻ">
       <div class="face front"><span class="pos">${V.ci+1}/${s.words.length} · ${w[1]}</span><span class="w">${esc(w[0])}</span>${w[4]?`<span class="pos" style="font-family:var(--body,inherit);opacity:.9">${esc(w[4])}</span>`:''}<span class="pos">Chạm để lật</span></div>
       <div class="face back"><span class="w" style="font-size:clamp(1.4rem,5vw,2.2rem)">${esc(w[2])}</span><span class="ex">"${esc(w[3])}"</span></div></button>
      <div class="flash-ctl"><button class="b3 ghost sm" data-act="card" data-arg="-1">${ICON.back}Trước</button><button class="b3 sky sm" data-act="say" data-arg="${esc(w[0])}">${ICON.sound}Nghe</button>
       <button class="b3 ${kn?'lime':'gold'} sm" data-act="known" data-arg="${esc(w[0])}">${kn?'Đã thuộc ✓':'Đánh dấu đã thuộc'}</button>${V.ci===s.words.length-1?`<button class="b3 lime sm" data-act="card" data-arg="1">Xong thẻ · Sang Trắc nghiệm ›</button>`:`<button class="b3 ghost sm" data-act="card" data-arg="1">Tiếp →</button>`}</div>
-     <p class="hint" style="text-align:center;color:var(--rose)">Xem hết ${s.words.length} thẻ, bài sẽ tự chuyển sang Trắc nghiệm rồi Đánh vần.</p></div>`}
+     <p class="hint" style="text-align:center;color:var(--rose)">Xem hết ${s.words.length} thẻ, bài sẽ tự chuyển sang Trắc nghiệm, Đánh vần rồi Shadowing.</p></div>`}
+  if(V.mode==='shk')return tabs+(V.done?actResult(V.pct):shkBody());
   const q=V.qz;
   if(V.qi>=q.length){const pct=Math.round(V.qscore/q.length*100);
     if(V.mode==='quiz')return tabs+`<div class="panel bigres" style="max-width:620px;margin:0 auto"><div class="stars">${starRow(starsOf(pct))}</div>
@@ -1939,6 +1943,11 @@ VIEWS.vset=()=>{const s=VOCAB.find(x=>x.id===V.set);
       <p style="font-weight:800;margin:8px 0 4px">Xong Trắc nghiệm: ${V.qscore}/${q.length} câu đúng.</p>
       <p class="hint" style="margin:0 0 12px">Tiếp theo là phần 3 · Đánh vần. Tự chuyển sau <b id="vcd">${V.cd||5}</b> giây…</p>
       <div class="row" style="justify-content:center"><button class="b3 lime" data-act="vmode" data-arg="spell">Sang Đánh vần ngay ›</button><button class="b3 ghost sm" data-act="vmode" data-arg="quiz">Làm lại Trắc nghiệm</button></div></div>`;
+    if(V.mode==='spell')return tabs+`<div class="panel bigres" style="max-width:620px;margin:0 auto"><div class="stars">${starRow(starsOf(pct))}</div>
+      <div style="font-family:var(--display);font-size:2.4rem;font-weight:800;color:var(--red);line-height:1;margin-top:6px">${pct}%</div>
+      <p style="font-weight:800;margin:8px 0 4px">Xong Đánh vần: ${V.qscore}/${q.length} từ đúng.</p>
+      <p class="hint" style="margin:0 0 12px">Tiếp theo là phần 4 · Shadowing: nghe câu ví dụ, ghi âm và máy chấm phát âm. Tự chuyển sau <b id="vcd">${V.cd||5}</b> giây…</p>
+      <div class="row" style="justify-content:center"><button class="b3 lime" data-act="vmode" data-arg="shk">Sang Shadowing ngay ›</button><button class="b3 ghost sm" data-act="vmode" data-arg="spell">Làm lại Đánh vần</button></div></div>`;
     return tabs+actResult(pct)}
   const it=q[V.qi];
   if(V.mode==='quiz'){
@@ -2386,7 +2395,7 @@ function act(a,arg,el){
   case'shnext':V.i++;stopSpeak();render();break;
   case'shkplay':karaoke(V.items[V.i].s,+arg);break;
   case'shkrec':shkRec();break;
-  case'shknext':{const r=V.res[V.i];if(!((V.best[V.i]||0)>=SHK_PASS||(r&&r.nosr)))break;stopSpeak();if(V.i<V.items.length-1){V.i++;V.phase='idle';render()}else{const sc=V.items.map((_,k)=>V.res[k]&&V.res[k].nosr?100:(V.best[k]||0));V.pct=Math.round(sc.reduce((a,b)=>a+b,0)/sc.length);V.done=true;S.missions.speak++;finishAct(V.pct);render()}break}
+  case'shknext':{const r=V.res[V.i];if(!((V.best[V.i]||0)>=SHK_PASS||(r&&r.nosr)))break;stopSpeak();if(V.i<V.items.length-1){V.i++;V.phase='idle';render()}else{const sc=V.items.map((_,k)=>V.res[k]&&V.res[k].nosr?100:(V.best[k]||0));V.pct=Math.round(sc.reduce((a,b)=>a+b,0)/sc.length);V.done=true;if(V.name==='vset')V.vdone=Object.assign({},V.vdone,{shk:1});S.missions.speak++;finishAct(V.pct);render()}break}
   case'shdone':V.pct=ratePct(SH_CRIT,V.stars);V.done=true;S.missions.speak++;finishAct(V.pct);render();break;
   case'dplay':{V.val=($('#din')||{}).value||V.val;if(!V.res[V.i])V.plays[V.i]=(V.plays[V.i]||0)+1;const r=+arg;const s=V.items[V.i];render();speakSentence(s,r);break}
   case'dcheck':{const v=($('#din')||{}).value||'';if(!v.trim()){toast('Hãy gõ câu bạn nghe được.');break}V.val=v;V.res[V.i]=lcsMark(V.items[V.i],v);QL('d'+V.i,'Nghe – chép chính tả',v,V.items[V.i],V.res[V.i].score>=.8,Math.round(V.res[V.i].score*100)+'%');sfx(V.res[V.i].score>=.8);render();break}
@@ -2412,7 +2421,7 @@ function act(a,arg,el){
   case'known':if(S.known[arg])delete S.known[arg];else{S.known[arg]=1;reward(2,0);if(Object.keys(S.known).length>=30)badge('words')}save();render();break;
   case'vpick':{const it=V.qz[V.qi];V.qsel=+arg;const ok=V.qsel===it.a;QL('v'+V.mode+V.qi,it.w[0],it.opts[V.qsel],it.opts[it.a],ok);if(ok){V.qscore++;S.missions.vocab++;save()}sfx(ok);render();break}
   case'spellcheck':{const it=V.qz[V.qi];const v=($('#spellin')||{}).value||'';V.spv=v;const ok=norm(v)===norm(it.w[0]);QL('vs'+V.qi,'Viết từ: '+it.w[2],v,it.w[0],ok);V.qsel=ok;if(ok){V.qscore++;S.missions.vocab++;save()}sfx(ok);render();break}
-  case'vnext':V.qi++;V.qsel=null;V.spv='';if(V.qi>=V.qz.length){const s=VOCAB.find(x=>x.id===V.set);if(V.qscore===V.qz.length)s.words.forEach(w=>S.known[w[0]]=1);if(Object.keys(S.known).length>=30)badge('words');V.vdone=Object.assign({},V.vdone,{[V.mode]:1});if(V.mode==='quiz'){finishAct(Math.round(V.qscore/V.qz.length*100));vCount();break}finishAct(Math.round(V.qscore/V.qz.length*100))}render();break;
+  case'vnext':V.qi++;V.qsel=null;V.spv='';if(V.qi>=V.qz.length){const s=VOCAB.find(x=>x.id===V.set);if(V.qscore===V.qz.length)s.words.forEach(w=>S.known[w[0]]=1);if(Object.keys(S.known).length>=30)badge('words');V.vdone=Object.assign({},V.vdone,{[V.mode]:1});finishAct(Math.round(V.qscore/V.qz.length*100));if(V.mode==='quiz'||V.mode==='spell'){vCount();break}}render();break;
   case'gpick':{const it=V.q[V.qi];V.qsel=+arg;const ok=V.qsel===it[2];QL('gr'+V.qi,it[0],it[1][V.qsel],it[1][it[2]],ok);if(ok){V.qscore++;S.missions.grammar=(S.missions.grammar||0)+1;save()}sfx(ok);render();break}
   case'gnext':V.qi++;V.qsel=null;if(V.qi>=V.q.length)finishAct(Math.round(V.qscore/V.q.length*100));render();break;
   /* luyện đề */
