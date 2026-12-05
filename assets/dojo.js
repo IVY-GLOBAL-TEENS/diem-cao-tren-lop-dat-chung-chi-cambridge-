@@ -452,6 +452,39 @@
     setTimeout(() => { ding(t.pos >= t.neg); toast(`<span class="dj-av sm">${monster(s.avatar, s.code)}</span><div><b>${t.pos ? "+" + t.pos + " sao" : ""}${t.pos && t.neg ? " · " : ""}${t.neg ? "−" + t.neg + " cần cố gắng" : ""}</b><small>${esc(fresh.slice(0, 3).map((p) => p.skill).join(", "))}</small></div>`, t.pos >= t.neg); }, 600);
   }
 
+  /* ================= THÔNG BÁO (học sinh): bài đã được thầy cô chấm / nhận xét ================= */
+  let notiCache = null, notiAt = 0;
+  async function notiLoad(force) {
+    if (!force && notiCache && Date.now() - notiAt < 60000) return notiCache;
+    const j = await K().api("assignments");
+    const A = {}; (j.assignments || []).forEach((a) => (A[a.id] = a));
+    const items = (j.submissions || []).filter((x) => (x.score || x.comment) && x.graded && A[x.aid]).map((x) => ({ sub: x, a: A[x.aid] })).sort((p, q) => (q.sub.graded > p.sub.graded ? 1 : -1));
+    notiCache = { items, web: j.web || [] }; notiAt = Date.now(); return notiCache;
+  }
+  const notiSeen = () => K().ls.get("dj-noti-seen", "") || "";
+  const notiUnread = (d) => d.items.filter((x) => x.sub.graded > notiSeen()).length;
+  async function bell() {
+    const b = document.getElementById("bellBtn"), n = document.getElementById("bellN"); if (!b) return;
+    const s = K().session && K().session();
+    if (!s || s.role !== "hs" || !K().API) { b.hidden = true; return; }
+    b.hidden = false;
+    try { const d = await notiLoad(); const c = notiUnread(d); n.hidden = !c; n.textContent = c > 9 ? "9+" : c; document.querySelectorAll("[data-noti-n]").forEach((e) => { e.hidden = !c; e.textContent = c; }); } catch (e) {}
+  }
+  async function notices(box) {
+    box.innerHTML = `<div class="card empty">Đang tải thông báo…</div>`;
+    let d; try { d = await notiLoad(true); } catch (e) { box.innerHTML = `<div class="card empty">${esc(srvMsg(e))}</div>`; return; }
+    const seen = notiSeen();
+    box.innerHTML = `<h2 style="margin-top:6px">🔔 Thông báo</h2>` + (d.items.length ? `<div class="nt-list">${d.items.map((x, i) => `<div class="card nt-card ${x.sub.graded > seen ? "new" : ""}">
+        <div class="nt-ic">🏅</div><div class="nt-main"><div class="nt-top">${x.sub.graded > seen ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô đã chấm bài: ${esc(x.a.title || x.a.link || "Bài tập")}</b><small class="muted">${esc(ago(x.sub.graded))}</small></div>
+          ${x.sub.score ? `<div class="nt-score">Điểm: <b>${esc(x.sub.score)}</b></div>` : ""}
+          ${x.sub.comment ? `<div class="nt-cmt">💬 ${esc(x.sub.comment)}</div>` : ""}
+          <button class="btn sm" data-nt="${i}">Xem lại bài em nộp</button></div></div>`).join("")}</div>`
+      : `<div class="card empty">Chưa có thông báo nào. Khi thầy cô chấm và nhận xét bài em nộp, thông báo sẽ hiện ở đây.</div>`);
+    box.querySelectorAll("[data-nt]").forEach((b) => (b.onclick = () => { const x = d.items[+b.dataset.nt]; submitModal(x.a, x.sub, d.web.filter((w) => w.aid === x.a.id), () => { notiAt = 0; }); }));
+    if (d.items.length) K().ls.set("dj-noti-seen", d.items[0].sub.graded > seen ? d.items[0].sub.graded : seen);
+    setTimeout(bell, 50);
+  }
+
   /* ================= VIỆC CẦN LÀM (học sinh) + GIAO BÀI (giáo viên) ================= */
   const WD = ["CN", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
   const dOf = (iso) => new Date(String(iso).slice(0, 10) + "T00:00:00");
@@ -831,7 +864,7 @@
       const m = modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(aa ? aa.title || aa.link : "")} · nộp ${esc(ago(x.at))}</span></div></div>
         <div id="mvBox">${mediaView(x, "")}</div>
         ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div><div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
-        <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm<input id="gScore" maxlength="20" value="${esc(x.score)}" placeholder="VD: 9/10, A, ⭐⭐⭐"></label><label class="field">Nhận xét<input id="gCmt" maxlength="600" value="${esc(x.comment)}" placeholder="VD: Phát âm rõ, cần nói to hơn"></label></div>
+        <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm<input id="gScore" maxlength="20" value="${esc(x.score)}" placeholder="VD: 9/10, A, ⭐⭐⭐"></label></div><label class="field">Nhận xét<textarea id="gCmt" class="g-cmt" rows="6" maxlength="2000" placeholder="VD: Phát âm rõ, cần nói to hơn. Em chú ý âm cuối /s/ ở các từ số nhiều…">${esc(x.comment)}</textarea></label>
         <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>`, "wide");
       const smx = wsOf(x.aid, x.code);
       if (smx) {
@@ -841,7 +874,7 @@
       if (x.img) K().api("submissionImg", { sid: x.id }).then((j) => { if (j.img && $("mvBox")) $("mvBox").innerHTML = mediaView(x, j.img); }).catch(() => {});
       $("gForm").onsubmit = async (e) => {
         e.preventDefault(); const g = $("gMsg2");
-        try { const j = await K().api("grade", { sid: x.id, score: $("gScore").value, comment: $("gCmt").value }); Object.assign(x, j.submission); g.className = "auth-msg ok"; g.textContent = "Đã lưu ✓ – học sinh thấy trong mục Cần làm."; draw(); }
+        try { const j = await K().api("grade", { sid: x.id, score: $("gScore").value, comment: $("gCmt").value }); Object.assign(x, j.submission); g.className = "auth-msg ok"; g.textContent = "Đã lưu ✓ – học sinh nhận được thông báo 🔔 và thấy nhận xét trong mục Bài tập."; draw(); }
         catch (err) { g.className = "auth-msg err"; g.textContent = srvMsg(err); }
       };
     };
@@ -1101,5 +1134,5 @@
     try { (await K().api("attendance")).attendance.forEach((r) => (my[r.date] = r.st)); draw(); } catch (e) {}
   }
 
-  window.IVY_DOJO = { monster, pickAvatar, classroom, story, tools, report, studentHead, studentPoints, freshPoints, total, stopTools, srvMsg, todo, assign, attend, roadmap, submitModal };
+  window.IVY_DOJO = { monster, pickAvatar, classroom, story, tools, report, studentHead, studentPoints, freshPoints, total, stopTools, srvMsg, todo, assign, attend, roadmap, submitModal, notices, bell };
 })();

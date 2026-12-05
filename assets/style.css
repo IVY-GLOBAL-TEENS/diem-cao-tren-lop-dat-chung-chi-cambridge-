@@ -871,3 +871,20 @@ ul.miss{margin:6px 0 0;padding-left:18px;font-size:14px}
 .pk-test.sh-pk{cursor:pointer;text-align:left;border:2px solid var(--line,#e3e3ee);background:var(--card,#fff)}
 .pk-test.sh-pk img{width:100%;height:120px;object-fit:cover;border-radius:8px}
 @media(max-width:720px){.sh-spread,.sh-livebox{grid-template-columns:1fr}.sh-livebox img{max-height:32vh}.sh-livebox .sh-sent{font-size:30px}.sh-page{max-height:54vh;width:min(100%,360px)}.sh-sent{text-align:center}.sh-ctl,.sh-try,.sh-vocab{justify-content:center}}
+
+/* ---------- Nhận xét lớn + Thông báo học sinh ---------- */
+textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;width:100%}
+.sm-gradef .field{margin-top:10px}
+.td-grade,.sm-note{white-space:pre-wrap}
+.round-btn.bell{position:relative;font-size:18px;text-decoration:none}
+.round-btn.bell i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e5484d;color:#fff;font:800 12px/20px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px #fff}
+.nt-badge{display:inline-block;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#e5484d;color:#fff;font:800 12px/20px system-ui,sans-serif;font-style:normal}
+.nt-list{display:grid;gap:12px}
+.nt-card{display:flex;gap:14px;align-items:flex-start}
+.nt-card.new{border:2px solid #ffb020;background:#fffaf0}
+.nt-ic{font-size:30px;line-height:1}
+.nt-main{flex:1;display:grid;gap:8px;justify-items:start}
+.nt-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.nt-new{background:#e5484d;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800}
+.nt-score{font-size:17px}.nt-score b{color:var(--red,#d6262f);font-size:20px}
+.nt-cmt{white-space:pre-wrap;background:#f1f4ff;border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.5;justify-self:stretch}

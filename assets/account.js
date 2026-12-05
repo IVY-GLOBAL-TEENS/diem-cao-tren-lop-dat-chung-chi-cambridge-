@@ -200,13 +200,14 @@
     const last14 = []; for (let i = 13; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); last14.push(d); }
     const dset = new Set(r.days);
     const syncAt = K.ls.get("ivy-sync-at", null);
-    const D = window.IVY_DOJO, meTab = K.ls.get("dj-me-tab2", "hoc-tap");
-    const meTabs = [["hoc-tap", "📚 Học tập"], ["diem", "⭐ Điểm của em"], ["bang-tin", "📰 Bảng tin lớp"]];
+    const D = window.IVY_DOJO, tbq = new URLSearchParams(location.hash.split("?")[1] || "").get("tb"), meTab = tbq || K.ls.get("dj-me-tab2", "hoc-tap");
+    const meTabs = [["hoc-tap", "📚 Học tập"], ["thong-bao", "🔔 Thông báo <i class=\"nt-badge\" data-noti-n hidden></i>"], ["diem", "⭐ Điểm của em"], ["bang-tin", "📰 Bảng tin lớp"]];
     return {
       html: `${D.studentHead(s, cls, `<span class="dj-chip">🔥 ${r.streak} ngày</span>`)}
         <div class="tabs dj-metabs">${meTabs.map(([k, l]) => `<button class="tab ${k === meTab ? "on" : ""}" data-metab="${k}">${l}</button>`).join("")}</div>
         <div id="mePane-diem" class="me-pane" ${meTab === "diem" ? "" : "hidden"}></div>
         <div id="mePane-bang-tin" class="me-pane" ${meTab === "bang-tin" ? "" : "hidden"}></div>
+        <div id="mePane-thong-bao" class="me-pane" ${meTab === "thong-bao" ? "" : "hidden"}></div>
         <div id="mePane-hoc-tap" class="me-pane" ${meTab === "hoc-tap" ? "" : "hidden"}>
         <div id="meTodo"></div><div id="meRoad"></div><div style="height:22px"></div>
         <div class="class-hero me-hero" style="background:linear-gradient(120deg,var(--blue-dd),${L.color} 75%)">
@@ -232,7 +233,8 @@
         bindPw(); bindLogout();
         let storyLoaded = false;
         const showTab = (k) => {
-          K.ls.set("dj-me-tab2", k);
+          if (k !== "thong-bao") K.ls.set("dj-me-tab2", k);
+          if (k === "thong-bao") D.notices($("mePane-thong-bao"));
           document.querySelectorAll("[data-metab]").forEach((b) => b.classList.toggle("on", b.dataset.metab === k));
           document.querySelectorAll(".me-pane").forEach((p) => (p.hidden = p.id !== "mePane-" + k));
           if (k === "bang-tin" && !storyLoaded) { storyLoaded = true; D.story($("mePane-bang-tin"), cls, false); }
@@ -573,6 +575,7 @@
     const s = K.session();
     if (s) { el.href = ROLE_HOME[s.role] || "#/"; el.innerHTML = `<span class="av">${esc((s.name || "?").trim().split(/\s+/).pop().charAt(0).toUpperCase())}</span><span class="nm">${esc((s.name || "").split(/\s+/).slice(-2).join(" "))}</span>`; el.title = s.name + " · " + (s.role_name || ""); }
     else { el.href = "#/dang-nhap"; el.innerHTML = `<span class="av">👤</span><span class="nm">Đăng nhập</span>`; el.title = "Đăng nhập bằng mã"; }
+    if (window.IVY_DOJO && window.IVY_DOJO.bell) window.IVY_DOJO.bell();
   }
   window.addEventListener("ivy-auth", updateBadge);
   document.addEventListener("DOMContentLoaded", updateBadge);

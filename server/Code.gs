@@ -725,7 +725,7 @@ const ACTIONS = {
     const x = rows_('sub').find((r) => r.id === String(req.sid || ''));
     if (!x) fail_('Không tìm thấy bài nộp.');
     if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
-    x.diem = clean_(req.score, 20); x.nhan_xet = clean_(req.comment, 600); x.cham_luc = (x.diem || x.nhan_xet) ? now_() : '';
+    x.diem = clean_(req.score, 20); x.nhan_xet = cleanML_(req.comment, 2000); x.cham_luc = (x.diem || x.nhan_xet) ? now_() : '';
     writeRow_('sub', x);
     return { submission: subOut_(x) };
   },
@@ -950,6 +950,8 @@ function b64_(x) { return Utilities.base64EncodeWebSafe(x).replace(/=+$/, ''); }
 function rand_(n) { let s = ''; for (let i = 0; i < n; i++) s += ALPHA[Math.floor(Math.random() * ALPHA.length)]; return s; }
 function norm_(code) { return String(code || '').toUpperCase().replace(/\s+/g, '').trim(); }
 function clean_(s, max) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
+/** Như clean_ nhưng giữ xuống dòng (nhận xét dài của giáo viên). */
+function cleanML_(s, max) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f<>]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max); }
 function date_(s) { s = String(s || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; }
 function days_(d) { return (Array.isArray(d) ? d : String(d || '').split(',')).map(String).filter((x) => /^[0-6]$/.test(x)).join(','); }
 function now_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'); }
