@@ -1,4 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><script src="../assets/config.js"></script><script src="../assets/gate.js" data-roles="hs,gv,ql,cv"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><script src="../assets/config.js"></script><script src="../assets/gate.js" data-roles="hs,gv,ql,cv"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.sec-only{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:14px}
+.sec-st{position:relative;display:grid;justify-items:center;gap:6px;padding:18px 12px 14px;border-radius:18px;border:3px solid var(--c);background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.sec-st:hover{transform:translateY(-2px)}
+.sec-st.done{background:#effbe9}
+.sec-st.next{box-shadow:0 0 0 4px var(--gold)}
+.sec-st .sec-n{position:absolute;top:8px;left:10px;font-family:var(--display);font-weight:800;color:var(--c)}
+.sec-st .sec-ic svg{width:44px;height:44px}
+.sec-st b{font-family:var(--display);font-size:1.05rem;text-align:center}
+.sec-st .go-flag{position:absolute;top:-12px;right:10px}
+</style></head><body>
 <title>Phòng Thi IVY English</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1415,7 +1424,12 @@ VIEWS.level=()=>{const lv=LEVELS.find(x=>x.id===V.lv);const acts=lvActs(lv);cons
 const SEC_OF={rd:'R',ls:'L',lsv:'L',wp:'W',vocab:'V',memory:'V',hangman:'V',lw:'L',taboo:'V',grammar:'G',sort:'G',errorhunt:'G',gapbank:'V',scramble:'R',dict:'L',shadow:'L',wheel:'S',talk:'S',letter:'W',millionaire:'C',mystery:'C'};
 const SEC_NAME={R:'Reading',G:'Grammar',V:'Vocabulary',L:'Listening',S:'Speaking',W:'Writing',SW:'Switch on',C:'Unit check'};
 let ASEC=null; /* phần được giao qua link ?sec= */
+/* mở từ link giao bài: chỉ hiện các trạm được giao, ẩn phần còn lại của Unit (bấm "Xem cả Unit" để mở) */
+const secFocus=(u,lvId)=>!!(ASEC&&!ASEC.all&&ASEC.lv===lvId&&ASEC.u===u.n&&u.acts.some(a=>SEC_OF[a.type]===ASEC.sec));
 function secBanner(u,lvId){if(!ASEC||ASEC.lv!==lvId||ASEC.u!==u.n)return'';const acts=u.acts.filter(a=>SEC_OF[a.type]===ASEC.sec);if(!acts.length)return'';const done=acts.filter(a=>(S.act[a.id]||{}).stars).length;
+  if(secFocus(u,lvId)){const nx=acts.findIndex(a=>!(S.act[a.id]||{}).stars);
+    return`<div class="panel" style="border:3px solid var(--gold);margin-bottom:12px"><h3 style="margin:0 0 4px">📋 Bài thầy cô giao: ${SEC_NAME[ASEC.sec]}</h3><div class="muted">Làm lần lượt ${acts.length} trạm bên dưới · đã xong ${done}/${acts.length}${done===acts.length?' 🎉 Em đã làm xong bài cô giao!':''}</div>
+     <div class="sec-only">${acts.map((a,i)=>{const t=TYPE[a.type];const st=(S.act[a.id]||{}).stars||0;return`<button class="sec-st ${st?'done':''} ${i===nx?'next':''}" style="--c:${t[2]}" data-act="open" data-arg="${a.id}"><span class="sec-n">${i+1}</span><span class="sec-ic">${ICON[t[1]]}</span><b>${esc(a.chip||t[0])}</b><span class="nstars">${starRow(st)}</span>${i===nx?'<span class="go-flag">TIẾP THEO</span>':''}</button>`}).join('')}</div></div>`}
   return`<div class="panel" style="border:3px solid var(--gold);margin-bottom:12px"><b>📋 Bài thầy cô giao: ${SEC_NAME[ASEC.sec]}</b> <span class="muted">· làm lần lượt ${acts.length} trạm (đã xong ${done}/${acts.length})</span>
    <div class="row" style="margin-top:10px;flex-wrap:wrap">${acts.map((a,i)=>{const st=(S.act[a.id]||{}).stars||0;return`<button class="b3 ${st?'lime':'gold'} sm" data-act="open" data-arg="${a.id}">${i+1}. ${esc(a.chip||TYPE[a.type][0])}${st?' ✓':''}</button>`}).join('')}</div></div>`}
 function bookPanel(u){const b=u.book,lo=b.lo||{};
@@ -1435,11 +1449,11 @@ VIEWS.unit=()=>{const lv=LEVELS.find(x=>x.id===V.lv);const u=lv.units.find(x=>x.
   const nextIdx=u.acts.findIndex(a=>!(S.act[a.id]||{}).stars);const xs=[0,14,26,32,26,14];const ui=lv.units.indexOf(u);
   return`<div class="roomhead"><button class="b3 ghost sm" data-act="level" data-arg="${lv.id}">${ICON.back}${lv.name}</button><div><h2>${uName(u.n)} · ${esc(u.title)}</h2><div class="muted" style="font-size:.88rem">${LV_BOOK[lv.id]} · ${esc(u.topic)}</div></div>
     <span class="tag" style="background:var(--gold);color:var(--ink);margin-left:auto">${s}/${m} sao</span></div>
-   ${secBanner(u,lv.id)}${u.book?bookPanel(u):''}
+   ${secBanner(u,lv.id)}${secFocus(u,lv.id)?`<div class="row" style="justify-content:center;margin-top:4px"><button class="b3 ghost sm" data-act="secall">Xem cả ${uName(u.n)} ›</button></div>`:`${u.book?bookPanel(u):''}
    ${u.book?'':`<div class="map">${u.acts.map((a,i)=>{const t=TYPE[a.type];const st=(S.act[a.id]||{}).stars||0;const x=xs[i%xs.length];
      return`${i?`<div class="link" style="--x:${x}%"></div>`:''}<div class="node" style="--x:${x}%"><button class="stkr ${st?'done':''} ${i===nextIdx?'next':''}" style="--c:${t[2]}" data-act="open" data-arg="${a.id}" aria-label="${esc(a.title)}">${ICON[t[1]]}${i===nextIdx?'<span class="go-flag">TIẾP THEO</span>':''}</button>
       <div class="nlabel" style="--c:${t[2]}"><small>${t[0]}</small><b>${esc(a.title)}</b><div class="nstars">${starRow(st)}</div></div></div>`}).join('')}</div>`}
-   <div class="row" style="justify-content:center;margin-top:6px">${ui>0?`<button class="b3 ghost sm" data-act="unit" data-arg="${lv.id}|${lv.units[ui-1].n}">‹ ${uName(lv.units[ui-1].n)}</button>`:''}${ui<lv.units.length-1?`<button class="b3 gold sm" data-act="unit" data-arg="${lv.id}|${lv.units[ui+1].n}">${uName(lv.units[ui+1].n)} ›</button>`:''}</div>`};
+   <div class="row" style="justify-content:center;margin-top:6px">${ui>0?`<button class="b3 ghost sm" data-act="unit" data-arg="${lv.id}|${lv.units[ui-1].n}">‹ ${uName(lv.units[ui-1].n)}</button>`:''}${ui<lv.units.length-1?`<button class="b3 gold sm" data-act="unit" data-arg="${lv.id}|${lv.units[ui+1].n}">${uName(lv.units[ui+1].n)} ›</button>`:''}</div>`}`};
 
 /* question pools built from a unit's own content */
 function unitPool(uid){const qs=[];const g=GRAMMAR.find(x=>x.id===uid+'-g');const v=VOCAB.find(x=>x.id===uid+'-w');
@@ -2418,6 +2432,7 @@ function act(a,arg,el){
   case'dfinish':V.phase='rate';render();break;
   case'ddone':V.pct=ratePct(DUB_CRIT,V.stars);V.done=true;S.missions.speak++;finishAct(V.pct);render();break;
   /* vocab & grammar stations */
+  case'secall':{if(ASEC)ASEC.all=true;render();break}
   case'vmode':{vAuto(arg);break}
   case'vmode_':{const s=VOCAB.find(x=>x.id===V.set);Object.assign(V,{mode:arg,qz:makeVQuiz(s),qi:0,qsel:null,qscore:0,spv:'',flip:false,rec:null});render();break}
   case'flip':V.flip=!V.flip;$('.flash').classList.toggle('flip',V.flip);break;
