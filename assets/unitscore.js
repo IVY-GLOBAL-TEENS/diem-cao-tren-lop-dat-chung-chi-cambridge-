@@ -62,12 +62,15 @@
     // nhận xét
     const ny = 1100; g.rr(c, 40, ny, W - 80, 190, 26); c.fillStyle = win ? "#fff7d6" : "#eef3ff"; c.fill();
     g.txt(c, "Nhận xét", 70, ny + 44, F(800, 26), "#0a1f7a");
-    const TIP = { tv: "ôn lại từ vựng của Unit bằng thẻ từ trên web", np: "xem lại các cấu trúc ngữ pháp của Unit và làm lại bài Ngữ pháp trên web", nghe: "nghe lại các bài nghe của Unit, nghe chậm và nhại theo", doc: "đọc lại bài đọc của Unit và làm lại phần đọc hiểu" };
-    const badK = R.sk.filter((x) => x.on && !x.ok).map((x) => x.k);
-    const ok = R.sk.filter((x) => x.on && x.ok).map((x) => SK.find((s) => s[0] === x.k)[1].toLowerCase()), bad = R.sk.filter((x) => x.on && !x.ok).map((x) => SK.find((s) => s[0] === x.k)[1].toLowerCase());
-    const msg = !R.any ? "Con chưa làm bài kiểm tra của Unit này." : win ? `Chúc mừng con đã đạt tất cả các phần của ${info.unit}! Con hãy giữ vững phong độ ở Unit tiếp theo nhé.` : `${ok.length ? "Con đã đạt phần " + ok.join(", ") + ". " : ""}Con cần ôn thêm phần ${bad.join(", ")} để đạt từ ${PASS}%. Gia đình nhắc con ${badK.map((k) => TIP[k]).join(", ")} nhé.`;
-    c.font = FT(600, 24); c.fillStyle = "#1f2937"; c.textAlign = "left"; let line = "", ly = ny + 88, n = 0;
-    msg.split(" ").forEach((w) => { const t = line ? line + " " + w : w; if (c.measureText(t).width > W - 140 && line) { if (n < 3) c.fillText(line, 70, ly); ly += 34; n++; line = w; } else line = t; });
+    const TIP = { tv: "ôn lại từ mới của Unit bằng thẻ từ trên web", np: "xem lại các cấu trúc ngữ pháp của Unit và làm lại bài Ngữ pháp trên web", nghe: "nghe lại bài nghe của Unit, chú ý bắt từ khóa", doc: "đọc lại bài đọc, gạch chân từ khóa trước khi trả lời câu hỏi" };
+    const nm = (k) => SK.find((x) => x[0] === k)[1].toLowerCase();
+    const good = R.sk.filter((x) => x.on && x.ok), weak = R.sk.filter((x) => x.on && !x.ok).sort((p, q) => p.p - q.p);
+    const lst = (a) => a.length < 2 ? a[0] : a.slice(0, -1).join(", ") + " và " + a[a.length - 1];
+    const msg = !R.any ? "Con chưa làm bài kiểm tra của Unit này."
+      : win ? `Chúc mừng con đã đạt tất cả các phần của ${info.unit}! Con làm tốt nhất phần ${nm(R.sk.filter((x) => x.on).sort((p, q) => q.p - p.p)[0].k)}. Con hãy giữ vững phong độ ở Unit tiếp theo nhé.`
+      : `${good.length ? `Con làm tốt phần ${lst(good.map((x) => `${nm(x.k)} (${x.v}/${x.m})`))}. ` : ""}Con cần cố gắng hơn ở phần ${lst(weak.map((x) => `${nm(x.k)} (${x.v}/${x.m}, cần ${Math.ceil(x.m * PASS / 100)})`))}. Ở nhà, gia đình nhắc con ${weak.map((x) => TIP[x.k]).join("; ")} nhé.`;
+    c.font = FT(600, 22); c.fillStyle = "#1f2937"; c.textAlign = "left"; let line = "", ly = ny + 80, n = 0;
+    msg.split(" ").forEach((w) => { const t = line ? line + " " + w : w; if (c.measureText(t).width > W - 140 && line) { if (n < 4) c.fillText(line, 70, ly); ly += 31; n++; line = w; } else line = t; });
     if (n < 4) c.fillText(line, 70, ly);
     g.txt(c, "IVY English · Điểm kiểm tra trên lớp", W / 2, H - 22, FT(600, 18), win ? "#c9f5dd" : "#9fb3ff", "center");
     return cv;
