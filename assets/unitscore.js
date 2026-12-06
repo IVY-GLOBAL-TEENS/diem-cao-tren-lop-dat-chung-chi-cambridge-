@@ -29,23 +29,26 @@
     if (win) { const cols = ["#ffd84a", "#ff6b6b", "#5ee6a8", "#7ab8ff", "#fff"]; for (let i = 0; i < 60; i++) { c.save(); c.translate((i * 151) % W, (i * 89) % 380); c.rotate(i); c.fillStyle = cols[i % 5]; c.fillRect(-6, -3, 12, 6); c.restore(); } }
     g.rr(c, 40, 36, 210, 74, 14); c.fillStyle = "#fff"; c.fill(); g.txt(c, "IVY", 145, 82, F(800, 40), "#d6262f", "center"); g.txt(c, "ENGLISH", 145, 102, FT(700, 16), "#1238c9", "center");
     g.txt(c, "BÁO CÁO KẾT QUẢ UNIT", W - 40, 70, F(800, 34), "#fff", "right");
-    g.txt(c, `${info.unit} · ${info.cls}`, W - 40, 104, FT(600, 24), win ? "#c9f5dd" : "#c9d6ff", "right");
+    g.txt(c, `Lớp ${info.cls}${info.book ? " · " + info.book : ""}`, W - 40, 104, FT(600, 24), win ? "#c9f5dd" : "#c9d6ff", "right");
     // thẻ tên
-    const cy = 140; g.rr(c, 40, cy, W - 80, 250, 34); c.fillStyle = win ? "#f0fff6" : "#fff"; c.fill(); if (win) { c.lineWidth = 8; c.strokeStyle = "#f5b400"; c.stroke(); }
+    // dải tên Unit
+    const uy = 132; g.rr(c, 40, uy, W - 80, 96, 26); c.fillStyle = win ? "#ffd34d" : "#ffcf3f"; c.fill();
+    g.rr(c, 58, uy + 16, 190, 64, 18); c.fillStyle = "#0a1f7a"; c.fill(); g.txt(c, info.unit.toUpperCase(), 153, uy + 60, F(800, 34), "#fff", "center");
+    g.txt(c, info.title || "", 272, uy + 62, g.fit(c, info.title || "", W - 340, 46, 800), "#0a1f7a");
+    const cy = 246; g.rr(c, 40, cy, W - 80, 230, 34); c.fillStyle = win ? "#f0fff6" : "#fff"; c.fill(); if (win) { c.lineWidth = 8; c.strokeStyle = "#f5b400"; c.stroke(); }
     const av = await g.svgImg(D().monster(st.avatar, st.code));
-    c.save(); c.beginPath(); c.arc(170, cy + 125, 100, 0, Math.PI * 2); c.fillStyle = win ? "#d8f7e6" : "#e8eeff"; c.fill(); c.clip(); if (av) c.drawImage(av, 70, cy + 25, 200, 200); c.restore();
-    g.txt(c, "Học sinh", 300, cy + 70, FT(700, 24), "#6b7280");
-    c.font = F(800, 58); g.txt(c, st.name, 300, cy + 130, g.fit(c, st.name, 440, 58, 800).replace(/Baloo 2, Nunito/, '"Baloo 2", "Be Vietnam Pro"'), "#0a1f7a");
-    g.txt(c, info.title, 300, cy + 180, FT(700, 24), "#6b7280");
-    if (R.p != null) { g.txt(c, `Tổng: ${R.sv}/${R.sm} câu · `, 300, cy + 226, FT(700, 28), "#374151"); const w0 = (c.font = FT(700, 28), c.measureText(`Tổng: ${R.sv}/${R.sm} câu · `).width); g.txt(c, R.p + "%", 300 + w0, cy + 228, F(800, 40), win ? "#0b8a4f" : "#d6262f"); }
-    if (win) { g.medal(c, W - 150, cy + 112, 1.2, "#ffd34d", "✓"); g.rr(c, W - 270, cy + 196, 220, 44, 22); c.fillStyle = "#0b8a4f"; c.fill(); g.txt(c, "ĐẠT UNIT", W - 160, cy + 228, F(800, 28), "#fff", "center"); }
-    else if (R.any) { g.rr(c, W - 290, cy + 100, 240, 54, 27); c.fillStyle = "#fff1f1"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#f2a0a0"; c.stroke(); g.txt(c, "CẦN CỐ GẮNG", W - 170, cy + 137, F(800, 26), "#d6262f", "center"); }
+    c.save(); c.beginPath(); c.arc(160, cy + 115, 92, 0, Math.PI * 2); c.fillStyle = win ? "#d8f7e6" : "#e8eeff"; c.fill(); c.clip(); if (av) c.drawImage(av, 68, cy + 23, 184, 184); c.restore();
+    g.txt(c, "Học sinh", 285, cy + 64, FT(700, 24), "#6b7280");
+    g.txt(c, st.name, 285, cy + 124, g.fit(c, st.name, 460, 58, 800), "#0a1f7a");
+    if (R.p != null) { g.txt(c, `Tổng ${info.unit}: ${R.sv}/${R.sm} câu · `, 285, cy + 186, FT(700, 28), "#374151"); const w0 = (c.font = FT(700, 28), c.measureText(`Tổng ${info.unit}: ${R.sv}/${R.sm} câu · `).width); g.txt(c, R.p + "%", 285 + w0, cy + 188, F(800, 40), win ? "#0b8a4f" : "#d6262f"); }
+    if (win) { g.medal(c, W - 150, cy + 100, 1.1, "#ffd34d", "✓"); g.rr(c, W - 270, cy + 172, 220, 44, 22); c.fillStyle = "#0b8a4f"; c.fill(); g.txt(c, "ĐẠT UNIT", W - 160, cy + 204, F(800, 28), "#fff", "center"); }
+    else if (R.any) { g.rr(c, W - 290, cy + 88, 240, 54, 27); c.fillStyle = "#fff1f1"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#f2a0a0"; c.stroke(); g.txt(c, "CẦN CỐ GẮNG", W - 170, cy + 125, F(800, 26), "#d6262f", "center"); }
     // từng kỹ năng
-    const sy = 430; g.rr(c, 40, sy, W - 80, 620, 30); c.fillStyle = "#fff"; c.fill();
+    const sy = 500; g.rr(c, 40, sy, W - 80, 580, 30); c.fillStyle = "#fff"; c.fill();
     g.txt(c, "Kết quả từng kỹ năng", 70, sy + 52, F(800, 30), "#0a1f7a");
     g.txt(c, `Đạt khi đúng từ ${PASS}% số câu`, W - 70, sy + 50, FT(600, 20), "#6b7280", "right");
     R.sk.forEach((x, i) => {
-      const [, vn, en, col] = SK[i], y = sy + 100 + i * 128, bx = 300, bw = 520;
+      const [, vn, en, col] = SK[i], y = sy + 92 + i * 120, bx = 300, bw = 520;
       c.fillStyle = col; c.beginPath(); c.arc(100, y + 30, 30, 0, Math.PI * 2); c.fill(); g.txt(c, vn[0], 100, y + 41, F(800, 32), "#fff", "center");
       g.txt(c, vn, 145, y + 26, F(800, 30), "#111827"); g.txt(c, en, 145, y + 54, FT(600, 19), "#6b7280");
       g.rr(c, bx, y + 14, bw, 30, 15); c.fillStyle = "#eef1f6"; c.fill();
@@ -57,7 +60,7 @@
       if (x.on) { g.rr(c, W - 205, y + 8, 140, 44, 22); c.fillStyle = x.ok ? "#dcfce7" : "#fee2e2"; c.fill(); g.txt(c, x.ok ? "ĐẠT ✓" : "CHƯA ĐẠT", W - 135, y + 39, F(800, 22), x.ok ? "#15803d" : "#b91c1c", "center"); }
     });
     // nhận xét
-    const ny = 1080; g.rr(c, 40, ny, W - 80, 200, 26); c.fillStyle = win ? "#fff7d6" : "#eef3ff"; c.fill();
+    const ny = 1100; g.rr(c, 40, ny, W - 80, 190, 26); c.fillStyle = win ? "#fff7d6" : "#eef3ff"; c.fill();
     g.txt(c, "Nhận xét", 70, ny + 44, F(800, 26), "#0a1f7a");
     const ok = R.sk.filter((x) => x.on && x.ok).map((x) => SK.find((s) => s[0] === x.k)[1].toLowerCase()), bad = R.sk.filter((x) => x.on && !x.ok).map((x) => SK.find((s) => s[0] === x.k)[1].toLowerCase());
     const msg = !R.any ? "Con chưa làm bài kiểm tra của Unit này." : win ? `Chúc mừng con đã đạt tất cả các phần của ${info.unit}! Con hãy giữ vững phong độ ở Unit tiếp theo nhé.` : `${ok.length ? "Con đã đạt phần " + ok.join(", ") + ". " : ""}Con cần ôn thêm phần ${bad.join(", ")} để đạt từ ${PASS}%. Gia đình nhắc con ôn lại từ vựng và làm lại các bài luyện trên web nhé.`;
@@ -72,7 +75,7 @@
   async function view(box, cl, sts, ro) {
     box.innerHTML = `<div class="card empty">Đang tải…</div>`;
     if (!catalog) { try { catalog = await (await fetch("phong-thi/catalog-units.json", { cache: "no-cache" })).json(); } catch (e) { catalog = []; } }
-    const lv = (catalog.find((l) => l.id === LV[cl.course]) || { units: [] });
+    const lv = (catalog.find((l) => l.id === LV[cl.course]) || { units: [] }), lvName = lv.name || "";
     const units = lv.units.length ? lv.units.map((u) => ({ n: String(u.n), name: u.name || (u.n ? "Unit " + u.n : "Starter"), title: u.title })) : Array.from({ length: 12 }, (_, i) => ({ n: String(i), name: i ? "Unit " + i : "Starter", title: "" }));
     let unit = K().ls.get("dj-unit-" + cl.id, "") || units[0].n;
     if (!units.find((u) => u.n === unit)) unit = units[0].n;
@@ -86,13 +89,14 @@
       const mx = Object.assign({}, DEF, data.max ? Object.fromEntries(SK.map(([k]) => [k, data.max[k] === "" ? "" : data.max[k]])) : {});
       const by = {}; (data.rows || []).forEach((r) => (by[r.code] = r));
       const U = units.find((u) => u.n === unit);
-      box.innerHTML = `<div class="card us-head"><div class="us-pick"><label class="field">Chọn Unit<select id="usUnit">${units.map((u) => `<option value="${esc(u.n)}" ${u.n === unit ? "selected" : ""}>${esc(u.name)}${u.title ? " · " + esc(u.title) : ""}${data.units[u.n] ? " ✓" : ""}</option>`).join("")}</select></label>
+      box.innerHTML = `<div class="card us-head"><div class="us-units">${units.map((u) => `<button class="us-u ${u.n === unit ? "on" : ""} ${data.units[u.n] ? "has" : ""}" data-u="${esc(u.n)}" title="${esc(u.title)}"><b>${esc(u.name)}</b><small>${esc(u.title || "")}</small>${data.units[u.n] ? "<i>✓ có điểm</i>" : ""}</button>`).join("")}</div>
+          <div class="us-big"><span class="us-tag">${esc(lvName || "")}</span><h2>${esc(U.name)}${U.title ? ` · <span>${esc(U.title)}</span>` : ""}</h2></div>
           <p class="muted" style="margin:0;font-size:14px">Nhập <b>số câu đúng</b> của bài kiểm tra trên lớp. Đúng từ <b>${PASS}%</b> số câu là <b>Đạt</b>. Ô để trống là chưa kiểm tra phần đó. Unit có dấu ✓ là đã có điểm.</p></div></div>
-        <div class="card us-card"><div class="us-scroll"><table class="us-tbl"><thead><tr><th>Học sinh</th>${SK.map(([k, vn]) => `<th>${vn}</th>`).join("")}<th>Tổng</th><th>Kết quả</th></tr>
+        <div class="card us-card"><div class="us-scroll"><table class="us-tbl"><thead><tr><th>Học sinh · <b class="us-uh">${esc(U.name)}</b></th>${SK.map(([k, vn]) => `<th>${vn}</th>`).join("")}<th>Tổng</th><th>Kết quả</th></tr>
           <tr class="us-max"><td><b>Tổng số câu của bài test</b></td>${SK.map(([k]) => `<td><input class="us-in" data-mx="${k}" inputmode="decimal" value="${esc(mx[k])}" ${ro ? "disabled" : ""}></td>`).join("")}<td></td><td></td></tr></thead>
           <tbody>${sts.map((s) => `<tr data-st="${esc(s.code)}"><td class="us-name">${esc(s.name)}</td>${SK.map(([k]) => `<td><input class="us-in" data-k="${k}" inputmode="decimal" value="${esc(by[s.code] ? by[s.code][k] : "")}" ${ro ? "disabled" : ""}><small class="us-p"></small></td>`).join("")}<td class="us-tot"></td><td class="us-res"></td></tr>`).join("")}</tbody></table></div>
-          ${ro ? "" : `<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="usSave">💾 Lưu điểm ${esc(U.name)}</button><span class="auth-msg" id="usMsg"></span></div>`}</div>
-        <div class="card"><div class="us-imghead"><h3 style="margin:0">🖼️ Ảnh báo cáo ${esc(U.name)} gửi phụ huynh</h3><button class="btn sm" id="usAll">⬇ Tải tất cả ảnh</button></div><p class="muted" style="margin:6px 0 0;font-size:14px">Mỗi ảnh chỉ có tên một em và điểm trung bình lớp (không có tên bạn khác). Em đạt cả 4 phần có ảnh nền xanh với huy chương <b>ĐẠT UNIT</b>.</p><div class="wk-grid" id="usGrid"></div></div>`;
+          ${ro ? "" : `<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="usSave">💾 Lưu điểm ${esc(U.name)}${U.title ? " · " + esc(U.title) : ""}</button><span class="auth-msg" id="usMsg"></span></div>`}</div>
+        <div class="card"><div class="us-imghead"><h3 style="margin:0">🖼️ Ảnh báo cáo ${esc(U.name)}${U.title ? " · " + esc(U.title) : ""} gửi phụ huynh</h3><button class="btn sm" id="usAll">⬇ Tải tất cả ảnh</button></div><p class="muted" style="margin:6px 0 0;font-size:14px">Mỗi ảnh chỉ có tên một em và điểm trung bình lớp (không có tên bạn khác). Em đạt cả 4 phần có ảnh nền xanh với huy chương <b>ĐẠT UNIT</b>.</p><div class="wk-grid" id="usGrid"></div></div>`;
       const curMax = () => Object.fromEntries(SK.map(([k]) => [k, box.querySelector(`[data-mx="${k}"]`).value.trim().replace(",", ".")]));
       const rowVals = (tr) => Object.fromEntries(SK.map(([k]) => [k, tr.querySelector(`[data-k="${k}"]`).value.trim().replace(",", ".")]));
       const paint = () => {
@@ -105,7 +109,7 @@
         });
       };
       box.querySelectorAll(".us-in").forEach((i) => (i.oninput = paint));
-      box.querySelector("#usUnit").onchange = (e) => { unit = e.target.value; K().ls.set("dj-unit-" + cl.id, unit); load(); };
+      box.querySelectorAll("[data-u]").forEach((b) => (b.onclick = () => { unit = b.dataset.u; K().ls.set("dj-unit-" + cl.id, unit); load(); }));
       paint();
       if (!ro) box.querySelector("#usSave").onclick = async (e) => {
         const b = e.currentTarget, msg = box.querySelector("#usMsg"); b.disabled = true; msg.className = "auth-msg"; msg.textContent = "Đang lưu…";
@@ -120,7 +124,7 @@
       const avg = {}; SK.forEach(([k]) => { const ps = list.map((s) => calc(by[s.code], mx).sk.find((x) => x.k === k)).filter((x) => x.on).map((x) => x.p); avg[k] = ps.length ? Math.round(ps.reduce((t, x) => t + x, 0) / ps.length) : null; });
       grid.innerHTML = list.map((s, i) => `<div class="wk-item"><div class="wk-img" id="usI${i}">Đang vẽ ảnh…</div><div class="btn-row"><button class="btn sm primary" data-cp="${i}">📋 Copy ảnh</button><button class="btn sm" data-dl="${i}">⬇ Tải ảnh</button></div></div>`).join("");
       try { await Promise.race([Promise.all(['800 40px "Baloo 2"', '600 20px "Be Vietnam Pro"', '700 20px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, "Ạ ắ ề"))), new Promise((r) => setTimeout(r, 3000))]); } catch (e) {}
-      const info = { unit: U.name, title: U.title || "", cls: cl.name }, cvs = [];
+      const info = { unit: U.name, title: U.title || "", cls: cl.name, book: lvName }, cvs = [];
       for (let i = 0; i < list.length; i++) { const cv = await draw(list[i], by[list[i].code], mx, info, avg); cvs[i] = cv; const el = box.querySelector("#usI" + i); if (!el) return; el.innerHTML = ""; const im = new Image(); im.src = cv.toDataURL("image/png"); el.appendChild(im); }
       const fname = (s) => `KetQua_${U.name.replace(/\s+/g, "")}_${s.name.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/\s+/g, "-")}.png`;
       const dl = (i) => { const a = document.createElement("a"); a.href = cvs[i].toDataURL("image/png"); a.download = fname(list[i]); document.body.appendChild(a); a.click(); a.remove(); };
