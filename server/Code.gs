@@ -19,7 +19,7 @@ const SHEETS = {
   att: ['DiemDanh', ['id', 'lop', 'ngay', 'ma', 'ho_ten', 'tt', 'ghi_chu', 'luc']],
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
-  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd']],
+  asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd', 'gio']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
   web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet']],
 };
@@ -587,7 +587,9 @@ const ACTIONS = {
     const a = auth_(req);
     const id = a.vai_tro === 'hs' ? a.lop : String(req.id || '');
     if (a.vai_tro !== 'hs') ownClass_(a, id);
-    const list = rows_('asg').filter((x) => x.lop === id).map(asgOut_);
+    const nowS = now_();
+    // học sinh chỉ thấy bài đã đến giờ giao (bài hẹn giờ)
+    const list = rows_('asg').filter((x) => x.lop === id && (a.vai_tro !== 'hs' || !gio_(x.gio) || rel_(x) <= nowS)).map(asgOut_);
     const subs = rows_('sub').filter((x) => x.lop === id && (a.vai_tro !== 'hs' || x.ma === a.ma)).map(subOut_);
     const web = rows_('web').filter((x) => x.lop === id && (a.vai_tro !== 'hs' || x.ma === a.ma)).map(webOut_);
     return { assignments: list, submissions: subs, web: web };
@@ -604,7 +606,7 @@ const ACTIONS = {
     if (!day) fail_('Chọn ngày.');
     const due = date_(req.due) || day;
     const guide = guide_(req.guide, c.ma_lop);
-    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode), anh_hd: guide.length ? JSON.stringify(guide) : '' };
+    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode), anh_hd: guide.length ? JSON.stringify(guide) : '', gio: gioIn_(req.time) };
     writeRow_('asg', o);
     return { assignment: asgOut_(o) };
   },
@@ -623,6 +625,7 @@ const ACTIONS = {
     if (!day) fail_('Chọn ngày giao.');
     const due = date_(req.due) || day;
     Object.assign(x, { tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), kieu: kinds_(req.types) });
+    if (req.time != null) x.gio = gioIn_(req.time);
     if (req.guide != null) { const g = guide_(req.guide, x.lop), keep = {}; g.forEach((f) => (keep[f.id] = 1)); trashFiles_(x.anh_hd, keep); x.anh_hd = g.length ? JSON.stringify(g) : ''; }
     if (req.mode != null) x.che_do = mode_(req.mode);
     if (req.lock != null) x.khoa = req.lock ? '1' : '';
@@ -886,7 +889,16 @@ function bonusOut_(b, by) {
   return { id: b.id, code: b.ma, n: +b.so_sao || 0, why: b.ly_do || '', by: by || '', at: str_(b.luc) };
 }
 
-function asgOut_(x) { let g = []; try { g = x.anh_hd ? JSON.parse(x.anh_hd) : []; } catch (e) {} return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String), lock: String(x.khoa || '') === '1', mode: mode_(x.che_do), guide: g }; }
+function asgOut_(x) { let g = []; try { g = x.anh_hd ? JSON.parse(x.anh_hd) : []; } catch (e) {} return { id: x.id, title: x.tieu_de, link: x.link, date: str_(x.ngay), due: str_(x.han) || str_(x.ngay), note: x.ghi_chu || '', at: str_(x.luc), types: String(x.kieu || 'anh').split(',').filter(String), lock: String(x.khoa || '') === '1', mode: mode_(x.che_do), guide: g, time: gio_(x.gio), rel: rel_(x) }; }
+/** Giờ giao bài: lưu dạng 19h00 (tránh Google Sheet tự đổi thành ô giờ), trả ra 19:00. */
+function gioIn_(t) { const m = String(t || '').match(/^(\d{1,2})[:h](\d{2})$/); return m && +m[1] < 24 && +m[2] < 60 ? ('0' + +m[1]).slice(-2) + 'h' + m[2] : ''; }
+function gio_(v) { if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'HH:mm'); const m = String(v || '').match(/^(\d{2})h(\d{2})$/); return m ? m[1] + ':' + m[2] : ''; }
+/** Thời điểm bài hiện cho học sinh: ngày giao + giờ giao (không hẹn giờ thì 00:00). */
+function rel_(x) {
+  if (gio_(x.gio)) return str_(x.ngay) + ' ' + gio_(x.gio);
+  const d0 = str_(x.ngay) + ' 00:00', l = x.luc instanceof Date ? Utilities.formatDate(x.luc, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : String(x.luc || '');
+  return l > d0 ? l : d0; // giao ngay: lấy giờ thầy cô bấm giao
+}
 /** Ảnh hướng dẫn giáo viên đính kèm bài tập (đã tải lên Drive bằng upStart + upChunk, tên bắt đầu bằng GV_<lớp>_). */
 function guide_(arr, lop) {
   return (Array.isArray(arr) ? arr : []).slice(0, 10).map((f) => {
