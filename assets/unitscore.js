@@ -172,20 +172,27 @@
   const loadX = () => window.XLSX ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = res; sc.onerror = () => rej(new Error("Không tải được bộ đọc Excel, cô kiểm tra mạng.")); document.head.appendChild(sc); });
   async function readSheet(f) {
     await loadX();
-    const wb = XLSX.read(await f.arrayBuffer(), { type: "array" }), ws = wb.Sheets[wb.SheetNames[0]];
+    const wb = /\.csv$/i.test(f.name) ? XLSX.read((await f.text()).replace(/^\uFEFF/, ""), { type: "string" }) : XLSX.read(await f.arrayBuffer(), { type: "array" }), ws = wb.Sheets[wb.SheetNames[0]];
     const A = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
     const RX = { name: /ten|ho va|name|hoc sinh|student/, tv: /tu vung|vocab|^tv$/, np: /ngu phap|grammar|^np$/, nghe: /nghe|listen/, doc: /doc|read/ };
     let hi = -1, col = {};
     for (let i = 0; i < Math.min(A.length, 15) && hi < 0; i++) {
       const c = {}; A[i].forEach((v, j) => { const t = norm(v); Object.keys(RX).forEach((k) => { if (c[k] == null && RX[k].test(t)) c[k] = j; }); });
-      if (c.name != null && ["tv", "np", "nghe", "doc"].some((k) => c[k] != null)) { hi = i; col = c; }
+      if (["tv", "np", "nghe", "doc"].filter((k) => c[k] != null).length >= 2) {
+        if (c.name == null) { // cột tên không có tiêu đề rõ (VD "Bài ktra"): lấy cột chữ đầu tiên của các dòng dưới
+          const used = new Set(Object.values(c));
+          for (let j = 0; j < (A[i] || []).length && c.name == null; j++) if (!used.has(j) && A.slice(i + 1, i + 8).filter((r) => /[a-zA-ZÀ-ỹ]{2,}/.test(String(r[j] || ""))).length >= 2) c.name = j;
+        }
+        if (c.name != null) { hi = i; col = c; }
+      }
     }
     if (hi < 0) throw new Error("Không tìm thấy dòng tiêu đề. File cần có cột Họ tên và các cột Từ vựng, Ngữ pháp, Nghe, Đọc.");
     const max = {}, rows = [];
     const cell = (v) => { const t = String(v).trim().replace(",", "."), m = t.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); if (m) return [+m[1], +m[2]]; const p = t.match(/^(\d+(?:\.\d+)?)\s*%$/); if (p) return [+p[1], 100]; return t !== "" && !isNaN(+t) ? [+t, null] : ["", null]; };
     A.slice(hi + 1).forEach((r) => {
       const nm = String(r[col.name] || "").trim(); if (!nm) return;
-      const o = { name: nm }; let isMax = /tong so cau|^max|total|so cau/.test(norm(nm));
+      const nn = norm(nm); if (/dat|80/.test(nn) && /tong|diem|so cau/.test(nn)) return; // dòng "Tổng số điểm đạt (80%)"
+      const o = { name: nm }; let isMax = /tong so (cau|diem)|^tong|^max|total|^so cau/.test(nn);
       ["tv", "np", "nghe", "doc"].forEach((k) => { if (col[k] == null) return; const [v, m] = cell(r[col[k]]); if (isMax) max[k] = v; else { o[k] = v; if (m) max[k] = m; } });
       if (!isMax) rows.push(o);
     });
