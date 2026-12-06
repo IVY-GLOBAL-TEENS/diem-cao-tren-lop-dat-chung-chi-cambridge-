@@ -7,6 +7,13 @@
 .sec-st .sec-ic svg{width:44px;height:44px}
 .sec-st b{font-family:var(--display);font-size:1.05rem;text-align:center}
 .sec-st .go-flag{position:absolute;top:-12px;right:10px}
+.shw-card{display:block;width:min(100%,420px);height:230px;margin:16px auto 4px;perspective:900px;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--ink)}
+.shw-in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.shw-card.open .shw-in{transform:rotateY(180deg)}
+.shw-f,.shw-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--lime);box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.shw-f{background:#fff}.shw-f b{font-family:var(--display);font-size:2.3rem;color:var(--navy)}.shw-f small{font-size:1.1rem}.shw-f em{font-style:normal;color:var(--muted);font-size:.9rem}
+.shw-b{background:#effbe9;transform:rotateY(180deg)}.shw-b b{font-family:var(--display);font-size:2rem;color:var(--red)}.shw-b small{font-size:1rem;color:var(--muted)}.shw-b i{font-size:1.05rem}
+@media (prefers-reduced-motion:reduce){.shw-in{transition:none}}
 </style></head><body>
 <title>Phòng Thi IVY English</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1468,7 +1475,7 @@ function errorItems(uid){const g=GRAMMAR.find(x=>x.id===uid+'-g');if(!g)return[]
 function openAct(id){const f=findAct(id);if(!f||!lvOk(f.lv.id))return;const{lv,u,a}=f;const base={lv:lv.id,u:u.n,actId:id};const uid=a.uid;
   const mk=(o)=>go('act',Object.assign(o,base));
   if(a.type==='vocab')return openSet(a.set,base);
-  if(a.type==='lsv'){const ws=VOCAB.find(v=>v.id===a.set).words;return mk({kind:'shk',items:ws.map(w=>({s:w[3],w:w[0],ipa:w[4],vi:w[2]})),i:0,res:{},best:{},phase:'idle'})}
+  if(a.type==='lsv'){const ws=VOCAB.find(v=>v.id===a.set).words;return mk({kind:'shk',items:ws.map(w=>({s:w[0],w:w[0],ipa:w[4],vi:w[2],ex:w[3],wo:1})),i:0,res:{},best:{},flip:{},phase:'idle'})}
   if(a.type==='grammar'){const g=GRAMMAR.find(x=>x.id===a.g);return go('gtopic',Object.assign({g:a.g,q:shuffle(g.items),qi:0,qsel:null,qscore:0},base))}
   if(a.type==='ipa'){const d=IPAS[a.ipa];return mk({kind:'mc',items:shuffle(d.words).map(([w,ip,k])=>({audio:w,prompt:`<span class="bigline">${w}</span>`,opts:d.opts,a:k,explain:`<b>${w}</b> /${ip}/`})),rule:d.rule,ipa:true,i:0,sel:null,score:0})}
   if(a.type==='lw'){const pool=a.sets.flatMap(s=>VOCAB.find(v=>v.id===s).words);const pick=shuffle(pool).slice(0,8);
@@ -1606,6 +1613,7 @@ const shkOn=()=>V.kind==='shk'||(V.name==='vset'&&V.mode==='shk');
 ACT.shk=()=>V.done?actHead()+actResult(V.pct):actHead()+shkBody();
 function shkBody(){
   const it=V.items[V.i],r=V.res[V.i],passed=(V.best[V.i]||0)>=SHK_PASS||(r&&r.nosr);
+  if(it.wo)return shkWordBody(it,r,passed);
   const keys=new Set(shkTok(it.w));
   const ws=r&&r.hit?shkWords(it.s,r.hit):null;
   const line=shkPre(it.s).split(/\s+/).map((w,k)=>{const isKey=shkTok(w).some(t=>keys.has(t));const col=ws?(ws[k].ok?'color:#16a34a':'color:#dc2626;text-decoration:line-through'):'';
@@ -1625,6 +1633,25 @@ function shkBody(){
     ${res}
     <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="b3 lime" data-act="shknext" ${passed&&V.phase!=='rec'?'':'disabled'}>${V.i<V.items.length-1?'Từ tiếp':'Hoàn thành'}</button></div></div>`}
 
+/* Shadowing từ khóa của Unit: chỉ đọc nhại từ/cụm từ, đạt rồi lật thẻ học nghĩa */
+function shkWordBody(it,r,passed){
+  const fl=V.flip||(V.flip={}),open=!!fl[V.i];
+  const recBtn=V.phase==='rec'?`<button class="b3 navy" data-act="shkrec">⏹ Dừng & chấm</button>`:V.phase==='saving'?`<button class="b3" disabled>Đang chấm…</button>`:`<button class="b3" data-act="shkrec">${sicon('speaking')}${r?'Ghi âm lại':'Ghi âm'}</button>`;
+  const res=!r?'':r.nosr?`<div class="explain bad">Trình duyệt này chưa chấm được giọng nói. Em nghe lại bản ghi của mình rồi lật thẻ. Nên mở bằng Chrome để được chấm điểm.</div>`
+    :r.pct===null?`<div class="explain bad">Máy chưa nghe được giọng em. Em nói to, rõ hơn và kiểm tra micro nhé.</div>`
+    :`<div class="explain ${r.pct>=SHK_PASS?'ok':'bad'}"><b style="font-size:1.25rem">${r.pct}%</b> · ${r.pct>=SHK_PASS?'Đạt! Giờ em lật thẻ để xem nghĩa nhé.':'Chưa đạt (cần ≥ '+SHK_PASS+'%). Nghe chậm, bắt chước từng âm rồi ghi âm lại.'}
+     <div class="muted" style="margin-top:4px;font-size:.9rem">Máy nghe được: <i>"${esc(r.said||'')}"</i>${r.conf!=null?` · Độ rõ phát âm: <b>${r.conf}%</b>`:''}</div></div>`;
+  const card=passed?`<button class="shw-card ${open?'open':''}" data-act="shkflip" aria-label="Lật thẻ xem nghĩa"><span class="shw-in"><span class="shw-f"><b>${esc(it.w)}</b><small>${esc(it.ipa||'')}</small><em>👆 Bấm để lật thẻ xem nghĩa</em></span>
+      <span class="shw-b"><b>${esc(it.vi)}</b><small>${esc(it.w)} ${esc(it.ipa||'')}</small>${it.ex?`<i>“${esc(it.ex)}”</i>`:''}</span></span></button>`:'';
+  return`<div class="rule"><b>Cách luyện:</b> nghe <b>từ / cụm từ</b> (có thể nghe chậm), bấm <b>Ghi âm</b> và đọc lại thật rõ, xong bấm <b>Dừng & chấm</b>. Đạt từ <b>${SHK_PASS}%</b> thì <b>lật thẻ</b> để học nghĩa, rồi sang từ tiếp theo.</div>
+   <div class="panel" style="max-width:640px;margin:0 auto;text-align:center"><div class="prog"><i style="width:${V.i/V.items.length*100}%"></i></div><span class="muted">Từ ${V.i+1}/${V.items.length}</span>
+    ${passed?'':`<div class="bigline" id="kara" style="margin:18px 0 4px;font-size:clamp(2.2rem,6vw,3.4rem)"><span class="kw">${esc(it.w)}</span></div><div style="font-size:1.15rem;margin-bottom:6px">${esc(it.ipa||'')}</div>`}
+    ${card}
+    <div class="row" style="margin-top:14px;justify-content:center"><button class="b3 sky sm" data-act="shkplay" data-arg="0.9">${ICON.sound}Nghe mẫu</button><button class="b3 ghost sm" data-act="shkplay" data-arg="0.6">${ICON.slow}Nghe chậm</button>${recBtn}
+     ${r&&r.url?`<audio controls src="${r.url}" style="height:36px;max-width:220px"></audio>`:''}</div>
+    ${res}
+    <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="b3 lime" data-act="shknext" ${passed&&open&&V.phase!=='rec'?'':'disabled'}>${V.i<V.items.length-1?'Từ tiếp':'Hoàn thành'}</button></div>
+    ${passed&&!open?'<div class="hint" style="text-align:right">Lật thẻ xem nghĩa rồi mới sang từ tiếp nhé.</div>':''}</div>`}
 async function shkRec(){if(!shkOn())return;const i=V.i;
   if(V.phase==='rec'){clearTimeout(V.shkT);V.phase='saving';render();const r=await REC.stop();if(!shkOn()||V.i!==i)return;V.phase='idle';
     const it=V.items[i];
@@ -2413,6 +2440,7 @@ function act(a,arg,el){
   case'shnext':V.i++;stopSpeak();render();break;
   case'shkplay':karaoke(V.items[V.i].s,+arg);break;
   case'shkrec':shkRec();break;
+  case'shkflip':{(V.flip||(V.flip={}))[V.i]=!V.flip[V.i];if(V.flip[V.i])karaoke(V.items[V.i].w,0.9);render();break}
   case'shknext':{const r=V.res[V.i];if(!((V.best[V.i]||0)>=SHK_PASS||(r&&r.nosr)))break;stopSpeak();if(V.i<V.items.length-1){V.i++;V.phase='idle';render()}else{const sc=V.items.map((_,k)=>V.res[k]&&V.res[k].nosr?100:(V.best[k]||0));V.pct=Math.round(sc.reduce((a,b)=>a+b,0)/sc.length);V.done=true;if(V.name==='vset')V.vdone=Object.assign({},V.vdone,{shk:1});S.missions.speak++;finishAct(V.pct);render()}break}
   case'shdone':V.pct=ratePct(SH_CRIT,V.stars);V.done=true;S.missions.speak++;finishAct(V.pct);render();break;
   case'dplay':{V.val=($('#din')||{}).value||V.val;if(!V.res[V.i])V.plays[V.i]=(V.plays[V.i]||0)+1;const r=+arg;const s=V.items[V.i];render();speakSentence(s,r);break}
