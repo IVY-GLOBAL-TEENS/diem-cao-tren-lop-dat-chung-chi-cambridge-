@@ -91,6 +91,8 @@
       const U = units.find((u) => u.n === unit);
       box.innerHTML = `<div class="card us-head"><div class="us-units">${units.map((u) => `<button class="us-u ${u.n === unit ? "on" : ""} ${data.units[u.n] ? "has" : ""}" data-u="${esc(u.n)}" title="${esc(u.title)}"><b>${esc(u.name)}</b><small>${esc(u.title || "")}</small>${data.units[u.n] ? "<i>✓ có điểm</i>" : ""}</button>`).join("")}</div>
           <div class="us-big"><span class="us-tag">${esc(lvName || "")}</span><h2>${esc(U.name)}${U.title ? ` · <span>${esc(U.title)}</span>` : ""}</h2></div>
+          ${ro ? "" : `<div class="us-up"><label class="btn primary">📤 Tải ảnh / file bảng điểm lên<input type="file" id="usFile" accept="image/*,.pdf,.xlsx,.xls,.csv" multiple hidden></label>
+            <small class="muted">Ảnh chụp bảng điểm (viết tay cũng được), PDF hoặc file Excel/CSV. Web tự điền điểm vào bảng bên dưới, cô kiểm tra lại rồi bấm <b>Lưu điểm</b>.</small><div class="auth-msg" id="usUpMsg"></div></div>`}
           <p class="muted" style="margin:0;font-size:14px">Nhập <b>số câu đúng</b> của bài kiểm tra trên lớp. Đúng từ <b>${PASS}%</b> số câu là <b>Đạt</b>. Ô để trống là chưa kiểm tra phần đó. Unit có dấu ✓ là đã có điểm.</p></div></div>
         <div class="card us-card"><div class="us-scroll"><table class="us-tbl"><thead><tr><th>Học sinh · <b class="us-uh">${esc(U.name)}</b></th>${SK.map(([k, vn]) => `<th>${vn}</th>`).join("")}<th>Tổng</th><th>Kết quả</th></tr>
           <tr class="us-max"><td><b>Tổng số câu của bài test</b></td>${SK.map(([k]) => `<td><input class="us-in" data-mx="${k}" inputmode="decimal" value="${esc(mx[k])}" ${ro ? "disabled" : ""}></td>`).join("")}<td></td><td></td></tr></thead>
@@ -111,6 +113,17 @@
       box.querySelectorAll(".us-in").forEach((i) => (i.oninput = paint));
       box.querySelectorAll("[data-u]").forEach((b) => (b.onclick = () => { unit = b.dataset.u; K().ls.set("dj-unit-" + cl.id, unit); load(); }));
       paint();
+      if (!ro) box.querySelector("#usFile").onchange = async (e) => {
+        const fs = [...e.target.files]; e.target.value = ""; if (!fs.length) return;
+        const msg = box.querySelector("#usUpMsg"); msg.className = "auth-msg"; msg.textContent = "Đang đọc bảng điểm…";
+        try {
+          const sheet = fs.find((f) => /\.(xlsx|xls|csv)$/i.test(f.name));
+          const got = sheet ? await readSheet(sheet) : await readAI(fs, cl);
+          const r = applyRows(box, got, sts); paint();
+          msg.className = "auth-msg " + (r.ok ? "ok" : "err");
+          msg.innerHTML = r.ok ? `✅ Đã điền điểm cho <b>${r.ok}/${sts.length}</b> em${r.miss.length ? `. Không tìm thấy tên: <b>${r.miss.map(esc).join(", ")}</b> (cô nhập tay)` : ""}. Ô vừa điền có viền vàng – cô kiểm tra lại rồi bấm <b>💾 Lưu điểm</b>.${got.note ? `<br><small>Ghi chú của AI: ${esc(got.note)}</small>` : ""}` : "Không khớp được tên học sinh nào trong file. Cô kiểm tra lại cột họ tên nhé.";
+        } catch (err) { msg.className = "auth-msg err"; msg.textContent = D().srvMsg(err); }
+      };
       if (!ro) box.querySelector("#usSave").onclick = async (e) => {
         const b = e.currentTarget, msg = box.querySelector("#usMsg"); b.disabled = true; msg.className = "auth-msg"; msg.textContent = "Đang lưu…";
         try { data = await K().api("saveUnitScores", { id: cl.id, unit, max: curMax(), rows: [...box.querySelectorAll("tr[data-st]")].map((tr) => Object.assign({ code: tr.dataset.st }, rowVals(tr))) }); draw1(); const m2 = box.querySelector("#usMsg"); m2.className = "auth-msg ok"; m2.textContent = "Đã lưu ✓ Ảnh báo cáo đã cập nhật bên dưới."; }
@@ -138,5 +151,58 @@
     load();
   }
 
-  window.IVY_UNITSCORE = { view, draw, calc };
+  /* ---------- đọc file điểm ---------- */
+  const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "d").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  function matchSt(name, sts) {
+    const n = norm(name); if (!n) return null;
+    let s = sts.find((x) => norm(x.name) === n); if (s) return s;
+    const cand = sts.filter((x) => { const m = norm(x.name); return m.endsWith(" " + n) || n.endsWith(" " + m) || m.includes(n) || n.includes(m); });
+    if (cand.length === 1) return cand[0];
+    const last2 = n.split(" ").slice(-2).join(" "), c2 = sts.filter((x) => norm(x.name).split(" ").slice(-2).join(" ") === last2);
+    return c2.length === 1 ? c2[0] : null;
+  }
+  function applyRows(box, got, sts) {
+    box.querySelectorAll(".us-in.filled").forEach((i) => i.classList.remove("filled"));
+    const set = (inp, v) => { if (v === "" || v == null || isNaN(+v)) return; inp.value = String(v); inp.classList.add("filled"); };
+    SK.forEach(([k]) => set(box.querySelector(`[data-mx="${k}"]`), got.max && got.max[k]));
+    let ok = 0; const miss = [];
+    (got.rows || []).forEach((r) => { const st = matchSt(r.name, sts); if (!st) { if (r.name) miss.push(r.name); return; } const tr = box.querySelector(`tr[data-st="${CSS.escape(st.code)}"]`); if (!tr) return; ok++; SK.forEach(([k]) => set(tr.querySelector(`[data-k="${k}"]`), r[k])); });
+    return { ok, miss };
+  }
+  const loadX = () => window.XLSX ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload = res; sc.onerror = () => rej(new Error("Không tải được bộ đọc Excel, cô kiểm tra mạng.")); document.head.appendChild(sc); });
+  async function readSheet(f) {
+    await loadX();
+    const wb = XLSX.read(await f.arrayBuffer(), { type: "array" }), ws = wb.Sheets[wb.SheetNames[0]];
+    const A = XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
+    const RX = { name: /ten|ho va|name|hoc sinh|student/, tv: /tu vung|vocab|^tv$/, np: /ngu phap|grammar|^np$/, nghe: /nghe|listen/, doc: /doc|read/ };
+    let hi = -1, col = {};
+    for (let i = 0; i < Math.min(A.length, 15) && hi < 0; i++) {
+      const c = {}; A[i].forEach((v, j) => { const t = norm(v); Object.keys(RX).forEach((k) => { if (c[k] == null && RX[k].test(t)) c[k] = j; }); });
+      if (c.name != null && ["tv", "np", "nghe", "doc"].some((k) => c[k] != null)) { hi = i; col = c; }
+    }
+    if (hi < 0) throw new Error("Không tìm thấy dòng tiêu đề. File cần có cột Họ tên và các cột Từ vựng, Ngữ pháp, Nghe, Đọc.");
+    const max = {}, rows = [];
+    const cell = (v) => { const t = String(v).trim().replace(",", "."), m = t.match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); if (m) return [+m[1], +m[2]]; const p = t.match(/^(\d+(?:\.\d+)?)\s*%$/); if (p) return [+p[1], 100]; return t !== "" && !isNaN(+t) ? [+t, null] : ["", null]; };
+    A.slice(hi + 1).forEach((r) => {
+      const nm = String(r[col.name] || "").trim(); if (!nm) return;
+      const o = { name: nm }; let isMax = /tong so cau|^max|total|so cau/.test(norm(nm));
+      ["tv", "np", "nghe", "doc"].forEach((k) => { if (col[k] == null) return; const [v, m] = cell(r[col[k]]); if (isMax) max[k] = v; else { o[k] = v; if (m) max[k] = m; } });
+      if (!isMax) rows.push(o);
+    });
+    return { max, rows };
+  }
+  const toB64 = (blob) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
+  async function shrink(f) {
+    if (!/^image\//.test(f.type) || /gif/.test(f.type)) return f;
+    try { const bmp = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)), cv = document.createElement("canvas"); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k); cv.getContext("2d").drawImage(bmp, 0, 0, cv.width, cv.height); return await new Promise((r) => cv.toBlob((b) => r(b || f), "image/jpeg", 0.85)); } catch (e) { return f; }
+  }
+  async function readAI(fs, cl) {
+    const ok = fs.filter((f) => /^image\//.test(f.type) || f.type === "application/pdf").slice(0, 6);
+    if (!ok.length) throw new Error("Chỉ nhận ảnh, PDF hoặc file Excel/CSV.");
+    const files = [];
+    for (const f of ok) { const b = await shrink(f); files.push({ mime: f.type === "application/pdf" ? "application/pdf" : (b.type || "image/jpeg"), data: await toB64(b) }); }
+    return K().api("unitScoresAI", { id: cl.id, files });
+  }
+
+  window.IVY_UNITSCORE = { view, draw, calc, readSheet, matchSt };
 })();

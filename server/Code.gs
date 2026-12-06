@@ -286,6 +286,39 @@ const ACTIONS = {
     return ACTIONS.unitScores({ token: req.token, id: req.id, unit: u });
   },
 
+  /** Đọc ảnh / PDF bảng điểm bằng Gemini → số câu đúng Từ vựng, Ngữ pháp, Nghe, Đọc của từng học sinh (giáo viên kiểm tra lại rồi mới lưu). */
+  unitScoresAI(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const c = ownClass_(a, req.id);
+    const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+    if (!key) fail_('Máy chủ chưa có khoá Gemini nên chưa đọc được ảnh. Cô dùng file Excel/CSV, hoặc thêm khoá GEMINI_API_KEY (xem HUONG-DAN.md).');
+    const files = (Array.isArray(req.files) ? req.files : []).slice(0, 6).filter((f) => f && /^(image\/(jpeg|png|webp)|application\/pdf)$/.test(String(f.mime)) && /^[A-Za-z0-9+\/=]+$/.test(String(f.data || '')));
+    if (!files.length) fail_('Chưa có ảnh hoặc PDF hợp lệ.');
+    if (files.reduce((t, f) => t + f.data.length, 0) > 14000000) fail_('Tệp quá lớn, cô chụp ảnh nhỏ hơn hoặc tải ít trang hơn.');
+    const names = rows_('acc').filter((x) => x.vai_tro === 'hs' && x.lop === c.ma_lop).map((x) => x.ho_ten);
+    const prompt = 'You read a teacher\'s score sheet (photo, scan or PDF; handwriting possible; Vietnamese names) for an English class unit test.\n' +
+      'Return the number of CORRECT answers for each student in 4 skills: tv = Từ vựng/Vocabulary, np = Ngữ pháp/Grammar, nghe = Nghe/Listening, doc = Đọc/Reading.\n' +
+      'If the sheet shows totals (e.g. "/20", a "Tổng số câu"/"Max"/"Total" row or header), put them in max. If a score is written as "17/20", tv=17 and max.tv=20. If a skill is missing or blank for a student, use null. Do not invent numbers.\n' +
+      'If only percentages are shown, set max to 100 and use the percentage.\n' +
+      'Match each student to the closest name in this class list when possible and return that exact spelling in "name"; otherwise copy the name as written: ' + JSON.stringify(names);
+    const num = { type: 'NUMBER', nullable: true };
+    const schema = { type: 'OBJECT', properties: { max: { type: 'OBJECT', properties: { tv: num, np: num, nghe: num, doc: num } }, rows: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, tv: num, np: num, nghe: num, doc: num }, required: ['name'] } }, note: { type: 'STRING' } }, required: ['rows'] };
+    const parts = [{ text: prompt }].concat(files.map((f) => ({ inline_data: { mime_type: f.mime, data: f.data } })));
+    const body = { contents: [{ role: 'user', parts: parts }], generationConfig: { temperature: 0, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: schema } };
+    let res = null, lastErr = '';
+    for (const m of geminiModels_(key)) {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body) });
+      const code = r.getResponseCode();
+      if (code === 200) { try { const j = JSON.parse(r.getContentText()); res = JSON.parse((((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || '').join('')); break; } catch (e) { lastErr = 'AI trả lời không đúng dạng'; continue; } }
+      lastErr = 'Gemini ' + code + ': ' + r.getContentText().slice(0, 160);
+      if (code === 400 && !/not found|not supported/i.test(r.getContentText())) break;
+    }
+    if (!res) fail_('Chưa đọc được bảng điểm (' + lastErr + '). Cô thử lại hoặc dùng file Excel.');
+    const n = (v) => (v == null || v === '' || isNaN(+v) ? '' : Math.round(+v * 10) / 10);
+    const mx = res.max || {};
+    return { max: { tv: n(mx.tv), np: n(mx.np), nghe: n(mx.nghe), doc: n(mx.doc) }, rows: (res.rows || []).slice(0, 80).map((r) => ({ name: clean_(r.name, 80), tv: n(r.tv), np: n(r.np), nghe: n(r.nghe), doc: n(r.doc) })), note: clean_(res.note, 300) };
+  },
+
   dash(req) {
     const a = auth_(req, ['gv', 'ql', 'cv']);
     const accs = rows_('acc');
