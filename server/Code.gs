@@ -189,6 +189,71 @@ const ACTIONS = {
   },
 
   /** Bảng điều khiển giáo viên / quản lý: lớp + học sinh + tiến độ. */
+  /** Thống kê tuần (thứ 2 → chủ nhật) của một lớp: khối lượng (có thể > 100%), chất lượng (/100%) từng ngày và xếp hạng.
+   *  Số liệu chốt lúc 23:59 chủ nhật: chỉ tính bài nộp / bài luyện có thời gian trong tuần đó. Mặc định là tuần gần nhất đã kết thúc. */
+  weekly(req) {
+    const a = auth_(req, ['gv', 'ql', 'cv']);
+    const c = ownClass_(a, req.id);
+    const tz = Session.getScriptTimeZone();
+    const fmt = (d) => Utilities.formatDate(d, tz, 'yyyy-MM-dd');
+    // làm việc trên ngày dạng yyyy-mm-dd (giờ Việt Nam) để không lệch múi giờ
+    const ymd = (d) => new Date(d + 'T12:00:00Z'), add = (d, n) => ymd(d).getTime() + n * 864e5, iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+    let ref = /^\d{4}-\d{2}-\d{2}$/.test(String(req.week || '')) ? String(req.week) : iso(add(fmt(new Date()), -7));
+    const monD = iso(add(ref, -((ymd(ref).getUTCDay() + 6) % 7)));
+    const days = []; for (let i = 0; i < 7; i++) days.push(iso(add(monD, i)));
+    const from = days[0], to = days[6], inW = (d) => d >= from && d <= to;
+    const day = (v) => (v instanceof Date ? fmt(v) : String(v || '').slice(0, 10));
+    const ended = fmt(new Date()) > to;
+    const sts = rows_('acc').filter((x) => x.vai_tro === 'hs' && x.lop === c.ma_lop);
+    const asg = rows_('asg').filter((x) => x.lop === c.ma_lop && inW(str_(x.han) || str_(x.ngay)));
+    const aIds = {}; asg.forEach((x) => (aIds[x.id] = x));
+    const subs = rows_('sub').filter((x) => aIds[x.bai] && day(x.luc) <= to);
+    const web = rows_('web').filter((x) => x.lop === c.ma_lop && day(x.luc) <= to);
+    const prog = {}; rows_('prog').forEach((x) => (prog[x.ma] = x));
+    const list = sts.map((st) => {
+      const D = days.map((d) => ({ d: d, asg: 0, done: 0, extra: 0, q: [] }));
+      asg.forEach((x) => {
+        const di = days.indexOf(str_(x.han) || str_(x.ngay)); if (di < 0) return;
+        const o = D[di]; o.asg++;
+        const sb = subs.find((r) => r.bai === x.id && r.ma === st.ma);
+        const wr = web.filter((r) => r.bai === x.id && r.ma === st.ma);
+        const parts = wr.length ? Math.max(1, +wr[0].so_phan || 1) : 1;
+        const isWeb = mode_(x.che_do) !== 'nop' && wr.length > 0;
+        if (sb || (isWeb && wr.length >= parts)) o.done++;
+        else if (isWeb) o.done += wr.length / parts;
+        const sp = sb ? scorePct_(sb.diem) : null;
+        if (sp != null) o.q.push(sp);
+        else if (wr.length) o.q.push(Math.round(wr.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / Math.max(parts, wr.length)));
+      });
+      // Tự luyện thêm trên Phòng thi ảo / đề thi (không tính các phần đã nộp cho bài cô giao)
+      let snap = null; try { snap = prog[st.ma] && prog[st.ma].du_lieu ? JSON.parse(prog[st.ma].du_lieu) : null; } catch (e) {}
+      const ex = (snap && snap.exam) || {};
+      const acts = [];
+      Object.keys(ex.act || {}).forEach((k) => { const v = ex.act[k] || []; if (v[2]) acts.push({ d: fmt(new Date(+v[2])), p: +v[1] || 0 }); });
+      (ex.mocks || []).forEach((m) => { if (m && m.at) acts.push({ d: fmt(new Date(+m.at)), p: +m.pct || 0 }); });
+      D.forEach((o) => {
+        const mine = acts.filter((x) => x.d === o.d);
+        const used = web.filter((r) => r.ma === st.ma && day(r.luc) === o.d).length;
+        const n = Math.max(0, mine.length - used);
+        o.extra = n;
+        if (n) { const ps = mine.map((x) => x.p).sort((p, q) => q - p).slice(0, n); ps.forEach((x) => o.q.push(x)); }
+      });
+      let A = 0, Dn = 0, E = 0; const Q = [];
+      const out = D.map((o) => { A += o.asg; Dn += o.done; E += o.extra; o.q.forEach((x) => Q.push(x));
+        const work = o.done + o.extra;
+        return { d: o.d, asg: o.asg, done: Math.round(o.done * 10) / 10, extra: o.extra, vol: o.asg ? Math.round((work / o.asg) * 100) : null, q: o.q.length ? Math.round(o.q.reduce((t, x) => t + x, 0) / o.q.length) : null };
+      });
+      const vol = A ? Math.round(((Dn + E) / A) * 100) : E ? null : 0;
+      const qual = Q.length ? Math.round(Q.reduce((t, x) => t + x, 0) / Q.length) : null;
+      const volPts = A ? Math.min(vol, 150) / 150 * 40 : Math.min(E, 10) * 4;
+      const score = Math.round((volPts + (qual || 0) * 0.6) * 10) / 10;
+      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', days: out, asg: A, done: Math.round(Dn * 10) / 10, extra: E, vol: vol, qual: qual, score: score };
+    });
+    const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0));
+    let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = (x.score > 0) ? rk : null; });
+    return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, ended: ended, total: list.length, students: ord };
+  },
+
   dash(req) {
     const a = auth_(req, ['gv', 'ql', 'cv']);
     const accs = rows_('acc');
@@ -835,6 +900,17 @@ function guide_(arr, lop) {
 }
 /** Chế độ làm bài trong Phòng thi: '' = Luyện tập và Kiểm tra, 'luyen' = chỉ Luyện tập, 'test' = chỉ Kiểm tra. */
 function mode_(m) { m = String(m || ''); return m === 'luyen' || m === 'test' ? m : ''; }
+/** Đổi điểm giáo viên chấm (9/10, 85%, 8.5, A, ⭐⭐⭐) thành phần trăm; không đọc được thì trả null. */
+function scorePct_(v) {
+  const t = String(v == null ? '' : v).trim(); if (!t) return null;
+  let m = t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
+  if (m) { const b = parseFloat(m[2].replace(',', '.')); return b > 0 ? Math.max(0, Math.min(100, Math.round(parseFloat(m[1].replace(',', '.')) / b * 100))) : null; }
+  m = t.match(/(\d+(?:[.,]\d+)?)\s*%/); if (m) return Math.min(100, Math.round(parseFloat(m[1].replace(',', '.'))));
+  const st = (t.match(/⭐|★/g) || []).length; if (st) return Math.min(100, Math.round(st / Math.max(3, st) * 100));
+  m = t.match(/^([A-D])[+-]?$/i); if (m) return { A: 95, B: 80, C: 65, D: 50 }[m[1].toUpperCase()];
+  m = t.match(/^(\d+(?:[.,]\d+)?)$/); if (m) { const n = parseFloat(m[1].replace(',', '.')); return n <= 10 ? Math.round(n * 10) : Math.min(100, Math.round(n)); }
+  return null;
+}
 function webOut_(x) {
   return { id: x.id, aid: x.bai, code: x.ma, key: x.phan, title: x.tieu_de || '', pct: +x.diem || 0, ok: +x.dung || 0, n: +x.tong || 0, of: +x.so_phan || 1, tries: +x.lan || 1, best: +x.cao_nhat || 0, at: str_(x.luc) };
 }
