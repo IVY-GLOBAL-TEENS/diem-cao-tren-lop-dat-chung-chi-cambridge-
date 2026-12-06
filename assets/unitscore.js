@@ -1,0 +1,138 @@
+/* IVY Teen – Điểm theo dõi trên lớp theo Unit (Từ vựng, Ngữ pháp, Nghe, Đọc) + ảnh báo cáo gửi phụ huynh. Đạt khi ≥ 80% số câu. */
+(function () {
+  const K = () => window.IVY_CORE;
+  const D = () => window.IVY_DOJO;
+  const G = () => window.IVY_WEEKLY.g;
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const PASS = 80;
+  const SK = [["tv", "Từ vựng", "Vocabulary", "#12a4a0"], ["np", "Ngữ pháp", "Grammar", "#f28c28"], ["nghe", "Nghe", "Listening", "#2f80ed"], ["doc", "Đọc", "Reading", "#8e44ad"]];
+  const LV = { fd: "fd", bu: "a1", ko: "a2", bo: "b1", pi: "pi" };
+  const DEF = { tv: 20, np: 20, nghe: 10, doc: 10 };
+  const F = (w, s) => `${w} ${s}px "Baloo 2", "Be Vietnam Pro", sans-serif`, FT = (w, s) => `${w} ${s}px "Be Vietnam Pro", sans-serif`;
+  let catalog = null;
+
+  const has = (v) => v !== "" && v != null && !isNaN(+v);
+  function calc(r, mx) {
+    const sk = SK.map(([k]) => { const m = +mx[k] || 0, v = r ? r[k] : ""; if (!has(v) || !m) return { k, on: false }; const p = Math.round((+v / m) * 100); return { k, on: true, v: +v, m, p, ok: p >= PASS }; });
+    const on = sk.filter((x) => x.on), sv = on.reduce((t, x) => t + x.v, 0), sm = on.reduce((t, x) => t + x.m, 0);
+    return { sk, any: on.length > 0, all: on.length > 0 && on.every((x) => x.ok), sv, sm, p: sm ? Math.round((sv / sm) * 100) : null };
+  }
+
+  /* ---------- ảnh báo cáo Unit ---------- */
+  async function draw(st, r, mx, info, avg) {
+    const g = G(), W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+    const R = calc(r, mx), win = R.all;
+    const bg = c.createLinearGradient(0, 0, 0, H);
+    if (win) { bg.addColorStop(0, "#0b5d3b"); bg.addColorStop(1, "#06301f"); } else { bg.addColorStop(0, "#1238c9"); bg.addColorStop(1, "#0a1f7a"); }
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    c.globalAlpha = 0.09; for (let i = 0; i < 40; i++) g.star(c, (i * 197) % W, (i * 311) % H, 8 + (i % 4) * 4, win ? "#ffd84a" : "#fff"); c.globalAlpha = 1;
+    if (win) { const cols = ["#ffd84a", "#ff6b6b", "#5ee6a8", "#7ab8ff", "#fff"]; for (let i = 0; i < 60; i++) { c.save(); c.translate((i * 151) % W, (i * 89) % 380); c.rotate(i); c.fillStyle = cols[i % 5]; c.fillRect(-6, -3, 12, 6); c.restore(); } }
+    g.rr(c, 40, 36, 210, 74, 14); c.fillStyle = "#fff"; c.fill(); g.txt(c, "IVY", 145, 82, F(800, 40), "#d6262f", "center"); g.txt(c, "ENGLISH", 145, 102, FT(700, 16), "#1238c9", "center");
+    g.txt(c, "BÁO CÁO KẾT QUẢ UNIT", W - 40, 70, F(800, 34), "#fff", "right");
+    g.txt(c, `${info.unit} · ${info.cls}`, W - 40, 104, FT(600, 24), win ? "#c9f5dd" : "#c9d6ff", "right");
+    // thẻ tên
+    const cy = 140; g.rr(c, 40, cy, W - 80, 250, 34); c.fillStyle = win ? "#f0fff6" : "#fff"; c.fill(); if (win) { c.lineWidth = 8; c.strokeStyle = "#f5b400"; c.stroke(); }
+    const av = await g.svgImg(D().monster(st.avatar, st.code));
+    c.save(); c.beginPath(); c.arc(170, cy + 125, 100, 0, Math.PI * 2); c.fillStyle = win ? "#d8f7e6" : "#e8eeff"; c.fill(); c.clip(); if (av) c.drawImage(av, 70, cy + 25, 200, 200); c.restore();
+    g.txt(c, "Học sinh", 300, cy + 70, FT(700, 24), "#6b7280");
+    c.font = F(800, 58); g.txt(c, st.name, 300, cy + 130, g.fit(c, st.name, 440, 58, 800).replace(/Baloo 2, Nunito/, '"Baloo 2", "Be Vietnam Pro"'), "#0a1f7a");
+    g.txt(c, info.title, 300, cy + 180, FT(700, 24), "#6b7280");
+    if (R.p != null) { g.txt(c, `Tổng: ${R.sv}/${R.sm} câu · `, 300, cy + 226, FT(700, 28), "#374151"); const w0 = (c.font = FT(700, 28), c.measureText(`Tổng: ${R.sv}/${R.sm} câu · `).width); g.txt(c, R.p + "%", 300 + w0, cy + 228, F(800, 40), win ? "#0b8a4f" : "#d6262f"); }
+    if (win) { g.medal(c, W - 150, cy + 112, 1.2, "#ffd34d", "✓"); g.rr(c, W - 270, cy + 196, 220, 44, 22); c.fillStyle = "#0b8a4f"; c.fill(); g.txt(c, "ĐẠT UNIT", W - 160, cy + 228, F(800, 28), "#fff", "center"); }
+    else if (R.any) { g.rr(c, W - 290, cy + 100, 240, 54, 27); c.fillStyle = "#fff1f1"; c.fill(); c.lineWidth = 3; c.strokeStyle = "#f2a0a0"; c.stroke(); g.txt(c, "CẦN CỐ GẮNG", W - 170, cy + 137, F(800, 26), "#d6262f", "center"); }
+    // từng kỹ năng
+    const sy = 430; g.rr(c, 40, sy, W - 80, 620, 30); c.fillStyle = "#fff"; c.fill();
+    g.txt(c, "Kết quả từng kỹ năng", 70, sy + 52, F(800, 30), "#0a1f7a");
+    g.txt(c, `Đạt khi đúng từ ${PASS}% số câu`, W - 70, sy + 50, FT(600, 20), "#6b7280", "right");
+    R.sk.forEach((x, i) => {
+      const [, vn, en, col] = SK[i], y = sy + 100 + i * 128, bx = 300, bw = 520;
+      c.fillStyle = col; c.beginPath(); c.arc(100, y + 30, 30, 0, Math.PI * 2); c.fill(); g.txt(c, vn[0], 100, y + 41, F(800, 32), "#fff", "center");
+      g.txt(c, vn, 145, y + 26, F(800, 30), "#111827"); g.txt(c, en, 145, y + 54, FT(600, 19), "#6b7280");
+      g.rr(c, bx, y + 14, bw, 30, 15); c.fillStyle = "#eef1f6"; c.fill();
+      if (x.on) { const fw = Math.max(30, Math.min(1, x.p / 100) * bw); g.rr(c, bx, y + 14, fw, 30, 15); c.fillStyle = x.ok ? "#22b35e" : "#f87171"; c.fill(); }
+      const px = bx + bw * (PASS / 100); c.strokeStyle = "#111827"; c.lineWidth = 3; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(px, y + 6); c.lineTo(px, y + 52); c.stroke(); c.setLineDash([]);
+      if (avg && avg[x.k] != null) { const ax = bx + bw * Math.min(1, avg[x.k] / 100); c.fillStyle = "#1238c9"; c.beginPath(); c.moveTo(ax, y + 50); c.lineTo(ax - 9, y + 64); c.lineTo(ax + 9, y + 64); c.fill(); }
+      g.txt(c, x.on ? `${x.v}/${x.m} câu · ${x.p}%` : "Chưa kiểm tra", bx, y + 90, FT(700, 22), x.on ? "#374151" : "#9ca3af");
+      if (avg && avg[x.k] != null) g.txt(c, `▲ TB lớp ${avg[x.k]}%`, bx + bw, y + 90, FT(600, 18), "#1238c9", "right");
+      if (x.on) { g.rr(c, W - 205, y + 8, 140, 44, 22); c.fillStyle = x.ok ? "#dcfce7" : "#fee2e2"; c.fill(); g.txt(c, x.ok ? "ĐẠT ✓" : "CHƯA ĐẠT", W - 135, y + 39, F(800, 22), x.ok ? "#15803d" : "#b91c1c", "center"); }
+    });
+    // nhận xét
+    const ny = 1080; g.rr(c, 40, ny, W - 80, 200, 26); c.fillStyle = win ? "#fff7d6" : "#eef3ff"; c.fill();
+    g.txt(c, "Nhận xét", 70, ny + 44, F(800, 26), "#0a1f7a");
+    const ok = R.sk.filter((x) => x.on && x.ok).map((x) => SK.find((s) => s[0] === x.k)[1].toLowerCase()), bad = R.sk.filter((x) => x.on && !x.ok).map((x) => SK.find((s) => s[0] === x.k)[1].toLowerCase());
+    const msg = !R.any ? "Con chưa làm bài kiểm tra của Unit này." : win ? `Chúc mừng con đã đạt tất cả các phần của ${info.unit}! Con hãy giữ vững phong độ ở Unit tiếp theo nhé.` : `${ok.length ? "Con đã đạt phần " + ok.join(", ") + ". " : ""}Con cần ôn thêm phần ${bad.join(", ")} để đạt từ ${PASS}%. Gia đình nhắc con ôn lại từ vựng và làm lại các bài luyện trên web nhé.`;
+    c.font = FT(600, 24); c.fillStyle = "#1f2937"; c.textAlign = "left"; let line = "", ly = ny + 88, n = 0;
+    msg.split(" ").forEach((w) => { const t = line ? line + " " + w : w; if (c.measureText(t).width > W - 140 && line) { if (n < 3) c.fillText(line, 70, ly); ly += 34; n++; line = w; } else line = t; });
+    if (n < 4) c.fillText(line, 70, ly);
+    g.txt(c, "IVY English · Điểm kiểm tra trên lớp", W / 2, H - 22, FT(600, 18), win ? "#c9f5dd" : "#9fb3ff", "center");
+    return cv;
+  }
+
+  /* ---------- tab nhập điểm ---------- */
+  async function view(box, cl, sts, ro) {
+    box.innerHTML = `<div class="card empty">Đang tải…</div>`;
+    if (!catalog) { try { catalog = await (await fetch("phong-thi/catalog-units.json", { cache: "no-cache" })).json(); } catch (e) { catalog = []; } }
+    const lv = (catalog.find((l) => l.id === LV[cl.course]) || { units: [] });
+    const units = lv.units.length ? lv.units.map((u) => ({ n: String(u.n), name: u.name || (u.n ? "Unit " + u.n : "Starter"), title: u.title })) : Array.from({ length: 12 }, (_, i) => ({ n: String(i), name: i ? "Unit " + i : "Starter", title: "" }));
+    let unit = K().ls.get("dj-unit-" + cl.id, "") || units[0].n;
+    if (!units.find((u) => u.n === unit)) unit = units[0].n;
+    let data = null;
+    const load = async () => {
+      box.innerHTML = `<div class="card empty">Đang tải điểm…</div>`;
+      try { data = await K().api("unitScores", { id: cl.id, unit }); } catch (e) { box.innerHTML = `<div class="card empty">${esc(D().srvMsg(e))}</div>`; return; }
+      draw1();
+    };
+    const draw1 = () => {
+      const mx = Object.assign({}, DEF, data.max ? Object.fromEntries(SK.map(([k]) => [k, data.max[k] === "" ? "" : data.max[k]])) : {});
+      const by = {}; (data.rows || []).forEach((r) => (by[r.code] = r));
+      const U = units.find((u) => u.n === unit);
+      box.innerHTML = `<div class="card us-head"><div class="us-pick"><label class="field">Chọn Unit<select id="usUnit">${units.map((u) => `<option value="${esc(u.n)}" ${u.n === unit ? "selected" : ""}>${esc(u.name)}${u.title ? " · " + esc(u.title) : ""}${data.units[u.n] ? " ✓" : ""}</option>`).join("")}</select></label>
+          <p class="muted" style="margin:0;font-size:14px">Nhập <b>số câu đúng</b> của bài kiểm tra trên lớp. Đúng từ <b>${PASS}%</b> số câu là <b>Đạt</b>. Ô để trống là chưa kiểm tra phần đó. Unit có dấu ✓ là đã có điểm.</p></div></div>
+        <div class="card us-card"><div class="us-scroll"><table class="us-tbl"><thead><tr><th>Học sinh</th>${SK.map(([k, vn]) => `<th>${vn}</th>`).join("")}<th>Tổng</th><th>Kết quả</th></tr>
+          <tr class="us-max"><td><b>Tổng số câu của bài test</b></td>${SK.map(([k]) => `<td><input class="us-in" data-mx="${k}" inputmode="decimal" value="${esc(mx[k])}" ${ro ? "disabled" : ""}></td>`).join("")}<td></td><td></td></tr></thead>
+          <tbody>${sts.map((s) => `<tr data-st="${esc(s.code)}"><td class="us-name">${esc(s.name)}</td>${SK.map(([k]) => `<td><input class="us-in" data-k="${k}" inputmode="decimal" value="${esc(by[s.code] ? by[s.code][k] : "")}" ${ro ? "disabled" : ""}><small class="us-p"></small></td>`).join("")}<td class="us-tot"></td><td class="us-res"></td></tr>`).join("")}</tbody></table></div>
+          ${ro ? "" : `<div class="btn-row" style="margin-top:12px"><button class="btn primary" id="usSave">💾 Lưu điểm ${esc(U.name)}</button><span class="auth-msg" id="usMsg"></span></div>`}</div>
+        <div class="card"><div class="us-imghead"><h3 style="margin:0">🖼️ Ảnh báo cáo ${esc(U.name)} gửi phụ huynh</h3><button class="btn sm" id="usAll">⬇ Tải tất cả ảnh</button></div><p class="muted" style="margin:6px 0 0;font-size:14px">Mỗi ảnh chỉ có tên một em và điểm trung bình lớp (không có tên bạn khác). Em đạt cả 4 phần có ảnh nền xanh với huy chương <b>ĐẠT UNIT</b>.</p><div class="wk-grid" id="usGrid"></div></div>`;
+      const curMax = () => Object.fromEntries(SK.map(([k]) => [k, box.querySelector(`[data-mx="${k}"]`).value.trim().replace(",", ".")]));
+      const rowVals = (tr) => Object.fromEntries(SK.map(([k]) => [k, tr.querySelector(`[data-k="${k}"]`).value.trim().replace(",", ".")]));
+      const paint = () => {
+        const m = curMax();
+        box.querySelectorAll("tr[data-st]").forEach((tr) => {
+          const R = calc(rowVals(tr), m);
+          R.sk.forEach((x) => { const td = tr.querySelector(`[data-k="${x.k}"]`).parentNode; td.className = x.on ? (x.ok ? "ok" : "bad") : ""; td.querySelector(".us-p").textContent = x.on ? x.p + "%" : ""; });
+          tr.querySelector(".us-tot").textContent = R.p != null ? `${R.sv}/${R.sm} · ${R.p}%` : "–";
+          tr.querySelector(".us-res").innerHTML = !R.any ? `<span class="muted">Chưa có</span>` : R.all ? `<span class="us-chip ok">Đạt</span>` : `<span class="us-chip bad">Chưa đạt</span>`;
+        });
+      };
+      box.querySelectorAll(".us-in").forEach((i) => (i.oninput = paint));
+      box.querySelector("#usUnit").onchange = (e) => { unit = e.target.value; K().ls.set("dj-unit-" + cl.id, unit); load(); };
+      paint();
+      if (!ro) box.querySelector("#usSave").onclick = async (e) => {
+        const b = e.currentTarget, msg = box.querySelector("#usMsg"); b.disabled = true; msg.className = "auth-msg"; msg.textContent = "Đang lưu…";
+        try { data = await K().api("saveUnitScores", { id: cl.id, unit, max: curMax(), rows: [...box.querySelectorAll("tr[data-st]")].map((tr) => Object.assign({ code: tr.dataset.st }, rowVals(tr))) }); draw1(); const m2 = box.querySelector("#usMsg"); m2.className = "auth-msg ok"; m2.textContent = "Đã lưu ✓ Ảnh báo cáo đã cập nhật bên dưới."; }
+        catch (err) { msg.className = "auth-msg err"; msg.textContent = D().srvMsg(err); b.disabled = false; }
+      };
+      images(mx, by, U);
+    };
+    async function images(mx, by, U) {
+      const grid = box.querySelector("#usGrid"), list = sts.filter((s) => by[s.code] && calc(by[s.code], mx).any);
+      if (!list.length) { grid.innerHTML = `<p class="muted">Lưu điểm xong, ảnh của từng em sẽ hiện ở đây.</p>`; return; }
+      const avg = {}; SK.forEach(([k]) => { const ps = list.map((s) => calc(by[s.code], mx).sk.find((x) => x.k === k)).filter((x) => x.on).map((x) => x.p); avg[k] = ps.length ? Math.round(ps.reduce((t, x) => t + x, 0) / ps.length) : null; });
+      grid.innerHTML = list.map((s, i) => `<div class="wk-item"><div class="wk-img" id="usI${i}">Đang vẽ ảnh…</div><div class="btn-row"><button class="btn sm primary" data-cp="${i}">📋 Copy ảnh</button><button class="btn sm" data-dl="${i}">⬇ Tải ảnh</button></div></div>`).join("");
+      try { await Promise.race([Promise.all(['800 40px "Baloo 2"', '600 20px "Be Vietnam Pro"', '700 20px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, "Ạ ắ ề"))), new Promise((r) => setTimeout(r, 3000))]); } catch (e) {}
+      const info = { unit: U.name, title: U.title || "", cls: cl.name }, cvs = [];
+      for (let i = 0; i < list.length; i++) { const cv = await draw(list[i], by[list[i].code], mx, info, avg); cvs[i] = cv; const el = box.querySelector("#usI" + i); if (!el) return; el.innerHTML = ""; const im = new Image(); im.src = cv.toDataURL("image/png"); el.appendChild(im); }
+      const fname = (s) => `KetQua_${U.name.replace(/\s+/g, "")}_${s.name.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/\s+/g, "-")}.png`;
+      const dl = (i) => { const a = document.createElement("a"); a.href = cvs[i].toDataURL("image/png"); a.download = fname(list[i]); document.body.appendChild(a); a.click(); a.remove(); };
+      grid.querySelectorAll("[data-dl]").forEach((b) => (b.onclick = () => dl(+b.dataset.dl)));
+      grid.querySelectorAll("[data-cp]").forEach((b) => (b.onclick = async () => {
+        try { await navigator.clipboard.write([new ClipboardItem({ "image/png": new Promise((r) => cvs[+b.dataset.cp].toBlob(r, "image/png")) })]); b.textContent = "✓ Đã copy – dán vào Zalo"; } catch (e) { dl(+b.dataset.cp); b.textContent = "Đã tải ảnh về máy"; }
+        setTimeout(() => (b.textContent = "📋 Copy ảnh"), 2500);
+      }));
+      box.querySelector("#usAll").onclick = async () => { for (let i = 0; i < cvs.length; i++) { dl(i); await new Promise((r) => setTimeout(r, 400)); } };
+    }
+    load();
+  }
+
+  window.IVY_UNITSCORE = { view, draw, calc };
+})();

@@ -21,6 +21,7 @@ const SHEETS = {
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd', 'gio']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
+  unit: ['DiemUnit', ['id', 'lop', 'unit', 'ma', 'ho_ten', 'tv', 'np', 'nghe', 'doc', 'nguoi_nhap', 'luc']],
   web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
@@ -252,6 +253,37 @@ const ACTIONS = {
     const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0));
     let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = (x.score > 0) ? rk : null; });
     return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, ended: ended, total: list.length, students: ord };
+  },
+
+  /** Điểm theo dõi trên lớp theo Unit: Từ vựng, Ngữ pháp, Nghe, Đọc (số câu đúng). Dòng ma = '__max' lưu tổng số câu của từng bài test. */
+  unitScores(req) {
+    const a = auth_(req, ['gv', 'ql', 'cv']);
+    const c = ownClass_(a, req.id);
+    const all = rows_('unit').filter((x) => x.lop === c.ma_lop);
+    const units = {}; all.forEach((x) => { if (x.ma !== '__max') units[x.unit] = (units[x.unit] || 0) + 1; });
+    const u = String(req.unit == null ? '' : req.unit);
+    const mx = all.find((x) => x.unit === u && x.ma === '__max');
+    const out = (x) => ({ code: x.ma, tv: x.tv, np: x.np, nghe: x.nghe, doc: x.doc, at: x.luc });
+    return { units: units, max: mx ? out(mx) : null, rows: all.filter((x) => x.unit === u && x.ma !== '__max').map(out) };
+  },
+  saveUnitScores(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const c = ownClass_(a, req.id);
+    const u = clean_(req.unit, 20); if (u === '') fail_('Chọn Unit.');
+    const num = (v) => { const t = String(v == null ? '' : v).trim().replace(',', '.'); if (t === '') return ''; const n = +t; if (!(n >= 0) || n > 1000) fail_('Điểm không hợp lệ: ' + t); return String(Math.round(n * 10) / 10); };
+    const K = ['tv', 'np', 'nghe', 'doc'];
+    const mx = req.max || {}; K.forEach((k) => { if (mx[k] !== '' && mx[k] != null && !(+mx[k] > 0)) fail_('Tổng số câu phải lớn hơn 0.'); });
+    const sts = {}; rows_('acc').filter((x) => x.vai_tro === 'hs' && x.lop === c.ma_lop).forEach((x) => (sts[x.ma] = x));
+    const cur = rows_('unit').filter((x) => x.lop === c.ma_lop && x.unit === u);
+    const put = (ma, name, vals) => {
+      const o = cur.find((x) => x.ma === ma) || { id: 'S' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, unit: u, ma: ma };
+      K.forEach((k) => { o[k] = num(vals[k]); if (ma !== '__max' && o[k] !== '' && mx[k] && +o[k] > +mx[k]) fail_(name + ': số câu đúng lớn hơn tổng số câu.'); });
+      Object.assign(o, { ho_ten: name, nguoi_nhap: a.ma, luc: now_() });
+      writeRow_('unit', o);
+    };
+    put('__max', 'Tổng số câu', mx);
+    (Array.isArray(req.rows) ? req.rows : []).forEach((r) => { const st = sts[String(r && r.code)]; if (st) put(st.ma, st.ho_ten, r); });
+    return ACTIONS.unitScores({ token: req.token, id: req.id, unit: u });
   },
 
   dash(req) {

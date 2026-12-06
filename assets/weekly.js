@@ -157,5 +157,5 @@
     load();
   }
 
-  window.IVY_WEEKLY = { view, draw };
+  window.IVY_WEEKLY = { view, draw, g: { rr, txt, fit, star, medal, trophy, svgImg, W, H } };
 })();

@@ -902,3 +902,20 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .wk-img img{width:100%;height:100%;display:block;cursor:zoom-in}
 .pf-sched{display:inline-block;margin-top:6px;background:#fff4d6;border:1px solid #f5c04a;color:#8a5a00;border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:700}
 .nt-card.nt-asg .nt-ic{color:#1238c9}
+
+/* ---------- Điểm theo Unit ---------- */
+.us-pick{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:14px;align-items:end}
+.us-scroll{overflow-x:auto}
+.us-tbl{width:100%;border-collapse:collapse;min-width:640px}
+.us-tbl th,.us-tbl td{padding:6px 8px;border-bottom:1px solid var(--line,#e5e7eb);text-align:center;vertical-align:middle}
+.us-tbl th{font-size:13px;color:var(--muted,#6b7280)}
+.us-tbl .us-name{text-align:left;font-weight:700;white-space:nowrap}
+.us-tbl tr.us-max td{background:#f5f7ff}.us-tbl tr.us-max td:first-child{text-align:left}
+.us-in{width:64px;padding:6px 8px;border:2px solid var(--line,#d9dbe8);border-radius:10px;text-align:center;font:inherit;font-weight:700}
+.us-tbl td.ok .us-in{border-color:#22b35e;background:#effbf3}.us-tbl td.bad .us-in{border-color:#f87171;background:#fff3f3}
+.us-p{display:block;font-size:12px;color:var(--muted,#6b7280);min-height:14px}
+.us-tot{white-space:nowrap;font-weight:700}
+.us-chip{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.us-chip.ok{background:#dcfce7;color:#15803d}.us-chip.bad{background:#fee2e2;color:#b91c1c}
+.us-imghead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.us-pick{grid-template-columns:1fr}}
