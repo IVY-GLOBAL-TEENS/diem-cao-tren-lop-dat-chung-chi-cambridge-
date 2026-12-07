@@ -224,20 +224,20 @@ const ACTIONS = {
         else if (isWeb) o.done += wr.length / parts;
         const sp = sb ? scorePct_(sb.diem) : null;
         if (sp != null) o.q.push(sp);
-        else if (wr.length) o.q.push(Math.round(wr.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / Math.max(parts, wr.length)));
+        else { const wq = wr.filter((r) => !luck_(r.phan)); if (wq.length) o.q.push(Math.round(wq.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / wq.length)); }
       });
       // Tự luyện thêm trên Phòng thi ảo / đề thi (không tính các phần đã nộp cho bài cô giao)
       let snap = null; try { snap = prog[st.ma] && prog[st.ma].du_lieu ? JSON.parse(prog[st.ma].du_lieu) : null; } catch (e) {}
       const ex = (snap && snap.exam) || {};
       const acts = [];
-      Object.keys(ex.act || {}).forEach((k) => { const v = ex.act[k] || []; if (v[2]) acts.push({ d: fmt(new Date(+v[2])), p: +v[1] || 0 }); });
+      Object.keys(ex.act || {}).forEach((k) => { const v = ex.act[k] || []; if (v[2]) acts.push({ d: fmt(new Date(+v[2])), p: +v[1] || 0, luck: luck_(k) }); });
       (ex.mocks || []).forEach((m) => { if (m && m.at) acts.push({ d: fmt(new Date(+m.at)), p: +m.pct || 0 }); });
       D.forEach((o) => {
         const mine = acts.filter((x) => x.d === o.d);
         const used = web.filter((r) => r.ma === st.ma && day(r.luc) === o.d).length;
         const n = Math.max(0, mine.length - used);
         o.extra = n;
-        if (n) { const ps = mine.map((x) => x.p).sort((p, q) => q - p).slice(0, n); ps.forEach((x) => o.q.push(x)); }
+        if (n) { const ps = mine.filter((x) => !x.luck).map((x) => x.p).sort((p, q) => q - p).slice(0, n); ps.forEach((x) => o.q.push(x)); }
       });
       let A = 0, Dn = 0, E = 0; const Q = [];
       const out = D.map((o) => { A += o.asg; Dn += o.done; E += o.extra; o.q.forEach((x) => Q.push(x));
@@ -978,6 +978,8 @@ function guide_(arr, lop) {
 /** Chế độ làm bài trong Phòng thi: '' = Luyện tập và Kiểm tra, 'luyen' = chỉ Luyện tập, 'test' = chỉ Kiểm tra. */
 function mode_(m) { m = String(m || ''); return m === 'luyen' || m === 'test' ? m : ''; }
 /** Đổi điểm giáo viên chấm (9/10, 85%, 8.5, A, ⭐⭐⭐) thành phần trăm; không đọc được thì trả null. */
+/** Trò chơi may rủi (lật thẻ ghép cặp, vòng quay, mở ô bí mật): tính vào khối lượng nhưng KHÔNG tính vào chất lượng. */
+function luck_(actId) { return /-(memory|wheel|mystery)$/.test(String(actId || '')); }
 function scorePct_(v) {
   const t = String(v == null ? '' : v).trim(); if (!t) return null;
   let m = t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)/);
