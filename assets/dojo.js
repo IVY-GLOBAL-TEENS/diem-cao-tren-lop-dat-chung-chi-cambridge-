@@ -942,11 +942,13 @@
   }
 
   /* Kho bài tập theo khoá: trạm Phòng thi ảo theo Unit, BTVN từng buổi, kho đề KET/PET */
-  let UNITCAT = null, KETCAT = null, PETCAT = null, SHCAT = null;
+  let UNITCAT = null, KETCAT = null, PETCAT = null, SHCAT = null, WBCAT = null;
   const siteBase = () => location.href.split("#")[0].replace(/[^/]*$/, "");
   async function pickFromBank(cl, onPick) {
     const app = window.IVY_APP, c = app.C[cl.course];
     const tabs = [["unit", "🎯 Phòng thi ảo theo Unit"]];
+    const WBLV = { bu: "a1", ko: "a2" }[cl.course];
+    if (WBLV) tabs.push(["wb", "📒 Workbook"]);
     if (c && c.sessions) tabs.push(["buoi", "📘 Bài về nhà theo buổi"]);
     if (["bu", "ko"].includes(cl.course)) tabs.push(["ket", "📝 Kho đề KET"]);
     if (cl.course === "bo") tabs.push(["pet", "📗 Kho đề PET"]);
@@ -976,6 +978,20 @@
         body.querySelectorAll("[data-u]").forEach((b) => (b.onclick = () => {
           const u = lv.units.find((x) => x.n === +b.dataset.u), x = b.dataset.sec ? secs(u).find((y) => y.k === b.dataset.sec) : null;
           pick({ title: x ? `${u.name} · ${x.n}` : `${u.name} · ${u.title}`, link: `${base}phong-thi/?lv=${lv.id}&u=${u.n}${x ? "&sec=" + x.k : ""}`, note: x ? `Làm ${x.acts.length} trạm phần ${x.n} của ${u.name} trong Phòng thi ảo: ${x.acts.map((a) => a.label).join(", ")}` : `Làm hết các trạm ${u.name} trong Phòng thi ảo (${u.topic})` });
+        }));
+      } else if (tab === "wb") {
+        WBCAT = WBCAT || (await fetch("bai-tap/workbook/catalog.json").then((r) => r.json()).catch(() => []));
+        const lv = WBCAT.find((l) => l.id === WBLV);
+        if (!lv) { body.innerHTML = `<p class="muted">Chưa tải được Workbook online.</p>`; return; }
+        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài tập Workbook ${esc(lv.book)} làm trên web: máy chấm ngay từng câu, bài viết lưu nguyên văn để thầy cô chấm. Giao cả Unit hoặc từng phần.</p>` + (lv.units.map((u) => {
+          const ss = u.secs.filter((x) => hit(`${u.name} ${u.title} ${u.topic} ${x.n} ${x.t}`)); if (!ss.length && !hit(`${u.name} ${u.title} ${u.topic}`)) return "";
+          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.name)} · ${esc(u.title)}</b><small>${esc(u.topic)} · ${u.secs.length} phần · ${u.items} câu</small></summary>
+            <button class="pk-item whole" data-wu="${u.n}"><span>🗂️</span><b>Cả ${esc(u.name)}</b><small>Em làm lần lượt ${u.secs.length} phần: ${esc(u.secs.map((x) => x.n).join(" · "))}</small></button>
+            ${(ss.length ? ss : u.secs).map((x) => `<button class="pk-item" data-wu="${u.n}" data-ws="${x.k}"><span>${x.ic}</span><b>${esc(x.n)}</b><small>${esc(x.t)} · ${x.items} câu${x.write ? " + bài viết" : ""}${x.audio ? " · có nghe" : ""}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`);
+        body.querySelectorAll("[data-wu]").forEach((b) => (b.onclick = () => {
+          const u = lv.units.find((x) => x.n === +b.dataset.wu), x = b.dataset.ws ? u.secs.find((y) => y.k === b.dataset.ws) : null;
+          pick({ title: `Workbook ${u.name} · ${x ? x.n : u.title}`, link: `${base}bai-tap/workbook/?lv=${lv.id}&u=${u.n}${x ? "&sec=" + x.k : ""}`,
+            note: x ? `Làm phần ${x.n} (${x.t}) Workbook ${u.name} trên web rồi bấm "Chấm điểm" – kết quả tự gửi cho thầy cô.${x.write ? " Phần này có bài viết, thầy cô sẽ chấm." : ""}` : `Làm đủ ${u.secs.length} phần Workbook ${u.name} "${u.title}" trên web, mỗi phần bấm "Chấm điểm" – kết quả tự gửi cho thầy cô.` });
         }));
       } else if (tab === "buoi") {
         const today = K().isoDay(new Date());

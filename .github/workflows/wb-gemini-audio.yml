@@ -1,0 +1,48 @@
+name: "Workbook · Tạo audio Gemini"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bai-tap/workbook/data/**"
+      - "bai-tap/workbook/tools/**"
+      - ".github/workflows/wb-gemini-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: wb-gemini-audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg
+        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: pip install -q google-genai
+      - name: Kiểm tra dữ liệu + danh sách câu thoại
+        run: node bai-tap/workbook/tools/build.js
+      - name: Gọi Gemini tạo audio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bai-tap/workbook/tools/gen_audio.py
+      - name: Lưu audio vào repo
+        run: |
+          git config user.name "ivy-audio-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add bai-tap/workbook/audio bai-tap/workbook/catalog.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Workbook: thêm audio Gemini" && git pull --rebase && git push
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

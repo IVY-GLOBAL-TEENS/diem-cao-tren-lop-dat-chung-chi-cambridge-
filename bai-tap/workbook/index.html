@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../assets/config.js"></script><script src="../../assets/gate.js" data-roles="hs,gv,ql,cv"></script>
+<title>IVY Teen · Workbook online – Bridge-up & Kick-off</title>
+<link rel="icon" href="../../assets/img/panda-hello.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0b16b0;--blue-d:#070e7a;--blue-l:#3b48e0;--soft:#e8eaff;--red:#d7192a;--gold:#ffc83d;--green:#13a35a;--green-s:#dcf6ec;--orange:#f28a1d;--orange-s:#fff0dd;--bad:#e5484d;--bad-s:#ffe4e6;--bg:#f4f5fa;--card:#fff;--text:#141a3c;--muted:#5d6385;--line:#dfe2ef;--r:18px;--sh:0 2px 6px rgba(10,20,90,.06),0 10px 30px rgba(10,20,90,.07)}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--blue)}
+header.top{background:linear-gradient(120deg,var(--blue-d),var(--blue) 60%,var(--blue-l));color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none}.brand .lg{background:#fff;border-radius:12px;padding:4px 8px;display:flex}.brand img{height:30px}
+.brand b{font-family:"Baloo 2",sans-serif;font-size:21px;line-height:1}.brand small{display:block;opacity:.85;font-size:12.5px}
+.top .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top .r a,.top .r button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:99px;padding:7px 14px;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 18px}
+h1{font-family:"Baloo 2",sans-serif;font-size:30px;margin:0 0 4px;line-height:1.15}h2{font-size:20px;margin:0 0 10px}h3{font-size:17px;margin:0 0 8px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--red)}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.u-card{display:block;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;transition:.15s}.u-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.u-card b{display:block;font-size:16px}.u-card small{color:var(--muted)}.u-card .bar{height:7px;background:#eceefa;border-radius:9px;margin-top:8px;overflow:hidden}.u-card .bar i{display:block;height:100%;background:var(--green)}
+.hero{display:flex;gap:16px;align-items:center}.hero img{width:92px}
+.lv-h{display:flex;align-items:center;gap:10px;margin:26px 0 4px}.lv-h .tag{background:var(--blue);color:#fff;border-radius:10px;padding:3px 10px;font-weight:800}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:18px;margin-top:14px}@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.side{align-self:start;position:sticky;top:12px;display:flex;flex-direction:column;gap:12px}@media(max-width:860px){.side{position:static}}
+.secnav{display:flex;flex-direction:column;gap:6px}@media(max-width:860px){.secnav{flex-direction:row;flex-wrap:wrap}}
+.secnav button{display:flex;align-items:center;gap:8px;border:2px solid transparent;background:#fff;border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer;box-shadow:var(--sh)}
+.secnav button.on{border-color:var(--blue);background:var(--soft)}.secnav .ic{font-size:19px}.secnav .nm{flex:1;font-weight:700;font-size:14.5px}.secnav .sc{font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px}
+.sc.g{background:var(--green-s);color:var(--green)}.sc.o{background:var(--orange-s);color:#a24f00}.sc.b{background:var(--bad-s);color:var(--bad)}.sc.n{background:#eef0f8;color:var(--muted)}
+.ex{border-top:1px dashed var(--line);padding:16px 0 6px}.ex:first-of-type{border-top:0}
+.ex h4{margin:0 0 10px;font-size:15.5px;display:flex;gap:8px;align-items:baseline}.ex h4 .no{background:var(--blue);color:#fff;border-radius:8px;padding:0 8px;font-size:13px}
+.q{display:flex;gap:10px;align-items:flex-start;padding:7px 0}.q .n{flex:none;width:24px;height:24px;border-radius:50%;background:#eef0f8;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--muted);margin-top:2px}
+.q .body{flex:1;min-width:0}.q.ok .n{background:var(--green);color:#fff}.q.bad .n{background:var(--bad);color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.opt{border:2px solid var(--line);background:#fff;border-radius:11px;padding:5px 12px;cursor:pointer;font-weight:600;font-size:14.5px}
+.opt.sel{border-color:var(--blue);background:var(--soft)}.opt.right{border-color:var(--green);background:var(--green-s)}.opt.wrong{border-color:var(--bad);background:var(--bad-s)}
+input.gap{border:0;border-bottom:2px solid var(--blue-l);background:#f6f7ff;border-radius:6px 6px 0 0;padding:2px 8px;min-width:90px;width:150px;font-weight:600}
+input.gap.right{border-color:var(--green);background:var(--green-s)}input.gap.wrong{border-color:var(--bad);background:var(--bad-s)}
+.fix{display:inline-block;margin-left:6px;color:var(--green);font-weight:700;font-size:14px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;background:#fffbe9;border:1.5px dashed var(--gold);border-radius:12px;padding:8px 10px;margin-bottom:8px}.bank span{background:#fff;border-radius:8px;padding:2px 10px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+select.m{border:2px solid var(--line);border-radius:10px;padding:5px 8px;max-width:100%;background:#fff}select.m.right{border-color:var(--green);background:var(--green-s)}select.m.wrong{border-color:var(--bad);background:var(--bad-s)}
+.mrow{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;align-items:center}@media(max-width:560px){.mrow{grid-template-columns:1fr}}
+.ord-ans{min-height:40px;border:2px dashed var(--blue-l);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:5px;background:#f8f9ff}.ord-pool{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tok{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:14.5px}.ord-pool .tok{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(10,20,90,.18)}
+.ord-ans.right{border-color:var(--green);background:var(--green-s)}.ord-ans.wrong{border-color:var(--bad);background:var(--bad-s)}
+textarea.w{width:100%;min-height:150px;border:2px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.wc{font-size:13px;color:var(--muted);margin-top:4px}.model{background:#f6f7ff;border-left:4px solid var(--blue);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14.5px;white-space:pre-wrap}
+.text{background:#fffdf5;border:1.5px solid #f2e3b3;border-radius:14px;padding:14px 16px;white-space:pre-wrap;font-size:15.5px;line-height:1.7;margin-bottom:6px}
+.player{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:10px 12px;margin-bottom:6px}
+.player button{border:0;background:var(--blue);color:#fff;border-radius:99px;padding:9px 18px;font-weight:800;cursor:pointer}.player button:disabled{opacity:.5;cursor:default}
+.script{background:#f6f7ff;border-radius:12px;padding:8px 12px;font-size:14.5px;margin-top:6px}.script p{margin:3px 0}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:800;cursor:pointer;background:#eef0f8}.btn.pri{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn:disabled{opacity:.55}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;border-top:2px solid var(--line);padding-top:14px}
+.result{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;margin-top:12px}.result.g{background:var(--green-s)}.result.o{background:var(--orange-s)}.result.b{background:var(--bad-s)}
+.result .big{font-size:28px;font-weight:800}.teacher{background:#fff7e0;border:1.5px solid #ffd46b;border-radius:14px;padding:10px 12px;font-size:14px}
+.teacher label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}.copy{border:0;background:#fff;border-radius:9px;padding:4px 10px;font-weight:700;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1);font-size:13px}
+.ans-key{color:var(--green);font-weight:700;font-size:13.5px;margin-left:6px}
+.hint{font-size:13.5px;color:var(--muted);margin:-4px 0 8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141a3c;color:#fff;padding:10px 16px;border-radius:12px;z-index:9999;font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><span class="lg"><img src="../../assets/img/logo-ivy.png" alt="IVY English"></span><span><b>Workbook online</b><small>Bridge-up (A1) · Kick-off (A2)</small></span></a>
+  <div class="r"><a href="../../#/">🏠 Trang chủ</a><a href="../../#/cua-em">🎒 Góc của em</a></div>
+</header>
+<main id="app"><div class="card">Đang tải…</div></main>
+<script src="../../assets/core.js"></script>
+<script>
+/* IVY Teen · Workbook online cho Bridge-up (Gold Experience A1) và Kick-off (Gold Experience A2).
+ * Mỗi Unit có 7 phần như trang Workbook: Vocabulary · Reading · Grammar · Listening · Speaking · Writing · Unit check.
+ * Nội dung là bản soạn mới theo chủ điểm, từ vựng, ngữ pháp và dạng bài của Workbook từng Unit (không chép nguyên văn sách).
+ * Link giao bài:  bai-tap/workbook/?lv=a1&u=3        (cả Unit)
+ *                 bai-tap/workbook/?lv=a1&u=3&sec=G  (một phần)
+ * Học sinh bấm "Chấm điểm" → kết quả từng câu tự gửi về bài thầy cô giao (IVY_CORE.reportWork, kind "wb"). */
+window.WB = { units: { a1: {}, a2: {} }, add(lv, u) { this.units[lv][u.n] = u; } };
+const LV = { a1: { name: "Bridge-up", cefr: "A1", book: "Gold Experience A1" }, a2: { name: "Kick-off", cefr: "A2", book: "Gold Experience A2" } };
+const SEC = { V: ["📚", "Vocabulary"], R: ["📖", "Reading"], G: ["🧩", "Grammar"], L: ["🎧", "Listening"], S: ["🗣️", "Speaking"], W: ["✍️", "Writing"], C: ["🏁", "Unit check"] };
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const C = () => window.IVY_CORE;
+const P = new URLSearchParams(location.search);
+const isStaff = () => { try { return !!(C() && C().isStaff()); } catch (e) { return false; } };
+const isHS = () => { try { const s = C() && C().session(); return !!(s && s.role === "hs"); } catch (e) { return false; } };
+
+/* ---------- tiện ích ---------- */
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+function shuffle(arr, seed) { const a = arr.slice(); let x = parseInt(hash(seed), 36) || 1; for (let i = a.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) >>> 0; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = (s) => String(s || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/[“”]/g, '"').replace(/£/g, "").replace(/\s+/g, " ").replace(/\s+([.,?!])/g, "$1").trim().replace(/[.!?]+$/, "").trim();
+const words = (s) => (String(s || "").trim().match(/[A-Za-zÀ-ỹ0-9'’-]+/g) || []).length;
+const joinTok = (t) => t.join(" ").replace(/\s+([.,?!])/g, "$1");
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+
+/* ---------- lưu tiến độ trên máy ---------- */
+const KEY = (lv, n) => `ivy-wb:${lv}:${n}`;
+function getSt(lv, n) { try { return JSON.parse(localStorage.getItem(KEY(lv, n)) || "null") || { ans: {}, done: {} }; } catch (e) { return { ans: {}, done: {} }; } }
+function putSt(lv, n, st) { try { localStorage.setItem(KEY(lv, n), JSON.stringify(st)); } catch (e) {} }
+
+/* ---------- âm thanh: file Gemini (audio/manifest.json) nếu có, không thì giọng trình duyệt ---------- */
+let MAN = null, speakTok = 0, curAudio = null, VOICES = [];
+const loadV = () => { VOICES = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter((v) => /^en/i.test(v.lang)); };
+if (window.speechSynthesis) { loadV(); speechSynthesis.onvoiceschanged = loadV; }
+const FEMALE = /^(Kore|Leda|Aoede|Zephyr|Callirrhoe|Autonoe|Despina|Erinome|Laomedeia|Achernar|Gacrux|Pulcherrima|Vindemiatrix|Sulafat)$/;
+function lineId(voice, text) { return voice + "_" + hash(voice + "|" + text); }
+function stopSpeak() { speakTok++; try { speechSynthesis.cancel(); } catch (e) {} if (curAudio) { curAudio.pause(); curAudio = null; } }
+function sayLine(text, voice, tok) {
+  return new Promise((res) => {
+    const id = lineId(voice, text);
+    if (MAN && MAN[id]) { const a = new Audio("audio/" + MAN[id]); curAudio = a; a.onended = a.onerror = () => res(); a.play().catch(() => res()); return; }
+    if (!window.speechSynthesis) { setTimeout(res, 400 + text.length * 55); return; }
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; u.rate = 0.9;
+    const fem = FEMALE.test(voice), pool = VOICES.filter((v) => /GB|US|AU/i.test(v.lang));
+    const pick = pool.filter((v) => (fem ? /female|woman|Libby|Sonia|Mia|Samantha|Karen|Moira|Serena|Google UK English Female/i : /male|Ryan|Daniel|Alex|Fred|Thomas|Google UK English Male/i).test(v.name));
+    u.voice = pick[0] || pool[0] || VOICES[0] || null; u.pitch = fem ? 1.15 : 0.9;
+    const fin = () => res(); u.onend = fin; u.onerror = fin;
+    speechSynthesis.speak(u); if (tok !== speakTok) fin();
+  });
+}
+async function playScript(au, onLine) {
+  stopSpeak(); const tok = speakTok;
+  for (let i = 0; i < au.l.length; i++) {
+    if (tok !== speakTok) return false;
+    const [who, text] = au.l[i]; onLine && onLine(i);
+    await sayLine(text, (au.v && au.v[who]) || "Kore", tok);
+    await new Promise((r) => setTimeout(r, 350));
+  }
+  return tok === speakTok;
+}
+
+/* ---------- trang chủ Workbook ---------- */
+let CAT = null;
+async function home() {
+  document.title = "IVY Teen · Workbook online";
+  CAT = CAT || (await fetch("catalog.json").then((r) => r.json()).catch(() => []));
+  const staff = isStaff();
+  $("app").innerHTML = `<div class="card hero"><img src="../../assets/img/panda-stack.png" alt=""><div><span class="eyebrow">Bài tập Workbook trên web</span><h1>Workbook online</h1>
+    <p class="muted" style="margin:4px 0 0">Mỗi Unit có 7 phần giống Workbook: Vocabulary · Reading · Grammar · Listening · Speaking · Writing · Unit check. Làm xong bấm <b>Chấm điểm</b> – máy chấm ngay, sai câu nào hiện đáp án câu đó, kết quả tự gửi cho thầy cô.</p>
+    ${staff ? `<p class="teacher" style="margin:10px 0 0">👩‍🏫 <b>Giao bài:</b> vào <b>Lớp của tôi → Giao bài → Chọn từ Kho bài tập → tab 📒 Workbook</b>, chọn cả Unit hoặc từng phần. Hoặc mở Unit bên dưới và bấm “Sao chép link giao bài”.</p>` : ""}</div></div>
+    ${CAT.map((lv) => `<div class="lv-h"><span class="tag">${esc(lv.cefr)}</span><h2 style="margin:0">${esc(lv.name)} · ${esc(lv.book)}</h2></div>
+      <div class="lv-grid">${lv.units.map((u) => { const st = getSt(lv.id, u.n), d = Object.values(st.done || {}), pct = Math.round((d.length / u.secs.length) * 100);
+        return `<a class="u-card" href="?lv=${lv.id}&u=${u.n}"><span class="eyebrow">${esc(u.name)}</span><b>${esc(u.title)}</b><small>${esc(u.topic)}</small><div class="bar"><i style="width:${pct}%"></i></div><small>${d.length}/${u.secs.length} phần${d.length ? ` · điểm TB ${Math.round(d.reduce((s, x) => s + x.pct, 0) / d.length)}%` : ""}</small></a>`; }).join("")}</div>`).join("")}`;
+}
+
+/* ---------- trang Unit ---------- */
+let U = null, LVID = "", CUR = "", ST = null, SHOWKEY = false;
+async function unitPage(lv, n) {
+  LVID = lv;
+  if (!WB.units[lv][n]) { try { await loadScript(`data/${lv}-u${n}.js?v=1`); } catch (e) {} }
+  U = WB.units[lv][n];
+  if (!U) { $("app").innerHTML = `<div class="card">Không tìm thấy Unit này. <a href="./">← Danh sách Unit</a></div>`; return; }
+  MAN = MAN || (await fetch("audio/manifest.json").then((r) => r.json()).catch(() => ({})));
+  ST = getSt(lv, n);
+  const want = P.get("sec"); CUR = U.secs.some((s) => s.k === want) ? want : (ST.last && U.secs.some((s) => s.k === ST.last) ? ST.last : U.secs[0].k);
+  document.title = `${LV[lv].name} · ${U.name} ${U.title} · Workbook`;
+  drawUnit();
+}
+function scoreCls(p) { return p >= 80 ? "g" : p >= 50 ? "o" : "b"; }
+function drawUnit() {
+  const lv = LV[LVID], staff = isStaff(), assigned = P.get("sec");
+  $("app").innerHTML = `<div class="card"><span class="eyebrow">${esc(lv.name)} ${esc(lv.cefr)} · ${esc(lv.book)} · Workbook</span><h1>${esc(U.name)} · ${esc(U.title)}</h1><div class="muted">${esc(U.topic)}</div></div>
+    <div class="layout"><aside class="side"><div class="secnav">${U.secs.map((s) => { const d = ST.done[s.k];
+      return `<button data-s="${s.k}" class="${s.k === CUR ? "on" : ""}"><span class="ic">${SEC[s.k][0]}</span><span class="nm">${SEC[s.k][1]}${assigned === s.k ? " 📌" : ""}</span>${d ? `<span class="sc ${scoreCls(d.pct)}">${d.pct}%</span>` : `<span class="sc n">—</span>`}</button>`; }).join("")}</div>
+      ${staff ? `<div class="teacher"><label><input type="checkbox" id="tKey" ${SHOWKEY ? "checked" : ""}> Hiện đáp án (giáo viên)</label>
+        <div style="margin-top:8px">Link giao bài:<br><button class="copy" data-cp="">📋 Cả ${esc(U.name)}</button> <button class="copy" data-cp="${CUR}">📋 Phần ${esc(SEC[CUR][1])}</button></div></div>` : ""}
+      <a class="small" href="./">← Tất cả Unit</a></aside>
+      <section class="card" id="secBox"></section></div>`;
+  document.querySelectorAll("[data-s]").forEach((b) => (b.onclick = () => { stopSpeak(); CUR = b.dataset.s; ST.last = CUR; putSt(LVID, U.n, ST); drawUnit(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+  if ($("tKey")) $("tKey").onchange = (e) => { SHOWKEY = e.target.checked; drawSec(); };
+  document.querySelectorAll("[data-cp]").forEach((b) => (b.onclick = () => { const url = location.href.split("?")[0] + `?lv=${LVID}&u=${U.n}` + (b.dataset.cp ? "&sec=" + b.dataset.cp : ""); (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Đã sao chép link giao bài")).catch(() => prompt("Link giao bài:", url)); }));
+  drawSec();
+}
+
+/* mỗi câu có khoá "e<số bài>-<số câu>" */
+function drawSec() {
+  const s = U.secs.find((x) => x.k === CUR), box = $("secBox"), done = ST.done[CUR], graded = !!(done && done.show);
+  const A = (ST.ans[CUR] = ST.ans[CUR] || {});
+  let h = `<span class="eyebrow">${SEC[s.k][0]} ${SEC[s.k][1]}</span><h2>${esc(s.t)}</h2>`;
+  if (s.text) h += `<div class="text">${esc(s.text)}</div>`;
+  if (s.audio) h += `<div class="player"><button id="play">▶ Nghe</button><span class="small muted" id="plInfo"></span></div>${graded || SHOWKEY ? `<details class="script"><summary><b>📜 Lời thoại (audioscript)</b></summary>${s.audio.l.map(([w, t]) => `<p><b>${esc(w)}:</b> ${esc(t)}</p>`).join("")}</details>` : ""}`;
+  s.ex.forEach((e, ei) => {
+    h += `<div class="ex"><h4><span class="no">${ei + 1}</span><span>${esc(e.h)}</span></h4>`;
+    if (e.bank) h += `<div class="bank" data-bank="${ei}">${e.bank.split("|").map((w) => `<span>${esc(w)}</span>`).join("")}</div>`;
+    if (e.k === "write") {
+      const v = A[`e${ei}`] || "";
+      h += `${e.tip ? `<p class="hint">${esc(e.tip)}</p>` : ""}<textarea class="w" data-w="${ei}" placeholder="Viết bài của em ở đây…">${esc(v)}</textarea><div class="wc" id="wc${ei}">${words(v)} từ · cần ít nhất ${e.min} từ</div>
+        ${(graded || SHOWKEY) && e.model ? `<div class="model"><b>Bài mẫu tham khảo:</b>\n${esc(e.model)}</div>` : ""}`;
+    } else e.q.forEach((q, qi) => (h += qHtml(e, ei, q, qi, A, graded)));
+    h += `</div>`;
+  });
+  const shown = done && done.show;
+  h += `<div class="actions"><button class="btn pri" id="grade">${shown ? "↻ Làm lại phần này" : "✅ Chấm điểm phần này"}</button>
+    ${nextSec() ? `<button class="btn" id="next">Phần tiếp: ${SEC[nextSec()][0]} ${SEC[nextSec()][1]} →</button>` : ""}
+    <span class="small muted">${isHS() ? "Kết quả tự gửi cho thầy cô khi em chấm điểm." : isStaff() ? "" : "Đăng nhập tài khoản học sinh để kết quả gửi cho thầy cô."}</span></div>
+    ${done ? `<div class="result ${scoreCls(done.pct)}"><span class="big">${done.pct}%</span><div><b>Đúng ${done.ok}/${done.n} câu</b>${done.wr ? ` · đã viết ${done.wr} bài (thầy cô chấm)` : ""}<br><span class="small">${done.pct >= 80 ? "Tuyệt vời! 🎉" : done.pct >= 50 ? "Khá rồi – xem lại các câu đỏ nhé." : "Em xem đáp án xanh rồi làm lại nhé 💪"}${done.tries > 1 ? ` · lần làm thứ ${done.tries}, cao nhất ${done.best}%` : ""}</span></div></div>` : ""}`;
+  box.innerHTML = h;
+  bind(s, A, graded);
+}
+function nextSec() { const i = U.secs.findIndex((x) => x.k === CUR); return U.secs[i + 1] ? U.secs[i + 1].k : ""; }
+function keyOf(e, q) { // đáp án đúng để hiển thị
+  if (e.k === "mc") return q[1].split("|")[q[2]];
+  if (e.k === "tf") return q[1] ? "True" : "False";
+  if (e.k === "gap") return q[1].split("|")[0];
+  if (e.k === "match") return q[1];
+  if (e.k === "order") return joinTok(q.split(" "));
+  return "";
+}
+function isRight(e, q, v) {
+  if (v == null || v === "") return false;
+  if (e.k === "mc") return +v === q[2];
+  if (e.k === "tf") return +v === (q[1] ? 1 : 0);
+  if (e.k === "gap") return q[1].split("|").some((a) => norm(a) === norm(v));
+  if (e.k === "match") return v === q[1];
+  if (e.k === "order") { const t = q.split(" "); let idx = []; try { idx = JSON.parse(v); } catch (x) {} return idx.length === t.length && norm(joinTok(idx.map((i) => t[i]))) === norm(joinTok(t)); }
+  return false;
+}
+function qHtml(e, ei, q, qi, A, graded) {
+  const id = `e${ei}-${qi}`, v = A[id], ok = graded ? isRight(e, q, v) : null, cls = graded ? (ok ? "ok" : "bad") : "";
+  const key = SHOWKEY && !graded ? `<span class="ans-key">✔ ${esc(keyOf(e, q))}</span>` : "";
+  let body = "";
+  if (e.k === "mc" || e.k === "tf") {
+    const opts = e.k === "tf" ? ["True", "False"].map((t, i) => [t, i === 0 ? 1 : 0]) : shuffle(q[1].split("|").map((t, i) => [t, i]), id + q[0]);
+    const corr = e.k === "tf" ? (q[1] ? 1 : 0) : q[2];
+    body = `${esc(q[0])}${key}<div class="opts">${opts.map(([t, i]) => { let c = String(v) === String(i) ? "sel" : ""; if (graded) c = i === corr ? "right" : String(v) === String(i) ? "wrong" : ""; return `<button class="opt ${c}" data-q="${id}" data-v="${i}">${esc(t)}</button>`; }).join("")}</div>`;
+  } else if (e.k === "gap") {
+    const inp = `<input class="gap ${graded ? (ok ? "right" : "wrong") : ""}" data-g="${id}" value="${esc(v || "")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${graded ? "readonly" : ""}>`;
+    const parts = q[0].split("___");
+    body = parts.length > 1 ? esc(parts[0]) + inp + esc(parts.slice(1).join("___")) : esc(q[0]) + " " + inp;
+    if (graded && !ok) body += `<span class="fix">→ ${esc(keyOf(e, q))}</span>`;
+    body += key;
+  } else if (e.k === "match") {
+    const all = shuffle(e.q.map((x) => x[1]), "m" + ei + e.h);
+    body = `<div class="mrow"><b>${esc(q[0])}</b><select class="m ${graded ? (ok ? "right" : "wrong") : ""}" data-m="${id}" ${graded ? "disabled" : ""}><option value="">— chọn —</option>${all.map((r) => `<option ${v === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>${graded && !ok ? `<span class="fix">→ ${esc(q[1])}</span>` : ""}${key}`;
+  } else if (e.k === "order") {
+    const toks = q.split(" "), picked = v ? JSON.parse(v) : [], used = new Set(picked);
+    let pool = shuffle(toks.map((t, i) => i), id + q); if (pool.every((x, i) => x === i) && toks.length > 1) pool = pool.slice(1).concat(pool[0]);
+    body = `<div class="ord-ans ${graded ? (ok ? "right" : "wrong") : ""}" data-oa="${id}">${picked.map((i) => `<button class="tok" data-o="${id}" data-i="${i}" ${graded ? "disabled" : ""}>${esc(toks[i])}</button>`).join("") || `<span class="small muted" style="padding:4px">Bấm các từ bên dưới theo đúng thứ tự…</span>`}</div>
+      <div class="ord-pool">${pool.filter((i) => !used.has(i)).map((i) => `<button class="tok" data-o="${id}" data-i="${i}" ${graded ? "disabled" : ""}>${esc(toks[i])}</button>`).join("")}</div>${graded && !ok ? `<span class="fix">→ ${esc(keyOf(e, q))}</span>` : ""}${key}`;
+  }
+  return `<div class="q ${cls}"><span class="n">${qi + 1}</span><div class="body">${body}</div></div>`;
+}
+function save() { putSt(LVID, U.n, ST); }
+function bind(s, A, graded) {
+  if ($("play")) {
+    const max = 3; let left = graded || isStaff() ? 99 : max - ((ST.plays && ST.plays[CUR]) || 0);
+    const info = () => ($("plInfo").textContent = graded || isStaff() ? "Nghe tự do (đã chấm điểm)" : `Còn ${Math.max(0, left)} lượt nghe · không tua được, nghe kỹ nhé!`);
+    info(); if (left <= 0) $("play").disabled = true;
+    $("play").onclick = async () => {
+      if (left <= 0) return; left--; if (!graded && !isStaff()) { ST.plays = ST.plays || {}; ST.plays[CUR] = (ST.plays[CUR] || 0) + 1; save(); }
+      $("play").disabled = true; $("play").textContent = "🔊 Đang phát…"; info();
+      await playScript(s.audio);
+      $("play").textContent = "▶ Nghe lại"; $("play").disabled = left <= 0; info();
+    };
+  }
+  if (graded) { $("grade").onclick = () => { stopSpeak(); ST.ans[CUR] = {}; if (ST.plays) ST.plays[CUR] = 0; ST.done[CUR] = Object.assign({}, ST.done[CUR], { show: false }); save(); drawSec(); }; }
+  else $("grade").onclick = () => grade(s);
+  if ($("next")) $("next").onclick = () => { stopSpeak(); CUR = nextSec(); ST.last = CUR; save(); drawUnit(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  if (graded) return;
+  let lastGap = null;
+  document.querySelectorAll("[data-q]").forEach((b) => (b.onclick = () => { A[b.dataset.q] = b.dataset.v; save(); b.parentNode.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); }));
+  document.querySelectorAll("[data-g]").forEach((i) => { i.oninput = () => { A[i.dataset.g] = i.value; save(); }; i.onfocus = () => (lastGap = i); });
+  document.querySelectorAll("[data-bank]").forEach((bk) => bk.querySelectorAll("span").forEach((sp) => (sp.onclick = () => {
+    const ei = bk.dataset.bank, target = lastGap && lastGap.dataset.g.startsWith(`e${ei}-`) ? lastGap : [...document.querySelectorAll(`[data-g^="e${ei}-"]`)].find((x) => !x.value);
+    if (target) { target.value = sp.textContent; A[target.dataset.g] = target.value; save(); const nx = [...document.querySelectorAll(`[data-g^="e${ei}-"]`)].find((x) => !x.value); if (nx) { nx.focus(); lastGap = nx; } }
+  })));
+  document.querySelectorAll("[data-m]").forEach((sel) => (sel.onchange = () => { A[sel.dataset.m] = sel.value; save(); }));
+  document.querySelectorAll("[data-o]").forEach((b) => (b.onclick = () => {
+    const id = b.dataset.o, i = +b.dataset.i, arr = A[id] ? JSON.parse(A[id]) : [];
+    const k = arr.indexOf(i); if (k >= 0) arr.splice(k, 1); else arr.push(i);
+    A[id] = arr.length ? JSON.stringify(arr) : ""; save(); drawSec();
+  }));
+  document.querySelectorAll("[data-w]").forEach((t) => (t.oninput = () => { A[`e${t.dataset.w}`] = t.value; save(); const e = s.ex[+t.dataset.w]; $("wc" + t.dataset.w).textContent = `${words(t.value)} từ · cần ít nhất ${e.min} từ`; }));
+}
+function grade(s) {
+  const A = ST.ans[CUR] || {};
+  let ok = 0, n = 0, blank = 0, wr = 0, short = 0; const log = [];
+  s.ex.forEach((e, ei) => {
+    if (e.k === "write") {
+      const t = (A[`e${ei}`] || "").trim(); if (!t) { blank++; return; }
+      wr++; if (words(t) < e.min) short++;
+      log.push({ q: "✍️ " + e.h, a: t, k: "(thầy cô chấm bài viết)", ok: "" }); return;
+    }
+    e.q.forEach((q, qi) => {
+      const id = `e${ei}-${qi}`, v = A[id]; n++; if (v == null || v === "") blank++;
+      const r = isRight(e, q, v); if (r) ok++;
+      let shownA = v ?? ""; if (e.k === "mc" && v !== undefined && v !== "") shownA = q[1].split("|")[+v]; if (e.k === "tf" && v !== undefined && v !== "") shownA = +v ? "True" : "False"; if (e.k === "order" && v) shownA = joinTok(JSON.parse(v).map((i) => q.split(" ")[i]));
+      log.push({ q: (e.k === "order" ? "Sắp xếp: " + q.split(" ").slice(0, 4).join(" ") + "…" : e.k === "match" ? "Nối: " + q[0] : e.k === "tf" ? q[0] + " (T/F)" : q[0]).slice(0, 160), a: String(shownA).slice(0, 300), k: keyOf(e, q), ok: r });
+    });
+  });
+  const b = $("grade");
+  if (blank && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = `Còn ${blank} câu chưa làm – bấm lần nữa để vẫn chấm`; return; }
+  if (short && !b.dataset.sure2) { b.dataset.sure2 = "1"; b.textContent = `Bài viết chưa đủ số từ – bấm lần nữa để vẫn nộp`; return; }
+  stopSpeak();
+  const pct = n ? Math.round((ok / n) * 100) : 100, prev = ST.done[CUR] || {};
+  ST.done[CUR] = { pct, ok, n, wr, show: true, at: Date.now(), tries: (prev.tries || 0) + 1, best: Math.max(prev.best || 0, pct) };
+  save(); drawUnit();
+  try {
+    if (isHS() && C() && C().reportWork) C().reportWork({ kind: "wb", lv: LVID, u: U.n, sec: CUR, ofAll: U.secs.length }, { key: CUR, title: `Workbook ${U.name} · ${SEC[CUR][1]}`, pct, ok, n, log });
+  } catch (e) {}
+}
+
+const lv = P.get("lv"), un = P.get("u");
+if (lv && LV[lv] && un != null) unitPage(lv, un); else home();
+</script>
+</body>
+</html>

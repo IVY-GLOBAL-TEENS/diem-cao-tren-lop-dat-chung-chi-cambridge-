@@ -219,6 +219,7 @@
   /* ---------- Kết quả làm bài trên web → bài thầy cô giao ----------
    * Phòng thi ảo / Kho đề KET / Kho đề PET gọi reportWork(w, res) khi học sinh làm xong một phần:
    *   w   = {kind:"unit", lv, u, act, sec, ofSec, ofAll} | {kind:"ket", id, part} | {kind:"pet", topic, skill, ofSkill, ofAll} | {kind:"room", ex, sk} | {kind:"shadow", book}
+   *         | {kind:"wb", lv, u, sec, ofAll}  (Workbook online bai-tap/workbook/?lv=a1&u=3&sec=G)
    *   res = {key, title, pct, ok, n, log:[{q, a, k, ok}]}  (log: từng câu – câu hỏi, em trả lời, đáp án, đúng/sai)
    * Kết quả lưu vào mọi bài được giao có link khớp; giáo viên xem điểm từng phần và từng câu. */
   const BASE = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/core\.js.*$/, "");
@@ -227,6 +228,7 @@
     if (!link) return null; let u; try { u = new URL(link, location.href); } catch (e) { return null; }
     if (/\/phong-thi\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u")) return { kind: "unit", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), act: u.searchParams.get("act") || "", sec: u.searchParams.get("sec") || "" };
     if (/\/phong-thi\/shadowing\/(index\.html)?$/.test(u.pathname) && u.hash.length > 1) return { kind: "shadow", book: decodeURIComponent(u.hash.slice(1)).split(/[/?]/)[0] };
+    if (/\/bai-tap\/workbook\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u") != null) return { kind: "wb", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), sec: u.searchParams.get("sec") || "" };
     return null;
   }
   function workMatch(t, w) {
@@ -236,12 +238,14 @@
     if (w.kind === "pet") return t.topic === w.topic && (!t.skill || t.skill === w.skill);
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
     if (w.kind === "shadow") return t.book === w.book;
+    if (w.kind === "wb") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.sec || t.sec === w.sec);
     return false;
   }
   function partsOf(t, w) {
     if (w.kind === "unit") return t.act ? 1 : t.sec ? w.ofSec || 1 : w.ofAll || 1;
     if (w.kind === "ket") return t.part ? 1 : 2;
     if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
+    if (w.kind === "wb") return t.sec ? 1 : w.ofAll || 1;
     return 1;
   }
   /* Tổng kết các phần đã làm của 1 học sinh trong 1 bài: {done, of, pct (điểm TB các phần đã làm), prog (% lượng bài đã làm), ok, n} */

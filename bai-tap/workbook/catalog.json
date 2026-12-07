@@ -1,0 +1,1458 @@
+[
+ {
+  "id": "a1",
+  "name": "Bridge-up",
+  "cefr": "A1",
+  "book": "Gold Experience A1",
+  "units": [
+   {
+    "n": 0,
+    "name": "Starter",
+    "title": "Hello!",
+    "topic": "to be · tính từ sở hữu · 's · gia đình, số, tháng, quốc tịch",
+    "items": 73,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Family · Numbers · Countries and nationalities",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Posts about family",
+      "items": 9,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "to be · possessive adjectives · possessive 's",
+      "items": 21,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Dates and nationalities",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Talking about you",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Capital letters · A personal profile",
+      "items": 4,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 1,
+    "name": "Unit 1",
+    "title": "Come in",
+    "topic": "đồ vật trong phòng, ngôi nhà · there is/are · have got · giới từ nơi chốn",
+    "items": 68,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Things in a room · Prepositions of place · The home",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "A birthday surprise",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "there is / there are (+ some / any) · have got",
+      "items": 16,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Homes around the world",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Phone conversations",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Capital letters · My favourite things",
+      "items": 5,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "name": "Unit 2",
+    "title": "What a week!",
+    "topic": "hoạt động hằng ngày, thời gian rảnh, môn học · hiện tại đơn · nói giờ · in/on/at",
+    "items": 78,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Everyday activities · Free time · Telling the time",
+      "items": 16,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "A different school day",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Present simple · Questions and short answers · in / on / at",
+      "items": 26,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Going to school",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Answering questions about you",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Punctuation · Interview questions",
+      "items": 7,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "name": "Unit 3",
+    "title": "Animal magic",
+    "topic": "động vật, thế giới quanh ta · trạng từ tần suất · từ để hỏi Wh- · and / but",
+    "items": 74,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Animals · Parts of animals · The world around us",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "What are pangolins like?",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Adverbs of frequency · Question words",
+      "items": 19,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A nature reserve",
+      "items": 7,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Saying what you think and why",
+      "items": 9,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "and / but · Describing an animal",
+      "items": 5,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "name": "Unit 4",
+    "title": "Let's explore",
+    "topic": "địa điểm trong thành phố, phương tiện · mệnh lệnh · must/mustn't · can · đại từ tân ngữ",
+    "items": 72,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Places in town · Vehicles",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "City Quest – a real-world adventure game",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Imperatives · must / mustn't · can / can't · Object pronouns",
+      "items": 19,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A game app",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Visiting a new place · Asking for help",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Notes, lists and messages",
+      "items": 9,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "name": "Unit 5",
+    "title": "Fun with food",
+    "topic": "đồ ăn, thức uống, thời tiết · hiện tại tiếp diễn · a/some/any · How much / How many",
+    "items": 67,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Food and drink · The weather",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "A festival night",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Present continuous · Countable and uncountable nouns",
+      "items": 19,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A kite festival",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Talking about pictures · Finding differences",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Planning a party",
+      "items": 6,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "name": "Unit 6",
+    "title": "Back in time",
+    "topic": "tính từ mô tả đồ vật, động từ hoạt động · was/were · there was/were · quá khứ đơn có quy tắc",
+    "items": 76,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Adjectives to describe things · Things we do",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "A TV show about the past",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Past simple: be · Past simple: regular verbs",
+      "items": 19,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A night in a castle",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Life in the past · Supporting a partner",
+      "items": 9,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "A blog post about a museum",
+      "items": 9,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "name": "Unit 7",
+    "title": "Bright sparks",
+    "topic": "nghề nghiệp, động từ bất quy tắc · quá khứ đơn bất quy tắc & câu hỏi · Wh- quá khứ · when",
+    "items": 68,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Jobs · Irregular verbs",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Amazing teenagers",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Past simple: irregular verbs and questions · Question words",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Making a robot for a competition",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Telling a story from pictures",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Writing about a famous person",
+      "items": 7,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "name": "Unit 8",
+    "title": "Top to toe",
+    "topic": "bộ phận cơ thể, ngoại hình, quần áo · so sánh hơn · so sánh nhất · phỏng đoán",
+    "items": 72,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Parts of the body · Appearance · Clothes",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Twins – the same but different",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Comparative adjectives · Superlative adjectives",
+      "items": 19,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Record breakers",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Making guesses",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "A short story: a visit to a pet shop",
+      "items": 8,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "name": "Unit 9",
+    "title": "School's out",
+    "topic": "thể thao, hoạt động, vấn đề sức khoẻ · be going to · like/love + V-ing · want to",
+    "items": 62,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Sport and activities · Health problems",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Summer activities to try",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "be going to · like / love + -ing · want to + infinitive",
+      "items": 14,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Holiday plans",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Planning an activity weekend",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "A holiday postcard",
+      "items": 6,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "name": "Kick-off",
+  "cefr": "A2",
+  "book": "Gold Experience A2",
+  "units": [
+   {
+    "n": 0,
+    "name": "Starter",
+    "title": "This is me!",
+    "topic": "gia đình, sở thích, thông tin cá nhân, ngôn ngữ lớp học · be · have got · hiện tại đơn · a/an/some/any",
+    "items": 63,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Free-time activities · Personal information",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "New members' noticeboard",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "be · have got · present simple · there is/are · a/an/some/any",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Classroom language",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Asking for help in class",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Personal details · An email to a penfriend",
+      "items": 3,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 1,
+    "name": "Unit 1",
+    "title": "My time",
+    "topic": "sở thích, thời gian rảnh · hiện tại đơn + trạng từ tần suất · much / many / a lot of",
+    "items": 69,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Hobbies · Free-time collocations",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Three teens, three unusual hobbies",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Present simple + adverbs of frequency · much / many / a lot of",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A cooking day at a café",
+      "items": 6,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Talking about free time",
+      "items": 9,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "An invitation to a club",
+      "items": 8,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 2,
+    "name": "Unit 2",
+    "title": "Are you online?",
+    "topic": "công nghệ, máy tính · hiện tại tiếp diễn · hiện tại đơn và hiện tại tiếp diễn · and / but / because",
+    "items": 65,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Technology · Computer verbs",
+      "items": 16,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "A weekend without technology",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Present continuous · Present simple and present continuous",
+      "items": 19,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Short conversations",
+      "items": 4,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Describing a photo",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "and · but · because – My favourite app",
+      "items": 5,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "name": "Unit 3",
+    "title": "The right answer!",
+    "topic": "trường học, môn học · quá khứ đơn · was/were · câu hỏi quá khứ · từ nối trình tự",
+    "items": 66,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "School places · School collocations · Subjects",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Schools on boats",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Past simple · was / were · Past simple questions",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A school trip",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Asking about the past",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Sequencing words · A school day to remember",
+      "items": 4,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "name": "Unit 4",
+    "title": "Open 24/7",
+    "topic": "mua sắm, cửa hàng · so sánh hơn · so sánh nhất · hỏi và chỉ đường",
+    "items": 62,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Shopping · Shopping verbs",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "The shop of the future",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Comparative adjectives · Superlative adjectives",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A shopping centre announcement",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Asking for and giving directions",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "My favourite place",
+      "items": 6,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "name": "Unit 5",
+    "title": "That's entertainment!",
+    "topic": "phim ảnh, giải trí, người biểu diễn · quá khứ tiếp diễn · quá khứ tiếp diễn và quá khứ đơn · kể chuyện",
+    "items": 62,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Types of film · Entertainers · Opinion adjectives",
+      "items": 16,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "The open-air cinema",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Past continuous · Past continuous and past simple",
+      "items": 14,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "The school talent show",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Talking about preferences",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Writing a story",
+      "items": 4,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "name": "Unit 6",
+    "title": "Are we there yet?",
+    "topic": "phương tiện, du lịch · be going to & will · hiện tại tiếp diễn chỉ tương lai · giới từ to/by/at/in/on",
+    "items": 64,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Transport · Travel verbs · Travel places",
+      "items": 16,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "An email about a trip",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "be going to and will · Present continuous for future arrangements",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "A geography trip",
+      "items": 6,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Talking about plans",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "An email about a trip",
+      "items": 5,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 7,
+    "name": "Unit 7",
+    "title": "Team spirit",
+    "topic": "thể thao, dụng cụ · can / could · have to / had to · must · trạng từ cách thức",
+    "items": 60,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Sports · Sports equipment · practice / practise",
+      "items": 14,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Get moving!",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "can / could · have to / don't have to / had to · must",
+      "items": 15,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Sports conversations",
+      "items": 4,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Making requests",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "Adverbs · An email about a new sport",
+      "items": 6,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 8,
+    "name": "Unit 8",
+    "title": "Wild world",
+    "topic": "địa hình tự nhiên, thời tiết, tính từ mạnh · hiện tại hoàn thành · ever / never · fun / funny",
+    "items": 66,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Landscapes · Weather · Extreme adjectives",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Island life",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "Present perfect · ever / never",
+      "items": 18,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Geography homework",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Giving opinions",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "An email from a wild place",
+      "items": 3,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   },
+   {
+    "n": 9,
+    "name": "Unit 9",
+    "title": "Feeling good",
+    "topic": "món ăn, nấu ăn, sức khoẻ · câu điều kiện loại 1 · should / shouldn't · because / so",
+    "items": 61,
+    "secs": [
+     {
+      "k": "V",
+      "ic": "📚",
+      "n": "Vocabulary",
+      "t": "Food · Cooking verbs · Health problems",
+      "items": 17,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "R",
+      "ic": "📖",
+      "n": "Reading",
+      "t": "Tiny Kitchen",
+      "items": 6,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "G",
+      "ic": "🧩",
+      "n": "Grammar",
+      "t": "First conditional · should / shouldn't",
+      "items": 13,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "L",
+      "ic": "🎧",
+      "n": "Listening",
+      "t": "Picnic plans",
+      "items": 5,
+      "write": 0,
+      "audio": true
+     },
+     {
+      "k": "S",
+      "ic": "🗣️",
+      "n": "Speaking",
+      "t": "Giving advice · Choosing",
+      "items": 7,
+      "write": 0,
+      "audio": false
+     },
+     {
+      "k": "W",
+      "ic": "✍️",
+      "n": "Writing",
+      "t": "because or so · A story",
+      "items": 5,
+      "write": 1,
+      "audio": false
+     },
+     {
+      "k": "C",
+      "ic": "🏁",
+      "n": "Unit check",
+      "t": "Unit check",
+      "items": 8,
+      "write": 0,
+      "audio": false
+     }
+    ]
+   }
+  ]
+ }
+]
