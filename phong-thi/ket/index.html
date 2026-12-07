@@ -287,6 +287,40 @@ let GRANTS = null;
 const MODEMAP = { practice:"luyen", test:"test" };
 function whenCore(){ return new Promise(r=>{ if(window.IVY_CORE) return r(window.IVY_CORE); window.addEventListener("ivy-core", ()=>r(window.IVY_CORE), {once:true}); setTimeout(()=>r(window.IVY_CORE||null), 8000); }); }
 function kGrant(id, part, mode){ if(!IS_HS) return { staff:true, mode:"" }; const C=window.IVY_CORE; if(!C || !GRANTS) return null; return C.allowed({kind:"ket", id, part:part||""}, mode) || null; }
+/* Part được làm của 1 kỹ năng trong đề: null = mọi part; [1,2] = chỉ các part này (bài giao dạng bộ part lẻ) */
+function kParts(id, paper){
+  if(!IS_HS || !GRANTS || !GRANTS.list) return null;
+  const L = GRANTS.list.filter(g=>g.kind==="ket" && g.id===id && (!g.part || g.part===paper));
+  if(!L.length || L.some(g=>!g.parts)) return null;
+  return [...new Set(L.flatMap(g=>g.parts))].sort((a,b)=>a-b);
+}
+function partKey(pt){ return String(pt).includes("+") ? String(pt) : (+pt||0); }
+function partList(paper, pt){ return String(pt).includes("+") ? String(pt).split("+").map(Number) : (+pt ? [+pt] : partNums(paper)); }
+function partOk(paper, pt){ const a = kParts(cur.id, paper); return !a || (+pt!==0 || String(pt).includes("+")) && partList(paper, pt).every(n=>a.includes(n)); }
+const PAPER_LBL = {rw:"Reading & Writing", l:"Listening", s:"Speaking"};
+function setItems(code){ const C=window.IVY_CORE; return C && C.ketSet ? C.ketSet(code) : []; }
+function partDone(id, paper, pn){
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k.startsWith(`ketbank:run:${id}:${paper}-`)) continue;
+    const r=JSON.parse(localStorage.getItem(k)); if(r && (paper==="rw"?r.doneRW:r.doneL) && (!pn || (r.parts||[]).includes(pn))) return true; } }catch(e){}
+  return false;
+}
+function setPage(code){
+  const items = setItems(code).filter(i=>cache[i.id]);
+  try{ sessionStorage.setItem("ket-bo", code); }catch(e){}
+  const by = {}; items.forEach(i=>{ (by[i.id] = by[i.id] || []).push(i); });
+  const ok = !IS_HS || (GRANTS && GRANTS.list.some(g=>g.kind==="ket" && g.bo===code));
+  document.title = "Bộ part luyện đề · KET for Schools";
+  const head = `<div class="testhead"><button class="back" onclick="go('')">← Chủ điểm</button><div><div class="sub">KET for Schools · Bộ part thầy cô chọn</div><h1>📋 ${items.length} part từ ${Object.keys(by).length} đề</h1></div></div>`;
+  if(!items.length){ $("#app").innerHTML = head + `<div class="box"><p>Link bộ đề không hợp lệ.</p></div>`; return; }
+  if(!ok){ $("#app").innerHTML = head + lockBox(); return; }
+  const lbl = i => i.paper==="s" ? "Speaking" : i.pn ? `${i.paper==="rw"?"Reading & Writing":"Listening"} · Part ${i.pn}` : `${PAPER_LBL[i.paper]} (cả bài)`;
+  const sub = i => i.pn && PARTS[i.paper] ? PARTS[i.paper][i.pn].name : "";
+  $("#app").innerHTML = head + `<div class="chooser-hero">${mascot("wave","bob")}<div class="bubble">Thầy cô đã chọn các part dưới đây. Bấm vào từng đề để làm, xong part nào sẽ có dấu ✅.</div></div>
+    ${Object.entries(by).map(([id, L])=>{ const c=cache[id], tp=TOPICS.find(t=>t.id===c.topic)||{};
+      const papers=[...new Set(L.map(i=>i.paper))];
+      return `<section class="box"><h2 style="margin-top:0">${tp.icon||""} Đề ${+c.topic}.${c.testNo} · ${esc(c.title)}</h2>
+        <div class="books">${papers.map(pp=>`<a class="book" style="text-decoration:none" href="#${id}/${pp}"><b>${PAPER_LBL[pp]}</b><span>${L.filter(i=>i.paper===pp).map(i=>`${pp!=="s"&&partDone(id,pp,i.pn)?"✅ ":""}${esc(i.pn?"Part "+i.pn+" – "+sub(i):lbl(i))}`).join("<br>")}</span></a>`).join("")}</div></section>`; }).join("")}`;
+}
 const LOCK_TXT = "Đề này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, đề sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
 function lockBox(t){ return `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2 style="margin:6px 0">Chưa được giao</h2><p style="max-width:520px;margin:0 auto">${t||LOCK_TXT}</p>${GRANTS && GRANTS.error ? `<p class="muted">${esc(GRANTS.error)}</p>` : ""}<p style="margin-top:14px"><a class="primary" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; }
 function lockPage(id){
@@ -296,9 +330,9 @@ function lockPage(id){
 function grantStrip(){
   if(!IS_HS) return "";
   if(!GRANTS) return `<div class="box"><b>Đang kiểm tra đề thầy cô giao…</b></div>`;
-  const L = GRANTS.list.filter(g=>g.kind==="ket" && cache[g.id]);
+  const L = GRANTS.list.filter(g=>g.kind==="ket" && cache[g.id]).filter((g,i,a)=>!g.bo || a.findIndex(x=>x.aid===g.aid)===i);
   const PL = {l:"Listening", rw:"Reading & Writing", s:"Speaking"};
-  return `<section class="box"><h2>📋 Đề thầy cô giao đang mở</h2>${L.length ? `<div class="books">${L.map(g=>`<a class="book" style="text-decoration:none" href="#${g.id}${g.part?"/"+g.part:""}"><b>${esc(g.title)}</b><span>${g.part?PL[g.part]:"Cả đề"} · hạn ${esc(g.due.split("-").reverse().join("/"))}${g.mode==="test"?" · chỉ Test":g.mode==="luyen"?" · chỉ Luyện tập":""}</span></a>`).join("")}</div>` : `<p class="muted" style="margin:0">Hiện chưa có đề KET nào được giao. Các đề bên dưới đang khoá 🔒.</p>`}</section>`;
+  return `<section class="box"><h2>📋 Đề thầy cô giao đang mở</h2>${L.length ? `<div class="books">${L.map(g=>`<a class="book" style="text-decoration:none" href="#${g.bo?"bo/"+g.bo:g.id+(g.part?"/"+g.part:"")}"><b>${esc(g.title)}</b><span>${g.bo?"Bộ part lẻ":g.part?PL[g.part]+(g.parts?" · Part "+g.parts.join(", "):""):"Cả đề"} · hạn ${esc(g.due.split("-").reverse().join("/"))}${g.mode==="test"?" · chỉ Test":g.mode==="luyen"?" · chỉ Luyện tập":""}</span></a>`).join("")}</div>` : `<p class="muted" style="margin:0">Hiện chưa có đề KET nào được giao. Các đề bên dưới đang khoá 🔒.</p>`}</section>`;
 }
 window.addEventListener("hashchange", route);
 
@@ -323,7 +357,8 @@ function route(){
   TTS.stop(); clearInterval(timerInt);
   const h = location.hash.replace("#","");
   const mt = h.match(/^(t\d\d-\d)(?:\/(rw|l|s|v))?$/);
-  if(mt && cache[mt[1]]){ if(kGrant(mt[1])) openTest(mt[1], mt[2]); else lockPage(mt[1]); }
+  if(h.startsWith("bo/")) setPage(h.slice(3));
+  else if(mt && cache[mt[1]]){ if(kGrant(mt[1])) openTest(mt[1], mt[2]); else lockPage(mt[1]); }
   else home();
   window.scrollTo(0,0);
 }
@@ -400,11 +435,13 @@ function runQs(run){ const out=[]; run.parts.forEach(pt=>{ const [a,b]=PARTS[run
 function runAutoQs(run){ return runQs(run).filter(n => run.paper==="l" || n<=30); }
 function runMinutes(run){ return run.parts.reduce((s,pt)=>s+PARTS[run.paper][pt].min,0); }
 function runKey(paper, part, mode){ return `${paper}-${part||"all"}-${mode}`; }
-function runLabel(run){ return `${run.paper==="rw"?"Reading & Writing":"Listening"} – ${run.part?("Part "+run.part):"cả bài"}`; }
-function newRun(paper, part, mode){ return { key: runKey(paper,part,mode), paper, part: +part||0, parts: +part?[+part]:partNums(paper), mode, rw:{}, l:{}, w6:"", w7:"", plays:{}, doneRW:false, doneL:false }; }
+function runLabel(run){ return `${run.paper==="rw"?"Reading & Writing":"Listening"} – ${run.part?("Part "+String(run.part).split("+").join(" + ")):"cả bài"}`; }
+function newRun(paper, part, mode){ part = partKey(part); return { key: runKey(paper,part,mode), paper, part, parts: partList(paper, part), mode, rw:{}, l:{}, w6:"", w7:"", plays:{}, doneRW:false, doneL:false }; }
 function getRun(paper, part, mode){ return store.get(`run:${cur.id}:${runKey(paper,part,mode)}`, null); }
 function getRunByKey(key){ return store.get(`run:${cur.id}:${key}`, null); }
-function allRuns(){ const out=[]; ["rw","l"].forEach(p=>[0,...partNums(p)].forEach(pt=>["practice","test"].forEach(m=>{ const r=getRun(p,pt,m); if(r) out.push(r); }))); return out; }
+function allRuns(){ const out=[]; ["rw","l"].forEach(p=>[0,...partNums(p)].forEach(pt=>["practice","test"].forEach(m=>{ const r=getRun(p,pt,m); if(r) out.push(r); })));
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith(`ketbank:run:${cur.id}:`) && k.split(":")[3].split("-")[1].includes("+")){ const r=JSON.parse(localStorage.getItem(k)); if(r) out.push(r); } } }catch(e){}
+  return out; }
 function runDone(r){ return r.paper==="rw" ? !!r.doneRW : !!r.doneL; }
 function runScore(r){ const prev=state; state=r; const qs=runAutoQs(r); const s=qs.filter(n=>xpCorrect(r.paper,n).ok).length; state=prev; return [s, qs.length]; }
 function runViol(r){ return ((r.viol||{})[r.paper]||[]); }
@@ -422,9 +459,11 @@ function openTest(id, tab){
   if(typeof loadExp==="function") loadExp(id).then(()=>{ if(cur && cur.id===id && !document.getElementById("xp")) showTab(); });
   const topic = TOPICS.find(t=>t.id===cur.topic) || {};
   document.title = `${topic.en} – Đề ${cur.testNo} · KET for Schools`;
+  let bo = ""; try{ bo = sessionStorage.getItem("ket-bo")||""; }catch(e){}
+  if(bo && !setItems(bo).some(i=>i.id===id)) bo = "";
   $("#app").innerHTML = `
   <div class="testhead">
-    <button class="back" onclick="go('')">← Chủ điểm</button>
+    <button class="back" onclick="go('${bo?"bo/"+esc(bo):""}')">← ${bo?"Bộ part được giao":"Chủ điểm"}</button>
     <div><div class="sub">${topic.icon||""} Chủ điểm ${+cur.topic}: ${esc(topic.en)} (${esc(topic.vi)}) · Đề ${cur.testNo}</div><h1>${esc(cur.title)}</h1></div>
   </div>
   <div class="tabs">
@@ -455,6 +494,7 @@ function showTab(){
 }
 function chooserHTML(paper){
   const rw = paper==="rw", tot = rw ? 60 : 35;
+  const allow = kParts(cur.id, paper);
   const gr = kGrant(cur.id, paper) || {}, only = gr.mode==="test" ? "test" : gr.mode==="luyen" ? "practice" : null;
   if(only && page) page.mode = only;
   const m = (page && page.mode) || "practice", test = m==="test";
@@ -464,35 +504,38 @@ function chooserHTML(paper){
       btn = test ? "📝 Test lại" : "📘 Luyện lại"; }
     else if(r && r["xpstarted_"+paper]){ btn = test ? "▶ Tiếp tục Test" : "▶ Tiếp tục luyện"; st = `<span class="rs prog">Đang làm dở</span>`; }
     return { btn:`<button class="mbtn ${m}" data-act="run" data-paper="${paper}" data-part="${pt}" data-mode="${m}">${btn}</button>`, st }; };
-  const card = pt => { const P = pt ? PARTS[paper][pt] : null; const a = row(pt);
-    const title = pt ? `Part ${pt}` : `Cả bài ${rw?"Reading & Writing":"Listening"}`;
-    const sub = pt ? `${P.name} · ${P.task}` : (rw ? "7 phần · câu 1–32 · như đề thi thật" : "5 phần · câu 1–25 · như đề thi thật");
-    const meta = test ? `⏱ ${pt?P.min:tot} phút${!rw?" · nghe 2 lần":""} · tự nộp khi hết giờ` : `Không giới hạn giờ · có giải thích${!rw?" · nghe lại thoải mái":" · từ vựng"}`;
-    return `<div class="pcard ${pt?"":"full"} ${m}"><div class="ph"><span class="pico">${pt?P.ic:(test?"⏱️":"🏁")}</span><div><div class="pn">${title}</div><div class="ps">${esc(sub)}</div></div></div>
+  const card = pt => { const multi = String(pt).includes("+"), ps = multi ? partList(paper, pt) : null, P = pt && !multi ? PARTS[paper][pt] : null; const a = row(pt);
+    const title = multi ? `Part ${ps.join(" + ")} liền mạch` : pt ? `Part ${pt}` : `Cả bài ${rw?"Reading & Writing":"Listening"}`;
+    const sub = multi ? ps.map(n=>PARTS[paper][n].name).join(" · ") : pt ? `${P.name} · ${P.task}` : (rw ? "7 phần · câu 1–32 · như đề thi thật" : "5 phần · câu 1–25 · như đề thi thật");
+    const mins = multi ? ps.reduce((s,n)=>s+PARTS[paper][n].min,0) : pt ? P.min : tot;
+    const meta = test ? `⏱ ${mins} phút${!rw?" · nghe 2 lần":""} · tự nộp khi hết giờ` : `Không giới hạn giờ · có giải thích${!rw?" · nghe lại thoải mái":" · từ vựng"}`;
+    return `<div class="pcard ${pt&&!multi?"":"full"} ${m}"><div class="ph"><span class="pico">${P?P.ic:(test?"⏱️":"🏁")}</span><div><div class="pn">${title}</div><div class="ps">${esc(sub)}</div></div></div>
       <div class="pm">${meta}</div><div class="pst">${a.st}</div><div class="pb">${a.btn}</div></div>`; };
   const bubble = test
     ? (rw ? "Chế độ <b>Test</b>: chọn <b>từng Part</b> hoặc <b>cả bài</b>. Có tính giờ, toàn màn hình, không xem đáp án cho tới khi nộp bài. Cố lên! 💪"
           : "Chế độ <b>Test</b>: mỗi đoạn chỉ được nghe <b>2 lần</b> như thi thật. Chọn từng Part hoặc cả bài nhé!")
     : (rw ? "Hôm nay em muốn luyện gì nào? Làm <b>từng Part</b> để quen dạng bài, hoặc thử <b>cả bài</b>. Luyện tập có giải thích và từ vựng!"
           : "Đeo tai nghe vào nhé! 🎧 <b>Luyện tập</b> được nghe lại thoải mái và xem lời thoại sau khi kiểm tra.");
+  const bub = allow ? `Thầy cô giao <b>Part ${allow.join(", ")}</b>. Em làm từng Part${allow.length>1?" hoặc làm liền các Part một lượt":""} nhé!${test?" Bài Test có tính giờ, nộp rồi mới xem đáp án.":""}` : bubble;
   return `<div class="modeswitch" role="tablist">
       ${only==="test"?"":`<button class="msw practice ${test?"":"on"}" data-act="mode" data-mode="practice">📘 Luyện tập<small>có giải thích, không tính giờ</small></button>`}
       ${only==="practice"?"":`<button class="msw test ${test?"on":""}" data-act="mode" data-mode="test">📝 Test<small>tính giờ như thi thật</small></button>`}</div>
     ${only?`<p class="muted" style="text-align:center;margin:-4px 0 10px">Thầy cô giao bài này ở chế độ <b>${only==="test"?"Test":"Luyện tập"}</b>.</p>`:""}
-    <div class="chooser-hero">${mascot(test?"run":"wave","bob")}<div class="bubble">${bubble}</div></div>
-    <div class="pgrid">${card(0)}${partNums(paper).map(card).join("")}</div>`;
+    <div class="chooser-hero">${mascot(test?"run":"wave","bob")}<div class="bubble">${bub}</div></div>
+    <div class="pgrid">${allow ? (allow.length>1?card(allow.join("+")):"") + allow.map(card).join("") : card(0)+partNums(paper).map(card).join("")}</div>`;
 }
 function reviewHead(){
   const r = state, [s,mx] = runScore(r), prac = r.mode==="practice";
   const pct = mx ? s/mx : 1; const stars = pct>=0.9?3:pct>=0.7?2:pct>=0.4?1:0;
   const msg = !mx ? "Bài viết của em đã được lưu. So sánh với bài mẫu bên dưới rồi gửi cho cô chấm nhé!"
     : pct>=0.9 ? "Xuất sắc! Em nắm bài rất chắc 🎉" : pct>=0.7 ? "Làm tốt lắm! Xem lại vài câu sai là hoàn hảo." : pct>=0.4 ? "Cố lên! Đọc kỹ phần giải thích ở các câu sai nhé." : "Không sao cả – luyện thêm phần này ở chế độ Luyện tập nhé!";
-  const nxt = r.part && r.part < partNums(r.paper).length ? r.part+1 : 0;
+  const al = kParts(cur.id, r.paper), num = typeof r.part==="number" ? r.part : 0;
+  const nxt = !num ? 0 : al ? (al.find(n=>n>num)||0) : num < partNums(r.paper).length ? num+1 : 0;
   return `<div class="revhead ${prac?"pr":"ts"}">${mascot(pct>=0.7?"cheer":pct>=0.4?"happy":"sad","bob")}<div class="rv">
       <div class="rl">${esc(runLabel(r))} · ${prac?"📘 Luyện tập":"📝 Test"}${r.at?` · nộp lúc ${esc(r.at)}`:""}</div>
       ${mx?`<div class="rsc">${s}<span>/${mx}</span> <span class="stars">${"⭐".repeat(stars)}<i>${"☆".repeat(3-stars)}</i></span></div>`:""}
       <div class="rmsg">${msg}</div>
-      <div class="racts"><button class="ghost" data-act="back">← Chọn phần khác</button><button class="primary" data-act="run" data-paper="${r.paper}" data-part="${r.part}" data-mode="${r.mode}">↻ Làm lại</button>${nxt?`<button class="primary" data-act="run" data-paper="${r.paper}" data-part="${nxt}" data-mode="${r.mode}">Part ${nxt} →</button>`:""}</div></div></div>
+      <div class="racts"><button class="ghost" data-act="back">← Chọn phần khác</button><button class="primary" data-act="run" data-paper="${r.paper}" data-part="${r.part}" data-mode="${r.mode}" ${partOk(r.paper, r.part)?"":"hidden"}>↻ Làm lại</button>${nxt?`<button class="primary" data-act="run" data-paper="${r.paper}" data-part="${nxt}" data-mode="${r.mode}">Part ${nxt} →</button>`:""}</div></div></div>
     ${violHTML(r)}`;
 }
 function violHTML(r){
@@ -686,8 +729,9 @@ function bindPane(){
     const tr = e.target.closest("[data-tr]"); if(tr){ $("#tr-"+tr.dataset.tr).classList.toggle("show"); return; }
     const act = e.target.closest("[data-act]"); if(!act) return;
     const A = act.dataset.act;
-    if(A==="run"){ const {paper, part, mode} = act.dataset; if(!kGrant(cur.id, paper, MODEMAP[mode])){ toast("Bài này chưa được thầy cô giao ở chế độ này."); return; } let r = getRun(paper, +part, mode);
-      if(!r || runDone(r)) r = newRun(paper, +part, mode);
+    if(A==="run"){ const {paper, part, mode} = act.dataset; if(!kGrant(cur.id, paper, MODEMAP[mode])){ toast("Bài này chưa được thầy cô giao ở chế độ này."); return; }
+      if(!partOk(paper, part)){ toast("Part này chưa được thầy cô giao."); return; } let r = getRun(paper, partKey(part), mode);
+      if(!r || runDone(r)) r = newRun(paper, part, mode);
       state = r; save(); startExam(paper); return; }
     if(A==="review"){ const k = act.dataset.key; page.tab = k.split("-")[0]; page.view = k; savePage(); showTab(); window.scrollTo(0,0); return; }
     if(A==="mode"){ if(!kGrant(cur.id, page.tab, MODEMAP[act.dataset.mode])) return; page.mode = act.dataset.mode; savePage(); showTab(); return; }
@@ -702,8 +746,8 @@ function bindPane(){
 
 boot();
 </script>
-<script src="player.js?v=202612041130"></script>
+<script src="player.js?v=202612080300"></script>
 <script src="../../assets/config.js"></script>
-<script src="../../assets/core.js?v=202612041130"></script>
+<script src="../../assets/core.js?v=202612080300"></script>
 </body>
 </html>

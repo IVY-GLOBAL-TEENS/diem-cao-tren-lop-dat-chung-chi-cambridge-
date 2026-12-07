@@ -955,3 +955,15 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .pk-rnd input{width:56px;font:inherit;padding:4px 6px;border:2px solid var(--line);border-radius:8px}
 .pk-cfrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 2px 8px}
 .pk-cfrow small{width:100%;color:var(--muted);font-size:12.5px}
+
+/* Kho đề KET: chọn part lẻ từ nhiều đề */
+.pk-test.on{border-color:var(--blue,#1f4fd1);box-shadow:0 0 0 2px var(--blue-soft,#e8eeff)}
+.pk-parts{display:flex;flex-direction:column;gap:3px;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.pk-parts span{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.pk-parts i{font-style:normal;font-size:12px;color:var(--muted);width:66px}
+.pk-pt{border:1.5px solid var(--line);background:#fff;border-radius:8px;min-width:32px;padding:2px 6px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--text)}
+.pk-pt.on{background:var(--blue,#1f4fd1);border-color:var(--blue,#1f4fd1);color:#fff}
+.pk-basket{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 2px 4px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.pk-bk-list{display:flex;flex-wrap:wrap;gap:6px}
+.pk-bk-list span{background:var(--blue-soft,#e8eeff);border-radius:10px;padding:4px 10px;font-size:13.5px}
+.pk-bk-go{display:flex;gap:8px;justify-content:flex-end}

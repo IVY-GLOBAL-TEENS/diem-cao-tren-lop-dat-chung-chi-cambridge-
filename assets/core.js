@@ -186,10 +186,26 @@
   function parseTarget(link) {
     if (!link) return null; let u; try { u = new URL(link, location.href); } catch (e) { return null; }
     const p = u.pathname, h = decodeURIComponent((u.hash || "").slice(1));
-    if (/\/phong-thi\/ket\/(index\.html)?$/.test(p) && h) { const [id, part] = h.split("/"); return { kind: "ket", id, part: part || "" }; }
+    if (/\/phong-thi\/ket\/(index\.html)?$/.test(p) && h) {
+      /* Bộ part lẻ từ nhiều đề: #bo/t04-1.rw1.rw2~t05-1.l3~t06-2.s */
+      if (h.startsWith("bo/")) { const set = ketSet(h.slice(3)); return set.length ? { kind: "ket", id: "", part: "", bo: h.slice(3), set } : null; }
+      const [id, part] = h.split("/"); return { kind: "ket", id, part: part || "" }; }
     if (/\/phong-thi\/pet\/(index\.html)?$/.test(p) && h) { const [topic, skill] = h.split("?"); return { kind: "pet", topic: topic.split("/")[0], skill: skill || "" }; }
     if (/\/phong-thi\/(index\.html)?$/.test(p)) { const r = u.searchParams.get("room"); if (r) { const [ex, sk] = r.split("|"); return { kind: "room", ex, sk: sk || "" }; } }
     return null;
+  }
+  function ketSet(code) {
+    const out = [];
+    String(code || "").split("~").forEach((g) => { const [id, ...ps] = g.split("."); if (!/^t\d\d-\d$/.test(id)) return;
+      ps.forEach((x) => { const m = x.match(/^(rw|l|s)(\d?)$/); if (m) out.push({ id, paper: m[1], pn: m[2] ? +m[2] : 0 }); }); });
+    return out;
+  }
+  /* Bài giao dạng bộ part lẻ → tách thành quyền theo từng (đề, kỹ năng) kèm danh sách part được làm */
+  function expandTarget(t) {
+    if (!t || !t.set) return [t];
+    const m = {};
+    t.set.forEach((i) => { const k = i.id + "/" + i.paper; const g = m[k] || (m[k] = { kind: "ket", id: i.id, part: i.paper, parts: [], bo: t.bo }); if (g.parts && i.pn) g.parts.push(i.pn); else g.parts = null; });
+    return Object.values(m);
   }
   let G = null, GP = null;
   function grants(force) {
@@ -201,7 +217,7 @@
       try {
         const j = await api("assignments");
         const list = (j.assignments || []).filter((a) => !a.lock && a.date <= today && today <= (a.due || a.date))
-          .map((a) => { const t = parseTarget(a.link); return t ? Object.assign(t, { aid: a.id, title: a.title || "Bài thầy cô giao", due: a.due || a.date, mode: a.mode || "", link: a.link }) : null; }).filter(Boolean);
+          .flatMap((a) => { const t = parseTarget(a.link); return t ? expandTarget(t).map((x) => Object.assign(x, { aid: a.id, title: a.title || "Bài thầy cô giao", due: a.due || a.date, mode: a.mode || "", link: a.link })) : []; });
         G = { list, at: Date.now() };
       } catch (e) { G = { list: [], error: e.message || "Không kiểm tra được bài được giao." }; }
       GP = null; window.dispatchEvent(new Event("ivy-grants")); return G;
@@ -234,7 +250,7 @@
   function workMatch(t, w) {
     if (!t || !w || t.kind !== w.kind) return false;
     if (w.kind === "unit") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.act || t.act === w.act) && (!t.sec || t.sec === w.sec);
-    if (w.kind === "ket") return t.id === w.id && (!t.part || t.part === w.part);
+    if (w.kind === "ket") return t.set ? t.set.some((i) => i.id === w.id && i.paper === w.part && (!i.pn || !w.pn || i.pn === w.pn)) : t.id === w.id && (!t.part || t.part === w.part);
     if (w.kind === "pet") return t.topic === w.topic && (!t.skill || t.skill === w.skill);
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
     if (w.kind === "shadow") return t.book === w.book;
@@ -243,7 +259,7 @@
   }
   function partsOf(t, w) {
     if (w.kind === "unit") return t.act ? 1 : t.sec ? w.ofSec || 1 : w.ofAll || 1;
-    if (w.kind === "ket") return t.part ? 1 : 2;
+    if (w.kind === "ket") return t.set ? t.set.length : t.part ? 1 : 2;
     if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
     if (w.kind === "wb") return t.sec ? 1 : w.ofAll || 1;
     return 1;
@@ -316,6 +332,6 @@
     }));
   }
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, grants, allowed, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork };
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork };
   window.dispatchEvent(new Event("ivy-core"));
 })();

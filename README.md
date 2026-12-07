@@ -49,6 +49,13 @@ chủ đề (một hoặc nhiều Unit cùng cấp độ), rồi tick từng t�
 Link giao bài mang danh sách đã chọn (`&w=bộ.chỉ-số~…&g=bộ.chỉ-số~…`), cả lớp làm đúng bộ câu đó, chỉ đảo thứ tự.
 Nội dung cho màn chọn nằm ở `phong-thi/content-units.json`; sửa từ vựng/ngữ pháp trong `phong-thi/index.html` thì chạy lại `node tools/dump_unit_content.js`.
 
+## Kho đề KET: giao part lẻ từ nhiều đề
+
+Trong **Kho bài tập → Kho đề KET**, mỗi đề có hàng nút P1…P7 (Reading/Writing), P1…P5 (Listening) và Nói. Cô bấm chọn các part ở một hoặc nhiều đề,
+giỏ chọn hiện ở dưới, bấm **"✓ Giao N part đã chọn"**. Link dạng `phong-thi/ket/#bo/t04-1.rw1.rw2~t05-1.l3~t06-2.l3`.
+Học sinh mở link thấy danh sách part theo từng đề; trong đề chỉ hiện đúng các part được giao (và nút làm liền các part đó), part khác khoá.
+Điểm gửi riêng từng part (`Đề 4.1 · Reading & Writing – Part 1`), tiến độ bài = số part đã làm / số part được giao.
+
 ## Quyền làm đề (Luyện đề, Kho đề KET, Kho đề PET)
 Học sinh **không tự mở** được đề. Đề chỉ mở khi giáo viên giao bài có link vào Phòng thi (chọn từ "Kho bài tập": Kho đề KET, Kho đề PET, Phòng luyện đề nhanh) và:
 - hôm nay nằm trong khoảng **ngày giao → hạn nộp**;

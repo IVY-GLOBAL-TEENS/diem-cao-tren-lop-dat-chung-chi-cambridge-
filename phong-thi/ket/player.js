@@ -530,7 +530,14 @@ function xpReport(){
       if(p==="rw" && n>30) return {q:xpQText(p,n), a:state[n===31?"w6":"w7"]||"—", k:"", ok:null};
       const c=xpCorrect(p,n); return {q:`Câu ${n} · ${xpQText(p,n)}`, a:xpGiven(p,n), k:c.text, ok:!!c.ok};
     });
-    C.reportWork({kind:"ket", id:cur.id, part:p}, {key:p+(state.part?"-p"+state.part:""), title:runLabel(state)+(state.mode==="practice"?" · luyện tập":" · kiểm tra"), pct:mx?Math.round(sc/mx*100):0, ok:sc, n:mx, log});
+    const md = state.mode==="practice"?" · luyện tập":" · kiểm tra";
+    if(!state.part){ C.reportWork({kind:"ket", id:cur.id, part:p}, {key:p, title:runLabel(state)+md, pct:mx?Math.round(sc/mx*100):0, ok:sc, n:mx, log}); return; }
+    /* làm theo part: gửi riêng từng part (bài giao có thể gồm part lẻ của nhiều đề) */
+    const PL = {rw:"Reading & Writing", l:"Listening"}, dn = `Đề ${+cur.topic}.${cur.testNo}`;
+    state.parts.forEach(pt=>{ const [a,b]=PARTS[p][pt].q, qs=runQs(state).filter(n=>n>=a&&n<=b);
+      const lg=log.filter((x,i)=>{ const n=runQs(state)[i]; return n>=a&&n<=b; });
+      const auto=qs.filter(n=>p==="l"||n<=30), ok=auto.filter(n=>xpCorrect(p,n).ok).length;
+      C.reportWork({kind:"ket", id:cur.id, part:p, pn:pt}, {key:`${cur.id}-${p}-p${pt}`, title:`${dn} · ${PL[p]} – Part ${pt}${md}`, pct:auto.length?Math.round(ok/auto.length*100):0, ok, n:auto.length, log:lg}); });
   }catch(e){}
 }
 
