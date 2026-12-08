@@ -1,0 +1,870 @@
+{
+ "id": "t00-3",
+ "topic": "00",
+ "testNo": 3,
+ "title": "Friends and Adventures",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "message",
+     "header": "Noah",
+     "text": "Sorry, I can't come to football practice tonight. I've hurt my foot. Can you tell the coach? I'll be back next week.",
+     "options": [
+      "Noah wants his friend to give the coach a message.",
+      "Noah is going to practise on his own tonight.",
+      "Noah has to see the coach next week."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "TRAIN STATION",
+     "text": "Tickets must be bought before you get on the train.\nNo tickets sold on board.",
+     "options": [
+      "You can pay for your ticket on the train.",
+      "You need a ticket before you travel.",
+      "Tickets are cheaper if you buy them early."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "notice",
+     "header": "DRAMA CLUB",
+     "text": "Auditions for the school play: Thursday 3.30–5.00, Hall.\nYou don't need to prepare anything – just come along!",
+     "options": [
+      "Students must learn some lines before Thursday.",
+      "The play will be in the hall on Thursday.",
+      "Anyone who wants a part can come without practising first."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "STRAWBERRY YOGHURT",
+     "text": "Contains milk.\nBest before 14 June.",
+     "options": [
+      "You should eat this before the date shown.",
+      "This yoghurt doesn't have any milk in it.",
+      "Don't open the yoghurt until 14 June."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: Jake  To: Sara",
+     "text": "Hi Sara, Dad says he can take us to the lake on Sunday. Bring your swimming things! We'll leave at 9, but if it rains, we'll go on Monday instead.",
+     "options": [
+      "Jake's dad wants to go to the lake on Monday.",
+      "The trip might happen on a different day because of the weather.",
+      "Sara must be at Jake's house before 9."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Grandma",
+     "text": "Lily – Your friend Amira phoned. She's left her maths book at our house. She's coming to get it at 7, so please leave it by the front door.",
+     "options": [
+      "Lily needs to put Amira's book somewhere easy to find.",
+      "Amira wants to borrow Lily's maths book.",
+      "Lily should phone Amira at 7."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their best friends.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Ben",
+     "text": "My best friend Oliver and I met on our first day at primary school, when we were five. We sat next to each other and he gave me half his sandwich because I'd forgotten my lunch! Now we go to different secondary schools, but we still see each other every weekend. We both love fishing, and we go to the river together on Sunday mornings."
+    },
+    {
+     "label": "B",
+     "title": "Leila",
+     "text": "I met my best friend, Rosa, at a summer camp in Spain two years ago. She lives in Madrid, so we can't meet very often, but we video chat every few days. She's teaching me Spanish and I'm helping her with her English. Next summer my family is going to Madrid, and I'm going to stay at Rosa's house for a week."
+    },
+    {
+     "label": "C",
+     "title": "Max",
+     "text": "My best friend is my cousin Isaac. He's a year older than me and lives in the flat above ours, so we see each other every day. We're very different – he's quiet and loves reading, but I'm noisy and love sport. Sometimes we argue, but never for long. He always helps me when I have problems with my homework."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who has a best friend from their family?",
+     "answer": "C"
+    },
+    {
+     "q": "Who is learning a language from their friend?",
+     "answer": "B"
+    },
+    {
+     "q": "Who shares a hobby with their friend?",
+     "answer": "A"
+    },
+    {
+     "q": "Who says they sometimes disagree with their friend?",
+     "answer": "C"
+    },
+    {
+     "q": "Who got food from their friend when they first met?",
+     "answer": "A"
+    },
+    {
+     "q": "Who is planning to visit their friend?",
+     "answer": "B"
+    },
+    {
+     "q": "Who doesn't go to the same school as their friend any more?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "Lost in the forest",
+   "text": "Last October, fifteen-year-old Daniel Hughes went walking in the forest near his home in Canada with his younger sister, Emma. They wanted to take photographs of the autumn leaves for a school project.\n\n'We often walk there, so we didn't think we needed a map,' says Daniel. 'But we followed a deer for about half an hour, and when it ran away, we didn't know where we were.' It was getting dark, and their phones had no signal.\n\nDaniel remembered some advice from his grandfather, who was a park ranger. 'He always said: if you get lost, stay in one place. Don't keep walking.' So they found a big tree, sat under it and put on all their extra clothes. Emma was frightened, so Daniel told her funny stories.\n\nWhen they didn't come home for dinner, their parents called the police. A team with dogs started looking for them, and at ten o'clock that night, a dog found them. 'We were cold and hungry, but we were fine,' says Daniel.\n\nNow Daniel always takes a map, a torch and some chocolate when he goes walking. 'And I tell my parents exactly where I'm going,' he says. 'The rangers said that's the most important thing.'",
+   "items": [
+    {
+     "q": "Why did Daniel and Emma go into the forest?",
+     "options": [
+      "to look for deer",
+      "to take pictures for school",
+      "to meet their grandfather"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did they get lost?",
+     "options": [
+      "They forgot to take their map.",
+      "Their phones stopped working.",
+      "They went after an animal."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Daniel decide to do?",
+     "options": [
+      "wait in the same place",
+      "walk until they found a road",
+      "climb a tree to look around"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Daniel help his sister?",
+     "options": [
+      "He gave her his coat.",
+      "He made her laugh.",
+      "He shared his food with her."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What do the rangers say is most important?",
+     "options": [
+      "taking a torch",
+      "carrying some food",
+      "telling someone your plans"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part4": {
+   "title": "The first teenager to sail around the world",
+   "text": "In 2009, a sixteen-year-old girl from the Netherlands called Laura Dekker decided to sail {19} around the world. Many people thought she was too young, and for almost a year she was not {20} to leave.\n\nFinally, in 2010, Laura started her journey on her boat, Guppy. She sailed across three oceans and {21} many countries, including Australia and South Africa. The journey was sometimes dangerous because of storms and big waves, but she {22} to give up.\n\nLaura did her school lessons on the boat, and she kept a blog so that people could {23} her adventure. After 518 days at sea, she arrived in the Caribbean in January 2012. At that time, she was the {24} person to sail alone around the world.",
+   "items": [
+    {
+     "options": [
+      "everywhere",
+      "all",
+      "alone"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "let",
+      "allowed",
+      "agreed"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "visited",
+      "went",
+      "travelled"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "stopped",
+      "failed",
+      "refused"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "watch",
+      "follow",
+      "look"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "youngest",
+      "younger",
+      "young"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Ella  To: Jack",
+     "text": "Hi Jack,\nThank you {25} inviting me to your birthday party! I'd love to come. What time does it start? My mum says she can take me, but she needs to know your address. Is it the house {26} the big tree in front of it? Also, what would you like for your birthday?\nElla"
+    },
+    {
+     "header": "From: Jack  To: Ella",
+     "text": "Hi Ella,\nI'm so happy you can come! The party starts at four o'clock and finishes at seven. Yes, that's {27} house – number 12, Park Road. We're going to have a barbecue in the garden if the weather is good. You don't {28} to bring a present, but if you want to, I really like books about space. Lots of my friends from the football team are coming, so it will be noisy! My dad is going to make the biggest cake you've {29} seen. I can't wait! See you {30} Saturday.\nJack"
+    }
+   ],
+   "answers": [
+    [
+     "for"
+    ],
+    [
+     "with"
+    ],
+    [
+     "my",
+     "our",
+     "the"
+    ],
+    [
+     "need",
+     "have"
+    ],
+    [
+     "ever"
+    ],
+    [
+     "on"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are going to have a party at your house. Write an email to your English friend, Charlie.",
+   "points": [
+    "invite Charlie to the party",
+    "say when the party is",
+    "say what you are going to do at the party"
+   ],
+   "model": "Hi Charlie,\nI'm having a party at my house next Saturday and I'd like you to come. It starts at three o'clock. We're going to play games, dance and eat pizza. Hope you can come!\nLinh"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦🐕🌳",
+     "caption": "a boy walking his dog in the park"
+    },
+    {
+     "emoji": "🐕💨🐿️",
+     "caption": "the dog runs away after a squirrel"
+    },
+    {
+     "emoji": "👧🐕😊",
+     "caption": "a girl finds the dog and brings it back to the boy"
+    }
+   ],
+   "model": "Yesterday afternoon Tom took his dog, Max, for a walk in the park. Suddenly Max saw a squirrel and ran after it. Tom called him, but Max didn't come back. Tom looked everywhere and felt very worried. Then a girl walked towards him with Max. 'Is this your dog?' she asked. Tom was so happy and thanked her."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What did the boy do at the weekend?",
+     "options": [
+      {
+       "emoji": "🎳",
+       "label": "went bowling"
+      },
+      {
+       "emoji": "🏊",
+       "label": "went swimming"
+      },
+      {
+       "emoji": "🚴",
+       "label": "went cycling"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you go swimming at the weekend, Joe?"
+      },
+      {
+       "s": "M",
+       "t": "I wanted to, but the pool was full. So I went bowling with my brother."
+      },
+      {
+       "s": "F",
+       "t": "Fun! I went cycling with my dad."
+      },
+      {
+       "s": "M",
+       "t": "Lucky you. It was a lovely day for it."
+      }
+     ]
+    },
+    {
+     "q": "Which present did the girl get from her friend?",
+     "options": [
+      {
+       "emoji": "🧣",
+       "label": "a scarf"
+      },
+      {
+       "emoji": "👜",
+       "label": "a bag"
+      },
+      {
+       "emoji": "💍",
+       "label": "a ring"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "That's a nice scarf. Was it a birthday present?"
+      },
+      {
+       "s": "F",
+       "t": "No, I've had this for ages. But my friend Emily gave me this ring. Look!"
+      },
+      {
+       "s": "M",
+       "t": "It's lovely. And what did your parents give you?"
+      },
+      {
+       "s": "F",
+       "t": "A new bag for school."
+      }
+     ]
+    },
+    {
+     "q": "Where will the friends meet?",
+     "options": [
+      {
+       "emoji": "🏫",
+       "label": "at school"
+      },
+      {
+       "emoji": "🚉",
+       "label": "at the station"
+      },
+      {
+       "emoji": "☕",
+       "label": "at a café"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we meet at school and walk to the station together?"
+      },
+      {
+       "s": "M",
+       "t": "My dad's driving me into town, so it's easier to meet at the station."
+      },
+      {
+       "s": "F",
+       "t": "OK. We can get a drink at the café there if the train's late."
+      },
+      {
+       "s": "M",
+       "t": "Good idea."
+      }
+     ]
+    },
+    {
+     "q": "What's the boy's brother's job?",
+     "options": [
+      {
+       "emoji": "👨‍⚕️",
+       "label": "doctor"
+      },
+      {
+       "emoji": "👨‍🍳",
+       "label": "cook"
+      },
+      {
+       "emoji": "👨‍🏫",
+       "label": "teacher"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Is your brother still studying to be a doctor?"
+      },
+      {
+       "s": "M",
+       "t": "No, he changed his mind. Now he works as a cook in a hotel restaurant."
+      },
+      {
+       "s": "F",
+       "t": "Really? And your sister's a teacher, isn't she?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, she teaches music."
+      }
+     ]
+    },
+    {
+     "q": "What does the girl need to buy?",
+     "options": [
+      {
+       "emoji": "🔋",
+       "label": "batteries"
+      },
+      {
+       "emoji": "✏️",
+       "label": "pencils"
+      },
+      {
+       "emoji": "📒",
+       "label": "a notebook"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Can we stop at the shop? I need something for my camera."
+      },
+      {
+       "s": "M",
+       "t": "Do you need a new notebook too?"
+      },
+      {
+       "s": "F",
+       "t": "No, I've got one, and lots of pencils. Just some batteries – mine are dead."
+      },
+      {
+       "s": "M",
+       "t": "OK, there's a shop over there."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about an adventure weekend for teenagers.",
+   "title": "Adventure Weekend at Lake Barra",
+   "items": [
+    {
+     "label": "Date:",
+     "answer": [
+      "15th may",
+      "15 may",
+      "may 15th",
+      "may 15",
+      "may the 15th",
+      "the 15th of may",
+      "15th of may"
+     ]
+    },
+    {
+     "label": "Activities include climbing and:",
+     "answer": [
+      "kayaking"
+     ]
+    },
+    {
+     "label": "Students will sleep in:",
+     "answer": [
+      "tents",
+      "a tent"
+     ]
+    },
+    {
+     "label": "Price: £",
+     "answer": [
+      "95",
+      "ninety-five",
+      "ninety five"
+     ]
+    },
+    {
+     "label": "Website: www.",
+     "answer": [
+      "lakebarra.com",
+      "lakebarra.com.",
+      "lake barra.com"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi everyone. I'm here to tell you about our adventure weekend at Lake Barra. It's on the fifteenth of May. We were going to do it in April, but the weather is usually better in May. During the weekend you can try lots of activities. There's climbing, and you can also go kayaking on the lake. We don't do swimming because the water's too cold. On Saturday night, we'll sleep in tents next to the lake. If it rains a lot, we can sleep in the activity centre. The weekend costs ninety-five pounds. That includes all your food and equipment, but not the bus. If you want more information, look at our website. It's www.lakebarra.com. That's L-A-K-E B-A-R-R-A dot com, all one word."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Sophie talking to her friend Ryan about a new friend.",
+   "items": [
+    {
+     "q": "Where did Sophie meet her new friend?",
+     "options": [
+      "at the swimming pool",
+      "in a music class",
+      "at a party"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where does Hannah come from?",
+     "options": [
+      "Scotland",
+      "Ireland",
+      "Wales"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Sophie like most about Hannah?",
+     "options": [
+      "She's very clever.",
+      "She's very kind.",
+      "She's very funny."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did they do together last weekend?",
+     "options": [
+      "They went to a concert.",
+      "They made a video.",
+      "They baked a cake."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Sophie want Ryan to do?",
+     "options": [
+      "meet Hannah on Saturday",
+      "play the drums in a band",
+      "help with a school project"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Who was that girl you were with yesterday, Sophie?"
+    },
+    {
+     "s": "F",
+     "t": "That's Hannah. She's in my guitar class on Wednesdays. She started three weeks ago. We sit next to each other."
+    },
+    {
+     "s": "M",
+     "t": "Is she new in town? I haven't seen her at the swimming pool."
+    },
+    {
+     "s": "F",
+     "t": "Yes, her family moved here from Scotland in the summer. Her mum is Irish, but Hannah grew up in Edinburgh."
+    },
+    {
+     "s": "M",
+     "t": "What's she like?"
+    },
+    {
+     "s": "F",
+     "t": "She's really clever and she's kind too. But the best thing is she makes me laugh all the time. She tells the funniest jokes!"
+    },
+    {
+     "s": "M",
+     "t": "Have you done anything together outside class?"
+    },
+    {
+     "s": "F",
+     "t": "Last Saturday she came to my house. We wanted to bake a cake, but we didn't have any eggs, so we made a funny video with my dog instead."
+    },
+    {
+     "s": "M",
+     "t": "Ha! I'd like to see that."
+    },
+    {
+     "s": "F",
+     "t": "You should meet her. We're going to the park on Saturday. Why don't you come? She plays the drums too – you two can talk about bands."
+    },
+    {
+     "s": "M",
+     "t": "OK, sure!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about her first day at a new school.",
+     "q": "How did she feel at the end of the day?",
+     "options": [
+      "tired",
+      "happy",
+      "worried"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "I was really worried before my first day. I didn't sleep much the night before. But everyone was so friendly, and I made two new friends at lunch. When I got home, I told my mum it was a great day."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his friend about a computer game.",
+     "q": "Why doesn't he like the new game?",
+     "options": [
+      "It's too difficult.",
+      "It's too expensive.",
+      "It's too short."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Have you played the new Space Race game? I don't think it's very good."
+      },
+      {
+       "s": "F",
+       "t": "Why not? Is it hard?"
+      },
+      {
+       "s": "M",
+       "t": "No, it's quite easy, and it was cheap. But I finished it in two hours! There's not enough to do."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about a lost dog.",
+     "q": "What colour is the dog?",
+     "options": [
+      "black",
+      "white",
+      "brown"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Our dog Bella ran away this morning. She's brown with a white face and she's wearing a black collar. If you see her, please call us."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a camping trip.",
+     "q": "What was the problem on the trip?",
+     "options": [
+      "The tent was broken.",
+      "It was too cold.",
+      "They forgot the food."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "How was your camping trip?"
+      },
+      {
+       "s": "F",
+       "t": "Well, the weather was warm and we had lots of food. But when we put up the tent, we found a big hole in it! We had to sleep in the car."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a teacher talking to her class.",
+     "q": "What should students bring tomorrow?",
+     "options": [
+      "a dictionary",
+      "a photo",
+      "some coloured pens"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Tomorrow we're going to write about our families. Please bring a photo of your family to the lesson. You don't need a dictionary – I've got lots in the classroom. And I'll give you coloured pens."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Daniel talking to his mum about his friends' birthday presents for him. What did each friend give him?",
+   "people": [
+    "Tom",
+    "Grace",
+    "Leo",
+    "Amy",
+    "Josh"
+   ],
+   "options": [
+    "a book",
+    "a cap",
+    "a computer game",
+    "a football shirt",
+    "a cinema ticket",
+    "a T-shirt",
+    "a watch",
+    "some chocolates"
+   ],
+   "answers": [
+    "D",
+    "A",
+    "H",
+    "E",
+    "C"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "You got lots of presents from your friends, Daniel. Who gave you what?"
+    },
+    {
+     "s": "M",
+     "t": "Well, Tom gave me a football shirt – it's the shirt of my favourite team. He wanted to buy me a cap, but they didn't have one."
+    },
+    {
+     "s": "F",
+     "t": "Lovely. And Grace?"
+    },
+    {
+     "s": "M",
+     "t": "Grace gave me a book about famous footballers. I've already started reading it."
+    },
+    {
+     "s": "F",
+     "t": "What about Leo?"
+    },
+    {
+     "s": "M",
+     "t": "He gave me some chocolates. I've eaten half of them already!"
+    },
+    {
+     "s": "F",
+     "t": "Daniel! And Amy?"
+    },
+    {
+     "s": "M",
+     "t": "Amy gave me a ticket for the cinema. We're going together next week to see the new action film."
+    },
+    {
+     "s": "F",
+     "t": "That's nice. And Josh?"
+    },
+    {
+     "s": "M",
+     "t": "Josh gave me a computer game. He knew I wanted it. Grandma's giving me a watch, so I didn't need one from my friends."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Friends",
+     "questions": [
+      "Who is your best friend?",
+      "What do you and your friends like doing together?"
+     ],
+     "extended": "Please tell me something about your best friend."
+    },
+    {
+     "topic": "Birthdays",
+     "questions": [
+      "When is your birthday?",
+      "What did you do on your last birthday?"
+     ],
+     "extended": "Please tell me something about a birthday party you enjoyed."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things to do with friends. Do you like these different things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🛍️",
+     "label": "going shopping"
+    },
+    {
+     "emoji": "🏕️",
+     "label": "going camping"
+    },
+    {
+     "emoji": "🎤",
+     "label": "singing karaoke"
+    },
+    {
+     "emoji": "🏀",
+     "label": "playing basketball"
+    },
+    {
+     "emoji": "🍿",
+     "label": "watching films at home"
+    }
+   ],
+   "prompts": [
+    "Do you think going shopping with friends is fun?",
+    "Is going camping exciting?",
+    "Do you think singing karaoke is embarrassing?",
+    "Is playing basketball difficult?",
+    "Which of these things do you like doing best?"
+   ],
+   "followup": [
+    "Do you prefer spending time with one friend or with lots of friends? Why?",
+    "What did you do with your friends last weekend?",
+    "Do you think it's important to have friends from other countries? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I love ... because ...",
+    "I'm not very good at ...",
+    "... is more fun than ...",
+    "I've never tried ..., but ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

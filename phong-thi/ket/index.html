@@ -41,6 +41,7 @@ header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;paddi
 .topic .vi{font-size:13px;color:var(--muted)}
 .topic .num{font-size:11.5px;color:var(--muted)}
 .topic .btns{display:flex;gap:8px;margin-top:auto}
+.mixbtns{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .tbtn{flex:1;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:10px;padding:7px 6px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .tbtn:hover{background:var(--brand2)}
 .tbtn .sc{font-weight:400;font-size:11px;color:var(--muted)}
@@ -243,7 +244,8 @@ const TTS = {
   split(text){ return (text.match(/[^.!?]+[.!?]+["”’']?|[^.!?]+$/g)||[text]).map(s=>s.trim()).filter(Boolean); },
   /* Pre-generated Gemini audio (ket-audio/audio/<test>/<clip>.mp3 ở gốc repo) is used when available; browser voice otherwise */
   audio: null, total: 0,
-  hasClip(clip){ return !!(clip && cur && AUDIO_SET[cur.id] && AUDIO_SET[cur.id].has(clip)); },
+  /* Đề tổng hợp (t00-*) là nội dung mới: kho audio cũ có thể có file trùng mã t00-1 của đề khác, nên chỉ dùng mp3 khi được đánh dấu "mix:" trong index.json */
+  hasClip(clip){ if(!clip || !cur) return false; const k = cur.id.startsWith("t00-") ? "mix:"+cur.id : cur.id; return !!(AUDIO_SET[k] && AUDIO_SET[k].has(clip)); },
   progress(){ if(this.audio){ const d=this.audio.duration; return d? this.audio.currentTime/d : 0; } return this.total ? 1 - this.queue.length/this.total : 0; },
   play(turns, onend, clip){
     this.stop();
@@ -298,6 +300,10 @@ function partKey(pt){ return String(pt).includes("+") ? String(pt) : (+pt||0); }
 function partList(paper, pt){ return String(pt).includes("+") ? String(pt).split("+").map(Number) : (+pt ? [+pt] : partNums(paper)); }
 function partOk(paper, pt){ const a = kParts(cur.id, paper); return !a || (+pt!==0 || String(pt).includes("+")) && partList(paper, pt).every(n=>a.includes(n)); }
 const PAPER_LBL = {rw:"Reading & Writing", l:"Listening", s:"Speaking"};
+/* Đề tổng hợp (không theo chủ điểm): id t00-N, topic "00" */
+const MIX = { id:"00", en:"Mixed topics", vi:"Đề tổng hợp nhiều chủ điểm", icon:"🧩", words:"" };
+function tLabel(c){ return c.topic==="00" ? `Đề tổng hợp ${c.testNo}` : `Đề ${+c.topic}.${c.testNo}`; }
+function tSub(c, topic){ return c.topic==="00" ? `🧩 Đề tổng hợp nhiều chủ điểm · Đề ${c.testNo}` : `${topic.icon||""} Chủ điểm ${+c.topic}: ${esc(topic.en||"")} (${esc(topic.vi||"")}) · Đề ${c.testNo}`; }
 function setItems(code){ const C=window.IVY_CORE; return C && C.ketSet ? C.ketSet(code) : []; }
 function partDone(id, paper, pn){
   try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!k.startsWith(`ketbank:run:${id}:${paper}-`)) continue;
@@ -318,14 +324,14 @@ function setPage(code){
   $("#app").innerHTML = head + `<div class="chooser-hero">${mascot("wave","bob")}<div class="bubble">Thầy cô đã chọn các part dưới đây. Bấm vào từng đề để làm, xong part nào sẽ có dấu ✅.</div></div>
     ${Object.entries(by).map(([id, L])=>{ const c=cache[id], tp=TOPICS.find(t=>t.id===c.topic)||{};
       const papers=[...new Set(L.map(i=>i.paper))];
-      return `<section class="box"><h2 style="margin-top:0">${tp.icon||""} Đề ${+c.topic}.${c.testNo} · ${esc(c.title)}</h2>
+      return `<section class="box"><h2 style="margin-top:0">${tp.icon||""} ${tLabel(c)} · ${esc(c.title)}</h2>
         <div class="books">${papers.map(pp=>`<a class="book" style="text-decoration:none" href="#${id}/${pp}"><b>${PAPER_LBL[pp]}</b><span>${L.filter(i=>i.paper===pp).map(i=>`${pp!=="s"&&partDone(id,pp,i.pn)?"✅ ":""}${esc(i.pn?"Part "+i.pn+" – "+sub(i):lbl(i))}`).join("<br>")}</span></a>`).join("")}</div></section>`; }).join("")}`;
 }
 const LOCK_TXT = "Đề này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, đề sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
 function lockBox(t){ return `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2 style="margin:6px 0">Chưa được giao</h2><p style="max-width:520px;margin:0 auto">${t||LOCK_TXT}</p>${GRANTS && GRANTS.error ? `<p class="muted">${esc(GRANTS.error)}</p>` : ""}<p style="margin-top:14px"><a class="primary" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; }
 function lockPage(id){
   const c = cache[id], topic = (TOPICS.find(t=>t.id===c.topic)||{});
-  $("#app").innerHTML = `<div class="testhead"><button class="back" onclick="go('')">← Chủ điểm</button><div><div class="sub">${topic.icon||""} Chủ điểm ${+c.topic}: ${esc(topic.en||"")} · Đề ${c.testNo}</div><h1>${esc(c.title)}</h1></div></div>${lockBox()}`;
+  $("#app").innerHTML = `<div class="testhead"><button class="back" onclick="go('')">← Chủ điểm</button><div><div class="sub">${tSub(c, topic)}</div><h1>${esc(c.title)}</h1></div></div>${lockBox()}`;
 }
 function grantStrip(){
   if(!IS_HS) return "";
@@ -339,7 +345,7 @@ window.addEventListener("hashchange", route);
 async function boot(){
   const n = $("#sname"); n.value = store.get("name","");
   n.addEventListener("input", ()=>store.set("name", n.value.trim()));
-  try { TOPICS = await (await fetch("topics.json")).json(); }
+  try { TOPICS = await (await fetch("topics.json")).json(); TOPICS.push(MIX); }
   catch(e){ $("#app").innerHTML = "<p>Không tải được dữ liệu.</p>"; return; }
   // probe which tests exist
   try { const am = await (await fetch("../../ket-audio/audio/index.json")).json(); Object.entries(am).forEach(([k,v])=>AUDIO_SET[k]=new Set(v)); } catch(e){}
@@ -376,16 +382,25 @@ function lastScore(id){ const r = store.get("res:"+id, null); if(!r) return ""; 
   const f = (k,l) => { const x = r[k]; if(x && x.mx) p.push(`${l} ${x.s}/${x.mx}`); };
   f("rw-all-test","R"); f("l-all-test","L"); if(p.length) return "Test: "+p.join(" · ");
   const n = Object.keys(r).length; return n ? `✓ đã làm ${n} phần` : ""; }
+function mixBox(){
+  const ids = Object.keys(cache).filter(id=>id.startsWith("t00-")).sort();
+  if(!ids.length) return "";
+  return `<section class="box mixbox"><h2 style="margin-top:0">🧩 Đề tổng hợp <small style="font-weight:400;color:var(--muted);font-size:14px">không theo chủ điểm · đủ 4 kỹ năng · đúng format thi hiện hành</small></h2>
+    <p style="margin:0 0 10px;color:var(--muted)">Mỗi đề trộn từ vựng và tình huống của nhiều chủ điểm, giống đề thi thật: Reading & Writing 7 part, Listening 5 part, Speaking 2 part.</p>
+    <div class="btns mixbtns">${ids.map(id=>{ const c=cache[id], gr=!!kGrant(id);
+      return `<button class="tbtn" ${gr?"":"disabled"} onclick="go('${id}')">${gr?"":"🔒 "}Đề tổng hợp ${c.testNo}<span class="sc">${!gr ? "chưa được giao" : (lastScore(id)||esc(c.title))}</span></button>`; }).join("")}</div></section>`;
+}
 function home(){
   document.title = "KET for Schools – Kho đề luyện tập theo chủ điểm";
   const nTests = Object.keys(cache).length;
   $("#app").innerHTML = `
   <div class="hero"><div class="hero-in"><div>
-    <h1>Kho đề luyện A2 Key for Schools theo chủ điểm từ vựng</h1>
-    <p>25 chủ điểm theo danh sách từ vựng chính thức của Cambridge, mỗi chủ điểm 2 đề full theo định dạng thi 2020: Reading & Writing (7 phần), Listening (5 phần) và Speaking (2 phần). Chọn chủ điểm rồi bấm Đề 1 hoặc Đề 2 để làm bài.</p>
+    <h1>Kho đề luyện A2 Key for Schools: đề tổng hợp &amp; đề theo chủ điểm</h1>
+    <p>25 chủ điểm theo danh sách từ vựng chính thức của Cambridge, mỗi chủ điểm 2 đề full, cùng các <b>Đề tổng hợp</b> trộn nhiều chủ điểm như đề thi thật – tất cả theo định dạng thi hiện hành: Reading & Writing (7 phần), Listening (5 phần) và Speaking (2 phần).</p>
     <div class="stats"><span class="chip">📚 ${nTests} đề sẵn sàng</span><span class="chip">📝 R&W 60 phút · 30 câu + 2 bài viết</span><span class="chip">🎧 Listening ~30 phút · 25 câu</span><span class="chip">🗣️ Speaking 2 phần</span><span class="chip">🧩 Luyện từng Part hoặc cả bài</span></div>
   </div><div class="hero-m">${mascot("wave","bob")}<div class="bubble">Xin chào! Mình là bạn Gấu trúc đỏ của IVY 🐾 Chọn một chủ điểm để luyện cùng mình nhé!</div></div></div></div>
   ${grantStrip()}
+  ${mixBox()}
   <div class="search"><input id="q" placeholder="Tìm chủ điểm hoặc từ vựng (ví dụ: weather, hairdryer, thời tiết)…"></div>
   <div class="grid" id="grid"></div>
   <section class="box"><h2>Cách làm bài</h2>
@@ -403,7 +418,7 @@ function home(){
   const grid = $("#grid");
   const render = (q="") => {
     q = q.toLowerCase().trim();
-    grid.innerHTML = TOPICS.filter(t => !q || (t.en+" "+t.vi+" "+t.words).toLowerCase().includes(q)).map(t => `
+    grid.innerHTML = TOPICS.filter(t => t.id!=="00" && (!q || (t.en+" "+t.vi+" "+t.words).toLowerCase().includes(q))).map(t => `
       <div class="topic">
         <div class="t"><div class="ic">${t.icon}</div><div><div class="num">Chủ điểm ${+t.id}</div><h3>${esc(t.en)}</h3><div class="vi">${esc(t.vi)}</div></div></div>
         <div class="vocab" data-id="${t.id}">▸ Xem từ vựng (${t.words.split(",").length} từ)</div>
@@ -458,13 +473,13 @@ function openTest(id, tab){
   if(["rw","l","s"].includes(page.tab) && !kGrant(id, page.tab)){ const ft = ["rw","l","s"].find(x=>kGrant(id,x)); if(ft){ page.tab = ft; page.view = null; } }
   if(typeof loadExp==="function") loadExp(id).then(()=>{ if(cur && cur.id===id && !document.getElementById("xp")) showTab(); });
   const topic = TOPICS.find(t=>t.id===cur.topic) || {};
-  document.title = `${topic.en} – Đề ${cur.testNo} · KET for Schools`;
+  document.title = `${cur.topic==="00"?tLabel(cur):topic.en+" – Đề "+cur.testNo} · KET for Schools`;
   let bo = ""; try{ bo = sessionStorage.getItem("ket-bo")||""; }catch(e){}
   if(bo && !setItems(bo).some(i=>i.id===id)) bo = "";
   $("#app").innerHTML = `
   <div class="testhead">
     <button class="back" onclick="go('${bo?"bo/"+esc(bo):""}')">← ${bo?"Bộ part được giao":"Chủ điểm"}</button>
-    <div><div class="sub">${topic.icon||""} Chủ điểm ${+cur.topic}: ${esc(topic.en)} (${esc(topic.vi)}) · Đề ${cur.testNo}</div><h1>${esc(cur.title)}</h1></div>
+    <div><div class="sub">${tSub(cur, topic)}</div><h1>${esc(cur.title)}</h1></div>
   </div>
   <div class="tabs">
     <button class="tab" data-t="rw">${kGrant(id,"rw")?"":"🔒 "}📖 Reading & Writing</button>
@@ -683,10 +698,10 @@ function renderV(){
   if(!e || !e.vocab) return `<div class="part"><p>Đang tải từ vựng…</p></div>`;
   const topic = TOPICS.find(t=>t.id===cur.topic)||{};
   return `<div class="chooser-hero">${mascot("wow","bob")}<div class="bubble">Học trước ${e.vocab.length} từ này thì làm bài sẽ dễ hơn nhiều đó! Bấm 🔊 để nghe phát âm.</div></div>
-    <div class="part"><h2>Từ vựng của đề <span class="qs">${e.vocab.length} từ · chủ điểm ${esc(topic.en)}</span></h2>
+    <div class="part"><h2>Từ vựng của đề <span class="qs">${e.vocab.length} từ · ${cur.topic==="00"?"nhiều chủ điểm":"chủ điểm "+esc(topic.en)}</span></h2>
     <table class="vtable"><tr><th>Từ</th><th>Loại</th><th>Phiên âm</th><th>Nghĩa</th><th>Ví dụ</th></tr>
     ${e.vocab.map(w=>`<tr><td><b>${esc(w.w)}</b> <button class="say" data-say="${esc(w.w)}">🔊</button></td><td>${esc(w.pos||"")}</td><td style="color:var(--muted)">${esc(w.ipa||"")}</td><td style="color:var(--brand);font-weight:600">${esc(w.vi)}</td><td class="serif" style="font-size:15px">${esc(w.ex||"")}</td></tr>`).join("")}</table>
-    <p class="rubric" style="margin-top:14px">Toàn bộ từ vựng của chủ điểm (danh sách Cambridge): ${esc(topic.words)}</p></div>`;
+    ${topic.words?`<p class="rubric" style="margin-top:14px">Toàn bộ từ vựng của chủ điểm (danh sách Cambridge): ${esc(topic.words)}</p>`:""}</div>`;
 }
 
 /* --- Results --- */
@@ -694,7 +709,7 @@ function resultText(){
   const topic = TOPICS.find(t=>t.id===cur.topic)||{};
   const name = store.get("name","") || "(chưa nhập tên)";
   const runs = allRuns().filter(runDone);
-  const L = [`KET for Schools – ${topic.en} – Đề ${cur.testNo} (${cur.title})`, `Học sinh: ${name}`, `Ngày gửi: ${new Date().toLocaleString("vi-VN")}`, ""];
+  const L = [`KET for Schools – ${cur.topic==="00"?tLabel(cur):topic.en+" – Đề "+cur.testNo} (${cur.title})`, `Học sinh: ${name}`, `Ngày gửi: ${new Date().toLocaleString("vi-VN")}`, ""];
   if(!runs.length) L.push("(Chưa nộp phần nào)");
   runs.forEach(r => { const [s,mx] = runScore(r); const v = runViol(r).filter(x=>x.v);
     L.push(`• ${runLabel(r)} – ${r.mode==="practice"?"Luyện tập":"Test"}: ${mx?`${s}/${mx}`:"bài viết"}${r.at?` (nộp ${r.at})`:""}${r.mode==="test"?` – vi phạm: ${v.length}${v.length?" ["+v.map(x=>x.t+" "+x.type).join("; ")+"]":""}`:""}`); });
@@ -746,8 +761,8 @@ function bindPane(){
 
 boot();
 </script>
-<script src="player.js?v=202612080300"></script>
+<script src="player.js?v=202612081100"></script>
 <script src="../../assets/config.js"></script>
-<script src="../../assets/core.js?v=202612080300"></script>
+<script src="../../assets/core.js?v=202612081100"></script>
 </body>
 </html>

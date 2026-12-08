@@ -1,0 +1,855 @@
+{
+ "id": "t00-4",
+ "topic": "00",
+ "testNo": 4,
+ "title": "Around Town",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "sign",
+     "header": "CITY PARK",
+     "text": "Bicycles must stay on the blue path.\nPlease walk your bike in the children's playground.",
+     "options": [
+      "You can't take a bike into the park.",
+      "You can only ride your bike in the playground.",
+      "There are areas where you mustn't ride your bike."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "message",
+     "header": "Zoe",
+     "text": "Mum, I'm at the shopping centre with Hana. The last bus has gone! Could you come and get us? We're outside the bookshop.",
+     "options": [
+      "Zoe needs a lift home.",
+      "Zoe has missed the bus to the shopping centre.",
+      "Zoe wants to buy a book for Hana."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "notice",
+     "header": "RECYCLING",
+     "text": "Paper and card in the green bins.\nPlastic bottles in the yellow bins.\nPlease do not put glass in either bin.",
+     "options": [
+      "You can put glass in the yellow bin.",
+      "There is no bin here for glass.",
+      "Bottles and paper go in the same bin."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: City Library  To: Members",
+     "text": "Our new computer room is now open! You can use the computers for free for one hour a day. Please book at the front desk.",
+     "options": [
+      "You must pay to use the computers.",
+      "You can use the computers for as long as you want.",
+      "You need to reserve a computer before you use it."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "PHONE CHARGER",
+     "text": "For indoor use only.\nKeep away from water.",
+     "options": [
+      "Don't use this outside.",
+      "Only charge your phone at night.",
+      "This charger works under water."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Ruby – the man is coming to fix the washing machine between 2 and 4. Please stay at home until he arrives. Back at 6.",
+     "options": [
+      "Ruby must fix the washing machine before 4.",
+      "Ruby needs to wait in the house for someone.",
+      "Ruby's dad will be home when the man comes."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about what they want to do in the future.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Hugo",
+     "text": "I want to be a vet because I've always loved animals. We've got two cats, a rabbit and some fish at home. Last summer I spent a week helping at an animal hospital, and I learned a lot. I know I'll have to study for many years, and science isn't my best subject, but I'm working hard to get better at it."
+    },
+    {
+     "label": "B",
+     "title": "Maya",
+     "text": "My dream is to design computer games. I started making simple games when I was eleven, using free websites. My uncle works for a games company in London, and he sometimes gives me advice. I'd like to start my own company one day. My parents think it's a good idea, but they want me to go to university first."
+    },
+    {
+     "label": "C",
+     "title": "Finn",
+     "text": "I'd like to be a chef and have my own restaurant by the sea. I cook dinner for my family twice a week, and I love trying recipes from different countries. My grandmother taught me to make bread when I was small. I'm not sure if I'll go to university – I think I'd prefer to learn in a real kitchen."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who learned a skill from a grandparent?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has had some work experience?",
+     "answer": "A"
+    },
+    {
+     "q": "Who gets help from a relative who does the same kind of work?",
+     "answer": "B"
+    },
+    {
+     "q": "Who is trying to improve in a school subject?",
+     "answer": "A"
+    },
+    {
+     "q": "Who knows where they would like to work?",
+     "answer": "C"
+    },
+    {
+     "q": "Who began their hobby at a young age using the internet?",
+     "answer": "B"
+    },
+    {
+     "q": "Who might not continue studying after school?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The boy who cleans the river",
+   "text": "When twelve-year-old Kai Peterson moved to a new town with his family, he was excited to explore the river near his house. But when he got there, he was very surprised. 'There was rubbish everywhere,' he says. 'Plastic bags, bottles, even an old bike in the water.'\n\nKai decided to do something. At first he went to the river alone every Saturday with a bag and some gloves. 'People looked at me like I was strange,' he laughs. Then he made a short video about the rubbish and put it online. In one week, more than ten thousand people watched it.\n\nThe next Saturday, twenty people came to help him, and the number grew every week. Now there are more than a hundred volunteers, and the town gives them bags and special equipment.\n\nThe river is much cleaner now, and fish and birds have come back. 'Last month I saw a kingfisher,' says Kai. 'That was the best moment.'\n\nKai's school has also changed. Students can't bring plastic bottles any more, and there are water fountains in every corridor. 'One person can't change the world,' says Kai, 'but one person can start something.'",
+   "items": [
+    {
+     "q": "How did Kai feel when he first saw the river?",
+     "options": [
+      "excited",
+      "shocked",
+      "bored"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did people think when Kai started cleaning the river?",
+     "options": [
+      "They wanted to help him.",
+      "They thought he was unusual.",
+      "They told him to stop."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did more people start helping?",
+     "options": [
+      "The town paid them.",
+      "Kai's school asked them to.",
+      "They saw Kai's film on the internet."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was Kai's favourite moment?",
+     "options": [
+      "seeing a special bird",
+      "finding an old bike",
+      "meeting a hundred volunteers"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What has changed at Kai's school?",
+     "options": [
+      "Students clean the river every week.",
+      "There are no more plastic bottles.",
+      "Students learn about rivers in class."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "A city without cars",
+   "text": "Every year, on one Sunday in September, the city of Paris {19} cars from many of its streets. On this day, people walk, cycle and skate in the middle of roads which are usually {20} of traffic.\n\nThe idea started in 2015. The city wanted people to think about air pollution and to {21} other ways of travelling. On the first car-free day, the air in some parts of the city was 40% cleaner {22} usual.\n\nNow many other cities around the world have a car-free day. Children draw pictures on the roads with chalk, and some families have picnics where cars normally {23}. 'It's so quiet,' says one Paris resident. 'You can hear birds singing. I wish every day was like this.' Some people think cities should {24} cars from the centre completely.",
+   "items": [
+    {
+     "options": [
+      "closes",
+      "removes",
+      "keeps"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "busy",
+      "crowded",
+      "full"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "try",
+      "test",
+      "check"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "as",
+      "then",
+      "than"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "ride",
+      "drive",
+      "run"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "stop",
+      "leave",
+      "ban"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Liam  To: Chen",
+     "text": "Hi Chen,\nWelcome to our town! I hope you like your new house. I live {25} Station Road, very near you. Would you like me to show you around on Saturday? We could go to the market in the morning and then visit the castle. It's {26} oldest building in town and there's a great view from the top.\nLiam"
+    },
+    {
+     "header": "From: Chen  To: Liam",
+     "text": "Hi Liam,\nThanks for your message! That's very kind {27} you. I'd love to see the town. I'm free all day on Saturday. I'm not sure how to get to the market. Can you meet me at my house? It's the white one next {28} the post office. After the castle, could we go to a sports shop? I need {29} buy new trainers before school starts. My old ones are too small. I'm looking forward {30} meeting you!\nChen"
+    }
+   ],
+   "answers": [
+    [
+     "on",
+     "in"
+    ],
+    [
+     "the"
+    ],
+    [
+     "of"
+    ],
+    [
+     "to"
+    ],
+    [
+     "to"
+    ],
+    [
+     "to"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "Your English friend, Pat, is going to visit your town. Write an email to Pat.",
+   "points": [
+    "say where you will meet Pat",
+    "suggest a place to visit in your town",
+    "say what you can do there together"
+   ],
+   "model": "Hi Pat,\nI'll meet you at the bus station at ten o'clock on Saturday. Let's visit the old market in the town centre. We can buy some street food and take photos of the river. See you soon!\nAn"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🚌📱",
+     "caption": "a girl on a bus looking at her phone"
+    },
+    {
+     "emoji": "👧😱🚏",
+     "caption": "the girl gets off the bus and realises she has left her bag on the bus"
+    },
+    {
+     "emoji": "🚌👨‍✈️👜",
+     "caption": "the bus driver gives the bag back to the girl at the bus station"
+    }
+   ],
+   "model": "Last Friday, Anna took the bus home from school. She was looking at her phone all the time. When she got off the bus, she suddenly remembered her bag. It was still on the bus! She ran to the bus station. Luckily, the kind bus driver had her bag and gave it back to her. Anna was very happy."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Where is the post office?",
+     "options": [
+      {
+       "emoji": "🏦",
+       "label": "next to the bank"
+      },
+      {
+       "emoji": "🏥",
+       "label": "opposite the hospital"
+      },
+      {
+       "emoji": "⛪",
+       "label": "behind the church"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Excuse me, is the post office opposite the hospital?"
+      },
+      {
+       "s": "M",
+       "t": "It used to be, but it moved last year. Now it's next to the bank, on Green Street."
+      },
+      {
+       "s": "F",
+       "t": "Is that near the church?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, it's just past the church on the left."
+      }
+     ]
+    },
+    {
+     "q": "What job does the girl's mother do?",
+     "options": [
+      {
+       "emoji": "👩‍✈️",
+       "label": "pilot"
+      },
+      {
+       "emoji": "👩‍🔧",
+       "label": "engineer"
+      },
+      {
+       "emoji": "👩‍⚕️",
+       "label": "nurse"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Does your mum still work at the hospital, Kate?"
+      },
+      {
+       "s": "F",
+       "t": "No, she left two years ago. Now she's an engineer. She builds bridges!"
+      },
+      {
+       "s": "M",
+       "t": "Wow. And your dad's a pilot, isn't he?"
+      },
+      {
+       "s": "F",
+       "t": "No, he works at the airport, but in an office."
+      }
+     ]
+    },
+    {
+     "q": "What will the boy buy at the market?",
+     "options": [
+      {
+       "emoji": "🍎",
+       "label": "apples"
+      },
+      {
+       "emoji": "🍌",
+       "label": "bananas"
+      },
+      {
+       "emoji": "🍅",
+       "label": "tomatoes"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Can you get some apples at the market, Tim?"
+      },
+      {
+       "s": "M",
+       "t": "We've still got lots of apples, Mum. And bananas."
+      },
+      {
+       "s": "F",
+       "t": "Oh, you're right. Well, I need some tomatoes for the salad."
+      },
+      {
+       "s": "M",
+       "t": "OK, I'll get those."
+      }
+     ]
+    },
+    {
+     "q": "How did the girl get to school today?",
+     "options": [
+      {
+       "emoji": "🚲",
+       "label": "by bike"
+      },
+      {
+       "emoji": "🚗",
+       "label": "by car"
+      },
+      {
+       "emoji": "🚶‍♀️",
+       "label": "on foot"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Did your dad drive you to school this morning?"
+      },
+      {
+       "s": "F",
+       "t": "No, he was too busy. My bike's broken, so I walked."
+      },
+      {
+       "s": "M",
+       "t": "That's a long way!"
+      },
+      {
+       "s": "F",
+       "t": "It only took twenty minutes."
+      }
+     ]
+    },
+    {
+     "q": "What does the boy want to watch?",
+     "options": [
+      {
+       "emoji": "🎾",
+       "label": "tennis"
+      },
+      {
+       "emoji": "🏎️",
+       "label": "car racing"
+      },
+      {
+       "emoji": "🏉",
+       "label": "rugby"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you going to watch the tennis this afternoon?"
+      },
+      {
+       "s": "M",
+       "t": "No, I don't really like tennis. The car racing is on at three. I never miss it."
+      },
+      {
+       "s": "F",
+       "t": "Your brother wants to watch rugby."
+      },
+      {
+       "s": "M",
+       "t": "That's not until this evening."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a guide talking to a group of students on a city tour.",
+   "title": "Riverton City Tour",
+   "items": [
+    {
+     "label": "Tour finishes at:",
+     "answer": [
+      "1.30",
+      "1:30",
+      "half past one"
+     ]
+    },
+    {
+     "label": "First stop:",
+     "answer": [
+      "the old bridge",
+      "old bridge",
+      "bridge"
+     ]
+    },
+    {
+     "label": "Year the castle was built:",
+     "answer": [
+      "1245"
+     ]
+    },
+    {
+     "label": "Lunch in the:",
+     "answer": [
+      "market hall",
+      "the market hall"
+     ]
+    },
+    {
+     "label": "Don't lose your:",
+     "answer": [
+      "ticket",
+      "tickets"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Good morning, everyone, and welcome to Riverton! My name's Clare and I'm your guide today. Our tour starts now at ten o'clock and finishes at half past one, so you have the afternoon free. Our first stop will be the old bridge. It's the oldest bridge in the country and it's only five minutes from here. After that, we'll walk up the hill to the castle. It was built in twelve forty-five – that's one, two, four, five – and you can climb to the top of the tower. Then we'll have lunch in the market hall. There are lots of different food stalls there, so there's something for everyone. You don't need to bring money for the museum, because your tour ticket includes that. So please don't lose your ticket! You'll need to show it at the museum and at the castle. OK, let's go!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Lucas talking to his friend Amy about his work experience week.",
+   "items": [
+    {
+     "q": "Where did Lucas do his work experience?",
+     "options": [
+      "at a newspaper",
+      "at a radio station",
+      "at a TV studio"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Lucas do on the first day?",
+     "options": [
+      "He answered the phone.",
+      "He made coffee.",
+      "He read the news."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the best part of the week for Lucas?",
+     "options": [
+      "meeting a famous singer",
+      "interviewing people in the street",
+      "choosing the music"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Lucas find difficult?",
+     "options": [
+      "getting up early",
+      "using the computers",
+      "speaking clearly"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Lucas want to do next?",
+     "options": [
+      "start a school radio programme",
+      "do another work experience week",
+      "study journalism at university"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Lucas. How was your work experience week?"
+    },
+    {
+     "s": "M",
+     "t": "Amazing, Amy! I was at City Radio. My cousin works at a newspaper, and I thought about going there, but radio is more exciting."
+    },
+    {
+     "s": "F",
+     "t": "What did you do?"
+    },
+    {
+     "s": "M",
+     "t": "On Monday I answered the phone when people called to ask for songs. I didn't have to make coffee, which was good! And I didn't read the news – only the presenters do that."
+    },
+    {
+     "s": "F",
+     "t": "Did you meet anyone famous?"
+    },
+    {
+     "s": "M",
+     "t": "A singer came in on Wednesday, but I only saw her for a minute. The best thing was on Thursday. I went out with a presenter and asked people in the street questions about the new shopping centre. They used my interviews on the radio!"
+    },
+    {
+     "s": "F",
+     "t": "Wow! Was anything difficult?"
+    },
+    {
+     "s": "M",
+     "t": "The computers were easy, and everyone said I spoke clearly. But the morning programme starts at six, so I had to be there at half past five. That was hard!"
+    },
+    {
+     "s": "F",
+     "t": "So what's next? Do you want to be a journalist?"
+    },
+    {
+     "s": "M",
+     "t": "Maybe one day. But first I'm going to ask our head teacher if we can start a radio programme at school."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about her town.",
+     "q": "What does she say about her town?",
+     "options": [
+      "It's too busy at weekends.",
+      "The buses are very good.",
+      "There isn't much to do there."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "My town is quite pretty and quiet. The buses are OK, but they don't run late. The problem is there's no cinema and no sports centre, so teenagers get bored. We usually go to the city at weekends."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his dad about his phone.",
+     "q": "What's wrong with the boy's phone?",
+     "options": [
+      "The battery doesn't last long.",
+      "The screen is broken.",
+      "It's too slow."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Dad, can I get a new phone? My battery dies after two hours."
+      },
+      {
+       "s": "M2",
+       "t": "But the screen's fine, and it's fast enough. Let's just buy a new battery – it's much cheaper."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about a shop.",
+     "q": "Why is the shop closing?",
+     "options": [
+      "The rent is too expensive.",
+      "The owner is retiring.",
+      "Not enough people come to the shop."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Mr Jones's toy shop is closing next month. Lots of people still shop there, and the rent isn't a problem. But Mr Jones is seventy now, and he wants to stop working and spend more time with his grandchildren."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his friend about a museum.",
+     "q": "Which part of the museum did he enjoy most?",
+     "options": [
+      "the dinosaurs",
+      "the old cars",
+      "the paintings"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you like the dinosaurs at the museum?"
+      },
+      {
+       "s": "M",
+       "t": "They were OK, but I've seen them lots of times. This time there was a room with old cars from the 1920s. That was my favourite. I didn't go to see the paintings."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking about recycling at home.",
+     "q": "What does her family recycle most?",
+     "options": [
+      "paper",
+      "glass",
+      "plastic"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "We recycle paper and glass, but not very much. My little brother drinks lots of juice, so we've always got plastic bottles. That's what fills our recycling bin every week."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Mia talking to her grandfather about where her family members work. Where does each person work?",
+   "people": [
+    "Mum",
+    "Dad",
+    "Uncle Peter",
+    "Aunt Sue",
+    "Cousin Jack"
+   ],
+   "options": [
+    "airport",
+    "bank",
+    "hospital",
+    "hotel",
+    "library",
+    "police station",
+    "school",
+    "supermarket"
+   ],
+   "answers": [
+    "C",
+    "G",
+    "A",
+    "E",
+    "D"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "So, Mia, remind me where everyone works now. Your mum's still at the bank, isn't she?"
+    },
+    {
+     "s": "F",
+     "t": "No, Grandad, she left the bank last year. She works at the hospital now, in the office."
+    },
+    {
+     "s": "M",
+     "t": "And your dad?"
+    },
+    {
+     "s": "F",
+     "t": "He teaches maths at a school in the city."
+    },
+    {
+     "s": "M",
+     "t": "What about Uncle Peter? Is he still a police officer?"
+    },
+    {
+     "s": "F",
+     "t": "No, he works at the airport now. He checks people's bags."
+    },
+    {
+     "s": "M",
+     "t": "And Aunt Sue?"
+    },
+    {
+     "s": "F",
+     "t": "She works at the library. She loves it because she can read all the new books."
+    },
+    {
+     "s": "M",
+     "t": "And my grandson Jack? Is he working at the supermarket?"
+    },
+    {
+     "s": "F",
+     "t": "Not any more. He's got a job at a hotel by the beach. He carries people's suitcases."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Your town",
+     "questions": [
+      "What's your town like?",
+      "Where do you go shopping?"
+     ],
+     "extended": "Please tell me something about your favourite place in your town."
+    },
+    {
+     "topic": "Jobs",
+     "questions": [
+      "What job would you like to do in the future?",
+      "What job do your parents do?"
+     ],
+     "extended": "Please tell me something about a job you think is interesting."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different places in a town. Do you like going to these places? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🛍️",
+     "label": "the shopping centre"
+    },
+    {
+     "emoji": "📚",
+     "label": "the library"
+    },
+    {
+     "emoji": "🏟️",
+     "label": "the sports stadium"
+    },
+    {
+     "emoji": "🌳",
+     "label": "the park"
+    },
+    {
+     "emoji": "🏛️",
+     "label": "the museum"
+    }
+   ],
+   "prompts": [
+    "Do you think the shopping centre is fun?",
+    "Is the library a good place to study?",
+    "Do you think going to the sports stadium is exciting?",
+    "Is the park a nice place to meet friends?",
+    "Which of these places do you like best?"
+   ],
+   "followup": [
+    "Do you prefer living in a town or in the countryside? Why?",
+    "What would you like to have in your town?",
+    "Do you think towns should have fewer cars? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I often go to ... because ...",
+    "I don't go to ... very often because ...",
+    "... is quieter than ...",
+    "I think our town needs ...",
+    "How about you?"
+   ]
+  }
+ }
+}

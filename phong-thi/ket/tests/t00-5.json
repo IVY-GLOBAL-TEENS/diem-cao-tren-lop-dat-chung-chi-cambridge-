@@ -1,0 +1,849 @@
+{
+ "id": "t00-5",
+ "topic": "00",
+ "testNo": 5,
+ "title": "Holidays and Healthy Living",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "HOTEL GUESTS",
+     "text": "Breakfast is served in the garden restaurant from 7 to 10.\nIf it rains, it will be in the main hall.",
+     "options": [
+      "Breakfast is always in the main hall.",
+      "Where you have breakfast depends on the weather.",
+      "You can have breakfast at any time."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Oscar",
+     "text": "Hi Ali, I'm going to the gym after school. Do you want to come? You don't need to pay – my mum's got two free tickets.",
+     "options": [
+      "Oscar's mum is going to the gym too.",
+      "Ali has to buy a ticket for the gym.",
+      "Oscar is offering Ali a free visit to the gym."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sign",
+     "header": "BEACH",
+     "text": "No swimming when the red flag is up.\nLifeguard on duty 9 a.m. – 6 p.m.",
+     "options": [
+      "It's dangerous to swim when you see the red flag.",
+      "You can only swim after 6 p.m.",
+      "The lifeguard puts up a red flag every day at 9 a.m."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "COTTON T-SHIRT",
+     "text": "Wash at 30°C.\nDo not put in the dryer.",
+     "options": [
+      "You should wash this T-shirt in hot water.",
+      "You can dry this T-shirt in a machine.",
+      "Let this T-shirt dry naturally."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "email",
+     "header": "From: Summer Camp  To: Parents",
+     "text": "Please make sure your child brings a hat and a water bottle every day. Phones can be used only in the evening.",
+     "options": [
+      "Children aren't allowed to bring phones to the camp.",
+      "Children will need certain things each day.",
+      "The camp will give each child a hat."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Tina",
+     "text": "Mum – I've taken the bus to Grandma's. I'll help her in the garden and stay for dinner. Dad says he'll pick me up at 8.",
+     "options": [
+      "Tina will have her evening meal at her grandmother's house.",
+      "Tina's grandmother is going to drive her home.",
+      "Tina wants her mum to pick her up at 8."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their favourite holidays.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Isla",
+     "text": "Last year we went to Iceland in winter. It was so cold – minus ten degrees – but it was beautiful. We swam in a hot pool outside while it was snowing, which was amazing! One night we saw the northern lights, green and purple in the sky. I took hundreds of photos. The food was very expensive, so we cooked in our apartment most evenings."
+    },
+    {
+     "label": "B",
+     "title": "Ravi",
+     "text": "My favourite holiday was at my uncle's farm in India. I stayed there for a month with my cousins, and my parents came for the last week. Every morning we got up at five to help with the cows. There was no internet, but I didn't miss it at all. I learned to ride a horse there, and now I have riding lessons at home."
+    },
+    {
+     "label": "C",
+     "title": "Megan",
+     "text": "Two summers ago, my family went on a cycling holiday in France. We cycled about forty kilometres a day and stayed in a different small hotel every night. My legs hurt for the first three days! The best part was the food – I've never eaten so much cheese and bread. I'd like to do the same trip in Italy next."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who went somewhere without their parents for some of the time?",
+     "answer": "B"
+    },
+    {
+     "q": "Who found the beginning of the holiday physically hard?",
+     "answer": "C"
+    },
+    {
+     "q": "Who saw something special in the sky?",
+     "answer": "A"
+    },
+    {
+     "q": "Who started a new hobby because of the holiday?",
+     "answer": "B"
+    },
+    {
+     "q": "Who stayed in many different places?",
+     "answer": "C"
+    },
+    {
+     "q": "Who says eating out was too expensive?",
+     "answer": "A"
+    },
+    {
+     "q": "Who would like to repeat a similar holiday in a different country?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "From the sofa to the marathon",
+   "text": "Two years ago, sixteen-year-old Jade Robinson didn't like sport at all. 'I spent most of my free time on the sofa, playing games on my phone,' she says. 'I was always tired, even in the morning.'\n\nEverything changed when her PE teacher started a running club at school. Jade only joined because her best friend wanted to go. 'The first time, I could only run for two minutes,' she remembers. 'I wanted to stop going, but my friend said, \"Just come once more.\"'\n\nSlowly, Jade got better. After three months, she could run five kilometres without stopping. She started eating more fruit and vegetables and going to bed earlier. 'I had much more energy,' she says. 'My marks at school got better too.'\n\nLast month, Jade ran her first half marathon – twenty-one kilometres – in two hours and ten minutes. Her whole family came to watch. 'When I crossed the finish line, I cried,' she says. 'I was so proud.'\n\nNow Jade helps at the running club and encourages new students. 'Everyone starts somewhere,' she tells them. 'Don't worry about being fast. Just don't give up.'",
+   "items": [
+    {
+     "q": "What was Jade like two years ago?",
+     "options": [
+      "She did lots of sports.",
+      "She often felt tired.",
+      "She went to bed early."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did Jade join the running club?",
+     "options": [
+      "Her friend wanted to go.",
+      "Her teacher told her to.",
+      "She wanted to get fit."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Jade say about her first time at the club?",
+     "options": [
+      "She enjoyed it a lot.",
+      "She ran further than her friend.",
+      "She found it very difficult."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened after Jade started running?",
+     "options": [
+      "She stopped using her phone.",
+      "She did better in her school work.",
+      "She ate less food."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is Jade's advice to new runners?",
+     "options": [
+      "Keep going even if you are slow.",
+      "Try to run faster every week.",
+      "Run with your family."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Why do we need sleep?",
+   "text": "Scientists say that teenagers need between eight and ten hours of sleep every night. But many young people sleep {19} than seven hours. One reason is that they use phones and computers late at night. The light from screens tells the brain that it is still daytime, so it is {20} to fall asleep.\n\nSleep is very important for our health. When we sleep, our body {21} itself and our brain stores the things we learned during the day. People who don't get enough sleep often find it hard to {22} attention in class, and they may feel hungry more often.\n\nSo what can you do? Experts {23} switching off screens an hour before bed. Reading a book, having a warm drink or listening to quiet music can also help you relax. And try to go to bed at the {24} time every night, even at weekends!",
+   "items": [
+    {
+     "options": [
+      "few",
+      "less",
+      "little"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "harder",
+      "stronger",
+      "heavier"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "repairs",
+      "builds",
+      "mends"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "give",
+      "take",
+      "pay"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "tell",
+      "ask",
+      "suggest"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "same",
+      "equal",
+      "similar"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Rosie  To: Max",
+     "text": "Hi Max,\nHow is your holiday in Spain? Is it very hot there? It's been raining here {25} three days, so I've been inside watching films. My mum and I are going to the beach next week, but only if the weather gets better. What have you done so far? Have you been to {26} of the famous places?\nRosie"
+    },
+    {
+     "header": "From: Max  To: Rosie",
+     "text": "Hi Rosie,\nIt's really hot – thirty-five degrees today! We go to the beach every morning, and in the afternoon we stay in the hotel because it's {27} hot to go out. Yesterday we visited a beautiful old palace in Granada. It was {28} most amazing building I've ever seen. Tomorrow we're going to take a boat trip to see dolphins. I hope we see some! I've bought you a small present. I'll give it to you when I get back. I miss you and {29} our other friends. See you in {30} week!\nMax"
+    }
+   ],
+   "answers": [
+    [
+     "for"
+    ],
+    [
+     "any"
+    ],
+    [
+     "too"
+    ],
+    [
+     "the"
+    ],
+    [
+     "all"
+    ],
+    [
+     "a",
+     "one"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are on holiday. Write an email to your English friend, Robin.",
+   "points": [
+    "say where you are",
+    "say what the weather is like",
+    "say what you did yesterday"
+   ],
+   "model": "Hi Robin,\nI'm on holiday with my family in Da Nang. The weather is sunny and very hot. Yesterday we went to the beach and swam in the sea, and in the evening we ate seafood. It was delicious!\nMinh"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦⛰️🎒",
+     "caption": "a boy and his dad start walking up a mountain"
+    },
+    {
+     "emoji": "🌫️😟🗺️",
+     "caption": "fog comes and they can't see the path, so they look at a map"
+    },
+    {
+     "emoji": "☀️🏔️📸",
+     "caption": "the fog goes away and they take a photo at the top of the mountain"
+    }
+   ],
+   "model": "Last summer, Nam and his dad decided to climb a mountain. They started early in the morning with their backpacks. After two hours, thick fog came and they couldn't see the path. They were worried, so they stopped and looked at their map. Soon the fog went away and the sun came out. At the top, they took a great photo together."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Which sport does the girl do at school?",
+     "options": [
+      {
+       "emoji": "🏐",
+       "label": "volleyball"
+      },
+      {
+       "emoji": "🏸",
+       "label": "badminton"
+      },
+      {
+       "emoji": "⛹️‍♀️",
+       "label": "basketball"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you play volleyball at school, Anna?"
+      },
+      {
+       "s": "F",
+       "t": "I used to, but now I do badminton on Tuesdays. I'm much better at it."
+      },
+      {
+       "s": "M",
+       "t": "I thought you liked basketball."
+      },
+      {
+       "s": "F",
+       "t": "I do, but I only play it with my brother at the park."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy forget to pack?",
+     "options": [
+      {
+       "emoji": "🩳",
+       "label": "swimming shorts"
+      },
+      {
+       "emoji": "🕶️",
+       "label": "sunglasses"
+      },
+      {
+       "emoji": "🧢",
+       "label": "a cap"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Have you packed everything for the beach, Leo?"
+      },
+      {
+       "s": "M",
+       "t": "Yes – swimming shorts, sunglasses, sun cream…"
+      },
+      {
+       "s": "F",
+       "t": "What about something for your head? It'll be very sunny."
+      },
+      {
+       "s": "M",
+       "t": "Oh no, I forgot my cap! I'll get it now."
+      }
+     ]
+    },
+    {
+     "q": "Where are they going on holiday this year?",
+     "options": [
+      {
+       "emoji": "🏔️",
+       "label": "the mountains"
+      },
+      {
+       "emoji": "🏖️",
+       "label": "the beach"
+      },
+      {
+       "emoji": "🏙️",
+       "label": "a big city"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are we going to the beach again this summer, Mum?"
+      },
+      {
+       "s": "F",
+       "t": "Not this year. Dad wants to go walking, so we've booked a house in the mountains."
+      },
+      {
+       "s": "M",
+       "t": "Can we visit a big city too?"
+      },
+      {
+       "s": "F",
+       "t": "Maybe next year."
+      }
+     ]
+    },
+    {
+     "q": "What's the matter with the boy?",
+     "options": [
+      {
+       "emoji": "🤒",
+       "label": "a temperature"
+      },
+      {
+       "emoji": "🦵",
+       "label": "a bad leg"
+      },
+      {
+       "emoji": "🤕",
+       "label": "a headache"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Why aren't you playing football today, Sam? Have you got a temperature?"
+      },
+      {
+       "s": "M",
+       "t": "No, I fell off my bike yesterday and hurt my knee. It's still very painful."
+      },
+      {
+       "s": "F",
+       "t": "Oh no. Did you hit your head?"
+      },
+      {
+       "s": "M",
+       "t": "No, luckily I was wearing my helmet."
+      }
+     ]
+    },
+    {
+     "q": "What will the girl wear to the party?",
+     "options": [
+      {
+       "emoji": "👗",
+       "label": "a dress"
+      },
+      {
+       "emoji": "👖",
+       "label": "jeans"
+      },
+      {
+       "emoji": "🎀",
+       "label": "a skirt"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "I can't decide what to wear to Lisa's party. Jeans and a nice top?"
+      },
+      {
+       "s": "F2",
+       "t": "Everyone wears jeans. What about your new skirt?"
+      },
+      {
+       "s": "F",
+       "t": "It's too short. I'll wear the dress my aunt gave me."
+      },
+      {
+       "s": "F2",
+       "t": "Good idea. It's lovely."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a summer sports camp.",
+   "title": "Summer Sports Camp",
+   "items": [
+    {
+     "label": "Camp starts on:",
+     "answer": [
+      "monday 20th july",
+      "20th july",
+      "20 july",
+      "july 20th",
+      "july 20",
+      "monday the 20th of july",
+      "the 20th of july"
+     ]
+    },
+    {
+     "label": "Camp ends each day at:",
+     "answer": [
+      "3.30",
+      "3:30",
+      "half past three"
+     ]
+    },
+    {
+     "label": "Students need to bring their own:",
+     "answer": [
+      "lunch"
+     ]
+    },
+    {
+     "label": "New sport this year:",
+     "answer": [
+      "volleyball"
+     ]
+    },
+    {
+     "label": "To book, email:",
+     "answer": [
+      "sports@millfield.org"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi, everyone. I'm Carla, and I'm one of the coaches at this year's summer sports camp at Millfield School. The camp starts on Monday the twentieth of July and lasts for two weeks. Each day starts at nine o'clock and ends at half past three, so it's a full day. We give you drinks and fruit, but please bring your own lunch. There's a fridge where you can keep it. You can try lots of different sports, like tennis, swimming and football. And this year there's something new – volleyball! We've got a great new coach who used to play for the national team. If you'd like to book a place, please send an email to sports@millfield.org. That's sports, at, M-I-L-L-F-I-E-L-D dot org. Places go quickly, so don't wait too long!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Noah talking to his friend Grace about a healthy eating project at school.",
+   "items": [
+    {
+     "q": "What did Noah's class have to do for the project?",
+     "options": [
+      "keep a food diary",
+      "cook a healthy meal",
+      "interview the school cook"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What surprised Noah?",
+     "options": [
+      "how much sugar he ate",
+      "how much water he drank",
+      "how many vegetables he ate"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What has Noah changed?",
+     "options": [
+      "He has stopped eating chocolate.",
+      "He drinks water instead of fizzy drinks.",
+      "He eats breakfast every day."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does Noah feel now?",
+     "options": [
+      "He's often hungry.",
+      "He sleeps better.",
+      "He has more energy."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What will the class do next?",
+     "options": [
+      "make a healthy eating poster",
+      "visit a farm",
+      "start a school garden"
+     ],
+     "answer": 2
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Noah. What's this healthy eating project you're doing?"
+    },
+    {
+     "s": "M",
+     "t": "Oh, it's really interesting, Grace. For two weeks, we had to write down everything we ate and drank in a food diary. We didn't have to cook anything, luckily!"
+    },
+    {
+     "s": "F",
+     "t": "Did you learn anything?"
+    },
+    {
+     "s": "M",
+     "t": "Yes! I thought I ate lots of vegetables, and I did. But I didn't know how much sugar I had every day. It was in almost everything – cereals, juice, even bread. That was a shock."
+    },
+    {
+     "s": "F",
+     "t": "So have you changed what you eat?"
+    },
+    {
+     "s": "M",
+     "t": "A bit. I still eat chocolate sometimes – I'm not going to stop completely! But I drink water now, not fizzy drinks. I always had breakfast, so that's the same."
+    },
+    {
+     "s": "F",
+     "t": "Do you feel different?"
+    },
+    {
+     "s": "M",
+     "t": "I'm not sleeping better yet, but I'm not tired in the afternoons any more. I've got much more energy for football."
+    },
+    {
+     "s": "F",
+     "t": "What's the next part of the project?"
+    },
+    {
+     "s": "M",
+     "t": "We made posters last week. Next, we're going to start a vegetable garden behind the school. We'll grow tomatoes and beans."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about his holiday.",
+     "q": "What did he do on the last day?",
+     "options": [
+      "went shopping",
+      "went on a boat",
+      "visited a museum"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "We did lots of things in Greece. We visited museums in the first week and went shopping in the town. But on the last day, we hired a small boat and went to a little island. It was perfect."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a doctor giving advice.",
+     "q": "What does she say young people should do?",
+     "options": [
+      "eat more fruit",
+      "drink more water",
+      "sleep more"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Many teenagers eat quite well and get enough sleep. But most of them don't drink enough water, especially when they do sport. Try to drink six to eight glasses every day."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her friend about a hotel.",
+     "q": "What did she like best about the hotel?",
+     "options": [
+      "the food",
+      "the swimming pool",
+      "her room"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "The hotel was great. The food was nice, but nothing special. The pool was a bit small. But my room had a balcony with a view of the sea – I loved sitting there in the evenings."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a new gym.",
+     "q": "When is the gym open?",
+     "options": [
+      "every day",
+      "only on weekdays",
+      "only at weekends"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "The new gym on King Street is open seven days a week, from six in the morning until ten at night. On weekdays there are classes in the evening, and at weekends there are family swimming sessions."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl leaving a message for her friend.",
+     "q": "Why is she calling?",
+     "options": [
+      "to cancel their plans",
+      "to change the meeting time",
+      "to ask for help"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Hi Jess, it's Mia. I'm really sorry, but I can't come to the cinema tonight. I've got a bad cold and I need to stay in bed. Let's go next weekend instead. Bye!"
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Ella talking to her dad about what her friends did on holiday. What did each friend do?",
+   "people": [
+    "Kate",
+    "Ben",
+    "Lily",
+    "Sam",
+    "Ruby"
+   ],
+   "options": [
+    "went skiing",
+    "went to a theme park",
+    "learned to surf",
+    "visited a castle",
+    "went fishing",
+    "went to a music festival",
+    "climbed a mountain",
+    "went horse riding"
+   ],
+   "answers": [
+    "C",
+    "E",
+    "G",
+    "A",
+    "B"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "So, Ella, did your friends have good holidays?"
+    },
+    {
+     "s": "F",
+     "t": "Yes, Dad! Kate went to Cornwall and learned to surf. She fell in the water about a hundred times!"
+    },
+    {
+     "s": "M",
+     "t": "Ha! And Ben?"
+    },
+    {
+     "s": "F",
+     "t": "Ben went to a lake with his grandfather and they went fishing every day. He caught a really big fish."
+    },
+    {
+     "s": "M",
+     "t": "What about Lily?"
+    },
+    {
+     "s": "F",
+     "t": "Lily climbed a mountain in Scotland with her parents. She wanted to go to a music festival, but she wasn't old enough."
+    },
+    {
+     "s": "M",
+     "t": "And Sam?"
+    },
+    {
+     "s": "F",
+     "t": "Sam went to Switzerland in the winter holiday and went skiing. He's really good at it."
+    },
+    {
+     "s": "M",
+     "t": "And Ruby? Did she go horse riding again?"
+    },
+    {
+     "s": "F",
+     "t": "Not this time. She went to a theme park in Paris with her cousins. She went on all the scary rides!"
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Holidays",
+     "questions": [
+      "Where do you like going on holiday?",
+      "Who do you go on holiday with?"
+     ],
+     "extended": "Please tell me something about your last holiday."
+    },
+    {
+     "topic": "Sport",
+     "questions": [
+      "What sports do you like?",
+      "How often do you do sport?"
+     ],
+     "extended": "Please tell me something about a sport you would like to try."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things people do to stay healthy. Do you like these different things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏃",
+     "label": "going running"
+    },
+    {
+     "emoji": "🥗",
+     "label": "eating salad"
+    },
+    {
+     "emoji": "🧘",
+     "label": "doing yoga"
+    },
+    {
+     "emoji": "🚴",
+     "label": "cycling to school"
+    },
+    {
+     "emoji": "😴",
+     "label": "going to bed early"
+    }
+   ],
+   "prompts": [
+    "Do you think going running is boring?",
+    "Is eating salad nice?",
+    "Do you think doing yoga is relaxing?",
+    "Is cycling to school a good idea?",
+    "Which of these things do you think is best for you?"
+   ],
+   "followup": [
+    "Do you think you have a healthy life? Why or why not?",
+    "What do you usually eat for lunch?",
+    "Do you think young people spend too much time sitting down? Why?"
+   ],
+   "usefulLanguage": [
+    "I think ... is good for you because ...",
+    "I don't like ... because ...",
+    "... is healthier than ...",
+    "I should ... more often.",
+    "What's your opinion?"
+   ]
+  }
+ }
+}

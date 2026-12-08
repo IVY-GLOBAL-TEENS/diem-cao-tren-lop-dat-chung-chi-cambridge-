@@ -49,6 +49,13 @@ chủ đề (một hoặc nhiều Unit cùng cấp độ), rồi tick từng t�
 Link giao bài mang danh sách đã chọn (`&w=bộ.chỉ-số~…&g=bộ.chỉ-số~…`), cả lớp làm đúng bộ câu đó, chỉ đảo thứ tự.
 Nội dung cho màn chọn nằm ở `phong-thi/content-units.json`; sửa từ vựng/ngữ pháp trong `phong-thi/index.html` thì chạy lại `node tools/dump_unit_content.js`.
 
+## Kho đề KET: Đề tổng hợp (không theo chủ điểm)
+
+`phong-thi/ket/tests/t00-1.json … t00-5.json` (+ `tests/exp/t00-N.json` giải thích & từ vựng): đề trộn nhiều chủ điểm, đủ Reading & Writing 7 part,
+Listening 5 part, Speaking 2 part theo format A2 Key for Schools hiện hành. Mã chủ điểm `"00"` → hiển thị "Đề tổng hợp N" (trang KET, Phòng thi, Kho bài tập giáo viên, chọn part lẻ).
+Thêm đề mới: tạo `t00-6.json` cùng cấu trúc, thêm vào `tests/index.json` và `catalog.json` (`["t00-6","00",6,"Tên đề"]`).
+Audio: chưa có mp3 riêng nên dùng giọng trình duyệt; khi có mp3 Gemini, khai báo trong `ket-audio/audio/index.json` với khoá `"mix:t00-N"`.
+
 ## Kho đề KET: giao part lẻ từ nhiều đề
 
 Trong **Kho bài tập → Kho đề KET**, mỗi đề có hàng nút P1…P7 (Reading/Writing), P1…P5 (Listening) và Nói. Cô bấm chọn các part ở một hoặc nhiều đề,

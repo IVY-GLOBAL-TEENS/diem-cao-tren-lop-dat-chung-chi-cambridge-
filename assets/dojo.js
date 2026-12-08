@@ -1078,7 +1078,8 @@
         const P = [["", "Cả đề"], ["l", "Listening"], ["rw", "Reading & Writing"], ["s", "Speaking"]];
         const CH = [["Reading", ["rw1", "rw2", "rw3", "rw4", "rw5"]], ["Writing", ["rw6", "rw7"]], ["Listening", ["l1", "l2", "l3", "l4", "l5"]], ["Speaking", ["s"]]];
         const tokLbl = (k) => (k === "s" ? "Nói" : "P" + k.replace(/\D/g, ""));
-        const dn = (id) => { const t = KETCAT.find((x) => x[0] === id); return t ? `Đề ${+t[1]}.${t[2]}` : id; };
+        const tl = (t) => (t[1] === "00" ? `Đề tổng hợp ${t[2]}` : `Đề ${+t[1]}.${t[2]}`);
+        const dn = (id) => { const t = KETCAT.find((x) => x[0] === id); return t ? tl(t) : id; };
         const human = (id, ks) => { const g = { rw: [], l: [] }; let sp = false; ks.forEach((k) => (k === "s" ? (sp = true) : g[k.replace(/\d/g, "")].push(k.replace(/\D/g, ""))));
           return [g.rw.length ? `Reading & Writing P${g.rw.join(", ")}` : "", g.l.length ? `Listening P${g.l.join(", ")}` : "", sp ? "Speaking" : ""].filter(Boolean).join(" + "); };
         const order = (ks) => [...ks].sort((x, y) => CH.flatMap((c) => c[1]).indexOf(x) - CH.flatMap((c) => c[1]).indexOf(y));
@@ -1097,15 +1098,15 @@
               note: `Làm ${n} part: ${desc.join("; ")}. Bấm vào từng đề để làm, điểm từng part tự gửi cho thầy cô.${sp ? " Phần Speaking: ghi âm câu trả lời rồi nộp." : ""}`.slice(0, 500), types: onlySp ? ["audio"] : sp ? ["xong", "audio"] : null });
             KSEL.clear(); };
         };
-        body.innerHTML = `<div class="pk-grid">${KETCAT.filter((t) => hit(`đề ${+t[1]}.${t[2]} ${t[3]}`)).map((t) => { const sel = KSEL.get(t[0]) || new Set();
-          return `<div class="pk-test ${sel.size ? "on" : ""}"><b>Đề ${+t[1]}.${t[2]}</b><small>${esc(t[3])}</small><div>${P.map(([k, l]) => `<button class="btn sm" data-t="${esc(t[0])}" data-p="${k}">${l}</button>`).join("")}</div>
+        body.innerHTML = `<div class="pk-grid">${KETCAT.filter((t) => hit(`${tl(t).toLowerCase()} ${t[1] === "00" ? "tổng hợp mixed" : ""} ${t[3]}`)).map((t) => { const sel = KSEL.get(t[0]) || new Set();
+          return `<div class="pk-test ${sel.size ? "on" : ""} ${t[1] === "00" ? "mix" : ""}"><b>${t[1] === "00" ? "🧩 " : ""}${tl(t)}</b><small>${esc(t[3])}</small><div>${P.map(([k, l]) => `<button class="btn sm" data-t="${esc(t[0])}" data-p="${k}">${l}</button>`).join("")}</div>
             <div class="pk-parts">${CH.map(([n, ks]) => `<span><i>${n}</i>${ks.map((k) => `<button class="pk-pt ${sel.has(k) ? "on" : ""}" data-kt="${esc(t[0])}" data-kk="${k}" title="${n} ${k === "s" ? "" : "Part " + k.replace(/\D/g, "")}">${tokLbl(k)}</button>`).join("")}</span>`).join("")}</div></div>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>
           <div class="pk-basket" id="pkBasket"></div>`;
         body.querySelectorAll("[data-kt]").forEach((b) => (b.onclick = () => { const id = b.dataset.kt, k = b.dataset.kk; const set = KSEL.get(id) || new Set(); set.has(k) ? set.delete(k) : set.add(k); KSEL.set(id, set);
           b.classList.toggle("on", set.has(k)); b.closest(".pk-test").classList.toggle("on", set.size > 0); basket(); }));
         basket();
         body.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { const t = KETCAT.find((x) => x[0] === b.dataset.t), p = b.dataset.p, pl = { l: "Listening", rw: "Reading & Writing", s: "Speaking" }[p];
-          pick({ title: `KET Đề ${+t[1]}.${t[2]} · ${t[3]}${pl ? " · " + pl : ""}`, link: `${base}phong-thi/ket/#${t[0]}${p ? "/" + p : ""}`, note: p === "s" ? "Luyện nói theo câu hỏi trong đề, ghi âm câu trả lời rồi nộp" : pl ? `Làm phần ${pl} của đề, điểm từng câu tự gửi cho thầy cô` : "Làm cả đề KET trên web", types: p === "s" ? ["audio"] : null }); }));
+          pick({ title: `KET ${tl(t)} · ${t[3]}${pl ? " · " + pl : ""}`, link: `${base}phong-thi/ket/#${t[0]}${p ? "/" + p : ""}`, note: p === "s" ? "Luyện nói theo câu hỏi trong đề, ghi âm câu trả lời rồi nộp" : pl ? `Làm phần ${pl} của đề, điểm từng câu tự gửi cho thầy cô` : "Làm cả đề KET trên web", types: p === "s" ? ["audio"] : null }); }));
       } else if (tab === "room") {
         const EX = [["ket", "KET · A2 Key for Schools"], ["pet", "PET · B1 Preliminary for Schools"], ["ielts", "Pre-IELTS"]];
         const SK = [["listening", "Nghe"], ["reading", "Đọc"], ["writing", "Viết"], ["speaking", "Nói"]];

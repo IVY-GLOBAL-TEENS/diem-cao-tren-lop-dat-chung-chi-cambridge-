@@ -105,7 +105,7 @@
       <div class="panel"><div class="panel-h"><span class="pi">🔔</span><div><b>Mới cập nhật</b><small>Trên website IVY Teen</small></div></div>
         <ul class="news">
           <li><b>Bridge-up</b> có lộ trình 94 buổi và 89 trạm luyện theo Gold Experience A1.</li>
-          <li><b>Kho đề KET</b>: 50 đề A2 Key for Schools theo 25 chủ điểm.</li>
+          <li><b>Kho đề KET</b>: 5 đề tổng hợp + 50 đề A2 Key for Schools theo 25 chủ điểm.</li>
           <li><b>Phòng thi ảo</b>: thi thật mô phỏng giao diện thi trên máy.</li>
         </ul></div>
     </aside>`;
@@ -131,7 +131,7 @@
       <h2>Lối tắt</h2>
       <div class="grid g3">
         <a class="card practice" href="phong-thi/"><span class="pi">🎯</span><div><b>Phòng thi ảo</b><span>Luyện theo Unit, luyện đề, thi thật</span></div></a>
-        <a class="card practice" href="phong-thi/?view=ketbank"><span class="pi">📝</span><div><b>Kho đề KET</b><span>50 đề theo 25 chủ điểm</span></div></a>
+        <a class="card practice" href="phong-thi/?view=ketbank"><span class="pi">📝</span><div><b>Kho đề KET</b><span>Đề tổng hợp + 50 đề theo 25 chủ điểm</span></div></a>
         <a class="card practice" href="phong-thi/pet/"><span class="pi">📘</span><div><b>Kho đề PET</b><span>8 chủ đề B1 · đề gốc + bài tương tự</span></div></a>
         <a class="card practice" href="on-chuyen/"><span class="pi">🏆</span><div><b>Ôn thi chuyên Anh</b><span>IVY GIFTED · lộ trình 90 buổi, 9 Mock Test</span></div></a>
         <a class="card practice" href="#/giao-vien"><span class="pi">👩‍🏫</span><div><b>Góc giáo viên</b><span>Lộ trình, giáo án, ngữ pháp, KET</span></div></a>

@@ -86,7 +86,7 @@ async function startExam(paper){
   el.innerHTML = `
    <div class="xp-head">
      <div class="xp-cand">${prac?IVYLOGO.replace("logo-ivy.png","logo-ivy-white.png"):IVYLOGO}<div class="xp-avatar">${prac?mascot("happy"):"👤"}</div><div style="min-width:0"><div class="nm">${esc(name)}</div><div class="id">${cur.id.toUpperCase()} · <span class="xp-mode ${prac?"pr":"ts"}">${prac?"LUYỆN TẬP":"TEST"}</span></div></div></div>
-     <div class="xp-title">A2 Key for Schools · ${esc(runLabel(state))} · ${esc(topic.en||"")} – Test ${cur.testNo}</div>
+     <div class="xp-title">A2 Key for Schools · ${esc(runLabel(state))} · ${cur.topic==="00"?"Mixed Test "+cur.testNo:esc(topic.en||"")+" – Test "+cur.testNo}</div>
      ${prac && EXP[cur.id]?.vocab ? `<button class="xp-vbtn" data-act="vocab">📖 Từ vựng</button>`:""}
      <div class="xp-time ${pf.hideTime?"hidden":""}" id="xp-time" title="Time">⏱ <span class="tt"></span></div>
      <button class="xp-ico" id="xp-menub" title="Menu" aria-label="Menu">☰</button>
@@ -533,7 +533,7 @@ function xpReport(){
     const md = state.mode==="practice"?" · luyện tập":" · kiểm tra";
     if(!state.part){ C.reportWork({kind:"ket", id:cur.id, part:p}, {key:p, title:runLabel(state)+md, pct:mx?Math.round(sc/mx*100):0, ok:sc, n:mx, log}); return; }
     /* làm theo part: gửi riêng từng part (bài giao có thể gồm part lẻ của nhiều đề) */
-    const PL = {rw:"Reading & Writing", l:"Listening"}, dn = `Đề ${+cur.topic}.${cur.testNo}`;
+    const PL = {rw:"Reading & Writing", l:"Listening"}, dn = cur.topic==="00" ? `Đề tổng hợp ${cur.testNo}` : `Đề ${+cur.topic}.${cur.testNo}`;
     state.parts.forEach(pt=>{ const [a,b]=PARTS[p][pt].q, qs=runQs(state).filter(n=>n>=a&&n<=b);
       const lg=log.filter((x,i)=>{ const n=runQs(state)[i]; return n>=a&&n<=b; });
       const auto=qs.filter(n=>p==="l"||n<=30), ok=auto.filter(n=>xpCorrect(p,n).ok).length;

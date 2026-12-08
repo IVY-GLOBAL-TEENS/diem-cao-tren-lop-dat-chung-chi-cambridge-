@@ -1,0 +1,864 @@
+{
+ "id": "t00-1",
+ "topic": "00",
+ "testNo": 1,
+ "title": "A Busy Week",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "SCHOOL LIBRARY",
+     "text": "From Monday, the library will close at 4.30 p.m. instead of 5.30 p.m.\nYou can still return books after this time – use the box by the main door.",
+     "options": [
+      "Students can't take books back after 4.30 p.m.",
+      "The library will open later in the morning from Monday.",
+      "There is a place to leave books when the library is closed."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "message",
+     "header": "Mia",
+     "text": "Dad, the swimming lesson finishes early today because the pool needs cleaning. Can you pick me up at 5 instead of 6? I'll wait in the café.",
+     "options": [
+      "Mia wants her dad to come an hour earlier.",
+      "Mia's swimming lesson has been cancelled.",
+      "Mia is going to clean the pool after her lesson."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "CITY ZOO",
+     "text": "Please do not give food to the animals.\nThey have a special diet and can get ill.",
+     "options": [
+      "You can buy food for the animals at the zoo.",
+      "Visitors' food may make the animals sick.",
+      "The animals are only fed once a day."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Mr Clark  To: Class 8B",
+     "text": "The museum trip is now on Thursday, not Wednesday. Please bring a packed lunch – the museum café will be closed for repairs.",
+     "options": [
+      "Students can buy lunch at the museum.",
+      "The class will visit the museum on Wednesday.",
+      "Students need to take their own food on the trip."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "FRESH ORANGE JUICE",
+     "text": "Keep in the fridge.\nDrink within 3 days of opening.",
+     "options": [
+      "You should finish the juice soon after you open it.",
+      "You must put the juice in the fridge for 3 days before drinking it.",
+      "This juice is best when you drink it warm."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Leo",
+     "text": "Jack – I've borrowed your blue football shirt for the match. I'll wash it and bring it back on Sunday. Thanks!",
+     "options": [
+      "Leo is going to buy Jack a new football shirt.",
+      "Leo has taken Jack's shirt and will return it.",
+      "Leo wants Jack to wash his football shirt."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their weekend jobs.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Ruby",
+     "text": "Every Saturday morning I help at my aunt's flower shop in the market. I start at seven o'clock, which is really early for a weekend, but I love making the flowers look beautiful. My aunt pays me ten pounds, and I'm saving it for a new bike. The hardest thing is carrying the heavy boxes of water. I'd like to have my own shop one day."
+    },
+    {
+     "label": "B",
+     "title": "Ethan",
+     "text": "On Sundays I walk dogs for three families in my street. I only started last month after my neighbour asked me to help when she broke her leg. Now other people want me to walk their dogs too! It's never boring because every dog is different. I don't do it for the money – I give most of it to an animal hospital."
+    },
+    {
+     "label": "C",
+     "title": "Nadia",
+     "text": "I work in my parents' café on Saturday and Sunday afternoons. I take orders and carry plates to the tables. It's busy and noisy, but I meet lots of interesting people, including tourists from other countries, so I can practise my English. I don't get paid, but my parents give me free cake, which is my favourite part!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who began the job because someone needed help?",
+     "answer": "B"
+    },
+    {
+     "q": "Who works at an outdoor market?",
+     "answer": "A"
+    },
+    {
+     "q": "Who uses the job to improve a language?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has to get up very early?",
+     "answer": "A"
+    },
+    {
+     "q": "Who says their job can be loud?",
+     "answer": "C"
+    },
+    {
+     "q": "Who does not keep the money they earn?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has a plan for their future?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The girl who cycled across the country",
+   "text": "Last summer, fourteen-year-old Amy Ward and her father cycled six hundred kilometres from the north to the south of Scotland. It took them twelve days.\n\nThe idea came from Amy's grandfather. When he was young, he cycled the same journey with his brother, and he often told Amy stories about it. 'I wanted to see all the places in his stories,' Amy says. 'He was too old to come with us, but he gave us his old map.'\n\nAmy trained for four months before the trip. She cycled to school every day instead of taking the bus, and at weekends she rode up hills near her home. 'The hills were the hardest part,' she says. 'At first I had to stop and walk, but by the summer I could ride all the way up.'\n\nThe trip wasn't always easy. On the fifth day it rained all day, and Amy's bike had a problem with its wheel. 'We were in a tiny village with no bike shop,' she says. 'But a farmer saw us and fixed it in his garage. People were so kind.'\n\nAmy and her dad slept in small hotels and sometimes in a tent. They also collected money for a children's hospital. 'People gave us more than two thousand pounds,' says Amy. 'Next year I want to cycle in France!'",
+   "items": [
+    {
+     "q": "Why did Amy decide to do the journey?",
+     "options": [
+      "Her father had done it before.",
+      "She wanted to see places her grandfather talked about.",
+      "Her grandfather asked her to go with him."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Amy get ready for the trip?",
+     "options": [
+      "She went to school by bike.",
+      "She cycled every evening after school.",
+      "She joined a cycling club."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Amy say about the hills?",
+     "options": [
+      "She never managed to cycle up them.",
+      "They were easier than she expected.",
+      "She found them difficult at the start."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened on the fifth day?",
+     "options": [
+      "Someone helped them repair the bike.",
+      "They bought a new wheel in a village shop.",
+      "They stayed in a farmer's house."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Amy want to do in the future?",
+     "options": [
+      "collect money for a hospital again",
+      "cycle in another country",
+      "go camping with her grandfather"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "Board games are back",
+   "text": "Many people think teenagers only {19} games on phones and computers, but board games are popular again. In some cities, there are now special cafés where you can sit with friends, {20} a drink and choose from hundreds of different games.\n\nBoard games are very old. People played them in Egypt more than five thousand years {21}. Today, one of the most famous board games is chess, which started in India.\n\nWhy do young people like board games? Many say it is nice to {22} time with friends without looking at a screen. You can talk and laugh together, and games can also help you {23} better at maths and thinking. Some schools now have board game clubs, and students can {24} part in competitions with other schools.",
+   "items": [
+    {
+     "options": [
+      "make",
+      "play",
+      "win"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "have",
+      "take",
+      "eat"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "before",
+      "past",
+      "ago"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "spend",
+      "pass",
+      "use"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "become",
+      "get",
+      "grow"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "make",
+      "have",
+      "take"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Oscar  To: Lily",
+     "text": "Hi Lily,\nI'm going to the new sports centre {25} Saturday. Do you want to come with me? There's a climbing wall and I've never tried it before. My brother went last week and he said it was great. We could go swimming after that {26} you like. Let me know!\nOscar"
+    },
+    {
+     "header": "From: Lily  To: Oscar",
+     "text": "Hi Oscar,\nThat sounds fun! I'd love to come, but I have to finish my science project first. {27} we meet at two o'clock? I can't go swimming because I've got a cold, but I'll watch you. My mum says she can drive us there, so you don't need to take the bus. I'll bring some sandwiches {28} we can have a picnic in the park next to the centre. Have you got {29} climbing shoes? I haven't, but I think you can borrow some there. See {30} on Saturday!\nLily"
+    }
+   ],
+   "answers": [
+    [
+     "on",
+     "this",
+     "next"
+    ],
+    [
+     "if"
+    ],
+    [
+     "can",
+     "shall",
+     "could"
+    ],
+    [
+     "and",
+     "so"
+    ],
+    [
+     "any"
+    ],
+    [
+     "you"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are going to a new club after school. Write an email to your English friend, Alex.",
+   "points": [
+    "say which club you are going to",
+    "say when the club meets",
+    "say why you want to go to this club"
+   ],
+   "model": "Hi Alex,\nI'm going to join the drama club at my school. It meets every Wednesday after school, from four to five thirty. I want to go because I love acting and I'd like to make new friends.\nTom"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🎂🛒",
+     "caption": "a girl buying ingredients for a birthday cake at a supermarket"
+    },
+    {
+     "emoji": "👧🍰💥",
+     "caption": "the girl drops the cake on the kitchen floor"
+    },
+    {
+     "emoji": "👩‍👧🍓🎉",
+     "caption": "the girl and her mum make a fruit salad and her brother is happy at his party"
+    }
+   ],
+   "model": "It was Sam's birthday, so his sister Emma went to the supermarket and bought eggs, flour and chocolate. She made a big cake, but when she carried it to the table, she dropped it on the floor! Emma was very sad. Then her mum helped her make a fruit salad instead. Sam loved it and said it was the best present."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What time does the film start?",
+     "options": [
+      {
+       "emoji": "🕖",
+       "label": "7.00"
+      },
+      {
+       "emoji": "🕢",
+       "label": "7.30"
+      },
+      {
+       "emoji": "🕗",
+       "label": "8.00"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we meet at the cinema at seven? The film starts at eight, doesn't it?"
+      },
+      {
+       "s": "M",
+       "t": "No, that was last week's film. This one starts at half past seven."
+      },
+      {
+       "s": "F",
+       "t": "Oh! Then let's meet at seven so we can buy some popcorn first."
+      },
+      {
+       "s": "M",
+       "t": "OK. See you outside at seven."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy forget to bring to school?",
+     "options": [
+      {
+       "emoji": "📕",
+       "label": "a book"
+      },
+      {
+       "emoji": "🥪",
+       "label": "his lunch"
+      },
+      {
+       "emoji": "🏃",
+       "label": "his sports clothes"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you OK, Ben? You look worried."
+      },
+      {
+       "s": "M",
+       "t": "I've got basketball this afternoon and I left my sports bag at home. My shorts and T-shirt are in it."
+      },
+      {
+       "s": "F",
+       "t": "Did you bring your lunch at least?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, and my English book. But Mr Davis won't let me play in my school uniform."
+      }
+     ]
+    },
+    {
+     "q": "Where is the girl's phone?",
+     "options": [
+      {
+       "emoji": "🛏️",
+       "label": "on the bed"
+      },
+      {
+       "emoji": "🎒",
+       "label": "in her bag"
+      },
+      {
+       "emoji": "🛋️",
+       "label": "under the sofa"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Mum, have you seen my phone? I've looked everywhere. It's not in my bag."
+      },
+      {
+       "s": "F2",
+       "t": "Did you look under the sofa? You were watching TV there last night."
+      },
+      {
+       "s": "F",
+       "t": "Yes, it's not there."
+      },
+      {
+       "s": "F2",
+       "t": "Well, I can hear something ringing in your bedroom… Look, it's on your bed, under your jacket!"
+      }
+     ]
+    },
+    {
+     "q": "How will the family travel to the beach?",
+     "options": [
+      {
+       "emoji": "🚗",
+       "label": "by car"
+      },
+      {
+       "emoji": "🚆",
+       "label": "by train"
+      },
+      {
+       "emoji": "🚌",
+       "label": "by bus"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are we driving to the beach on Saturday, Dad?"
+      },
+      {
+       "s": "M2",
+       "t": "The car's at the garage until Monday, I'm afraid. I thought about the bus, but it takes nearly three hours."
+      },
+      {
+       "s": "M",
+       "t": "So what are we going to do?"
+      },
+      {
+       "s": "M2",
+       "t": "We'll take the train. It's only an hour, and the station is near the beach."
+      }
+     ]
+    },
+    {
+     "q": "What does the boy want for his birthday?",
+     "options": [
+      {
+       "emoji": "⌚",
+       "label": "a watch"
+      },
+      {
+       "emoji": "🎧",
+       "label": "headphones"
+      },
+      {
+       "emoji": "⚽",
+       "label": "a football"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What would you like for your birthday, Josh? Another football?"
+      },
+      {
+       "s": "M",
+       "t": "No, I've got two already. And Grandma's buying me a watch."
+      },
+      {
+       "s": "F",
+       "t": "So what else would you like?"
+      },
+      {
+       "s": "M",
+       "t": "Some new headphones, please. Mine broke last week and I can't listen to music on the bus."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a teacher talking to students about a school trip to a farm.",
+   "title": "School Trip to Hill Farm",
+   "items": [
+    {
+     "label": "Day of trip:",
+     "answer": [
+      "friday"
+     ]
+    },
+    {
+     "label": "Bus leaves school at:",
+     "answer": [
+      "8.45",
+      "8:45",
+      "quarter to nine",
+      "a quarter to nine"
+     ]
+    },
+    {
+     "label": "Cost of trip: £",
+     "answer": [
+      "12",
+      "twelve"
+     ]
+    },
+    {
+     "label": "Students must bring:",
+     "answer": [
+      "boots",
+      "rain boots",
+      "wellington boots",
+      "wellingtons"
+     ]
+    },
+    {
+     "label": "Name of farmer: Mr",
+     "answer": [
+      "rowley"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Good morning, everyone. I want to tell you about our class trip to Hill Farm. We were going to go on Thursday, but the farm is busy that day, so we're going on Friday instead. The bus will leave from the school car park at a quarter to nine, so please arrive by half past eight. We'll be back at school at about four o'clock. The trip costs twelve pounds. That includes the bus and a drink and a snack at the farm, but you'll need to bring your own lunch. It can be very wet and dirty at the farm, so you must bring boots. Don't wear your new trainers! You don't need to bring a coat if the weather is good. The farmer's name is Mr Rowley. That's R-O-W-L-E-Y. He's going to show us the cows and the sheep, and you can help to feed the baby animals. If you have any questions, come and see me after the lesson."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Emily talking to her friend Sam about a cooking competition.",
+   "items": [
+    {
+     "q": "Why did Emily enter the competition?",
+     "options": [
+      "Her teacher told her to.",
+      "Her cousin had won it before.",
+      "She wanted to win a prize."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Emily cook?",
+     "options": [
+      "pasta with vegetables",
+      "a fish dish",
+      "a chocolate dessert"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What was the most difficult thing for Emily?",
+     "options": [
+      "finishing in time",
+      "using the kitchen equipment",
+      "talking to the judges"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Emily win?",
+     "options": [
+      "a cookbook",
+      "some money",
+      "a cooking lesson"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What will Emily do next weekend?",
+     "options": [
+      "cook for her family",
+      "take part in another competition",
+      "visit a famous restaurant"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Emily. I heard you were in the town cooking competition. How did it go?"
+    },
+    {
+     "s": "F",
+     "t": "It was great, Sam! My cousin won it two years ago, and she said I should try. My teacher didn't know about it until I told her."
+    },
+    {
+     "s": "M",
+     "t": "So what did you make? Something sweet? You make amazing chocolate cakes."
+    },
+    {
+     "s": "F",
+     "t": "I thought about a dessert, but in the end I cooked pasta with vegetables from our garden. Lots of people did fish, so I wanted something different."
+    },
+    {
+     "s": "M",
+     "t": "Was it hard?"
+    },
+    {
+     "s": "F",
+     "t": "The kitchen was nice and all the equipment was new, so that was fine. And the judges were really friendly. But we only had forty-five minutes, and I was still putting the pasta on the plate when the bell rang!"
+    },
+    {
+     "s": "M",
+     "t": "And did you win anything?"
+    },
+    {
+     "s": "F",
+     "t": "I came second! The winner got a hundred pounds. I got a lesson with a chef at the Riverside Restaurant. And everyone got a free cookbook."
+    },
+    {
+     "s": "M",
+     "t": "That's brilliant! Are you going to enter another competition?"
+    },
+    {
+     "s": "F",
+     "t": "Maybe next year. But next weekend it's my mum's birthday, so I'm going to make dinner for the whole family."
+    },
+    {
+     "s": "M",
+     "t": "Lucky them!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about his new school.",
+     "q": "What does he like most about it?",
+     "options": [
+      "the teachers",
+      "the sports hall",
+      "the lunches"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "My new school is OK. The teachers are friendly, but they give us a lot of homework. The food's not bad, but I usually take sandwiches. The best thing is the sports hall – it's huge and we can play basketball there every lunchtime."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her friend about a shopping trip.",
+     "q": "Why didn't she buy the jacket?",
+     "options": [
+      "It was too expensive.",
+      "It was the wrong size.",
+      "She didn't like the colour."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you get that jacket you wanted?"
+      },
+      {
+       "s": "F2",
+       "t": "No. It was in the sale, so it was really cheap, and I love green. But they only had it in a small size, and it was too tight for me."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking on the radio about the weather.",
+     "q": "What will the weather be like tomorrow afternoon?",
+     "options": [
+      "sunny",
+      "windy",
+      "rainy"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Tomorrow will start sunny and warm, so it's a good morning for a walk. But don't forget your umbrella – it will start raining at about lunchtime and it won't stop until the evening. It won't be very windy, though."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl leaving a message for her friend.",
+     "q": "What does she want her friend to do?",
+     "options": [
+      "call her back",
+      "bring a game",
+      "meet her earlier"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Hi Kate, it's Rosa. I'm still happy to meet at three o'clock at my house. You don't need to phone me back. But can you bring that card game you got for your birthday? My brother wants to play it too."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a holiday.",
+     "q": "What did the boy enjoy most?",
+     "options": [
+      "the boat trip",
+      "the old castle",
+      "the beach"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "How was your holiday in Wales?"
+      },
+      {
+       "s": "M",
+       "t": "Great! It rained a lot, so we didn't go to the beach much. We visited an old castle, which was OK. But the best day was when we went out on a boat and saw dolphins!"
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Lucas talking to his mum about his friends' plans for the school holidays. What is each friend going to do?",
+   "people": [
+    "Max",
+    "Sophie",
+    "Leo",
+    "Hannah",
+    "Daniel"
+   ],
+   "options": [
+    "go camping",
+    "learn to sail",
+    "visit grandparents",
+    "work in a shop",
+    "take music lessons",
+    "go to a sports camp",
+    "paint his/her room",
+    "go to the city"
+   ],
+   "answers": [
+    "F",
+    "B",
+    "H",
+    "C",
+    "E"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "So, Lucas, what are your friends doing in the holidays?"
+    },
+    {
+     "s": "M",
+     "t": "Well, Max wanted to go camping with his cousins, but his parents said no. So he's going to a sports camp for two weeks. He'll play football and tennis every day."
+    },
+    {
+     "s": "F",
+     "t": "That sounds good for Max. What about Sophie?"
+    },
+    {
+     "s": "M",
+     "t": "Sophie's family has a holiday house by the sea. She's going to learn to sail there. She's really excited."
+    },
+    {
+     "s": "F",
+     "t": "And Leo? Is he working in his uncle's shop again?"
+    },
+    {
+     "s": "M",
+     "t": "Not this year. He's going to the city with his dad to see the museums and go shopping."
+    },
+    {
+     "s": "F",
+     "t": "Lovely. And Hannah?"
+    },
+    {
+     "s": "M",
+     "t": "Hannah's going to stay with her grandparents in the countryside. She wanted to paint her bedroom too, but there's no time."
+    },
+    {
+     "s": "F",
+     "t": "What about Daniel? Is he going camping?"
+    },
+    {
+     "s": "M",
+     "t": "He hates camping! He's going to have guitar lessons every morning. He wants to be in a band."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Free time",
+     "questions": [
+      "What do you like doing at the weekend?",
+      "Who do you spend your free time with?"
+     ],
+     "extended": "Please tell me something about what you did last weekend."
+    },
+    {
+     "topic": "Food",
+     "questions": [
+      "What do you usually have for breakfast?",
+      "Do you like cooking?"
+     ],
+     "extended": "Please tell me something about your favourite meal."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things to do on a school trip. Do you like these different things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏛️",
+     "label": "visiting a museum"
+    },
+    {
+     "emoji": "🐄",
+     "label": "going to a farm"
+    },
+    {
+     "emoji": "🎢",
+     "label": "going to a theme park"
+    },
+    {
+     "emoji": "🥾",
+     "label": "walking in the mountains"
+    },
+    {
+     "emoji": "🎭",
+     "label": "watching a play at the theatre"
+    }
+   ],
+   "prompts": [
+    "Do you think visiting a museum is interesting?",
+    "Is going to a farm fun?",
+    "Do you think going to a theme park is exciting?",
+    "Is walking in the mountains tiring?",
+    "Which of these school trips do you like best?"
+   ],
+   "followup": [
+    "Do you prefer going on trips with your class or with your family? Why?",
+    "Where did you go on your last school trip?",
+    "Would you like to go on a school trip to another country? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I think ... is interesting because ...",
+    "I don't really like ... because ...",
+    "... sounds more exciting than ...",
+    "My favourite is ... because ...",
+    "What about you? Do you like ...?"
+   ]
+  }
+ }
+}
