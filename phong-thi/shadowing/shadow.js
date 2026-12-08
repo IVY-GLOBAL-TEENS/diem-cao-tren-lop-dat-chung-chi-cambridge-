@@ -15,6 +15,7 @@
   const IS_HS = !!(sess() && sess().role === "hs");
   const core = () => window.IVY_CORE || null;
   const whenCore = () => new Promise((r) => { if (window.IVY_CORE) return r(window.IVY_CORE); window.addEventListener("ivy-core", () => r(window.IVY_CORE), { once: true }); setTimeout(() => r(window.IVY_CORE || null), 8000); });
+  const audioUrl0 = (id) => `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download`;
   const audioUrl = (id) => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
   const audioUrl2 = (id) => `https://docs.google.com/uc?export=open&id=${encodeURIComponent(id)}`;
   const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w || 400}`;
@@ -110,18 +111,32 @@
   let refDurs = {};
   const segKey = (id, seg) => `${id}@${seg.s}`;
   const durOf = (p) => refDurs[p.s != null ? segKey(p.a, p) : p.a] || 0;
-  let refCancel = null;
+  let refCancel = null, playTok = 0;
   const localAudio = (id) => { for (const b of (DATA ? DATA.books : [])) { if (b.spr) continue; const p = b.pages.find((x) => x.a === id); if (p) return `audio/${b.id}/${p.n}.mp3`; } return ""; };
   function playRef(id, rate, seg) {
     if (id && typeof id === "object") { seg = id.s != null ? id : null; id = id.a; }
     if (refCancel) refCancel();
+    const my = ++playTok;
     return new Promise((resolve, reject) => {
-      const urls = [localAudio(id), audioUrl(id), audioUrl2(id)].filter(Boolean); let k = 0;
+      const urls = [localAudio(id), audioUrl0(id), audioUrl(id), audioUrl2(id)].filter(Boolean); let k = 0;
       refCancel = () => { cleanup(); refCancel = null; reject(new Error("")); };
-      const go = (url) => { const at = k; if (refEl.dataset.src !== url) { refEl.src = url; refEl.dataset.src = url; } else if (!seg) refEl.currentTime = 0; refEl.playbackRate = rate || 1; if (seg) { const seek = () => { try { refEl.currentTime = seg.s; } catch (e) {} }; if (refEl.readyState >= 1) seek(); else refEl.addEventListener("loadedmetadata", seek, { once: true }); } refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); }); };
+      const go = (url) => { const at = k; if (refEl.dataset.src !== url) { refEl.src = url; refEl.dataset.src = url; } else if (!seg) refEl.currentTime = 0; refEl.playbackRate = rate || 1; if (seg) {
+          /* nhảy tới đoạn cần nghe: chờ tải đủ rồi mới tua (Drive có thể không hỗ trợ tua khi đang tải dở) */
+          let tries = 0;
+          const start = () => my === playTok && refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); });
+          const seeked = () => { if (my !== playTok) return; if (Math.abs(refEl.currentTime - seg.s) > 0.6) { if (tries++ < 3) { setTimeout(seek, 400); return; } ffwd(); } start(); };
+          /* không tua được: chạy nhanh, tắt tiếng tới đầu đoạn rồi mới phát */
+          const ffwd = () => { refEl.muted = true; refEl.playbackRate = 8; const on = () => { if (my !== playTok || refEl.currentTime >= seg.s - 0.05) { refEl.removeEventListener("timeupdate", on); refEl.muted = false; refEl.playbackRate = rate || 1; } }; refEl.addEventListener("timeupdate", on); };
+          const seek = () => { if (my !== playTok) return; if (!refEl.seekable || !refEl.seekable.length || refEl.seekable.end(0) < seg.s) { ffwd(); start(); return; } refEl.addEventListener("seeked", seeked, { once: true }); try { refEl.currentTime = seg.s; } catch (e) { ffwd(); start(); } };
+          if (seg.s < 0.3) { start(); return; }
+          if (refEl.readyState >= 4) seek(); else refEl.addEventListener("canplaythrough", seek, { once: true });
+          try { refEl.load && refEl.readyState === 0 && refEl.load(); } catch (e) {}
+          return;
+        }
+        refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); }); };
       const fail = (at) => { if (typeof at === "number" && at !== k) return; if (++k < urls.length) go(urls[k]); else { cleanup(); reject(new Error("Không mở được audio mẫu.")); } };
       const onErr = () => fail(k);
-      const done = () => { cleanup(); try { refEl.pause(); } catch (e) {} resolve(seg ? seg.e - seg.s : refEl.duration || 0); };
+      const done = () => { cleanup(); try { refEl.pause(); refEl.muted = false; } catch (e) {} resolve(seg ? seg.e - seg.s : refEl.duration || 0); };
       const tick = () => { if (seg && refEl.currentTime >= seg.e) done(); };
       const iv = seg ? setInterval(tick, 40) : 0;
       const meta = () => { if (seg) refDurs[segKey(id, seg)] = seg.e - seg.s; else if (refEl.duration && isFinite(refEl.duration)) refDurs[id] = refEl.duration; };
