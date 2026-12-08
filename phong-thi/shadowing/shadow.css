@@ -131,3 +131,10 @@ header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;paddi
 .pimg img{display:inline-block;max-width:100%;height:auto;max-height:38vh;object-fit:contain;vertical-align:top}
 @media (max-width:820px){.pimg img{max-height:32vh}}
 @media (min-width:821px){.stage{grid-template-columns:minmax(0,1fr) 260px}}
+.aiwait{color:var(--brand)!important;animation:blink 1.2s infinite}@keyframes blink{50%{opacity:.45}}
+.modal{position:fixed;inset:0;background:rgba(15,18,50,.55);z-index:90;display:grid;place-items:center;padding:16px}
+.mbox{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:22px;position:relative;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.mx{position:absolute;top:12px;right:12px;border:0;background:#f1f2f6;border-radius:50%;width:34px;height:34px}
+.mtop{display:flex;gap:14px;align-items:center;margin:10px 0}
+.wk{display:flex;gap:6px;flex-wrap:wrap}
+.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}

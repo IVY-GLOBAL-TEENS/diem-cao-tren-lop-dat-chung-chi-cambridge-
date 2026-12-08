@@ -428,7 +428,7 @@
       if (tab === "lop-hoc") D.classroom($("djBox"), cl, sts, pts, refresh);
       else if (tab === "bang-tin") D.story($("djBox"), cl, true);
       else if (tab === "diem-danh") D.attend($("djBox"), cl, sts);
-      else if (tab === "giao-bai") { D.assign($("djBox"), cl, sts, { ro: s.role === "cv", pre: shq() && window.IVY_SHADOW ? window.IVY_SHADOW.item(shq()) : null }); if (shq()) history.replaceState(null, "", location.hash.replace(/&shadow=[^&]*/, "")); }
+      else if (tab === "giao-bai") { const sq = shq(), SH = window.IVY_SHADOW; const run = () => D.assign($("djBox"), cl, sts, { ro: s.role === "cv", pre: sq && SH ? SH.item(sq) : null }); if (sq && SH && SH.loadKho && !SH.item(sq)) SH.loadKho().then(run, run); else run(); if (sq) history.replaceState(null, "", location.hash.replace(/&shadow=[^&]*/, "")); }
       else if (tab === "cong-cu") D.tools($("djBox"), cl, sts);
       else if (tab === "tuan") window.IVY_WEEKLY.view($("djBox"), cl);
       else if (tab === "diem-unit") window.IVY_UNITSCORE.view($("djBox"), cl, sts, s.role === "cv");

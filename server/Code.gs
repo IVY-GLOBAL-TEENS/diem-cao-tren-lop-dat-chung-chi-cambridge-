@@ -519,9 +519,9 @@ const ACTIONS = {
     })).filter((it) => it.text && it.data && it.data.length < 2200000 && /^[A-Za-z0-9+\/=]+$/.test(it.data));
     if (!items.length) fail_('Chưa có bản ghi âm nào để chấm.');
     const cache = CacheService.getScriptCache(), day = now_().slice(0, 10), ck = 'shq:' + a.ma + ':' + day;
-    const used = +(cache.get(ck) || 0), LIM = a.vai_tro === 'hs' ? 40 : 200;
-    if (used >= LIM) fail_('Hôm nay em đã dùng hết ' + LIM + ' lượt chấm AI. Mai em chấm tiếp nhé – điểm nhận dạng trên máy vẫn dùng được.');
-    cache.put(ck, String(used + 1), 21600);
+    const used = +(cache.get(ck) || 0), LIM = a.vai_tro === 'hs' ? 400 : 2000; // tính theo số câu (đoạn) được chấm
+    if (used + items.length > LIM) fail_('Hôm nay em đã dùng hết ' + LIM + ' lượt chấm AI. Mai em chấm tiếp nhé – điểm nhận dạng trên máy vẫn dùng được.');
+    cache.put(ck, String(used + items.length), 21600);
 
     const parts = [{ text: SHADOW_PROMPT_ }];
     items.forEach((it) => {
@@ -566,11 +566,11 @@ const ACTIONS = {
         comment: clean_(p.comment, 400),
       };
     });
-    return { pages: pages, summary: clean_(res.summary, 600), model: res.model, left: LIM - used - 1 };
+    return { pages: pages, summary: clean_(res.summary, 600), model: res.model, left: LIM - used - items.length };
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 11 }; },
+  ping() { return { version: 12 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {

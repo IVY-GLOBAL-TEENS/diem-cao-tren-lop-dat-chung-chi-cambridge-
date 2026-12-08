@@ -210,7 +210,7 @@
       <p>${books.length} quyển sách tranh có giọng đọc mẫu của người bản ngữ. Em nghe từng trang rồi <b>nhại lại thật giống</b>: đúng từng âm, đúng nhịp, đúng ngữ điệu. Máy chấm ngay từng từ, AI chấm chặt phát âm.</p></div></section>
       <div class="steps"><div class="step"><b>1</b><span>Bấm <b>🎧 Nghe & nhại</b>: nghe mẫu, sau tiếng “bíp” em nói lại.</span></div>
         <div class="step"><b>2</b><span>Từ <span style="color:#13a35a;font-weight:700">xanh</span> là đúng, <span style="color:#e5484d;font-weight:700">đỏ</span> là sai, xám là em bỏ sót.</span></div>
-        <div class="step"><b>3</b><span>Làm hết các trang, bấm <b>🤖 Chấm AI</b> để biết lỗi phát âm và cách sửa.</span></div>
+        <div class="step"><b>3</b><span>Mỗi câu ghi xong, <b>AI chấm phát âm ngay</b> và chỉ lỗi cần sửa. Làm hết các trang sẽ hiện <b>tổng điểm</b>.</span></div>
         <div class="step"><b>4</b><span>Đạt từ <b>${PASS}</b> điểm mỗi trang mới tính là qua. Làm lại bao nhiêu lần cũng được!</span></div></div>
       ${ASG.length ? `<p class="note">📋 Thầy cô đã giao <b>${asgIds.size}</b> quyển – có nhãn <b>Được giao</b>. Bản ghi âm của em sẽ gửi cho thầy cô nghe.</p>` : ""}
       <div class="tools"><input id="q" placeholder="Tìm sách hoặc từ trong sách… (vd: apple, bus, rain)" value="${esc(q)}">
@@ -241,13 +241,13 @@
   }
 
   /* ================= MỘT QUYỂN SÁCH ================= */
-  let B = null, cur = 0, takes = {}, busy = false, stopFn = null, aiRes = null;
+  let B = null, cur = 0, takes = {}, busy = false, stopFn = null, aiRes = null, summaryShown = false, aiOff = false;
   const optEcho = () => ls.get("ivy-shadow-opt", { mode: "echo", rate: 1 });
   function openBook(id) {
     B = DATA.books.find((b) => b.id === id);
     if (!B) { location.hash = ""; return; }
     document.title = `Shadowing · ${B.title}`;
-    cur = 0; takes = {}; aiRes = null; refDurs = {};
+    cur = 0; takes = {}; aiRes = { byN: {}, summary: "", err: "", left: null }; refDurs = {}; summaryShown = false;
     renderBook();
   }
   function renderBook() {
@@ -255,7 +255,7 @@
     app.innerHTML = `<div class="crumb"><a href="#">← Kho Shadowing</a><span class="muted">/</span><b>${esc(b.title)}</b></div>
       <div class="bhead"><h1>${esc(b.title)}</h1><span class="muted">Reading A–Z · Level ${esc(b.level)}</span><span class="sp"></span>
         <a class="small" href="${pdfUrl(b.pdf)}" target="_blank" rel="noopener">📖 Xem sách (PDF)</a></div>
-      ${asg.length ? `<p class="note">📋 Bài thầy cô giao: <b>${esc(asg[0].title || "Shadowing")}</b>${asg[0].due ? ` · hạn ${esc(asg[0].due)}` : ""}. Nhại đủ ${b.pages.length} đoạn rồi bấm <b>🤖 Chấm AI & gửi thầy cô</b>.</p>` : ""}
+      ${asg.length ? `<p class="note">📋 Bài thầy cô giao: <b>${esc(asg[0].title || "Shadowing")}</b>${asg[0].due ? ` · hạn ${esc(asg[0].due)}` : ""}. Nhại đủ ${b.pages.length} đoạn – AI chấm từng câu, cuối bài hiện tổng điểm và nút <b>📤 Nộp cho thầy cô</b>.</p>` : ""}
       <div class="dots" id="dots"></div>
       <div class="stage"><div>
         <div class="card pcard"><figure class="pimg" id="pimg"><img src="${pageImg(b, p)}" alt="${esc(p.label)}" onerror="if(!this.dataset.f&&${p.n ? 0 : 1}){this.dataset.f=1;this.src='${b.cover ? thumb(b.cover, 700) : ""}'}else this.closest('figure').classList.add('hidden')"></figure><div class="ptext"><div class="plabel">${esc(p.label)} · đoạn ${cur + 1}/${b.pages.length}</div>
@@ -278,12 +278,15 @@
       <aside class="side">
         <div class="box"><h3>Mẹo nhại cho giống</h3>
           <ul class="tip"><li>Nghe 2–3 lần trước khi nói.</li><li>Đọc rõ <b>âm cuối</b>: -s, -t, -d, -k.</li><li>Bắt chước cả <b>chỗ lên giọng, xuống giọng</b> và chỗ ngắt.</li><li>Nói cùng tốc độ với mẫu, không đọc từng chữ một.</li><li>Ngồi chỗ yên tĩnh, để micro cách miệng một gang tay.</li></ul></div>
+        ${sess() && sess().role !== "hs" ? `<div class="box"><h3>📋 Giao sách này cho lớp</h3><div id="tAsg" class="muted" style="font-size:14px">Đang tải lớp…</div></div>` : ""}
         ${!SR ? `<p class="note">Trình duyệt này chưa có nhận dạng giọng nói nên chưa có điểm máy từng từ. Em vẫn ghi âm bình thường và bấm <b>🤖 Chấm AI</b> nhé (Chrome trên máy tính / Android chấm được ngay).</p>` : ""}
       </aside></div>
       <div class="sumbar" id="sumbar"></div>
       <div class="ai" id="ai"></div>`;
     const nx = b.pages[cur + 1]; if (nx) new Image().src = pageImg(b, nx);
     drawDots(); drawSum(); if (takes[cur]) showResult(takes[cur]); if (aiRes) drawAI();
+    if ($("tAsg")) whenCore().then((C) => C && C.api("dash")).then((d) => { const cls = (d && d.classes) || [], el = $("tAsg"); if (!el) return;
+      el.innerHTML = cls.length ? `<p style="margin:0 0 8px">Chọn lớp – bài sẽ vào mục <b>Cần làm</b> của học sinh; cô xem điểm từng câu và nghe ghi âm trong tab <b>Giao bài</b>.</p>${cls.map((c) => `<a class="small" style="display:inline-block;margin:0 6px 6px 0;text-decoration:none" href="../../#/lop-cua-toi/${encodeURIComponent(c.id)}?tab=giao-bai&shadow=${encodeURIComponent(b.id)}">📋 ${esc(c.name)}</a>`).join("")}` : "Cô chưa có lớp nào."; }).catch(() => { const el = $("tAsg"); if (el) el.textContent = "Chưa tải được danh sách lớp."; });
     $("prev").onclick = () => go(cur - 1);
     $("next").onclick = () => (cur < b.pages.length - 1 ? go(cur + 1) : $("sumbar").scrollIntoView({ behavior: "smooth" }));
     app.querySelectorAll('input[name="md"]').forEach((r) => (r.onchange = () => ls.set("ivy-shadow-opt", Object.assign(optEcho(), { mode: r.value }))));
@@ -355,9 +358,10 @@
       const quick = r.asr ? quickScore(p.t, r.alts, r.conf, w ? w.dur : 0, (refDurs[p.a] || 0) / 1) : null;
       const t = { blob: r.blob, url: URL.createObjectURL(r.blob), wav: w ? w.wav : null, dur: w ? w.dur : 0, quick, at: Date.now() };
       if (takes[idx] && takes[idx].url) URL.revokeObjectURL(takes[idx].url);
-      takes[idx] = t; if (aiRes && aiRes.byN[p.n]) delete aiRes.byN[p.n];
+      takes[idx] = t; if (aiRes && aiRes.byN[p.n]) delete aiRes.byN[p.n]; summaryShown = false;
       if (quick) saveBest(B.id, p.n, quick.score);
       setStatus(""); if (idx === cur) { showResult(t); drawDots(); drawSum(); }
+      aiOne(idx, t);
     } catch (e) { setStatus(e.message ? `<span class="err">${esc(e.message)}</span>` : ""); }
     finally { stopFn = null; lockBtns(false); }
   }
@@ -367,9 +371,9 @@
     el.classList.add("show");
     const sc = a ? a.score : q ? q.score : null;
     el.innerHTML = `<div class="rrow">${sc != null ? ring(sc) : `<span class="ring" style="--p:0;--c:#ccd"><b>?</b></span>`}
-        <div style="flex:1;min-width:200px"><b>${a ? "Điểm AI" : q ? "Điểm máy (sơ bộ)" : "Đã ghi âm"}</b>${sc != null ? ` · ${sc >= PASS ? "Đạt 🎉" : sc >= 60 ? "Gần đạt – nhại lại cho giống hơn nhé" : "Chưa đạt – nghe kỹ rồi thử lại"}` : ""}
-          <div class="heard">${q ? `Máy nghe được: <q>${esc(q.said || "…")}</q>${q.extra ? ` · thừa ${q.extra} từ` : ""}` : a ? "" : `Bấm <b>🤖 Chấm AI</b> ở cuối trang để có điểm.`}</div>
-          ${a ? `<div class="heard">AI nghe được: <q>${esc(a.heard)}</q></div>` : ""}</div>
+        <div style="flex:1;min-width:200px"><b>${a ? "Điểm AI" : q ? "Điểm máy (sơ bộ)" : t.aiPending ? "Đang chấm…" : "Đã ghi âm"}</b>${sc != null ? ` · ${sc >= PASS ? "Đạt 🎉" : sc >= 60 ? "Gần đạt – nhại lại cho giống hơn nhé" : "Chưa đạt – nghe kỹ rồi thử lại"}` : ""}
+          <div class="heard">${q ? `Máy nghe được: <q>${esc(q.said || "…")}</q>${q.extra ? ` · thừa ${q.extra} từ` : ""}` : ""}</div>
+          ${a ? `<div class="heard">AI nghe được: <q>${esc(a.heard)}</q></div>` : t.aiPending ? `<div class="heard aiwait">🤖 AI đang chấm phát âm câu này…</div>` : t.aiErr ? `<div class="heard err">🤖 ${esc(t.aiErr)}</div>` : ""}</div>
         <div class="ctl"><button class="small" id="pMe">▶ Giọng em</button><button class="small" id="pAB">⇄ Mẫu rồi em</button></div></div>
       ${a ? aiDetail(a) : q ? `<div class="subs"><div class="sub">Đúng từ<b>${q.acc}%</b></div><div class="sub">Tốc độ so với mẫu<b>${q.flu}%</b></div>${q.conf ? `<div class="sub">Độ rõ (máy nghe)<b>${Math.round(q.conf * 100)}%</b></div>` : ""}</div><p class="muted" style="font-size:13px;margin:4px 0 0">Điểm máy chỉ xét đúng từ và tốc độ. <b>AI</b> chấm chặt từng âm, trọng âm, ngữ điệu so với mẫu.</p>` : ""}`;
     const me = new Audio(t.url);
@@ -384,11 +388,109 @@
   function drawSum() {
     const n = B.pages.length, got = Object.keys(takes).length, asg = assignedFor(B.id);
     $("sumbar").innerHTML = `<span><b>${got}/${n}</b> đoạn đã ghi âm</span><span class="meter" style="max-width:180px"><i style="width:${Math.round((got / n) * 100)}%;background:var(--brand)"></i></span><span class="sp"></span>
-      <button class="big b-go" id="aiGo" ${got ? "" : "disabled"}>${asg.length ? "🤖 Chấm AI & gửi thầy cô" : "🤖 Chấm AI"}</button>`;
-    $("aiGo").onclick = () => runAI();
+      <button class="big b-go" id="aiGo" ${got ? "" : "disabled"}>${asg.length && IS_HS ? "🏁 Tổng điểm & nộp bài" : "🏁 Xem tổng điểm"}</button>`;
+    $("aiGo").onclick = () => finish();
   }
 
   /* ================= AI CHẤM + GỬI THẦY CÔ ================= */
+  /* ---- AI chấm ngay từng câu sau khi ghi âm ---- */
+  async function aiOne(idx, t) {
+    if (aiOff || !sess()) return;
+    const C = await whenCore(); if (!C || !C.API) return;
+    const p = B.pages[idx], book = B;
+    t.aiPending = true; t.aiErr = ""; if (idx === cur && takes[idx] === t) showResult(t);
+    try {
+      if (!t.wav) { const w = await toWav(t.blob); t.wav = w.wav; t.dur = w.dur; }
+      const r = await C.api("shadowScore", { book: book.id, items: [{ n: p.n, text: p.t, ref: p.a, data: await toB64(t.wav) }] });
+      if (B !== book || takes[idx] !== t) return; // em đã ghi lại hoặc đổi sách
+      const a = (r.pages || [])[0];
+      if (a) { aiRes.byN[p.n] = a; saveBest(book.id, p.n, a.score); }
+      if (r.left != null) aiRes.left = r.left;
+    } catch (e) {
+      const m = e.message || "Chưa chấm AI được.";
+      if (/khoá Gemini|hết \d+ lượt/.test(m)) aiOff = true;
+      t.aiErr = m + (t.quick ? " Tạm tính điểm máy." : "");
+    } finally {
+      t.aiPending = false;
+      if (B === book && takes[idx] === t) { if (idx === cur) showResult(t); drawDots(); checkDone(); }
+    }
+  }
+  const scoreAt = (i) => { const p = B.pages[i], a = aiRes.byN[p.n], t = takes[i]; return a ? a.score : t && t.quick ? t.quick.score : null; };
+  function checkDone() {
+    if (summaryShown || busy) return;
+    const all = B.pages.every((p, i) => takes[i] && !takes[i].aiPending && scoreAt(i) != null);
+    if (all) { summaryShown = true; openSummary(); }
+  }
+  /* nút "Tổng điểm": chấm AI nốt các câu còn thiếu rồi hiện bảng tổng */
+  async function finish() {
+    if (busy) return;
+    const n = B.pages.length, rec = Object.keys(takes).map(Number);
+    if (rec.length < n && !confirm(`Em mới ghi âm ${rec.length}/${n} đoạn. Các đoạn chưa ghi tính 0 điểm. Vẫn xem tổng điểm?`)) return;
+    const pend = rec.filter((i) => takes[i].aiPending);
+    if (pend.length) { toast("AI đang chấm nốt vài câu, em đợi một chút…"); await new Promise((r) => { const iv = setInterval(() => { if (!rec.some((i) => takes[i] && takes[i].aiPending)) { clearInterval(iv); r(); } }, 400); setTimeout(() => { clearInterval(iv); r(); }, 60000); }); }
+    const miss = rec.filter((i) => takes[i] && !aiRes.byN[B.pages[i].n]);
+    if (miss.length && !aiOff && sess()) {
+      const C = await whenCore();
+      busy = true; $("aiGo").disabled = true; $("aiGo").textContent = "🤖 AI đang chấm…";
+      try {
+        const items = [];
+        for (const i of miss) { const t = takes[i]; if (!t.wav) { try { const w = await toWav(t.blob); t.wav = w.wav; } catch (e) { continue; } } items.push({ n: B.pages[i].n, text: B.pages[i].t, ref: B.pages[i].a, data: await toB64(t.wav) }); }
+        if (items.length) { const r = await C.api("shadowScore", { book: B.id, items }); (r.pages || []).forEach((a) => { aiRes.byN[a.n] = a; saveBest(B.id, a.n, a.score); }); if (r.summary) aiRes.summary = r.summary; if (r.left != null) aiRes.left = r.left; }
+      } catch (e) { aiRes.err = e.message || "Chưa chấm AI được"; if (/khoá Gemini|hết \d+ lượt/.test(aiRes.err)) aiOff = true; }
+      finally { busy = false; drawSum(); drawDots(); }
+    }
+    summaryShown = true; openSummary();
+  }
+  function totals() {
+    const n = B.pages.length, sc = B.pages.map((p, i) => scoreAt(i));
+    const pct = Math.round(sc.reduce((s, v) => s + (v || 0), 0) / n);
+    const ok = sc.filter((v) => v != null && v >= PASS).length;
+    const allAI = B.pages.every((p, i) => !takes[i] || aiRes.byN[p.n]);
+    return { n, sc, pct, ok, allAI };
+  }
+  function openSummary() {
+    const T = totals(), asg = assignedFor(B.id), canSend = asg.length && IS_HS;
+    aiRes.pct = T.pct; saveBest(B.id, null, 0, { pct: T.pct });
+    drawAI();
+    // lỗi hay gặp nhất
+    const cnt = {}; Object.values(aiRes.byN).forEach((a) => (a.errors || []).forEach((e) => { const k = String(e.word || "").toLowerCase(); if (k) cnt[k] = (cnt[k] || 0) + 1; }));
+    const top = Object.entries(cnt).sort((x, y) => y[1] - x[1]).slice(0, 5).map((x) => x[0]);
+    const weak = B.pages.map((p, i) => ({ p, i, v: T.sc[i] })).filter((x) => x.v == null || x.v < PASS);
+    const msg = T.pct >= 90 ? "Xuất sắc! Em nhại rất giống người bản ngữ 🌟" : T.pct >= PASS ? "Giỏi lắm! Em đã đạt bài này 🎉" : T.pct >= 60 ? "Gần đạt rồi – luyện thêm các đoạn bên dưới nhé 💪" : "Em nghe mẫu thật kỹ rồi nhại lại từng đoạn nhé 🎧";
+    const ov = document.createElement("div"); ov.className = "modal"; ov.id = "sumModal";
+    ov.innerHTML = `<div class="mbox"><button class="mx" aria-label="Đóng">✕</button>
+      <div class="plabel">Tổng điểm · ${esc(B.title)}</div>
+      <div class="mtop">${ring(T.pct)}<div><b style="font-size:20px">${T.pct}/100</b><div>${esc(msg)}</div><div class="muted" style="font-size:14px">Đạt <b>${T.ok}/${T.n}</b> đoạn (từ ${PASS} điểm)${T.allAI ? " · AI chấm phát âm" : " · có đoạn tính điểm máy"}</div></div></div>
+      ${aiRes.summary ? `<div class="cmt">🧑‍🏫 ${esc(aiRes.summary)}</div>` : top.length ? `<div class="cmt">🔎 Từ em hay đọc chưa chuẩn: <b>${top.map(esc).join(", ")}</b>. Bấm vào từng đoạn để xem cách sửa.</div>` : ""}
+      ${aiRes.err ? `<p class="err" style="font-size:13.5px">⚠️ ${esc(aiRes.err)}</p>` : ""}
+      ${weak.length ? `<p style="margin:12px 0 6px"><b>Đoạn cần luyện lại:</b></p><div class="wk">${weak.map((w) => `<button class="small" data-g="${w.i}">${w.p.n ? "Trang " + w.p.n : "Bìa"} · ${w.v == null ? "chưa ghi" : w.v}</button>`).join("")}</div>` : ""}
+      <div class="mact">${canSend ? `<button class="big b-go" id="mSend">${aiRes.sent ? "📤 Nộp lại cho thầy cô" : "📤 Nộp cho thầy cô"}</button>` : ""}
+        <button class="big b-listen" id="mSee">📋 Xem chi tiết từng đoạn</button></div>
+      <p class="muted" id="mMsg" style="font-size:13.5px;margin:10px 0 0">${canSend ? "Thầy cô sẽ nhận điểm từng đoạn và nghe lại bản ghi âm của em." : asg.length ? "" : "Đây là bài tự luyện – điểm cao nhất được lưu trên máy này. Luyện lại bao nhiêu lần cũng được!"}</p></div>`;
+    document.body.appendChild(ov);
+    const close = () => ov.remove();
+    ov.querySelector(".mx").onclick = close; ov.onclick = (e) => { if (e.target === ov) close(); };
+    ov.querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { close(); go(+b.dataset.g); }));
+    $("mSee").onclick = () => { close(); $("ai").scrollIntoView({ behavior: "smooth" }); };
+    if ($("mSend")) $("mSend").onclick = () => sendTeacher($("mSend"), $("mMsg"));
+  }
+  async function sendTeacher(btn, msgEl) {
+    const C = await whenCore(), asg = assignedFor(B.id); if (!C || !asg.length) return;
+    btn.disabled = true; const say = (t) => (msgEl.textContent = t);
+    try {
+      const T = totals(), fileIds = {}, idx = Object.keys(takes).map(Number); let done = 0;
+      const up = async (i) => { const t = takes[i]; if (!t.wav) { const w = await toWav(t.blob); t.wav = w.wav; } if (!t.fileId) t.fileId = (await uploadOne(asg[0].id, new File([t.wav], `${B.id}_trang${B.pages[i].n || "bia"}.wav`, { type: "audio/wav" }))).id; fileIds[i] = t.fileId; say(`Đang gửi ghi âm: ${++done}/${idx.length}`); };
+      for (let k = 0; k < idx.length; k += 3) await Promise.all(idx.slice(k, k + 3).map((i) => up(i).catch(() => {})));
+      say("Đang gửi điểm…");
+      const log = B.pages.map((p, i) => {
+        const a = aiRes.byN[p.n], t = takes[i], q = t && t.quick, v = T.sc[i];
+        return { q: `${p.label}: ${p.t}`, k: p.t, a: !t ? "(chưa ghi âm)" : a ? a.heard : q ? q.said || "(máy chưa nghe rõ)" : "(đã ghi âm – chưa có điểm)", ok: v == null ? null : v >= PASS, t: v == null ? "" : `${v}/100`, au: fileIds[i] || undefined,
+          x: a ? `Đúng từ ${a.accuracy} · Phát âm ${a.pronunciation} · Trôi chảy ${a.fluency} · Giống mẫu ${a.prosody}${a.errors && a.errors.length ? " · Lỗi: " + a.errors.map((e) => e.word + (e.issue ? " (" + e.issue + ")" : "")).join("; ") : ""}` : q ? `Điểm máy: đúng từ ${q.acc}%, tốc độ ${q.flu}%` : "" };
+      });
+      await C.reportWork({ kind: "shadow", book: B.id }, { key: "book", title: `Shadowing · ${B.title}${T.allAI ? " · AI chấm" : ""}`, pct: T.pct, ok: T.ok, n: T.n, log });
+      aiRes.sent = true; say("✓ Đã gửi điểm và ghi âm cho thầy cô. Em bấm “Nộp bài” ở khung bài tập để hoàn tất nhé."); btn.textContent = "✓ Đã gửi"; drawAI();
+    } catch (e) { say("⚠️ " + (e.message || "Gửi chưa được, em thử lại nhé.")); btn.disabled = false; }
+  }
   async function runAI() {
     if (busy) return;
     const C = await whenCore();
@@ -441,7 +543,7 @@
     finally { busy = false; const g = $("aiGo"); if (g) g.disabled = false; }
   }
   function drawAI() {
-    const r = aiRes, box = $("ai"); if (!r || !box) return;
+    const r = aiRes, box = $("ai"); if (!r || !box || r.pct == null) return;
     const rows = B.pages.map((p, i) => ({ p, i, a: r.byN[p.n], t: takes[i] }));
     box.innerHTML = `<div class="box"><div class="rrow">${ring(r.pct || 0)}<div style="flex:1;min-width:220px"><h2>Kết quả “${esc(B.title)}”</h2>
         <div class="muted">${r.err ? `⚠️ ${esc(r.err)}` : `AI chấm chặt phát âm · đạt từ ${PASS} điểm mỗi đoạn${r.left != null ? ` · còn ${r.left} lượt chấm AI hôm nay` : ""}`}${r.sent ? " · ✓ đã gửi kết quả và ghi âm cho thầy cô" : ""}</div></div></div>

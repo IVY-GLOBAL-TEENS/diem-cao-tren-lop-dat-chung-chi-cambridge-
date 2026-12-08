@@ -28,7 +28,13 @@
   const aud = (L, p) => dir(L) + "audio/" + p.k + ".mp3";
   const base = () => location.href.split("#")[0].replace(/[^/]*$/, "");
   /* mục dùng cho kho bài tập khi giáo viên giao bài */
-  const item = (id) => { const L = LESSONS.find((x) => x.id === id); return L && { title: `Shadowing · ${L.title}`, link: `${base()}#/shadowing/${L.id}`, note: "Nghe mẫu từng trang, đọc nhại theo, rồi bấm “Ghi âm cả bài” và nộp cho thầy cô.", types: ["audio"] }; };
+  /* Kho 39 sách Reading A–Z (phong-thi/shadowing/): AI chấm phát âm từng câu */
+  let KHO = null;
+  const loadKho = () => (KHO ? Promise.resolve(KHO) : fetch("phong-thi/shadowing/books.json").then((r) => r.json()).then((d) => (KHO = d.books || [])).catch(() => []));
+  loadKho();
+  const khoItem = (id) => { const b = (KHO || []).find((x) => x.id === id); return b && { title: `Shadowing · ${b.title}`, link: `${base()}phong-thi/shadowing/#${b.id}`, note: `Nghe mẫu rồi nhại lại từng trang sách "${b.title}" (${b.pages.length} đoạn). AI chấm phát âm từng câu, cuối bài có tổng điểm – em bấm "Nộp cho thầy cô".` }; };
+  const item = (id) => khoItem(id) || itemL(id);
+  const itemL = (id) => { const L = LESSONS.find((x) => x.id === id); return L && { title: `Shadowing · ${L.title}`, link: `${base()}#/shadowing/${L.id}`, note: "Nghe mẫu từng trang, đọc nhại theo, rồi bấm “Ghi âm cả bài” và nộp cho thầy cô.", types: ["audio"] }; };
 
   /* ---------- Thư viện ---------- */
   function pageList() {
@@ -37,7 +43,17 @@
       html: `<section class="sh-hero"><div><span class="eyebrow">Luyện nói</span><h1>🎙️ Luyện tập Shadowing</h1><p>Nghe câu mẫu, đọc nhại theo đúng nhịp và ngữ điệu, rồi ghi âm nộp cho thầy cô.</p></div>
         <ol class="sh-steps"><li><b>1</b>Nghe mẫu</li><li><b>2</b>Đọc nhại theo</li><li><b>3</b>Ghi âm & nộp bài</li></ol></section>
         ${teach ? `<div class="card sh-tip">📋 <b>Giao bài:</b> mở một bài bên dưới rồi bấm <b>“Giao bài này cho lớp”</b>, hoặc vào <b>Lớp → Giao bài → Chọn từ kho bài tập → tab 🎙️ Shadowing</b>. Học sinh ghi âm ngay trên web, cô nghe lại trong tab <b>Giao bài</b> của lớp.</div>` : ""}
-        <div class="sh-grid">${LESSONS.map((L) => `<a class="sh-card" href="#/shadowing/${L.id}"><img src="${dir(L) + L.cover}" alt="" loading="lazy"><span><small>${esc(L.level)}</small><b>${esc(L.title)}</b><em>${esc(L.topic)} · ${L.pages.length} trang</em></span></a>`).join("")}</div>`,
+        <h2 class="sh-h2">📗 Bài có hướng dẫn từ vựng</h2>
+        <div class="sh-grid">${LESSONS.map((L) => `<a class="sh-card" href="#/shadowing/${L.id}"><img src="${dir(L) + L.cover}" alt="" loading="lazy"><span><small>${esc(L.level)}</small><b>${esc(L.title)}</b><em>${esc(L.topic)} · ${L.pages.length} trang</em></span></a>`).join("")}</div>
+        <h2 class="sh-h2">📚 Kho 39 sách – AI chấm phát âm từng câu</h2>
+        <p class="muted" style="margin:-4px 0 10px">Reading A–Z · Level B (Pre-A1). Ghi âm từng trang, AI chấm phát âm ngay, cuối bài hiện tổng điểm.${teach ? " Mở một quyển rồi chọn lớp ở khung <b>📋 Giao sách này cho lớp</b>." : ""}</p>
+        <input id="shQ" class="sh-q" placeholder="Tìm sách hoặc từ… (vd: apple, bus, rain)">
+        <div class="sh-grid" id="shKho"><p class="muted">Đang tải kho sách…</p></div>`,
+      after: () => loadKho().then((books) => {
+        const draw = () => { const q = ($("shQ") || {}).value || "", el = $("shKho"); if (!el) return; const qq = q.toLowerCase().trim();
+          el.innerHTML = books.filter((b) => !qq || (b.title + " " + b.pages.map((x) => x.t).join(" ")).toLowerCase().includes(qq)).map((b) => `<a class="sh-card" href="phong-thi/shadowing/#${encodeURIComponent(b.id)}"><img src="phong-thi/shadowing/img/${encodeURIComponent(b.id)}.jpg" alt="" loading="lazy"><span><small>Level ${esc(b.level)} · ${b.pages.length - 1} trang</small><b>${esc(b.title)}</b><em>“${esc(b.pages[1].t)}”</em></span></a>`).join("") || `<p class="muted">Không có sách nào khớp.</p>`; };
+        if ($("shQ")) $("shQ").oninput = draw; draw();
+      }),
     };
   }
 
@@ -172,7 +188,7 @@
     window.addEventListener("hashchange", function off() { stopAudio(); if (rec) try { rec.stop(); } catch (e) {} window.removeEventListener("hashchange", off); });
   }
 
-  window.IVY_SHADOW = { LESSONS, item, dir };
+  window.IVY_SHADOW = { LESSONS, item, dir, loadKho };
   const R = window.IVY_ACC && window.IVY_ACC.routes;
   if (R) R.shadowing = (p) => Object.assign({ nav: "shadowing" }, p[1] ? pageLesson(decodeURIComponent(p[1])) : pageList());
 })();
