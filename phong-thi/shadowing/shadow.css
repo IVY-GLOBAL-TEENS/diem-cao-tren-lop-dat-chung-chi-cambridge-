@@ -58,6 +58,7 @@ header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;paddi
 .bhead .sp{flex:1}
 .dots{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .dot{min-width:38px;height:38px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:13px;color:var(--muted);display:grid;place-items:center;padding:0 6px}
+.subdots{flex-basis:100%;display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:2px}.subdots .muted{font-size:13px;margin-right:2px}.dot.sm{min-width:30px;height:30px;border-radius:9px;font-size:12px}
 .dot.cur{border-color:var(--brand);color:var(--brand);box-shadow:0 0 0 3px var(--brand2)}
 .dot.ok{background:var(--okbg);border-color:#9fdcb8;color:var(--ok)}
 .dot.mid{background:var(--midbg);border-color:#f0d27a;color:#9a6b00}

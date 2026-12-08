@@ -362,8 +362,17 @@
     }).join("");
   }
   function drawDots() {
-    $("dots").innerHTML = B.pages.map((p, i) => { const t = takes[i], a = aiRes && aiRes.byN[p.k], sc = a ? a.score : t && t.quick ? t.quick.score : null;
-      return `<button class="dot ${i === cur ? "cur" : ""} ${sc != null ? cls(sc) : t ? "rec" : ""}" data-i="${i}" title="${esc(p.label)}">${p.dot}</button>`; }).join("");
+    const stOf = (i) => { const p = B.pages[i], t = takes[i], a = aiRes && aiRes.byN[p.k], sc = a ? a.score : t && t.quick ? t.quick.score : null; return sc != null ? cls(sc) : t ? "rec" : ""; };
+    if (B.pages.length <= 40) {
+      $("dots").innerHTML = B.pages.map((p, i) => `<button class="dot ${i === cur ? "cur" : ""} ${stOf(i)}" data-i="${i}" title="${esc(p.label)}">${p.dot}</button>`).join("");
+    } else {
+      /* sách dài: 1 nút cho mỗi trang (màu = đã nhại bao nhiêu), bên dưới là các đoạn của trang đang mở */
+      const groups = []; B.pages.forEach((p, i) => { const g = groups[groups.length - 1]; if (g && g.n === p.n) g.idx.push(i); else groups.push({ n: p.n, idx: [i] }); });
+      const curG = groups.find((g) => g.idx.includes(cur));
+      const gCls = (g) => { const st = g.idx.map(stOf); if (st.every((x) => x === "ok")) return "ok"; if (st.some((x) => x === "bad")) return "bad"; if (st.some(Boolean)) return st.every(Boolean) ? "mid" : "rec"; return ""; };
+      $("dots").innerHTML = groups.map((g) => `<button class="dot ${g === curG ? "cur" : ""} ${gCls(g)}" data-i="${g.idx[0]}" title="${g.n ? "Trang " + g.n : "Bìa"} · ${g.idx.length} đoạn">${g.n ? g.n : "Bìa"}</button>`).join("")
+        + (curG && curG.idx.length > 1 ? `<div class="subdots"><span class="muted">${curG.n ? "Trang " + curG.n : "Bìa"}:</span>${curG.idx.map((i, j) => `<button class="dot sm ${i === cur ? "cur" : ""} ${stOf(i)}" data-i="${i}" title="${esc(B.pages[i].label)}">${j + 1}</button>`).join("")}</div>` : "");
+    }
     $("dots").querySelectorAll("[data-i]").forEach((d) => (d.onclick = () => go(+d.dataset.i)));
   }
   function setStatus(html) { $("status").innerHTML = html; }
