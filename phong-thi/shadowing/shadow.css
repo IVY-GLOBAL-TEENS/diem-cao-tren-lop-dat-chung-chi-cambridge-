@@ -138,3 +138,9 @@ header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;paddi
 .mtop{display:flex;gap:14px;align-items:center;margin:10px 0}
 .wk{display:flex;gap:6px;flex-wrap:wrap}
 .mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sent .w.mid{color:#9a6b00;background:var(--midbg)}
+.say{border:0;background:var(--brand2);border-radius:8px;padding:2px 7px;font-size:13px;margin-left:4px}
+.retry{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 4px}
+.more{margin-top:10px;font-size:14px}.more summary{cursor:pointer;color:var(--muted)}
+.eqopts{display:flex;gap:12px;margin:16px 0 6px;flex-wrap:wrap}.eqo{background:#fff;border:2px solid var(--line)!important;color:var(--ink);min-width:120px;justify-content:center}
+.eq-ok{background:var(--okbg)!important;border-color:#9fdcb8!important;color:var(--ok)!important}.eq-bad{background:var(--badbg)!important;border-color:#f3b3b5!important;color:var(--bad)!important}

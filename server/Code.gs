@@ -90,7 +90,8 @@ function selfTest_() {
     DriveApp.getFileById(id).setTrashed(true);
     return 'OK';
   });
-  out.steps.push({ step: 'Khoá Gemini (AI chấm Shadowing)', ok: true, info: PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') ? 'Đã có khoá' : 'Chưa có – AI chấm Shadowing tạm tắt (xem HUONG-DAN.md)' });
+  out.steps.push({ step: 'Khoá Azure Speech (chấm phát âm từng âm)', ok: true, info: PropertiesService.getScriptProperties().getProperty('AZURE_SPEECH_KEY') ? 'Đã có khoá · vùng ' + (PropertiesService.getScriptProperties().getProperty('AZURE_SPEECH_REGION') || 'southeastasia') : 'Chưa có – đang dùng Gemini (xem HUONG-DAN.md)' });
+  out.steps.push({ step: 'Khoá Gemini (AI chấm Shadowing dự phòng)', ok: true, info: PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') ? 'Đã có khoá' : 'Chưa có' });
   out.ok = out.steps.every((x) => x.ok);
   return out;
 }
@@ -511,8 +512,9 @@ const ACTIONS = {
    *  req.items = [{n, text, ref: id audio mẫu Drive, data: WAV base64 (16 kHz mono)}], tối đa 14 trang / lần. */
   shadowScore(req) {
     const a = auth_(req);
-    const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
-    if (!key) fail_('Máy chủ chưa có khoá Gemini nên chưa chấm AI được. Điểm nhận dạng giọng nói trên máy vẫn được tính.');
+    const P = PropertiesService.getScriptProperties();
+    const az = P.getProperty('AZURE_SPEECH_KEY'), key = P.getProperty('GEMINI_API_KEY');
+    if (!az && !key) fail_('Máy chủ chưa có khoá chấm phát âm (Azure hoặc Gemini). Điểm nhận dạng giọng nói trên máy vẫn được tính.');
     const items = (Array.isArray(req.items) ? req.items : []).slice(0, 14).map((it) => ({
       n: Math.floor(+it.n || 0), text: clean_(it.text, 400), ref: /^[\w-]{20,80}$/.test(String(it.ref || '')) ? String(it.ref) : '',
       data: String(it.data || ''),
@@ -522,6 +524,11 @@ const ACTIONS = {
     const used = +(cache.get(ck) || 0), LIM = a.vai_tro === 'hs' ? 400 : 2000; // tính theo số câu (đoạn) được chấm
     if (used + items.length > LIM) fail_('Hôm nay em đã dùng hết ' + LIM + ' lượt chấm AI. Mai em chấm tiếp nhé – điểm nhận dạng trên máy vẫn dùng được.');
     cache.put(ck, String(used + items.length), 21600);
+    if (az) {
+      const out = azureScore_(az, P.getProperty('AZURE_SPEECH_REGION') || 'southeastasia', items);
+      if (out) return { pages: out, summary: '', model: 'azure-pronunciation', left: LIM - used - items.length };
+      if (!key) fail_('Chưa chấm được phát âm (Azure không trả lời). Em thử lại sau ít phút nhé.');
+    }
 
     const parts = [{ text: SHADOW_PROMPT_ }];
     items.forEach((it) => {
@@ -562,7 +569,7 @@ const ACTIONS = {
       if (pron < 50) score = Math.min(score, pron + 10);
       return {
         n: it.n, score: score, accuracy: acc, pronunciation: pron, fluency: flu, prosody: pros, heard: clean_(p.heard, 400),
-        errors: (Array.isArray(p.errors) ? p.errors : []).slice(0, 8).map((e) => ({ word: clean_(e.word, 40), issue: clean_(e.issue, 160), ipa: clean_(e.ipa, 60), tip: clean_(e.tip, 220) })),
+        errors: (Array.isArray(p.errors) ? p.errors : []).slice(0, 2).map((e) => ({ word: clean_(e.word, 40), issue: clean_(e.issue, 160), ipa: clean_(e.ipa, 60), tip: clean_(e.tip, 220) })),
         comment: clean_(p.comment, 400),
       };
     });
@@ -570,7 +577,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 12 }; },
+  ping() { return { version: 13 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -1169,8 +1176,8 @@ const SHADOW_PROMPT_ = [
   '- prosody: how closely rhythm, word/sentence stress, linking and intonation copy the MODEL RECORDING (this is the shadowing score).',
   'If the student recording is silent, unrelated, in Vietnamese, or just noise, give 0 for everything.',
   'heard = what the student actually said, written in English letters (mark unclear words with ?).',
-  'errors = up to 6 most important problems: word, issue (short, in Vietnamese), ipa (correct IPA of the word), tip (one concrete fix in Vietnamese for a child).',
-  'comment = 1-2 short sentences in Vietnamese, kind but honest, addressed to the student as "em".',
+  'errors = at most 2 problems (the ones that most hurt understanding): word, issue (short, in Vietnamese), ipa (correct IPA of the word), tip (one concrete fix in Vietnamese for a child).',
+  'comment = 1-2 short sentences in Vietnamese addressed to the student as "em": FIRST praise one specific thing done well, THEN ask the student to say the sentence again focusing on the first error (do not give the full answer).',
   'summary = 2-3 sentences in Vietnamese about the whole recording set: biggest repeated problem and what to practise next.',
   'Return one entry in pages for every PAGE, using the same page number n.',
 ].join('\n');
@@ -1219,3 +1226,96 @@ function geminiModels_(key) {
   return (fixed ? [fixed] : []).concat(list.filter((m) => m !== fixed));
 }
 
+/* ============== Shadowing · Azure Pronunciation Assessment (chấm đến từng âm) ==============
+ * Thuộc tính tập lệnh: AZURE_SPEECH_KEY, AZURE_SPEECH_REGION (vd. southeastasia). Gói F0 miễn phí 5 giờ âm thanh/tháng.
+ * Phản hồi theo nghiên cứu: khen trước, tối đa 2 lỗi/câu, gợi ý để em tự đọc lại (không đọc hộ đáp án). */
+const SAPI_IPA_ = { aa: 'ɑ', ae: 'æ', ah: 'ʌ', ao: 'ɔ', aw: 'aʊ', ax: 'ə', ay: 'aɪ', b: 'b', ch: 'tʃ', d: 'd', dh: 'ð', eh: 'e', er: 'ɝ', ey: 'eɪ', f: 'f', g: 'ɡ', h: 'h', ih: 'ɪ', iy: 'i', jh: 'dʒ', k: 'k', l: 'l', m: 'm', n: 'n', ng: 'ŋ', ow: 'oʊ', oy: 'ɔɪ', p: 'p', r: 'r', s: 's', sh: 'ʃ', t: 't', th: 'θ', uh: 'ʊ', uw: 'u', v: 'v', w: 'w', y: 'j', z: 'z', zh: 'ʒ' };
+const PH_TIP_ = {
+  'θ': 'Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi nhẹ (không đọc thành "t" hay "th" tiếng Việt).',
+  'ð': 'Đầu lưỡi giữa hai hàm răng, rung cổ họng – không đọc thành "d" hay "z".',
+  's': 'Âm gió "xì" rõ ràng, nhất là ở cuối từ – đừng nuốt mất.',
+  'z': 'Âm cuối "zzz" rung nhẹ như tiếng ong – đừng bỏ, đừng đọc thành "s".',
+  't': 'Bật nhẹ âm "t" ở cuối từ, đừng nuốt mất.',
+  'd': 'Chạm lưỡi sau răng trên và bật nhẹ "d" ở cuối từ.',
+  'k': 'Bật hơi "k" rõ ở cuối từ (như đang nói "khờ" rất nhẹ).',
+  'p': 'Mím môi rồi bật hơi "p" rõ.',
+  'ʃ': 'Chu môi tròn, thổi "sh" như khi bảo ai đó im lặng.',
+  'ʒ': 'Giống "sh" nhưng rung cổ họng.',
+  'tʃ': 'Như "ch" nhưng chu môi và bật mạnh hơn.',
+  'dʒ': 'Như "ch" nhưng rung cổ họng ("j" trong "jump").',
+  'r': 'Cong lưỡi lên, không chạm vòm miệng, môi hơi tròn – không đọc thành "l" hay "z".',
+  'l': 'Đầu lưỡi chạm sau răng trên; ở cuối từ vẫn phải nghe thấy "l".',
+  'v': 'Răng trên chạm nhẹ môi dưới rồi rung – không đọc thành "b" hay "d".',
+  'f': 'Răng trên chạm môi dưới, thổi hơi.',
+  'w': 'Chu môi tròn rồi mở ra nhanh.',
+  'j': 'Như "d" miền Nam ("yes" đọc "dét" nhẹ).',
+  'i': 'Âm "i" dài, kéo miệng sang hai bên.',
+  'ɪ': 'Âm "i" ngắn và thả lỏng, không kéo dài.',
+  'æ': 'Mở miệng rộng, giữa "a" và "e" (như "cat").',
+  'e': 'Âm "e" ngắn, miệng mở vừa.',
+  'ʌ': 'Âm "ă" ngắn, gọn.',
+  'ə': 'Âm "ơ" rất nhẹ và ngắn, không nhấn.',
+  'ɝ': 'Âm "ơ" có cong lưỡi (như "bird").',
+  'eɪ': 'Đọc "ây" lướt từ "e" sang "i".',
+  'aɪ': 'Đọc "ai" lướt.',
+  'oʊ': 'Đọc "âu" lướt, môi tròn dần.',
+  'aʊ': 'Đọc "ao" lướt.',
+  'u': 'Âm "u" dài, chu môi.',
+  'ʊ': 'Âm "u" ngắn, thả lỏng.',
+  'ŋ': 'Âm "ng" ở cuối, không thêm "g".',
+  'h': 'Bật hơi "h" nhẹ ở đầu từ.',
+};
+function azureScore_(key, region, items) {
+  const reqs = items.map((it) => {
+    const cfg = { ReferenceText: it.text, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive', EnableMiscue: 'True', EnableProsodyAssessment: 'True', PhonemeAlphabet: 'IPA' };
+    return {
+      url: 'https://' + region + '.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=en-US&format=detailed',
+      method: 'post', muteHttpExceptions: true, contentType: 'audio/wav; codecs=audio/pcm; samplerate=16000',
+      headers: { 'Ocp-Apim-Subscription-Key': key, Accept: 'application/json', 'Pronunciation-Assessment': Utilities.base64Encode(JSON.stringify(cfg), Utilities.Charset.UTF_8) },
+      payload: Utilities.base64Decode(it.data),
+    };
+  });
+  let res; try { res = UrlFetchApp.fetchAll(reqs); } catch (e) { return null; }
+  if (res.every((r) => r.getResponseCode() !== 200)) return null;
+  const cl = (v) => Math.max(0, Math.min(100, Math.round(+v || 0)));
+  return items.map((it, i) => {
+    let j = {}; try { j = res[i].getResponseCode() === 200 ? JSON.parse(res[i].getContentText()) : {}; } catch (e) {}
+    const nb = (j.NBest || [])[0];
+    if (!nb || j.RecognitionStatus !== 'Success') return { n: it.n, score: 0, accuracy: 0, pronunciation: 0, fluency: 0, prosody: 0, heard: '', errors: [], comment: 'Máy chưa nghe rõ tiếng em. Em nói to, rõ hơn và gần micro hơn rồi đọc lại câu này nhé.', words: [] };
+    const pa = (o) => (o && o.PronunciationAssessment) || o || {};
+    const top = pa(nb);
+    const words = (nb.Words || []).map((w) => {
+      const wa = pa(w), phs = (w.Phonemes || []).map((p) => ({ p: SAPI_IPA_[String(p.Phoneme).toLowerCase()] || String(p.Phoneme), s: cl(pa(p).AccuracyScore) }));
+      return { w: String(w.Word || ''), s: cl(wa.AccuracyScore), e: String(wa.ErrorType || 'None'), ph: phs, fb: (w.Feedback || (wa.Feedback)) || null };
+    });
+    const ref = words.filter((w) => w.e !== 'Insertion');
+    const acc = cl(top.CompletenessScore != null ? top.CompletenessScore : 100) , pron = cl(top.AccuracyScore), flu = cl(top.FluencyScore);
+    const pros = top.ProsodyScore != null ? cl(top.ProsodyScore) : flu;
+    let score = Math.round(0.2 * acc + 0.45 * pron + 0.15 * flu + 0.2 * pros);
+    if (acc < 60) score = Math.min(score, acc);
+    if (pron < 50) score = Math.min(score, pron + 10);
+    if (ref.some((w) => w.e === 'Omission' || w.s < 60)) score = Math.min(score, 79); // còn từ sai/thiếu thì chưa đạt
+    // lỗi quan trọng nhất (tối đa 2): bỏ sót từ > đọc sai âm
+    const bad = ref.filter((w) => w.e === 'Omission' || w.e === 'Mispronunciation' || w.s < 70).sort((x, y) => (x.e === 'Omission' ? -1 : x.s) - (y.e === 'Omission' ? -1 : y.s)).slice(0, 2);
+    const errors = bad.map((w) => {
+      if (w.e === 'Omission') return { word: w.w, issue: 'Em bỏ sót từ này', ipa: '', tip: 'Nghe lại mẫu và nhớ đọc đủ từ "' + w.w + '".', ph: '' };
+      const worst = w.ph.slice().sort((x, y) => x.s - y.s)[0];
+      const ipa = w.ph.length ? '/' + w.ph.map((p) => p.p).join('') + '/' : '';
+      const isEnd = worst && w.ph.indexOf(worst) === w.ph.length - 1 && w.ph.length > 1;
+      return { word: w.w, issue: worst ? 'Âm /' + worst.p + '/' + (isEnd ? ' ở cuối từ' : '') + ' chưa chuẩn' : 'Từ này đọc chưa chuẩn', ipa: ipa, tip: worst ? (PH_TIP_[worst.p] || 'Nghe kỹ âm /' + worst.p + '/ trong mẫu rồi bắt chước.') : '', ph: worst ? worst.p : '' };
+    });
+    // khen trước – rồi gợi ý tự sửa
+    const good = ref.filter((w) => w.e === 'None' && w.s >= 85).map((w) => w.w);
+    let pb = '';
+    ref.forEach((w) => { const f = w.fb && w.fb.Prosody; if (!f) return; if (f.Intonation && (f.Intonation.ErrorTypes || []).indexOf('Monotone') >= 0) pb = 'mono'; if (f.Break && (f.Break.ErrorTypes || []).indexOf('UnexpectedBreak') >= 0 && !pb) pb = 'break'; });
+    let comment = score >= 85 ? 'Tuyệt vời! Em đọc rất giống mẫu.' : good.length ? 'Em đọc rõ "' + good.slice(0, 3).join(' ') + '" rồi 👍.' : 'Em đã cố gắng đọc cả câu 👍.';
+    if (errors.length) comment += ' Em đọc lại câu này, chú ý ' + (errors[0].issue === 'Em bỏ sót từ này' ? 'đọc đủ từ "' + errors[0].word + '"' : 'âm /' + errors[0].ph + '/ trong "' + errors[0].word + '"') + ' nhé.';
+    else if (pb === 'mono') comment += ' Thử lên xuống giọng giống mẫu hơn, đừng đọc đều đều nhé.';
+    else if (pb === 'break') comment += ' Thử đọc liền mạch, không ngắt giữa câu nhé.';
+    return {
+      n: it.n, score: score, accuracy: acc, pronunciation: pron, fluency: flu, prosody: pros, heard: clean_(nb.Display || j.DisplayText || '', 400),
+      errors: errors.map((e) => ({ word: clean_(e.word, 40), issue: clean_(e.issue, 160), ipa: clean_(e.ipa, 60), tip: clean_(e.tip, 220), ph: e.ph })),
+      comment: clean_(comment, 400), words: ref.map((w) => ({ w: w.w, s: w.s, e: w.e })),
+    };
+  });
+}

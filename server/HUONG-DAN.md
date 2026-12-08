@@ -91,3 +91,12 @@ Trang `phong-thi/shadowing/` gửi ghi âm của học sinh lên máy chủ đ�
 
 Chưa có khoá thì trang vẫn chạy: học sinh vẫn ghi âm, máy chấm từng từ bằng nhận dạng giọng nói, ghi âm vẫn gửi cho thầy cô.
 Mỗi học sinh tối đa 40 lượt chấm AI/ngày (1 lượt = cả quyển sách). Lưu ý: khoá miễn phí của Gemini cho phép Google dùng dữ liệu gửi lên để cải thiện sản phẩm; muốn tránh điều đó, dùng khoá có bật thanh toán.
+
+## Chấm phát âm từng âm bằng Azure (miễn phí 5 giờ âm thanh/tháng) – NÊN DÙNG
+Khi có khoá Azure, máy chủ chấm bằng Azure Pronunciation Assessment (điểm từng từ, từng âm, nhịp – ngữ điệu); Gemini chỉ còn là dự phòng.
+1. Vào https://portal.azure.com, đăng nhập (tạo tài khoản Azure miễn phí nếu chưa có).
+2. Tìm **Speech services** → **Create**: Resource group tạo mới (vd. `ivy`), Region **Southeast Asia**, Name tuỳ ý (vd. `ivy-speech`), Pricing tier **Free F0** → Review + create.
+3. Mở resource vừa tạo → **Keys and Endpoint** → chép **KEY 1** và **Location/Region** (vd. `southeastasia`).
+4. Apps Script → ⚙️ Cài đặt dự án → Thuộc tính tập lệnh → thêm `AZURE_SPEECH_KEY` = KEY 1, `AZURE_SPEECH_REGION` = southeastasia.
+5. Mở `<URL /exec>?test=1` – dòng "Khoá Azure Speech" báo "Đã có khoá" là xong.
+Gói F0: 5 giờ âm thanh mỗi tháng (mỗi câu ~3 giây → khoảng 5.000 câu/tháng). Hết hạn mức tháng thì Azure báo lỗi, máy chủ tự chuyển sang Gemini (nếu có khoá).
