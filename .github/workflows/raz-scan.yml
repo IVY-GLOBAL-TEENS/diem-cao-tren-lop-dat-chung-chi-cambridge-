@@ -1,0 +1,22 @@
+name: "RAZ · Quét cây thư mục Drive"
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/raz/scan.py', '.github/workflows/raz-scan.yml']
+permissions:
+  contents: write
+concurrency:
+  group: raz-scan
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pymupdf
+      - run: python3 tools/raz/scan.py 2>&1 | tee tools/raz/scan.log
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tools/raz
+          git commit -m "RAZ: kết quả quét Drive" || exit 0
+          git pull --rebase && git push
