@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Workers <-> raz_ld13_workers.pdf 1.0
+  ghép: Why Can_t I <-> raz_ld43_whycanti.pdf 1.0
+  ghép: Where Plants Grow <-> raz_ld45_whereplantsgrow.pdf 1.0
+  ghép: What Do You See <-> raz_ld22_whatdoyousee.pdf 1.0
+  ghép: What <-> raz_ld40_what.pdf 1.0
+D ghép được 39 / 39 thư mục audio; 45 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:16.336220265 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong d-workers 9 đoạn
+xong d-whycanti 11 đoạn
+xong d-whereplantsgrow 9 đoạn
+xong d-whatdoyousee 9 đoạn
+xong d-what 9 đoạn
+xong d-welcomebackbutterflies 9 đoạn
+xong d-tothewoods 9 đoạn
+xong d-theteam 9 đoạn
+xong d-thebusypond 9 đoạn
+xong d-tadpoleteasing 11 đoạn
+xong d-swampmusic 11 đoạn
+xong d-skyhigh 11 đoạn
+xong d-senses 9 đoạn
+xong d-pollygetsout 11 đoạn
+xong d-ourgoodnightstory 9 đoạn
+xong d-nothingscaresme 11 đoạn
+xong d-nolilydont 9 đoạn
+xong d-mynewschool 11 đoạn
+xong d-myneighborhood 11 đoạn
+xong d-mariashalloween 11 đoạn
+xong d-littleloon 9 đoạn
+xong d-lilythecat 9 đoạn
+xong d-ilikemyhair 11 đoạn
+xong d-getaround 9 đoạn
+xong d-frogishungry 11 đoạn
+xong d-dollarsandcents 9 đoạn
+xong d-countryplaces 11 đoạn
+xong d-commhelpers 9 đoạn
+xong d-clouds 9 đoạn
+xong d-caretakers 9 đoạn
+xong d-animaltongues 9 đoạn
+xong d-whereanilive 9 đoạn
+xong d-giveaway 11 đoạn
+xong d-tostore 9 đoạn
+xong d-mitten 9 đoạn
+xong d-ineederaser 9 đoạn
+xong d-icount100 11 đoạn
+xong d-growveggrow 9 đoạn
+xong d-skyfall 9 đoạn
+D TỔNG 39 sách, 379 đoạn; PDF chưa có audio: 6

@@ -1,0 +1,47 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Vikings <-> raz_lw29_vikings.pdf 1.0
+  ghép: To Drill or Not to Drill <-> raz_lw29_todrillornottodrill.pdf 1.0
+  ghép: Threats to our Atmosphere <-> raz_lw29_threatstoouratmosphere.pdf 1.0
+  ghép: The Mystery of Granville Library <-> raz_lw15_mysterygranville.pdf 1.0
+  ghép: Ships Of Discovery <-> raz_lw27_shipsofdiscovery.pdf 1.0
+W ghép được 37 / 37 thư mục audio; 39 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+xong w-vikings 109 đoạn
+xong w-todrillornottodrill 145 đoạn
+xong w-threatstoouratmosphere 120 đoạn
+xong w-mysterygranville 138 đoạn
+xong w-shipsofdiscovery 127 đoạn
+xong w-oceanquiz 159 đoạn
+xong w-nelsonmandela 138 đoạn
+xong w-worldofnascar 67 đoạn
+xong w-mummies 113 đoạn
+xong w-microbesfriendorfoe 151 đoạn
+xong w-joekittinger 109 đoạn
+xong w-influenza 112 đoạn
+xong w-hurricanes 122 đoạn
+xong w-fearlessfelix 93 đoạn
+xong w-electriccars 107 đoạn
+xong w-earthquakes 121 đoạn
+xong w-desertpeople 135 đoạn
+xong w-curiosityonmars 86 đoạn
+xong w-climbingmountains 140 đoạn
+xong w-catchingair 137 đoạn
+xong w-benfranklin 122 đoạn
+xong w-atlanticcrossing 117 đoạn
+xong w-americansportslegends 156 đoạn
+xong w-albertosalazar 105 đoạn
+xong w-alberteinstein 134 đoạn
+xong w-acropolisadventure 142 đoạn
+xong w-scratchinggoodstory 127 đoạn
+xong w-yanomami 115 đoạn
+xong w-olympicspastandpresent 126 đoạn
+xong w-blackstones 143 đoạn
+xong w-robinandtheking 105 đoạn
+xong w-pirates 124 đoạn
+xong w-otziiceman 101 đoạn
+xong w-miguelsecret 124 đoạn
+xong w-mapping 135 đoạn
+xong w-discovery 114 đoạn
+xong w-advbearvalley 109 đoạn
+W TỔNG 37 sách, 4528 đoạn; PDF chưa có audio: 2

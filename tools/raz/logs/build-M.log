@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: You Stink! <-> raz_lm21_youstink.pdf 1.0
+  ghép: Vacation Time! <-> raz_th06_vacationtime.pdf 1.0
+  ghép: The Three Little Pigs <-> raz_lm24_threelittlepigs.pdf 1.0
+  ghép: The Story of Jeans <-> raz_lm10_storyofjeans.pdf 1.0
+  ghép: The Sometimes Friend <-> raz_lm26_sometimesfriend.pdf 1.0
+M ghép được 39 / 39 thư mục audio; 44 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:21.672771728 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong m-youstink 45 đoạn
+xong m-vacationtime 36 đoạn
+xong m-threelittlepigs 31 đoạn
+xong m-storyofjeans 54 đoạn
+xong m-sometimesfriend 43 đoạn
+xong m-thebestguess 35 đoạn
+xong m-soundallaround 33 đoạn
+xong m-snowcamping 41 đoạn
+xong m-sharks 34 đoạn
+xong m-motherteresa 40 đoạn
+xong m-mightyglaciers 42 đoạn
+xong m-martinlutherkingjr 30 đoạn
+xong m-marcuslosespatches 44 đoạn
+xong m-keb 43 đoạn
+xong m-jackstale 32 đoạn
+xong m-howtomakelemonade 39 đoạn
+xong m-howmuchistrillion 38 đoạn
+xong m-hibernation 28 đoạn
+xong m-hermitcrabs 33 đoạn
+xong m-giantstale 33 đoạn
+xong m-frogsandtoads 44 đoạn
+xong m-firefighters 29 đoạn
+xong m-endangeredbirds 34 đoạn
+xong m-dogsatwork 36 đoạn
+xong m-canivote 33 đoạn
+xong m-artaroundus 46 đoạn
+xong m-aesopsfables 44 đoạn
+xong m-myuncleisfirefighter 38 đoạn
+xong m-manofvision 45 đoạn
+xong m-umbrellatrick 37 đoạn
+xong m-storyofstatue 31 đoạn
+xong m-sleepingdog 41 đoạn
+xong m-startschool 40 đoạn
+xong m-thanksgiving 40 đoạn
+xong m-insidebody 39 đoạn
+xong m-arthurbad 34 đoạn
+xong m-prairiedogs 38 đoạn
+xong m-legendofjohnhenry 44 đoạn
+xong m-storyofsun 31 đoạn
+M TỔNG 39 sách, 1478 đoạn; PDF chưa có audio: 5

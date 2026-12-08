@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Where is Cub <-> raz_lf35_whereiscub.pdf 1.0
+  ghép: Weird White House Pets <-> raz_lf39_weirdwhitehousepets.pdf 1.0
+  ghép: Using Less Energy <-> raz_lf29_usinglessenergy.pdf 1.0
+  ghép: Trucking <-> raz_lf18_trucking.pdf 1.0
+  ghép: The Three Little Pigs <-> raz_lf38_threelittlepigs.pdf 1.0
+F ghép được 39 / 39 thư mục audio; 43 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:21.249274628 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong f-whereiscub 11 đoạn
+xong f-weirdwhitehousepets 11 đoạn
+xong f-usinglessenergy 9 đoạn
+xong f-trucking 12 đoạn
+xong f-threelittlepigs 11 đoạn
+xong f-thesnowstorm 9 đoạn
+xong f-foodchain 10 đoạn
+xong f-thankyoueveryone 11 đoạn
+xong f-tastethis 9 đoạn
+xong f-superzero 11 đoạn
+xong f-smartcrows 12 đoạn
+xong f-scaredycrow 11 đoạn
+xong f-ourcampingtrip 10 đoạn
+xong f-nightanimals 10 đoạn
+xong f-needsandwants 11 đoạn
+xong f-mothersday 10 đoạn
+xong f-joshglasses 11 đoạn
+xong f-snowperson 12 đoạn
+xong f-theweather 11 đoạn
+xong f-howdotheymove 9 đoạn
+xong f-hibernation 9 đoạn
+xong f-glassblowing 11 đoạn
+xong f-gaggleherdandmurder 10 đoạn
+xong f-firefighters 11 đoạn
+xong f-farmfriends 12 đoạn
+xong f-bestoffriends 9 đoạn
+xong f-areyoufromindia 11 đoạn
+xong f-apetforjupe 15 đoạn
+xong f-twomeoneyou 11 đoạn
+xong f-readingbuddies 12 đoạn
+xong f-jobsjames 11 đoạn
+xong f-chinesegarden 6 đoạn
+xong f-hideandseek 16 đoạn
+xong f-friendsinstars 9 đoạn
+xong f-fishingwgpa 11 đoạn
+xong f-doesitsink 11 đoạn
+xong f-communitywork 9 đoạn
+xong f-seasons 10 đoạn
+xong f-clownface 11 đoạn
+F TỔNG 39 sách, 416 đoạn; PDF chưa có audio: 4

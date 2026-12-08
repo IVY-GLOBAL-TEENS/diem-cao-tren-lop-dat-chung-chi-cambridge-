@@ -1,0 +1,43 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: What_s In a Name <-> raz_ls02_whatsinaname.pdf 1.0
+  ghép: Volcanoes <-> raz_ls35_volcanoes.pdf 1.0
+  ghép: Snakebite! <-> raz_ls37_snakebite.pdf 1.0
+  ghép: Seven Wonders of the Modern World <-> raz_ls16_sevenwonders.pdf 1.0
+  ghép: Searching for the Loch Ness Monster <-> raz_ls25_searchinglochness.pdf 1.0
+S ghép được 32 / 32 thư mục audio; 42 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:57:18.821858874 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong s-whatsinaname 89 đoạn
+xong s-volcanoes 91 đoạn
+xong s-snakebite 121 đoạn
+xong s-sevenwonders 91 đoạn
+xong s-searchinglochness 84 đoạn
+xong s-penguins 91 đoạn
+xong s-oursolarsystem 109 đoạn
+xong s-nationalparks 97 đoạn
+xong s-mortyfancypants 84 đoạn
+xong s-monkeybusiness 98 đoạn
+xong s-makingmosaics 68 đoạn
+xong s-howlittlejohnjoinedrobinhood 83 đoạn
+xong s-haroldthedummy 87 đoạn
+xong s-butterfliesmoths 113 đoạn
+xong s-buildingbigdreams 70 đoạn
+xong s-bitesandstings 94 đoạn
+xong s-bears 80 đoạn
+xong s-barackobama 99 đoạn
+xong s-abigleague 83 đoạn
+xong s-selectionfromaliceinwonderland 93 đoạn
+xong s-wheeling 92 đoạn
+xong s-inttshirt 80 đoạn
+xong s-mortytalent 99 đoạn
+xong s-mlkjr 89 đoạn
+xong s-losinggpa 156 đoạn
+xong s-letsmakesoup 89 đoạn
+xong s-smileyface 96 đoạn
+xong s-ghostsinhouse 89 đoạn
+xong s-gemstreasuresfromearth 95 đoạn
+xong s-chefmorty 86 đoạn
+xong s-animalsfeel 80 đoạn
+xong s-harriettubmanandundergroundrailroad 81 đoạn
+S TỔNG 32 sách, 2957 đoạn; PDF chưa có audio: 10

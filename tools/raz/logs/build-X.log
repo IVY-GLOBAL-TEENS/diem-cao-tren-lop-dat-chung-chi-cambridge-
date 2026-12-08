@@ -1,0 +1,41 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Zoos Pro or Con <-> raz_lx27_zoosproorcon.pdf 1.0
+  ghép: Wildlife Rescue <-> raz_lx27_wildliferescue.pdf 1.0
+  ghép: The Reef <-> raz_lx01_thereef.pdf 1.0
+  ghép: The Gettysburg Address <-> raz_lx27_gettysburgaddress.pdf 1.0
+  ghép: The Blues More Than A Feeling <-> raz_lx16_theblues.pdf 1.0
+X ghép được 30 / 30 thư mục audio; 38 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 04:05:38.521801481 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong x-zoosproorcon 90 đoạn
+xong x-wildliferescue 145 đoạn
+xong x-thereef 69 đoạn
+xong x-gettysburgaddress 75 đoạn
+xong x-theblues 119 đoạn
+xong x-amazingundersea 118 đoạn
+xong x-thealgonquins 164 đoạn
+xong x-talkingtoeachother 134 đoạn
+xong x-seeingevidence 125 đoạn
+xong x-seedsofrevolution 142 đoạn
+xong x-savedbythestars 126 đoạn
+xong x-rosalindfranklinsbeautifultwist 130 đoạn
+xong x-miguelarthur 133 đoạn
+xong x-makingbigbolsteadbucks 168 đoạn
+xong x-theinternet 87 đoạn
+xong x-highspeedtrains 122 đoạn
+xong x-earlyrock 110 đoạn
+xong x-dustbowl 126 đoạn
+xong x-bodyart 88 đoạn
+xong x-yourroadwhouse 121 đoạn
+xong x-takehitotango 112 đoạn
+xong x-malikhadhouse 124 đoạn
+xong x-schoolversusjamesholt 134 đoạn
+xong x-hardstuffallaboutbones 123 đoạn
+xong x-mtshasta 104 đoạn
+xong x-savingsalmon 139 đoạn
+xong x-money 132 đoạn
+xong x-mrspierce 169 đoạn
+xong x-jaceynova 129 đoạn
+xong x-smokejumper 128 đoạn
+X TỔNG 30 sách, 3686 đoạn; PDF chưa có audio: 8

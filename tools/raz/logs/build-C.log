@@ -1,0 +1,47 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Yummy, Yummy <-> raz_lc06_yummy.pdf 1.0
+  ghép: What_s My Job <-> raz_lc44_whatsmyjob.pdf 1.0
+  ghép: What Is at the Zoo <-> raz_lc08_whatatzoo.pdf 1.0
+  ghép: What I Want <-> raz_lc39_whatiwant.pdf 1.0
+  ghép: What Do I Wear <-> raz_lc24_whatdoiwear.pdf 1.0
+C ghép được 36 / 39 thư mục audio; 41 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:21.445722724 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong c-yummy 9 đoạn
+xong c-whatsmyjob 9 đoạn
+xong c-whatatzoo 9 đoạn
+xong c-whatiwant 9 đoạn
+xong c-whatdoiwear 9 đoạn
+xong c-wecount 11 đoạn
+xong c-tools 9 đoạn
+xong c-takingturns 11 đoạn
+xong c-space 9 đoạn
+xong c-shermansureisshy 11 đoạn
+xong c-rocks 9 đoạn
+xong c-openclose 9 đoạn
+xong c-mongoandcutie 9 đoạn
+xong c-makingsalsa 9 đoạn
+xong c-lucydidit 9 đoạn
+xong c-jackandlilysfavoritefood 9 đoạn
+xong c-iwonder 9 đoạn
+xong c-iwont 9 đoạn
+xong c-icanbe 9 đoạn
+xong c-howmanywheels 9 đoạn
+xong c-howmany 9 đoạn
+xong c-howfrogsgrow 9 đoạn
+xong c-goingaway 9 đoạn
+xong c-goawaylily 9 đoạn
+xong c-getin 9 đoạn
+xong c-feelings 11 đoạn
+xong c-fall 9 đoạn
+xong c-differentkindsofsharks 9 đoạn
+xong c-busyatschool 11 đoạn
+xong c-birthdayparty 9 đoạn
+xong c-allieandollie 9 đoạn
+xong c-whennight 9 đoạn
+xong c-whatanieat 9 đoạn
+xong c-animalsofcanada 3 đoạn
+xong c-mashpotatoes 9 đoạn
+xong c-ilookedevery 9 đoạn
+C TỔNG 36 sách, 328 đoạn; PDF chưa có audio: 5

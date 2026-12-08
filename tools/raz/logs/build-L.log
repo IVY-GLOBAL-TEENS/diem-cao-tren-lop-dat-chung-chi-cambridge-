@@ -1,0 +1,52 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: World Holidays <-> raz_ll16_worldholidays.pdf 1.0
+  ghép: Wonderful Winter <-> raz_ll21_wonderfulwinter.pdf 1.0
+  ghép: Vampire Dentist <-> raz_ll29_vampiredentist.pdf 1.0
+  ghép: Valentine_s Day <-> raz_th02_valentinesday.pdf 1.0
+  ghép: Two Thanksgivings <-> raz_ll29_twothanksgivings.pdf 1.0
+L ghép được 41 / 41 thư mục audio; 46 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:19.059358262 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong l-worldholidays 48 đoạn
+xong l-wonderfulwinter 27 đoạn
+xong l-vampiredentist 22 đoạn
+xong l-valentinesday 29 đoạn
+xong l-twothanksgivings 31 đoạn
+xong l-theigloo 26 đoạn
+xong l-smellyclyde 26 đoạn
+xong l-signlanguageandhandtalk 40 đoạn
+xong l-shoesaroundworld 25 đoạn
+xong l-oilamessyresource 25 đoạn
+xong l-mariasfamilychristmas 20 đoạn
+xong l-joeysstopsign 28 đoạn
+xong l-jessicasoccer 30 đoạn
+xong l-janegoodall 47 đoạn
+xong l-introducingplanetearth 32 đoạn
+xong l-insectlifecycle 34 đoạn
+xong l-independenceday 35 đoạn
+xong l-howwemeasure 19 đoạn
+xong l-howanimalssleep 33 đoạn
+xong l-georgewashingtoncarver 38 đoạn
+xong l-everydoghasitsday 34 đoạn
+xong l-eggyseasyout 26 đoạn
+xong l-deepintheocean 27 đoạn
+xong l-crocsandgators 35 đoạn
+xong l-coloniallife 35 đoạn
+xong l-catchingsanta 31 đoạn
+xong l-atjacobshouse 33 đoạn
+xong l-ancientegypt 32 đoạn
+xong l-goldilocksandotherthreebears 23 đoạn
+xong l-bigmachine 39 đoạn
+xong l-powerofmagnets 30 đoạn
+xong l-100thday 27 đoạn
+xong l-imguest 32 đoạn
+xong l-howtoicecream 33 đoạn
+xong l-flyingmachine 26 đoạn
+xong l-annaandpaintedeggs 29 đoạn
+xong l-herosname 31 đoạn
+xong l-sendmessages 32 đoạn
+xong l-tinosaur 34 đoạn
+xong l-goldilocksandthreebears 24 đoạn
+xong l-noise 32 đoạn
+L TỔNG 41 sách, 1260 đoạn; PDF chưa có audio: 5

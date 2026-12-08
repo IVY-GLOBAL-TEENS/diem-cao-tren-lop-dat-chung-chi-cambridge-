@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Watching Earth From Space <-> raz_ln31_watchingearthfromspace.pdf 1.0
+  ghép: Totem Poles <-> raz_ln14_totempoles.pdf 1.0
+  ghép: The Shepherd and the Fairy <-> raz_ln08_shepherdfairy.pdf 1.0
+  ghép: The Mystery Wind <-> raz_ln28_mysterywind.pdf 1.0
+  ghép: The Buffalo Hunt <-> raz_ln09_buffalohunt.pdf 1.0
+N ghép được 39 / 39 thư mục audio; 45 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:51:50.452084549 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong n-watchingearthfromspace 38 đoạn
+xong n-totempoles 52 đoạn
+xong n-shepherdfairy 51 đoạn
+xong n-mysterywind 50 đoạn
+xong n-buffalohunt 48 đoạn
+xong n-sammystuffit 48 đoạn
+xong n-puppets 66 đoạn
+xong n-memorialday 42 đoạn
+xong n-makingrice 51 đoạn
+xong n-lunahasnothingtowear 44 đoạn
+xong n-groundedtoearth 39 đoạn
+xong n-extremeanimals 41 đoạn
+xong n-elephants 51 đoạn
+xong n-dadelosmuertos 42 đoạn
+xong n-crittercrossings 46 đoạn
+xong n-coralreefs 34 đoạn
+xong n-bedbugsbite 41 đoạn
+xong n-allaboutkites 42 đoạn
+xong n-crowssharepie 37 đoạn
+xong n-whatlivesinthathole 40 đoạn
+xong n-birdbeaks 33 đoạn
+xong n-updownboy 42 đoạn
+xong n-stpatricksdaymystery 41 đoạn
+xong n-snailsandslugs 41 đoạn
+xong n-fishingderby 36 đoạn
+xong n-sparkysmystery 37 đoạn
+xong n-spareturkey 35 đoạn
+xong n-unclesamsholiday 31 đoạn
+xong n-raven 55 đoạn
+xong n-owenandtortoise 39 đoạn
+xong n-mtrushmore 40 đoạn
+xong n-makesnowflakes 46 đoạn
+xong n-introthepenny 36 đoạn
+xong n-horseshoes 49 đoạn
+xong n-colleenandleprechaun 35 đoạn
+xong n-celebratingfood 41 đoạn
+xong n-blackbeardpirate 54 đoạn
+xong n-beyondfivesenses 32 đoạn
+xong n-forceofwater 36 đoạn
+N TỔNG 39 sách, 1662 đoạn; PDF chưa có audio: 6

@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: What Lives Here <-> raz_la37_whatliveshere.pdf 1.0
+  ghép: What I Like <-> raz_la20_whatilike.pdf 1.0
+  ghép: Up and Down <-> raz_la37_upanddown.pdf 1.0
+  ghép: This Is My Bear <-> raz_la34_thisismybear.pdf 1.0
+  ghép: These Shoes <-> raz_la36_theseshoes.pdf 1.0
+A ghép được 39 / 39 thư mục audio; 42 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:14.880183349 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong a-whatliveshere 9 đoạn
+xong a-whatilike 9 đoạn
+xong a-upanddown 9 đoạn
+xong a-thisismybear 9 đoạn
+xong a-theseshoes 9 đoạn
+xong a-springweather 9 đoạn
+xong a-shapesinnature 9 đoạn
+xong a-rabbits 9 đoạn
+xong a-pondanimals 9 đoạn
+xong a-opposites 10 đoạn
+xong a-myroom 9 đoạn
+xong a-myhair 9 đoạn
+xong a-myface 9 đoạn
+xong a-mydog 9 đoạn
+xong a-mybody 9 đoạn
+xong a-momandi 9 đoạn
+xong a-mariagoestoschool 11 đoạn
+xong a-mariacountspumpkins 9 đoạn
+  bỏ (không đủ đoạn) a-inandout 0 clip, 0 tải được
+xong a-iseemycolors 9 đoạn
+xong a-isavemoney 9 đoạn
+xong a-ican 9 đoạn
+xong a-hotandcold 9 đoạn
+xong a-heruns 9 đoạn
+xong a-hamsterhome 9 đoạn
+xong a-goingplaces 9 đoạn
+xong a-fruitcolors 9 đoạn
+xong a-fruit 9 đoạn
+xong a-carloscountskittens 9 đoạn
+xong a-birdcolors 11 đoạn
+xong a-babyanimals 5 đoạn
+xong a-allkindsfaces 9 đoạn
+xong a-rainstorm 9 đoạn
+xong a-forest 9 đoạn
+xong a-isettable 9 đoạn
+xong a-getdressed 9 đoạn
+xong a-razcarlosgoestoschool 11 đoạn
+xong a-birdhome 9 đoạn
+xong a-wemakesounds 9 đoạn
+A TỔNG 38 sách, 345 đoạn; PDF chưa có audio: 3

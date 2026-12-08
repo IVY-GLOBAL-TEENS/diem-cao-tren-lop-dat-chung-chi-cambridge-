@@ -1,0 +1,57 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Wonders of Nature <-> raz_lr31_wondersofnature.pdf 1.0
+  ghép: Wildlife Rescue <-> raz_lr31_wildliferescue.pdf 1.0
+  ghép: We_re in Business <-> raz_lr17_wereinbusiness.pdf 1.0
+  ghép: Two Artists Vermeer_s Forger <-> raz_lr33_twoartistsvermeersforger.pdf 1.0
+  ghép: Turtle Tom <-> raz_lr33_turtletom.pdf 1.0
+R ghép được 46 / 47 thư mục audio; 50 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:53:25.071964373 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong r-wondersofnature 68 đoạn
+xong r-wildliferescue 109 đoạn
+xong r-wereinbusiness 69 đoạn
+xong r-twoartistsvermeersforger 69 đoạn
+xong r-turtletom 93 đoạn
+xong r-treasurefound 52 đoạn
+xong r-thesaurus 82 đoạn
+xong r-stormchasers 75 đoạn
+xong r-speed 95 đoạn
+xong r-skydiving 111 đoạn
+xong r-seaturtles 99 đoạn
+xong r-rattlers 118 đoạn
+xong r-murdochspath 86 đoạn
+xong r-mozart 92 đoạn
+xong r-inventions 86 đoạn
+xong r-robinfire 88 đoạn
+xong r-glowinthedarkanimals 66 đoạn
+xong r-georgewashingtoncarver 73 đoạn
+xong r-explorersguidetoworldweather 67 đoạn
+xong r-expeditionzero 60 đoạn
+xong r-expedition40secretofseasons 58 đoạn
+xong r-charlydidit 76 đoạn
+xong r-charlydances 75 đoạn
+xong r-charlenessea 84 đoạn
+xong r-bessiecoleman 86 đoạn
+xong r-arrows 83 đoạn
+xong r-allaboutkites 51 đoạn
+xong r-birdbeaks 57 đoạn
+xong r-olympicspastandpresent 83 đoạn
+xong r-hardstuffbones 77 đoạn
+xong r-robinarrow 69 đoạn
+xong r-rainingcatsdogs 70 đoạn
+xong r-onlyoneaunt 77 đoạn
+xong r-neighbormystery 61 đoạn
+xong r-mortyroadside 105 đoạn
+xong r-goingtosuperbowl 79 đoạn
+xong r-foodsaroundworld 80 đoạn
+xong r-fishingsimplicity 86 đoạn
+xong r-tidepools 91 đoạn
+xong r-expedition60subarctic 50 đoạn
+xong r-expedition25subtropics 49 đoạn
+xong r-charlynewyear 63 đoạn
+xong r-appleaday 81 đoạn
+xong r-chocolate 98 đoạn
+xong r-alaskalastfrontier 67 đoạn
+xong r-alwaysrememberseptember11 61 đoạn
+R TỔNG 46 sách, 3575 đoạn; PDF chưa có audio: 4

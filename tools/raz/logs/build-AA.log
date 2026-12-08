@@ -1,0 +1,49 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Winter <-> raz_laa09_winter.pdf 1.0
+  ghép: We Build <-> raz_laa18_webuild.pdf 1.0
+  ghép: Water <-> raz_laa47_water.pdf 1.0
+  ghép: Under <-> raz_laa45_under.pdf 1.0
+  ghép: Toys <-> raz_laa26_toys.pdf 1.0
+AA ghép được 38 / 39 thư mục audio; 42 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:25.409499124 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong aa-winter 9 đoạn
+xong aa-webuild 9 đoạn
+xong aa-water 7 đoạn
+xong aa-under 9 đoạn
+xong aa-toys 9 đoạn
+xong aa-toomanysweets 8 đoạn
+xong aa-theschool 8 đoạn
+xong aa-plant 7 đoạn
+xong aa-ocean 9 đoạn
+xong aa-thegarden 8 đoạn
+xong aa-coast 9 đoạn
+xong aa-theclassroom 7 đoạn
+xong aa-thecity 9 đoạn
+xong aa-backyard 9 đoạn
+xong aa-summerpicnics 9 đoạn
+xong aa-summer 8 đoạn
+xong aa-spring 8 đoạn
+xong aa-showsomelove 7 đoạn
+xong aa-playball 9 đoạn
+xong aa-pets 9 đoạn
+xong aa-pasta 9 đoạn
+xong aa-over 7 đoạn
+xong aa-out 9 đoạn
+xong aa-oneinsect 5 đoạn
+xong aa-on 9 đoạn
+xong aa-myfamily 8 đoạn
+xong aa-little 9 đoạn
+xong aa-jumpover 9 đoạn
+xong aa-itisfall 9 đoạn
+xong aa-in 9 đoạn
+xong aa-gogogo 9 đoạn
+xong aa-farmanimals 9 đoạn
+xong aa-countingbugs 8 đoạn
+xong aa-big 9 đoạn
+xong aa-trip 9 đoạn
+xong aa-myschoolbuswksh 8 đoạn
+xong aa-fidogetdress 11 đoạn
+xong aa-countletters 6 đoạn
+AA TỔNG 38 sách, 319 đoạn; PDF chưa có audio: 4

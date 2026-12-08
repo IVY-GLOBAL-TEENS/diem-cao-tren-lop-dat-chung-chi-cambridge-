@@ -1,0 +1,48 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Winter Vacation <-> raz_li21_wintervacation.pdf 1.0
+  ghép: Why Robins Hop <-> raz_li33_whyrobinshop.pdf 1.0
+  ghép: We Make Maple Syrup <-> raz_li31_makemaplesyrup.pdf 1.0
+  ghép: Turkeys in the Trees <-> raz_li32_turkeysintrees.pdf 1.0
+  ghép: The Magic Bike <-> raz_li20_themagicbike.pdf 1.0
+I ghép được 37 / 38 thư mục audio; 45 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:23.731240540 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong i-wintervacation 12 đoạn
+xong i-whyrobinshop 17 đoạn
+xong i-makemaplesyrup 17 đoạn
+xong i-turkeysintrees 17 đoạn
+xong i-themagicbike 19 đoạn
+xong i-monstersoccer 16 đoạn
+xong i-monstermusic 16 đoạn
+xong i-mikesgoodbadday 12 đoạn
+xong i-janegoodall 23 đoạn
+xong i-isthatafish 17 đoạn
+xong i-howtomakepaper 22 đoạn
+xong i-howglooskapfoundsummer 14 đoạn
+xong i-hippostoothache 19 đoạn
+xong i-hibernation 13 đoạn
+xong i-healthyme 20 đoạn
+xong i-families 18 đoạn
+xong i-extremeinsects 18 đoạn
+xong i-discoveringdinosaurs 16 đoạn
+xong i-gwashstories 19 đoạn
+xong i-campingwithbonk 17 đoạn
+xong i-buildingbridge 20 đoạn
+xong i-bonkbigsplash 19 đoạn
+xong i-birds 19 đoạn
+xong i-alistairsnight 15 đoạn
+xong i-tiantiangiantpanda 14 đoạn
+xong i-soupandsandwish 20 đoạn
+xong i-brokenlegbonk 16 đoạn
+xong i-threelittlepigs 23 đoạn
+xong i-monsterpumpkins 16 đoạn
+xong i-100thday 20 đoạn
+xong i-monstersnow 19 đoạn
+xong i-monstermoving 17 đoạn
+xong i-threebears 19 đoạn
+xong i-otherthreebears 20 đoạn
+xong i-luckybuckeye 15 đoạn
+xong i-arthursbadday 20 đoạn
+xong i-visittozoo 21 đoạn
+I TỔNG 37 sách, 655 đoạn; PDF chưa có audio: 8

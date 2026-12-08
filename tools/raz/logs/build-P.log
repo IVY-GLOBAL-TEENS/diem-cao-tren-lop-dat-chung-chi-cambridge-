@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: World Cup Soccer <-> raz_lp36_worldcupsoccer.pdf 1.0
+  ghép: The Homework Lesson <-> raz_lp36_homeworklesson.pdf 1.0
+  ghép: Shelter Pets Are Best <-> raz_lp36_shelterpetsarebest.pdf 1.0
+  ghép: Seals, Sea Lions, and Walruses <-> raz_lp37_sealssealionsandwalruses.pdf 1.0
+  ghép: Max <-> raz_lp37_max.pdf 1.0
+P ghép được 39 / 39 thư mục audio; 45 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:51:49.555857977 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong p-worldcupsoccer 42 đoạn
+xong p-homeworklesson 71 đoạn
+xong p-shelterpetsarebest 50 đoạn
+xong p-sealssealionsandwalruses 54 đoạn
+xong p-max 59 đoạn
+xong p-martinlutherkingjr 52 đoạn
+xong p-manatees 63 đoạn
+xong p-magnetism 80 đoạn
+xong p-landonspumpkins 54 đoạn
+xong p-helenkeller 45 đoạn
+xong p-goldentragedy 45 đoạn
+xong p-giantpandas 46 đoạn
+xong p-dogsatwork 41 đoạn
+xong p-desertpeople 61 đoạn
+xong p-danielboone 73 đoạn
+xong p-breedsofdogs 80 đoạn
+xong p-artaroundus 48 đoạn
+xong p-abouttrees 44 đoạn
+xong p-myuncleisfirefighter 51 đoạn
+xong p-nationonwheels 54 đoạn
+xong p-latenightchatwithparakeet 71 đoạn
+xong p-womenofsupremecourt 54 đoạn
+xong p-storyofstatue 41 đoạn
+xong p-steamengine 48 đoạn
+xong p-statehermitage 57 đoạn
+xong p-monalisamystery 63 đoạn
+xong p-100thday 41 đoạn
+xong p-soniajoinssupremecourt 54 đoạn
+xong p-insidebeast 38 đoạn
+xong p-hopediamond 53 đoạn
+xong p-historytochew 47 đoạn
+xong p-threebears 51 đoạn
+xong p-otherthreebears 48 đoạn
+xong p-friendsaround 35 đoạn
+xong p-flyingmachines 52 đoạn
+xong p-deepincopper 59 đoạn
+xong p-beckyspuzzle 68 đoạn
+xong p-acropolisadv 53 đoạn
+xong p-coyoteandstar 63 đoạn
+P TỔNG 39 sách, 2109 đoạn; PDF chưa có audio: 6

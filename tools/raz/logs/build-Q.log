@@ -1,0 +1,54 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Zookeeping <-> raz_lq09_zookeeping.pdf 1.0
+  ghép: Vincent_s Bedroom <-> raz_lq23_vincentsbed.pdf 1.0
+  ghép: The Footprint <-> raz_lq16_thefootprint.pdf 1.0
+  ghép: The Castaway Pines <-> raz_lq04_castawaypines.pdf 1.0
+  ghép: Sweet Potato Challenge <-> raz_lq39_sweetpotatochallenge.pdf 1.0
+Q ghép được 43 / 43 thư mục audio; 47 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:52:57.319984897 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong q-zookeeping 90 đoạn
+xong q-vincentsbed 55 đoạn
+xong q-thefootprint 55 đoạn
+xong q-castawaypines 74 đoạn
+xong q-sweetpotatochallenge 58 đoạn
+xong q-summerolympicsevents 50 đoạn
+xong q-sprak 77 đoạn
+xong q-sharks 54 đoạn
+xong q-salmon 60 đoạn
+xong q-plightpolarbear 87 đoạn
+xong q-oneagleriver 35 đoạn
+xong q-myearthdaybirthday 75 đoạn
+xong q-mortyapples 73 đoạn
+xong q-mikevanzee 59 đoạn
+xong q-fireworks 88 đoạn
+xong q-extremeanimals 87 đoạn
+xong q-emily 42 đoạn
+xong q-eleventeen 73 đoạn
+xong q-earthquakes 55 đoạn
+xong q-dadelosmuertos 64 đoạn
+xong q-coralreefs 52 đoạn
+xong q-chinzaemon 76 đoạn
+xong q-china 76 đoạn
+xong q-castles 92 đoạn
+xong q-ameliaearhart 93 đoạn
+xong q-avisitkittpeak 66 đoạn
+xong q-walkinginroman 53 đoạn
+xong q-threerplan 59 đoạn
+xong q-newsoccerball 85 đoạn
+xong q-littlefirtree 68 đoạn
+xong q-legendofnessie 69 đoạn
+xong q-goldenflute 72 đoạn
+xong q-robinhoodandking 73 đoạn
+xong q-mysteryatcamp 57 đoạn
+xong q-mortysuitcase 83 đoạn
+xong q-mortyoatmeal 88 đoạn
+xong q-mermaid 77 đoạn
+xong q-howglooskap 58 đoạn
+xong q-horseshoes 58 đoạn
+xong q-firstdayschool 33 đoạn
+xong q-famous1stladies 61 đoạn
+xong q-chilipepper 48 đoạn
+xong q-arthurbadday 67 đoạn
+Q TỔNG 43 sách, 2875 đoạn; PDF chưa có audio: 4

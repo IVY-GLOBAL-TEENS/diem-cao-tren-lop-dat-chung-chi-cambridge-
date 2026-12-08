@@ -1,0 +1,46 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Word Smith, Private I <-> raz_lz26_wordsmithrhyme.pdf 1.0
+  ghép: Volcanoes <-> raz_lz33_volcanoes.pdf 1.0
+  ghép: Vikings <-> raz_lz01_vikings.pdf 1.0
+  ghép: The Message <-> raz_lz20_themessage.pdf 1.0
+  ghép: The Cheyennes <-> raz_lz30_thecheyennes.pdf 1.0
+Z ghép được 35 / 35 thư mục audio; 37 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 04:09:56.864078987 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong z-wordsmithrhyme 155 đoạn
+xong z-volcanoes 134 đoạn
+xong z-vikings 134 đoạn
+xong z-themessage 143 đoạn
+xong z-thecheyennes 154 đoạn
+xong z-thecherokees 150 đoạn
+xong z-telescopeseyesonspace 149 đoạn
+xong z-symbioticwildlife 118 đoạn
+xong z-successstories 138 đoạn
+xong z-satellites 136 đoạn
+xong z-privatespaceships 112 đoạn
+xong z-prairiesalive 142 đoạn
+xong z-nativeamericans 127 đoạn
+xong z-microbes 161 đoạn
+xong z-misformexico 141 đoạn
+xong z-leothelion 132 đoạn
+xong z-influenza 122 đoạn
+xong z-greatcityfires 149 đoạn
+xong z-energysources 108 đoạn
+xong z-ellafitzgerald 112 đoạn
+xong z-christophercolumbus 164 đoạn
+xong z-buildinganation 137 đoạn
+xong z-alberteinstein 137 đoạn
+xong z-adaptiveathletes 125 đoạn
+xong z-abrahamlincoln 127 đoạn
+xong z-robinsoncrusoe 156 đoạn
+xong z-zoothroughages 134 đoạn
+xong z-mysteryofkingtut 165 đoạn
+xong z-blackstones 166 đoạn
+xong z-apaches 154 đoạn
+xong z-robinhoodandking 157 đoạn
+xong z-histpeacemakers 133 đoạn
+xong z-genetics 131 đoạn
+xong z-acropolisadv 148 đoạn
+xong z-olympicspastandpresent 131 đoạn
+Z TỔNG 35 sách, 4882 đoạn; PDF chưa có audio: 2

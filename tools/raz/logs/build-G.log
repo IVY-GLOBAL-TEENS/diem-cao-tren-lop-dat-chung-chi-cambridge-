@@ -1,0 +1,50 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: Whose Eggs Are These <-> raz_lg37_whoseeggsarethese.pdf 1.0
+  ghép: Troll Bridge <-> raz_lg30_trollbridge.pdf 1.0
+  ghép: The Queen Ant_s Birthday <-> raz_lg25_queenantsbirthday.pdf 1.0
+  ghép: The Little Red Hen <-> raz_lg28_littleredhen.pdf 1.0
+  ghép: Signs Are Everywhere <-> raz_lg19_signsareeverywhere.pdf 1.0
+G ghép được 39 / 39 thư mục audio; 45 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-08 03:45:16.739810539 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+xong g-whoseeggsarethese 14 đoạn
+xong g-trollbridge 14 đoạn
+xong g-queenantsbirthday 11 đoạn
+xong g-littleredhen 11 đoạn
+xong g-signsareeverywhere 11 đoạn
+xong g-ruderobot 11 đoạn
+xong g-rockhunting 11 đoạn
+xong g-placespeoplelive 12 đoạn
+xong g-pennyrudepenguin 12 đoạn
+xong g-newrule 12 đoạn
+xong g-myday 11 đoạn
+xong g-mariajoinsteam 11 đoạn
+xong g-loosetooth 11 đoạn
+xong g-longago 13 đoạn
+xong g-ibetican 9 đoạn
+xong g-howmanyrhymes 13 đoạn
+xong g-growtomatoesinsixsteps 14 đoạn
+xong g-groundhoggoesoutside 12 đoạn
+xong g-gordonfindshisway 11 đoạn
+xong g-dogsatwork 11 đoạn
+xong g-bonksbaddream 13 đoạn
+xong g-billygetslost 14 đoạn
+xong g-antsantsandmoreants 11 đoạn
+xong g-animaleyes 14 đoạn
+xong g-thisisbird 11 đoạn
+xong g-legendofnian 12 đoạn
+xong g-chase 13 đoạn
+xong g-camelandpig 13 đoạn
+xong g-monstersstormy 15 đoạn
+xong g-halloween 13 đoạn
+xong g-letsgocircus 15 đoạn
+xong g-lawskids 11 đoạn
+xong g-goingtodentist 12 đoạn
+xong g-razlgcarlosjoinsteam 11 đoạn
+xong g-bonkstooth 15 đoạn
+xong g-beaniemissing 11 đoạn
+xong g-seedgrows 11 đoạn
+xong g-whatinworldisthat 11 đoạn
+xong g-foodeat 13 đoạn
+G TỔNG 39 sách, 474 đoạn; PDF chưa có audio: 6
