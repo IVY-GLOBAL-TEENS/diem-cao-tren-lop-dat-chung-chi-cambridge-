@@ -508,6 +508,37 @@ const ACTIONS = {
   /** Quản lý: tự kiểm tra máy chủ (Sheet, Drive, tải tệp). */
   selfTest(req) { auth_(req, ['ql']); return selfTest_(); },
 
+  /** Quản lý: xem trạng thái khoá chấm phát âm (không trả về khoá). */
+  speechStatus(req) {
+    const a = auth_(req); if (a.vai_tro !== 'ql') fail_('Không có quyền.');
+    const P = PropertiesService.getScriptProperties(), az = P.getProperty('AZURE_SPEECH_KEY'), gm = P.getProperty('GEMINI_API_KEY');
+    return { azure: az ? '••••' + az.slice(-4) : '', region: P.getProperty('AZURE_SPEECH_REGION') || 'southeastasia', gemini: gm ? '••••' + gm.slice(-4) : '' };
+  },
+  /** Quản lý: lưu khoá Azure Speech / Gemini sau khi thử khoá thật. Để trống = giữ nguyên; "-" = xoá. */
+  setSpeechKeys(req) {
+    const a = auth_(req); if (a.vai_tro !== 'ql') fail_('Không có quyền.');
+    const P = PropertiesService.getScriptProperties();
+    const region = String(req.region || P.getProperty('AZURE_SPEECH_REGION') || 'southeastasia').trim().toLowerCase();
+    if (!/^[a-z0-9]{3,30}$/.test(region)) fail_('Vùng (region) không hợp lệ, ví dụ: southeastasia.');
+    const az = String(req.azure || '').trim(), gm = String(req.gemini || '').trim();
+    if (az === '-') P.deleteProperty('AZURE_SPEECH_KEY');
+    else if (az) {
+      if (!/^[A-Za-z0-9]{20,100}$/.test(az)) fail_('Khoá Azure không đúng dạng (chép KEY 1 trong mục Keys and Endpoint).');
+      const r = UrlFetchApp.fetch('https://' + region + '.api.cognitive.microsoft.com/sts/v1.0/issueToken', { method: 'post', muteHttpExceptions: true, headers: { 'Ocp-Apim-Subscription-Key': az }, payload: '' });
+      if (r.getResponseCode() !== 200) fail_('Azure từ chối khoá này (mã ' + r.getResponseCode() + '). Kiểm tra lại KEY 1 và vùng "' + region + '" cho khớp với resource Speech.');
+      P.setProperty('AZURE_SPEECH_KEY', az);
+    }
+    P.setProperty('AZURE_SPEECH_REGION', region);
+    if (gm === '-') P.deleteProperty('GEMINI_API_KEY');
+    else if (gm) {
+      if (!/^[\w-]{20,120}$/.test(gm)) fail_('Khoá Gemini không đúng dạng.');
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { muteHttpExceptions: true, headers: { 'x-goog-api-key': gm } });
+      if (r.getResponseCode() !== 200) fail_('Google từ chối khoá Gemini này (mã ' + r.getResponseCode() + ').');
+      P.setProperty('GEMINI_API_KEY', gm);
+    }
+    return ACTIONS.speechStatus(req);
+  },
+
   /** Shadowing: AI (Gemini) chấm mức độ nhại + phát âm từng trang, so với audio mẫu trên Drive.
    *  req.items = [{n, text, ref: id audio mẫu Drive, data: WAV base64 (16 kHz mono)}], tối đa 14 trang / lần. */
   shadowScore(req) {
@@ -577,7 +608,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 13 }; },
+  ping() { return { version: 14 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
