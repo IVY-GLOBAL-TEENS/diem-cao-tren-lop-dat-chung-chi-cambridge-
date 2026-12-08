@@ -6,7 +6,7 @@ on:
   push:
     paths: ['tools/raz/levels.txt', 'tools/raz/build_level.py']
 env:
-  MAXB: "3"
+  MAXB: "0"
 permissions:
   contents: write
 concurrency:

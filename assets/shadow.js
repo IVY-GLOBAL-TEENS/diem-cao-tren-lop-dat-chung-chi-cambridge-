@@ -28,11 +28,18 @@
   const aud = (L, p) => dir(L) + "audio/" + p.k + ".mp3";
   const base = () => location.href.split("#")[0].replace(/[^/]*$/, "");
   /* mục dùng cho kho bài tập khi giáo viên giao bài */
-  /* Kho 39 sách Reading A–Z (phong-thi/shadowing/): AI chấm phát âm từng câu */
-  let KHO = null;
-  const loadKho = () => (KHO ? Promise.resolve(KHO) : fetch("phong-thi/shadowing/books.json").then((r) => r.json()).then((d) => (KHO = d.books || [])).catch(() => []));
-  loadKho();
-  const khoItem = (id) => { const b = (KHO || []).find((x) => x.id === id); return b && { title: `Shadowing · ${b.title}`, link: `${base()}phong-thi/shadowing/#${b.id}`, note: `Nghe mẫu rồi nhại lại từng trang sách "${b.title}" (${b.pages.length} đoạn). AI chấm phát âm từng câu, cuối bài có tổng điểm – em bấm "Nộp cho thầy cô".` }; };
+  /* Kho sách Reading A–Z theo level (phong-thi/shadowing/levels/): AI chấm phát âm từng câu */
+  const SHD = "phong-thi/shadowing/", KV = "202612081200";
+  const B_ONLY = [{ L: "B", cefr: "Pre-A1", n: 39 }];
+  let IDX = null; const LVP = {}; const KHO = [];
+  const kIndex = () => IDX || (IDX = fetch(`${SHD}levels/index.json?v=${KV}`).then((r) => (r.ok ? r.json() : {})).then((d) => (d.levels && d.levels.length ? d.levels : B_ONLY)).catch(() => B_ONLY));
+  const kLevel = (L) => LVP[L] || (LVP[L] = fetch(L === "B" ? `${SHD}books.json?v=202612042130` : `${SHD}levels/${L}.json?v=${KV}`).then((r) => r.json()).then((d) => {
+    const bs = d.books || []; bs.forEach((b) => { b.level = b.level || L; b.nPages = b.spr ? new Set(b.pages.map((p) => p.n).filter(Boolean)).size : b.pages.length - 1; if (!KHO.some((x) => x.id === b.id)) KHO.push(b); }); return bs; }).catch(() => { delete LVP[L]; return []; }));
+  const lvOf = (id) => { const m = /^([a-z]{1,2})-/.exec(id || ""); return m ? m[1].toUpperCase() : "B"; };
+  const loadKho = (id) => kLevel(id ? lvOf(id) : "B");
+  const CEFRS = ["Pre-A1", "A1", "A2", "B1"];
+  const lvOptions = (lv, cur) => CEFRS.map((c) => { const g = lv.filter((x) => x.cefr === c); return g.length ? `<optgroup label="${c}">${g.map((x) => `<option value="${x.L}" ${x.L === cur ? "selected" : ""}>Level ${x.L} · ${c} · ${x.n} sách</option>`).join("")}</optgroup>` : ""; }).join("");
+  const khoItem = (id) => { const b = KHO.find((x) => x.id === id); return b && { title: `Shadowing · ${b.title} (Level ${b.level})`, link: `${base()}phong-thi/shadowing/#${b.id}`, note: `Nghe mẫu rồi nhại lại từng đoạn sách "${b.title}" (${b.pages.length} đoạn). AI chấm phát âm từng câu, cuối bài có tổng điểm – em bấm "Nộp cho thầy cô".` }; };
   const item = (id) => khoItem(id) || itemL(id);
   const itemL = (id) => { const L = LESSONS.find((x) => x.id === id); return L && { title: `Shadowing · ${L.title}`, link: `${base()}#/shadowing/${L.id}`, note: "Nghe mẫu từng trang, đọc nhại theo, rồi bấm “Ghi âm cả bài” và nộp cho thầy cô.", types: ["audio"] }; };
 
@@ -45,14 +52,18 @@
         ${teach ? `<div class="card sh-tip">📋 <b>Giao bài:</b> mở một bài bên dưới rồi bấm <b>“Giao bài này cho lớp”</b>, hoặc vào <b>Lớp → Giao bài → Chọn từ kho bài tập → tab 🎙️ Shadowing</b>. Học sinh ghi âm ngay trên web, cô nghe lại trong tab <b>Giao bài</b> của lớp.</div>` : ""}
         <h2 class="sh-h2">📗 Bài có hướng dẫn từ vựng</h2>
         <div class="sh-grid">${LESSONS.map((L) => `<a class="sh-card" href="#/shadowing/${L.id}"><img src="${dir(L) + L.cover}" alt="" loading="lazy"><span><small>${esc(L.level)}</small><b>${esc(L.title)}</b><em>${esc(L.topic)} · ${L.pages.length} trang</em></span></a>`).join("")}</div>
-        <h2 class="sh-h2">📚 Kho 39 sách – AI chấm phát âm từng câu</h2>
-        <p class="muted" style="margin:-4px 0 10px">Reading A–Z · Level B (Pre-A1). Ghi âm từng trang, AI chấm phát âm ngay, cuối bài hiện tổng điểm.${teach ? " Mở một quyển rồi chọn lớp ở khung <b>📋 Giao sách này cho lớp</b>." : ""}</p>
-        <input id="shQ" class="sh-q" placeholder="Tìm sách hoặc từ… (vd: apple, bus, rain)">
+        <h2 class="sh-h2">📚 Kho sách Reading A–Z theo level – AI chấm phát âm từng câu</h2>
+        <p class="muted" style="margin:-4px 0 10px">Chọn level (kèm mức CEFR gợi ý). Ghi âm từng đoạn, AI chấm phát âm ngay, cuối bài hiện tổng điểm.${teach ? " Mở một quyển rồi chọn lớp ở khung <b>📋 Giao sách này cho lớp</b>." : ""}</p>
+        <div class="sh-lvrow"><select id="shLv" class="sh-q"><option>Đang tải…</option></select><input id="shQ" class="sh-q" placeholder="Tìm sách hoặc từ trong level… (vd: apple, bus, rain)"></div>
         <div class="sh-grid" id="shKho"><p class="muted">Đang tải kho sách…</p></div>`,
-      after: () => loadKho().then((books) => {
+      after: () => kIndex().then(async (lv) => {
+        let cur = (() => { try { return localStorage.getItem("ivy-shadow-lv") || "B"; } catch (e) { return "B"; } })(); if (!lv.some((x) => x.L === cur)) cur = lv[0].L;
+        const sel = $("shLv"); if (!sel) return; sel.innerHTML = lvOptions(lv, cur);
+        let books = [];
         const draw = () => { const q = ($("shQ") || {}).value || "", el = $("shKho"); if (!el) return; const qq = q.toLowerCase().trim();
-          el.innerHTML = books.filter((b) => !qq || (b.title + " " + b.pages.map((x) => x.t).join(" ")).toLowerCase().includes(qq)).map((b) => `<a class="sh-card" href="phong-thi/shadowing/#${encodeURIComponent(b.id)}"><img src="phong-thi/shadowing/img/${encodeURIComponent(b.id)}.jpg" alt="" loading="lazy"><span><small>Level ${esc(b.level)} · ${b.pages.length - 1} trang</small><b>${esc(b.title)}</b><em>“${esc(b.pages[1].t)}”</em></span></a>`).join("") || `<p class="muted">Không có sách nào khớp.</p>`; };
-        if ($("shQ")) $("shQ").oninput = draw; draw();
+          el.innerHTML = books.filter((b) => !qq || (b.title + " " + b.pages.map((x) => x.t).join(" ")).toLowerCase().includes(qq)).map((b) => `<a class="sh-card" href="phong-thi/shadowing/#${encodeURIComponent(b.id)}"><img src="phong-thi/shadowing/img/${encodeURIComponent(b.id)}.jpg" alt="" loading="lazy"><span><small>Level ${esc(b.level)} · ${b.nPages} trang</small><b>${esc(b.title)}</b><em>“${esc((b.pages[1] || b.pages[0]).t)}”</em></span></a>`).join("") || `<p class="muted">Không có sách nào khớp.</p>`; };
+        const load = async () => { cur = sel.value; try { localStorage.setItem("ivy-shadow-lv", cur); } catch (e) {} $("shKho").innerHTML = `<p class="muted">Đang tải level ${esc(cur)}…</p>`; books = await kLevel(cur); draw(); };
+        sel.onchange = load; if ($("shQ")) $("shQ").oninput = draw; load();
       }),
     };
   }
@@ -188,7 +199,7 @@
     window.addEventListener("hashchange", function off() { stopAudio(); if (rec) try { rec.stop(); } catch (e) {} window.removeEventListener("hashchange", off); });
   }
 
-  window.IVY_SHADOW = { LESSONS, item, dir, loadKho };
+  window.IVY_SHADOW = { LESSONS, item, dir, loadKho, kIndex, kLevel, lvOptions };
   const R = window.IVY_ACC && window.IVY_ACC.routes;
   if (R) R.shadowing = (p) => Object.assign({ nav: "shadowing" }, p[1] ? pageLesson(decodeURIComponent(p[1])) : pageList());
 })();

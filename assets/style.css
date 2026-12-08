@@ -971,3 +971,5 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .sh-q{width:100%;max-width:420px;border:1px solid var(--line,#e3e3ee);border-radius:12px;padding:10px 14px;margin:0 0 12px;font:inherit}
 
 .pk-test.mix{background:linear-gradient(135deg,#fff,#fff6dc)}
+
+.sh-lvrow{display:flex;gap:8px;flex-wrap:wrap}.sh-lvrow select{max-width:300px}.sh-lvrow input{flex:1;min-width:200px}

@@ -1114,12 +1114,18 @@
         body.querySelectorAll("[data-re]").forEach((b) => (b.onclick = () => { const e = EX.find((x) => x[0] === b.dataset.re), n = SK.find((x) => x[0] === b.dataset.rs)[1];
           pick({ title: `Luyện đề nhanh · ${e[1].split(" · ")[0]} · ${n}`, link: `${base}phong-thi/?room=${e[0]}|${b.dataset.rs}`, note: `Làm phòng luyện ${n} ${e[1].split(" · ")[0]} trong Phòng thi ảo` }); }));
       } else if (tab === "shadow") {
-        SHCAT = SHCAT || (await fetch("phong-thi/shadowing/books.json").then((r) => r.json()).catch(() => ({ books: [] })));
-        const list = (SHCAT.books || []).filter((b) => hit(b.title + " " + b.pages.map((x) => x.t).join(" ")));
         const S = window.IVY_SHADOW;
-        body.innerHTML = `${S && S.LESSONS ? `<p class="muted" style="margin:0 0 6px"><b>Bài có ảnh trang sách</b></p><div class="pk-grid">${S.LESSONS.filter((L) => hit(L.title + " " + L.topic + " " + L.level)).map((L) => `<button class="pk-test sh-pk" data-shl="${esc(L.id)}"><img src="${S.dir(L) + L.cover}" alt=""><b>${esc(L.title)}</b><small>${esc(L.level)} · ${L.pages.length} trang</small></button>`).join("")}</div><p class="muted" style="margin:14px 0 6px"><b>Kho 39 sách – AI chấm phát âm</b></p>` : ""}<p class="muted" style="margin:0 0 10px">Sách Reading A–Z (level B) có audio mẫu: học sinh nghe – nhại từng trang, ghi âm; máy chấm ngay từng từ, AI chấm chặt phát âm. Kết quả và <b>bản ghi âm từng trang</b> tự gửi về bài giao.</p><div class="pk-grid">${list.map((b) => `<div class="pk-test"><b>🗣️ ${esc(b.title)}</b><small>${b.pages.length - 1} trang · ${b.words} từ · “${esc(b.pages[1].t)}”</small><div><button class="btn sm" data-sh="${esc(b.id)}">Giao sách này</button></div></div>`).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>`;
-        body.querySelectorAll("[data-sh]").forEach((x) => (x.onclick = () => { const b = SHCAT.books.find((y) => y.id === x.dataset.sh);
-          pick({ title: `Shadowing · ${b.title}`, link: `${base}phong-thi/shadowing/#${b.id}`, note: `Nghe mẫu rồi nhại lại từng trang sách "${b.title}" (${b.pages.length} đoạn), AI chấm phát âm từng câu, cuối bài có tổng điểm – em bấm "Nộp cho thầy cô".` }); }));
+        const lv = S && S.kIndex ? await S.kIndex() : [{ L: "B", cefr: "Pre-A1", n: 39 }];
+        let curL = SHCAT && SHCAT.L || (() => { try { return localStorage.getItem("ivy-shadow-lv") || "B"; } catch (e) { return "B"; } })(); if (!lv.some((x) => x.L === curL)) curL = lv[0].L;
+        body.innerHTML = `${S && S.LESSONS ? `<p class="muted" style="margin:0 0 6px"><b>Bài có ảnh trang sách</b></p><div class="pk-grid">${S.LESSONS.filter((L) => hit(L.title + " " + L.topic + " " + L.level)).map((L) => `<button class="pk-test sh-pk" data-shl="${esc(L.id)}"><img src="${S.dir(L) + L.cover}" alt=""><b>${esc(L.title)}</b><small>${esc(L.level)} · ${L.pages.length} trang</small></button>`).join("")}</div>` : ""}<p class="muted" style="margin:14px 0 6px"><b>Kho sách Reading A–Z theo level – AI chấm phát âm</b></p><p class="muted" style="margin:0 0 8px">Học sinh nghe – nhại từng đoạn, ghi âm; máy chấm ngay từng từ, AI chấm chặt phát âm. Kết quả và <b>bản ghi âm</b> tự gửi về bài giao.</p><select id="shLvPk" class="inp" style="margin-bottom:10px">${S && S.lvOptions ? S.lvOptions(lv, curL) : ""}</select><div class="pk-grid" id="shPkList"><p class="muted">Đang tải…</p></div>`;
+        const drawL = async () => {
+          curL = $("shLvPk").value; SHCAT = { L: curL }; const books = S && S.kLevel ? await S.kLevel(curL) : [];
+          const list = books.filter((b) => hit(b.title + " " + b.pages.map((x) => x.t).join(" ")));
+          const el = $("shPkList"); if (!el) return;
+          el.innerHTML = list.map((b) => `<div class="pk-test"><b>🗣️ ${esc(b.title)}</b><small>Level ${esc(b.level)} · ${b.nPages} trang · ${b.words} từ · “${esc((b.pages[1] || b.pages[0]).t.slice(0, 80))}”</small><div><button class="btn sm" data-sh="${esc(b.id)}">Giao sách này</button></div></div>`).join("") || `<p class="muted">Không tìm thấy.</p>`;
+          el.querySelectorAll("[data-sh]").forEach((x) => (x.onclick = () => pick(S.item(x.dataset.sh))));
+        };
+        $("shLvPk").onchange = drawL; drawL();
         body.querySelectorAll("[data-shl]").forEach((b) => (b.onclick = () => pick(S.item(b.dataset.shl))));
       } else if (tab === "pet") {
         PETCAT = PETCAT || (await fetch("phong-thi/pet/topics.json").then((r) => r.json()).catch(() => []));

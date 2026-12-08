@@ -24,7 +24,25 @@
   const ring = (p, sm) => `<span class="ring ${sm ? "sm" : ""}" style="--p:${p};--c:${col(p)}"><b>${p}</b></span>`;
   function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
 
-  let DATA = null, ASG = [];
+  let DATA = null, ASG = [], LEVELS = [], LV = "B";
+  const LVC = {}, LVD = {};
+  const CEFR_ORDER = ["Pre-A1", "A1", "A2", "B1"];
+  function prep(d, L) {
+    (d.books || []).forEach((b) => {
+      b.level = b.level || L;
+      const seg = !!b.spr; b.pages.forEach((p, i) => { p.k = seg ? i : p.n; p.dot = p.n ? String(p.n) : "Bìa"; });
+      if (seg) { const cnt = {}; b.pages.forEach((p) => (cnt[p.n] = (cnt[p.n] || 0) + 1)); const seen = {}; b.pages.forEach((p) => { if (cnt[p.n] > 1) { seen[p.n] = (seen[p.n] || 0) + 1; p.dot = (p.n ? p.n : "Bìa") + "·" + seen[p.n]; } }); b.nPages = Object.keys(cnt).filter((n) => +n).length; }
+      else b.nPages = b.pages.length - 1;
+      b.cover = b.cover || (b.spr ? "local" : "");
+    });
+    return d;
+  }
+  const levelOf = (id) => { const m = /^([a-z]{1,2})-/.exec(id || ""); const L = m && m[1].toUpperCase(); return L && LEVELS.some((x) => x.L === L) ? L : "B"; };
+  async function loadLevel(L) {
+    if (!LVC[L]) LVC[L] = fetch(L === "B" ? "books.json?v=202612042130" : `levels/${L}.json?v=${VER}`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((d) => (LVD[L] = prep(d, L))).catch((e) => { delete LVC[L]; throw e; });
+    DATA = await LVC[L]; LV = L; return DATA;
+  }
+  const VER = "202612081200";
   const store = () => ls.get(LS, {});
   function saveBest(bookId, n, score, ai) {
     const s = store(), b = s[bookId] || (s[bookId] = { pages: {}, ai: null });
@@ -35,7 +53,7 @@
   function bookBest(b) {
     const s = store()[b.id]; if (!s) return null;
     if (s.ai && s.ai.pct != null) return s.ai.pct;
-    const v = b.pages.map((p) => s.pages[p.n] || 0); const done = v.filter(Boolean).length;
+    const v = b.pages.map((p) => s.pages[p.k] || 0); const done = v.filter(Boolean).length;
     return done ? Math.round(v.reduce((a, x) => a + x, 0) / v.length) : null;
   }
 
@@ -90,20 +108,26 @@
   function beep() { try { const c = ac(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + 0.12); } catch (e) {} }
   const refEl = new Audio(); refEl.preload = "auto";
   let refDurs = {};
+  const segKey = (id, seg) => `${id}@${seg.s}`;
+  const durOf = (p) => refDurs[p.s != null ? segKey(p.a, p) : p.a] || 0;
   let refCancel = null;
-  const localAudio = (id) => { for (const b of (DATA ? DATA.books : [])) { const p = b.pages.find((x) => x.a === id); if (p) return `audio/${b.id}/${p.n}.mp3`; } return ""; };
-  function playRef(id, rate) {
+  const localAudio = (id) => { for (const b of (DATA ? DATA.books : [])) { if (b.spr) continue; const p = b.pages.find((x) => x.a === id); if (p) return `audio/${b.id}/${p.n}.mp3`; } return ""; };
+  function playRef(id, rate, seg) {
+    if (id && typeof id === "object") { seg = id.s != null ? id : null; id = id.a; }
     if (refCancel) refCancel();
     return new Promise((resolve, reject) => {
       const urls = [localAudio(id), audioUrl(id), audioUrl2(id)].filter(Boolean); let k = 0;
       refCancel = () => { cleanup(); refCancel = null; reject(new Error("")); };
-      const go = (url) => { const at = k; refEl.src = url; refEl.playbackRate = rate || 1; refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); }); };
+      const go = (url) => { const at = k; if (refEl.dataset.src !== url) { refEl.src = url; refEl.dataset.src = url; } else if (!seg) refEl.currentTime = 0; refEl.playbackRate = rate || 1; if (seg) { const seek = () => { try { refEl.currentTime = seg.s; } catch (e) {} }; if (refEl.readyState >= 1) seek(); else refEl.addEventListener("loadedmetadata", seek, { once: true }); } refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); }); };
       const fail = (at) => { if (typeof at === "number" && at !== k) return; if (++k < urls.length) go(urls[k]); else { cleanup(); reject(new Error("Không mở được audio mẫu.")); } };
       const onErr = () => fail(k);
-      const done = () => { cleanup(); resolve(refEl.duration || 0); };
-      const meta = () => { if (refEl.duration && isFinite(refEl.duration)) refDurs[id] = refEl.duration; };
-      const cleanup = () => { if (refCancel) refCancel = null; refEl.removeEventListener("ended", done); refEl.removeEventListener("error", onErr); refEl.removeEventListener("loadedmetadata", meta); };
-      refEl.addEventListener("ended", done); refEl.addEventListener("error", onErr); refEl.addEventListener("loadedmetadata", meta);
+      const done = () => { cleanup(); try { refEl.pause(); } catch (e) {} resolve(seg ? seg.e - seg.s : refEl.duration || 0); };
+      const tick = () => { if (seg && refEl.currentTime >= seg.e) done(); };
+      const iv = seg ? setInterval(tick, 40) : 0;
+      const meta = () => { if (seg) refDurs[segKey(id, seg)] = seg.e - seg.s; else if (refEl.duration && isFinite(refEl.duration)) refDurs[id] = refEl.duration; };
+      const cleanup = () => { if (iv) clearInterval(iv); if (refCancel) refCancel = null; refEl.removeEventListener("ended", done); refEl.removeEventListener("error", onErr); refEl.removeEventListener("loadedmetadata", meta); refEl.removeEventListener("timeupdate", tick); };
+      refEl.addEventListener("ended", done); refEl.addEventListener("error", onErr); refEl.addEventListener("loadedmetadata", meta); refEl.addEventListener("timeupdate", tick);
+      if (seg) refDurs[segKey(id, seg)] = seg.e - seg.s;
       go(urls[0]);
     });
   }
@@ -206,14 +230,18 @@
     document.title = "Shadowing – Nghe & nhại theo sách";
     const books = DATA.books, staff = !!(sess() && sess().role !== "hs");
     const asgIds = new Set(ASG.map((x) => x.t.book));
+    const lvInfo = LEVELS.find((x) => x.L === LV) || { cefr: "", n: books.length };
+    const total = LEVELS.reduce((a, x) => a + x.n, 0) || books.length;
     app.innerHTML = `<section class="hero"><img src="../../assets/img/panda-hello.png" alt=""><div><h1>Kho luyện Shadowing 🗣️</h1>
-      <p>${books.length} quyển sách tranh có giọng đọc mẫu của người bản ngữ. Em nghe từng trang rồi <b>nhại lại thật giống</b>: đúng từng âm, đúng nhịp, đúng ngữ điệu. Máy chấm ngay từng từ, AI chấm chặt phát âm.</p></div></section>
+      <p>${total} quyển sách tranh có giọng đọc mẫu của người bản ngữ. Em nghe từng trang rồi <b>nhại lại thật giống</b>: đúng từng âm, đúng nhịp, đúng ngữ điệu. Máy chấm ngay từng từ, AI chấm chặt phát âm.</p></div></section>
       <div class="steps"><div class="step"><b>1</b><span>Bấm <b>🎧 Nghe & nhại</b>: nghe mẫu, sau tiếng “bíp” em nói lại.</span></div>
         <div class="step"><b>2</b><span>Từ <span style="color:#13a35a;font-weight:700">xanh</span> là đúng, <span style="color:#e5484d;font-weight:700">đỏ</span> là sai, xám là em bỏ sót.</span></div>
         <div class="step"><b>3</b><span>Mỗi câu ghi xong, <b>AI chấm phát âm ngay</b> và chỉ lỗi cần sửa. Làm hết các trang sẽ hiện <b>tổng điểm</b>.</span></div>
         <div class="step"><b>4</b><span>Đạt từ <b>${PASS}</b> điểm mỗi trang mới tính là qua. Làm lại bao nhiêu lần cũng được!</span></div></div>
-      ${ASG.length ? `<p class="note">📋 Thầy cô đã giao <b>${asgIds.size}</b> quyển – có nhãn <b>Được giao</b>. Bản ghi âm của em sẽ gửi cho thầy cô nghe.</p>` : ""}
-      <div class="tools"><input id="q" placeholder="Tìm sách hoặc từ trong sách… (vd: apple, bus, rain)" value="${esc(q)}">
+      ${ASG.length ? `<div class="note">📋 Thầy cô đã giao <b>${asgIds.size}</b> quyển. Bản ghi âm của em sẽ gửi cho thầy cô nghe.<div class="asgl">${[...asgIds].map((id) => { const L = levelOf(id), bk = LVD[L] && LVD[L].books.find((x) => x.id === id); return bk ? `<a href="#${esc(id)}">Level ${esc(L)} · ${esc(bk.title)}</a>` : ""; }).join("")}</div></div>` : ""}
+      ${LEVELS.length > 1 ? `<div class="lvpick">${CEFR_ORDER.map((c) => { const ls_ = LEVELS.filter((x) => x.cefr === c); return ls_.length ? `<div class="lvg"><span class="cefr">${c}</span>${ls_.map((x) => `<a href="#lv/${x.L}" class="lv ${x.L === LV ? "on" : ""}" title="Level ${x.L} · ${x.n} sách · ${esc(x.lexile || "")}">${x.L}</a>`).join("")}</div>` : ""; }).join("")}</div>
+      <p class="lvnow"><b>Level ${esc(LV)}</b>${lvInfo.cefr ? ` · mức gợi ý <b>${esc(lvInfo.cefr)}</b>` : ""} · ${books.length} sách. <span class="muted">Mẹo: luyện nhại nên chọn thấp hơn trình độ đọc của em 1–2 level để tập trung vào phát âm và ngữ điệu.</span></p>` : ""}
+      <div class="tools"><input id="q" placeholder="Tìm sách hoặc từ trong sách ở level này… (vd: apple, bus, rain)" value="${esc(q)}">
         <div class="seg">${[["all", "Tất cả"], ["asg", "Được giao"], ["todo", "Chưa đạt"], ["done", "Đã đạt"]].map(([k, l]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
       <div class="grid" id="grid"></div>
       ${staff && DATA.noAudio && DATA.noAudio.length ? `<div class="box miss"><b>Ghi chú cho thầy cô:</b> ${DATA.noAudio.length} file PDF trong thư mục chưa có audio nên chưa đưa vào kho: <ul>${DATA.noAudio.map((m) => `<li><a href="${pdfUrl(m.pdf)}" target="_blank" rel="noopener">${esc(m.file)}</a></li>`).join("")}</ul>Giao bài: vào <b>Lớp của tôi → Giao bài → Chọn từ kho bài tập → 🗣️ Shadowing</b>.</div>` : ""}`;
@@ -230,9 +258,9 @@
       $("grid").innerHTML = list.map((b) => {
         const best = bookBest(b);
         return `<a class="bk" href="#${esc(b.id)}">${asgIds.has(b.id) ? `<span class="badge">📋 Được giao</span>` : ""}
-          <div class="cv">${b.cover ? `<img src="img/${esc(b.id)}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${thumb(b.cover, 400)}'}else this.remove()">` : "📗"}</div>
-          <div class="bd"><h3>${esc(b.title)}</h3><span class="s1">“${esc(b.pages[1].t)}”</span>
-          <span class="mt">${b.pages.length - 1} trang · ${b.words} từ${best != null ? `<span class="best sc-${cls(best)}">${best}</span>` : ""}</span></div></a>`;
+          <div class="cv">${b.cover ? `<img src="img/${esc(b.id)}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${b.spr ? "" : thumb(b.cover, 400)}'}else this.remove()">` : "📗"}</div>
+          <div class="bd"><h3>${esc(b.title)}</h3><span class="s1">“${esc((b.pages[1] || b.pages[0]).t)}”</span>
+          <span class="mt">${b.nPages} trang · ${b.words} từ${best != null ? `<span class="best sc-${cls(best)}">${best}</span>` : ""}</span></div></a>`;
       }).join("") || `<p class="muted">Không có sách nào khớp.</p>`;
     };
     $("q").oninput = (e) => { q = e.target.value; draw(); };
@@ -243,8 +271,9 @@
   /* ================= MỘT QUYỂN SÁCH ================= */
   let B = null, cur = 0, takes = {}, busy = false, stopFn = null, aiRes = null, summaryShown = false, aiOff = false;
   const optEcho = () => ls.get("ivy-shadow-opt", { mode: "echo", rate: 1 });
-  function openBook(id) {
-    B = DATA.books.find((b) => b.id === id);
+  async function openBook(id) {
+    try { await loadLevel(levelOf(id)); } catch (e) { app.innerHTML = `<p class="err" style="padding:40px 0">Không tải được sách. Em tải lại trang nhé.</p>`; return; }
+    B = DATA.books.find((b) => b.id === id); if (B && LEVELS.some((x) => x.L === LV)) ls.set("ivy-shadow-lv", LV);
     if (!B) { location.hash = ""; return; }
     document.title = `Shadowing · ${B.title}`;
     cur = 0; takes = {}; aiRes = { byN: {}, summary: "", err: "", left: null }; refDurs = {}; summaryShown = false;
@@ -253,12 +282,12 @@
   function renderBook() {
     const b = B, p = b.pages[cur], o = optEcho(), asg = assignedFor(b.id);
     app.innerHTML = `<div class="crumb"><a href="#">← Kho Shadowing</a><span class="muted">/</span><b>${esc(b.title)}</b></div>
-      <div class="bhead"><h1>${esc(b.title)}</h1><span class="muted">Reading A–Z · Level ${esc(b.level)}</span><span class="sp"></span>
+      <div class="bhead"><h1>${esc(b.title)}</h1><span class="muted">Reading A–Z · Level ${esc(b.level)}${(LEVELS.find((x) => x.L === b.level) || {}).cefr ? " · " + esc(LEVELS.find((x) => x.L === b.level).cefr) : ""}</span><span class="sp"></span>
         <a class="small" href="${pdfUrl(b.pdf)}" target="_blank" rel="noopener">📖 Xem sách (PDF)</a></div>
       ${asg.length ? `<p class="note">📋 Bài thầy cô giao: <b>${esc(asg[0].title || "Shadowing")}</b>${asg[0].due ? ` · hạn ${esc(asg[0].due)}` : ""}. Nhại đủ ${b.pages.length} đoạn – AI chấm từng câu, cuối bài hiện tổng điểm và nút <b>📤 Nộp cho thầy cô</b>.</p>` : ""}
       <div class="dots" id="dots"></div>
       <div class="stage"><div>
-        <div class="card pcard"><figure class="pimg" id="pimg"><img src="${pageImg(b, p)}" alt="${esc(p.label)}" onerror="if(!this.dataset.f&&${p.n ? 0 : 1}){this.dataset.f=1;this.src='${b.cover ? thumb(b.cover, 700) : ""}'}else this.closest('figure').classList.add('hidden')"></figure><div class="ptext"><div class="plabel">${esc(p.label)} · đoạn ${cur + 1}/${b.pages.length}</div>
+        <div class="card pcard"><figure class="pimg" id="pimg">${b.spr ? sprHTML(b, p) : `<img src="${pageImg(b, p)}" alt="${esc(p.label)}" onerror="if(!this.dataset.f&&${p.n ? 0 : 1}){this.dataset.f=1;this.src='${b.cover ? thumb(b.cover, 700) : ""}'}else this.closest('figure').classList.add('hidden')">`}</figure><div class="ptext"><div class="plabel">${esc(p.label)} · đoạn ${cur + 1}/${b.pages.length}</div>
           <div class="sent" id="sent">${sentHTML(p.t)}</div>
           <div class="ctl">
             <button class="big b-go" id="go">🎧 Nghe & nhại</button>
@@ -284,7 +313,7 @@
       </aside></div>
       <div class="sumbar" id="sumbar"></div>
       <div class="ai" id="ai"></div>`;
-    const nx = b.pages[cur + 1]; if (nx) new Image().src = pageImg(b, nx);
+    const nx = b.pages[cur + 1]; if (nx && !b.spr) new Image().src = pageImg(b, nx);
     drawDots(); drawSum(); if (takes[cur]) showResult(takes[cur]); if (aiRes) drawAI();
     if ($("tAsg")) whenCore().then((C) => C && C.api("dash")).then((d) => { const cls = (d && d.classes) || [], el = $("tAsg"); if (!el) return;
       el.innerHTML = cls.length ? `<p style="margin:0 0 8px">Chọn lớp – bài sẽ vào mục <b>Cần làm</b> của học sinh; cô xem điểm từng câu và nghe ghi âm trong tab <b>Giao bài</b>.</p>${cls.map((c) => `<a class="small" style="display:inline-block;margin:0 6px 6px 0;text-decoration:none" href="../../#/lop-cua-toi/${encodeURIComponent(c.id)}?tab=giao-bai&shadow=${encodeURIComponent(b.id)}">📋 ${esc(c.name)}</a>`).join("")}` : "Cô chưa có lớp nào."; }).catch(() => { const el = $("tAsg"); if (el) el.textContent = "Chưa tải được danh sách lớp."; });
@@ -296,6 +325,13 @@
     $("earGo").onclick = () => earQuiz(Object.values(aiRes.byN).flatMap((a) => (a.errors || []).map((e) => e.ph).filter(Boolean)));
     $("go").onclick = () => (busy ? stopFn && stopFn() : takeTurn(true));
     $("rec").onclick = () => (busy ? stopFn && stopFn() : takeTurn(false));
+  }
+  const REPO = "IVY-GLOBAL-TEENS/diem-cao-tren-lop-dat-chung-chi-cambridge-";
+  const sprUrl = (b) => `https://raw.githubusercontent.com/${REPO}/raz-media-${b.level.toLowerCase()}/${encodeURIComponent(b.id)}.jpg`;
+  function sprHTML(b, p) {
+    const S = b.spr, r = S.p[String(p.n || 1)] || S.p["1"]; if (!r) return "";
+    const [y, h] = r, pos = S.h > h ? (y / (S.h - h)) * 100 : 0;
+    return `<div class="spr" role="img" aria-label="${esc(p.label)}" style="--ar:${(S.w / h).toFixed(4)};background-image:url('${sprUrl(b)}');background-position:0 ${pos.toFixed(3)}%"></div>`;
   }
   const pageImg = (b, p) => (p.n ? `pages/${encodeURIComponent(b.id)}/${p.n}.jpg` : `img/${encodeURIComponent(b.id)}.jpg`);
   function go(i) { if (busy) return; stopRef(); cur = Math.max(0, Math.min(B.pages.length - 1, i)); renderBook(); window.scrollTo({ top: 0, behavior: "smooth" }); }
@@ -311,8 +347,8 @@
     }).join("");
   }
   function drawDots() {
-    $("dots").innerHTML = B.pages.map((p, i) => { const t = takes[i], a = aiRes && aiRes.byN[p.n], sc = a ? a.score : t && t.quick ? t.quick.score : null;
-      return `<button class="dot ${i === cur ? "cur" : ""} ${sc != null ? cls(sc) : t ? "rec" : ""}" data-i="${i}" title="${esc(p.label)}">${p.n ? p.n : "Bìa"}</button>`; }).join("");
+    $("dots").innerHTML = B.pages.map((p, i) => { const t = takes[i], a = aiRes && aiRes.byN[p.k], sc = a ? a.score : t && t.quick ? t.quick.score : null;
+      return `<button class="dot ${i === cur ? "cur" : ""} ${sc != null ? cls(sc) : t ? "rec" : ""}" data-i="${i}" title="${esc(p.label)}">${p.dot}</button>`; }).join("");
     $("dots").querySelectorAll("[data-i]").forEach((d) => (d.onclick = () => go(+d.dataset.i)));
   }
   function setStatus(html) { $("status").innerHTML = html; }
@@ -325,7 +361,7 @@
   }
   async function listenOnly() {
     const p = B.pages[cur]; setStatus("🔊 Đang phát mẫu…"); $("listen").disabled = true;
-    try { await playRef(p.a, +optEcho().rate || 1); setStatus(""); } catch (e) { if (!e.message) { setStatus(""); $("listen").disabled = false; return; } setStatus(`<span class="err">${esc(e.message)} <a href="https://drive.google.com/file/d/${esc(p.a)}/view" target="_blank" rel="noopener">Mở audio trên Drive</a></span>`); }
+    try { await playRef(p, +optEcho().rate || 1); setStatus(""); } catch (e) { if (!e.message) { setStatus(""); $("listen").disabled = false; return; } setStatus(`<span class="err">${esc(e.message)} <a href="https://drive.google.com/file/d/${esc(p.a)}/view" target="_blank" rel="noopener">Mở audio trên Drive</a></span>`); }
     $("listen").disabled = false;
   }
   async function takeTurn(withModel) {
@@ -334,19 +370,19 @@
     let cancelled = false; stopFn = () => { cancelled = true; stopRef(); };
     try {
       await mic();
-      const refDur = refDurs[p.a] || 0;
+      const refDur = durOf(p);
       const maxDur = Math.max(6, (refDur || 4) * 2.2 + 2);
       let takeP;
       const meter = () => setStatus(`<span>🎙️ Em nói đi…</span><span class="meter"><i id="lv"></i></span><small class="muted" id="tm"></small>`);
       const recOpts = { max: maxDur, manual: false, onLevel: (v, t) => { const l = $("lv"); if (l) l.style.width = Math.round(v * 100) + "%"; const tm = $("tm"); if (tm) tm.textContent = t.toFixed(1) + "s"; }, onWords: (w) => { const r = $("res"); if (r) { r.classList.add("show"); r.innerHTML = `<div class="heard">Máy đang nghe: <q>${esc(w.trim())}</q></div>`; } }, bindStop: (f) => (stopFn = () => { stopRef(); f(); }) };
       if (withModel && o.mode === "shadow") {
         meter(); takeP = recordTake(Object.assign(recOpts, { manual: true, asr: true }));
-        await playRef(p.a, +o.rate || 1).catch(() => {});
+        await playRef(p, +o.rate || 1).catch(() => {});
         await new Promise((r) => setTimeout(r, 1200)); stopFn && stopFn();
       } else {
         if (withModel) {
           setStatus("🔊 Nghe kỹ nhé…");
-          try { await playRef(p.a, +o.rate || 1); } catch (e) { throw e; }
+          try { await playRef(p, +o.rate || 1); } catch (e) { throw e; }
           if (cancelled) throw new Error("");
           beep(); await new Promise((r) => setTimeout(r, 180));
         }
@@ -357,18 +393,18 @@
       setStatus("⏳ Đang chấm…");
       let w = null; try { w = await toWav(r.blob); } catch (e) {}
       if (w && w.peak < 0.01) { if (r.asr) { srBroken = true; throw new Error("Máy này không vừa ghi âm vừa nhận dạng được. Em bấm ghi âm lại nhé – điểm sẽ do AI chấm."); } throw new Error("Bản ghi gần như không có tiếng. Em kiểm tra micro rồi thử lại nhé."); }
-      const quick = r.asr ? quickScore(p.t, r.alts, r.conf, w ? w.dur : 0, (refDurs[p.a] || 0) / 1) : null;
+      const quick = r.asr ? quickScore(p.t, r.alts, r.conf, w ? w.dur : 0, durOf(p) / 1) : null;
       const t = { blob: r.blob, url: URL.createObjectURL(r.blob), wav: w ? w.wav : null, dur: w ? w.dur : 0, quick, at: Date.now() };
       if (takes[idx] && takes[idx].url) URL.revokeObjectURL(takes[idx].url);
-      takes[idx] = t; if (aiRes && aiRes.byN[p.n]) delete aiRes.byN[p.n]; summaryShown = false;
-      if (quick) saveBest(B.id, p.n, quick.score);
+      takes[idx] = t; if (aiRes && aiRes.byN[p.k]) delete aiRes.byN[p.k]; summaryShown = false;
+      if (quick) saveBest(B.id, p.k, quick.score);
       setStatus(""); if (idx === cur) { showResult(t); drawDots(); drawSum(); }
       aiOne(idx, t);
     } catch (e) { setStatus(e.message ? `<span class="err">${esc(e.message)}</span>` : ""); }
     finally { stopFn = null; lockBtns(false); }
   }
   function showResult(t) {
-    const p = B.pages[cur], q = t.quick, a = aiRes && aiRes.byN[p.n], el = $("res");
+    const p = B.pages[cur], q = t.quick, a = aiRes && aiRes.byN[p.k], el = $("res");
     $("sent").innerHTML = sentHTML(p.t, a && a.words && a.words.length === words(p.t).length ? a.words.map((w) => (w.e === "Omission" ? "miss" : w.s >= 80 ? "ok" : w.s >= 60 ? "mid" : "bad")) : q ? q.marks : null);
     el.classList.add("show");
     const sc = a ? a.score : q ? q.score : null;
@@ -380,7 +416,7 @@
       ${a ? aiDetail(a, true) : q ? `<div class="subs"><div class="sub">Đúng từ<b>${q.acc}%</b></div><div class="sub">Tốc độ so với mẫu<b>${q.flu}%</b></div>${q.conf ? `<div class="sub">Độ rõ (máy nghe)<b>${Math.round(q.conf * 100)}%</b></div>` : ""}</div><p class="muted" style="font-size:13px;margin:4px 0 0">Điểm máy chỉ xét đúng từ và tốc độ. <b>AI</b> chấm chặt từng âm, trọng âm, ngữ điệu so với mẫu.</p>` : ""}`;
     const me = new Audio(t.url);
     $("pMe").onclick = () => { stopRef(); me.currentTime = 0; me.play(); };
-    $("pAB").onclick = async () => { me.pause(); try { await playRef(p.a, 1); } catch (e) {} me.currentTime = 0; me.play(); };
+    $("pAB").onclick = async () => { me.pause(); try { await playRef(p, 1); } catch (e) {} me.currentTime = 0; me.play(); };
   }
   function aiDetail(a, withRetry) {
     const errs = (a.errors || []).slice(0, 2);
@@ -451,10 +487,10 @@
     t.aiPending = true; t.aiErr = ""; if (idx === cur && takes[idx] === t) showResult(t);
     try {
       if (!t.wav) { const w = await toWav(t.blob); t.wav = w.wav; t.dur = w.dur; }
-      const r = await C.api("shadowScore", { book: book.id, items: [{ n: p.n, text: p.t, ref: p.a, data: await toB64(t.wav) }] });
+      const r = await C.api("shadowScore", { book: book.id, items: [{ n: p.k, text: p.t, ref: p.s != null ? "" : p.a, data: await toB64(t.wav) }] });
       if (B !== book || takes[idx] !== t) return; // em đã ghi lại hoặc đổi sách
       const a = (r.pages || [])[0];
-      if (a) { aiRes.byN[p.n] = a; saveBest(book.id, p.n, a.score); }
+      if (a) { aiRes.byN[p.k] = a; saveBest(book.id, p.k, a.score); }
       if (r.left != null) aiRes.left = r.left;
     } catch (e) {
       const m = e.message || "Chưa chấm AI được.";
@@ -465,7 +501,7 @@
       if (B === book && takes[idx] === t) { if (idx === cur) showResult(t); drawDots(); checkDone(); }
     }
   }
-  const scoreAt = (i) => { const p = B.pages[i], a = aiRes.byN[p.n], t = takes[i]; return a ? a.score : t && t.quick ? t.quick.score : null; };
+  const scoreAt = (i) => { const p = B.pages[i], a = aiRes.byN[p.k], t = takes[i]; return a ? a.score : t && t.quick ? t.quick.score : null; };
   function checkDone() {
     if (summaryShown || busy) return;
     const all = B.pages.every((p, i) => takes[i] && !takes[i].aiPending && scoreAt(i) != null);
@@ -478,13 +514,13 @@
     if (rec.length < n && !confirm(`Em mới ghi âm ${rec.length}/${n} đoạn. Các đoạn chưa ghi tính 0 điểm. Vẫn xem tổng điểm?`)) return;
     const pend = rec.filter((i) => takes[i].aiPending);
     if (pend.length) { toast("AI đang chấm nốt vài câu, em đợi một chút…"); await new Promise((r) => { const iv = setInterval(() => { if (!rec.some((i) => takes[i] && takes[i].aiPending)) { clearInterval(iv); r(); } }, 400); setTimeout(() => { clearInterval(iv); r(); }, 60000); }); }
-    const miss = rec.filter((i) => takes[i] && !aiRes.byN[B.pages[i].n]);
+    const miss = rec.filter((i) => takes[i] && !aiRes.byN[B.pages[i].k]);
     if (miss.length && !aiOff && sess()) {
       const C = await whenCore();
       busy = true; $("aiGo").disabled = true; $("aiGo").textContent = "🤖 AI đang chấm…";
       try {
         const items = [];
-        for (const i of miss) { const t = takes[i]; if (!t.wav) { try { const w = await toWav(t.blob); t.wav = w.wav; } catch (e) { continue; } } items.push({ n: B.pages[i].n, text: B.pages[i].t, ref: B.pages[i].a, data: await toB64(t.wav) }); }
+        for (const i of miss) { const t = takes[i]; if (!t.wav) { try { const w = await toWav(t.blob); t.wav = w.wav; } catch (e) { continue; } } items.push({ n: B.pages[i].k, text: B.pages[i].t, ref: B.pages[i].s != null ? "" : B.pages[i].a, data: await toB64(t.wav) }); }
         if (items.length) { const r = await C.api("shadowScore", { book: B.id, items }); (r.pages || []).forEach((a) => { aiRes.byN[a.n] = a; saveBest(B.id, a.n, a.score); }); if (r.summary) aiRes.summary = r.summary; if (r.left != null) aiRes.left = r.left; }
       } catch (e) { aiRes.err = e.message || "Chưa chấm AI được"; if (/khoá Gemini|hết \d+ lượt/.test(aiRes.err)) aiOff = true; }
       finally { busy = false; drawSum(); drawDots(); }
@@ -495,7 +531,7 @@
     const n = B.pages.length, sc = B.pages.map((p, i) => scoreAt(i));
     const pct = Math.round(sc.reduce((s, v) => s + (v || 0), 0) / n);
     const ok = sc.filter((v) => v != null && v >= PASS).length;
-    const allAI = B.pages.every((p, i) => !takes[i] || aiRes.byN[p.n]);
+    const allAI = B.pages.every((p, i) => !takes[i] || aiRes.byN[p.k]);
     return { n, sc, pct, ok, allAI };
   }
   function openSummary() {
@@ -513,7 +549,7 @@
       <div class="mtop">${ring(T.pct)}<div><b style="font-size:20px">${T.pct}/100</b><div>${esc(msg)}</div><div class="muted" style="font-size:14px">Đạt <b>${T.ok}/${T.n}</b> đoạn (từ ${PASS} điểm)${T.allAI ? " · AI chấm phát âm" : " · có đoạn tính điểm máy"}</div></div></div>
       ${aiRes.summary ? `<div class="cmt">🧑‍🏫 ${esc(aiRes.summary)}</div>` : top.length ? `<div class="cmt">🔎 Từ em hay đọc chưa chuẩn: <b>${top.map(esc).join(", ")}</b>. Bấm vào từng đoạn để xem cách sửa.</div>` : ""}
       ${aiRes.err ? `<p class="err" style="font-size:13.5px">⚠️ ${esc(aiRes.err)}</p>` : ""}
-      ${weak.length ? `<p style="margin:12px 0 6px"><b>Đoạn cần luyện lại:</b></p><div class="wk">${weak.map((w) => `<button class="small" data-g="${w.i}">${w.p.n ? "Trang " + w.p.n : "Bìa"} · ${w.v == null ? "chưa ghi" : w.v}</button>`).join("")}</div>` : ""}
+      ${weak.length ? `<p style="margin:12px 0 6px"><b>Đoạn cần luyện lại:</b></p><div class="wk">${weak.map((w) => `<button class="small" data-g="${w.i}">${esc(w.p.label)} · ${w.v == null ? "chưa ghi" : w.v}</button>`).join("")}</div>` : ""}
       <div class="mact">${canSend ? `<button class="big b-go" id="mSend">${aiRes.sent ? "📤 Nộp lại cho thầy cô" : "📤 Nộp cho thầy cô"}</button>` : ""}
         <button class="big b-listen" id="mEar">🎧 Luyện tai các âm em hay sai</button>
         <button class="small" id="mSee">📋 Xem chi tiết từng đoạn</button></div>
@@ -531,11 +567,11 @@
     btn.disabled = true; const say = (t) => (msgEl.textContent = t);
     try {
       const T = totals(), fileIds = {}, idx = Object.keys(takes).map(Number); let done = 0;
-      const up = async (i) => { const t = takes[i]; if (!t.wav) { const w = await toWav(t.blob); t.wav = w.wav; } if (!t.fileId) t.fileId = (await uploadOne(asg[0].id, new File([t.wav], `${B.id}_trang${B.pages[i].n || "bia"}.wav`, { type: "audio/wav" }))).id; fileIds[i] = t.fileId; say(`Đang gửi ghi âm: ${++done}/${idx.length}`); };
+      const up = async (i) => { const t = takes[i]; if (!t.wav) { const w = await toWav(t.blob); t.wav = w.wav; } if (!t.fileId) t.fileId = (await uploadOne(asg[0].id, new File([t.wav], `${B.id}_trang${B.pages[i].n || "bia"}_${i}.wav`, { type: "audio/wav" }))).id; fileIds[i] = t.fileId; say(`Đang gửi ghi âm: ${++done}/${idx.length}`); };
       for (let k = 0; k < idx.length; k += 3) await Promise.all(idx.slice(k, k + 3).map((i) => up(i).catch(() => {})));
       say("Đang gửi điểm…");
       const log = B.pages.map((p, i) => {
-        const a = aiRes.byN[p.n], t = takes[i], q = t && t.quick, v = T.sc[i];
+        const a = aiRes.byN[p.k], t = takes[i], q = t && t.quick, v = T.sc[i];
         return { q: `${p.label}: ${p.t}`, k: p.t, a: !t ? "(chưa ghi âm)" : a ? a.heard : q ? q.said || "(máy chưa nghe rõ)" : "(đã ghi âm – chưa có điểm)", ok: v == null ? null : v >= PASS, t: v == null ? "" : `${v}/100`, au: fileIds[i] || undefined,
           x: a ? `Đúng từ ${a.accuracy} · Phát âm ${a.pronunciation} · Trôi chảy ${a.fluency} · Giống mẫu ${a.prosody}${a.errors && a.errors.length ? " · Lỗi: " + a.errors.map((e) => e.word + (e.issue ? " (" + e.issue + ")" : "")).join("; ") : ""}` : q ? `Điểm máy: đúng từ ${q.acc}%, tốc độ ${q.flu}%` : "" };
       });
@@ -556,13 +592,13 @@
     const prog = (v, t) => { const g = $("pg"); if (g) g.style.width = Math.round(v * 100) + "%"; const tt = $("pgT"); if (tt && t) tt.textContent = t; };
     try {
       const items = [];
-      for (const i of idx) { const t = takes[i]; if (!t.wav) { try { const w = await toWav(t.blob); t.wav = w.wav; t.dur = w.dur; } catch (e) { continue; } } const p = B.pages[i]; items.push({ i, n: p.n, text: p.t, ref: p.a, data: await toB64(t.wav) }); }
+      for (const i of idx) { const t = takes[i]; if (!t.wav) { try { const w = await toWav(t.blob); t.wav = w.wav; t.dur = w.dur; } catch (e) { continue; } } const p = B.pages[i]; items.push({ i, n: p.k, pn: p.n, text: p.t, ref: p.s != null ? "" : p.a, data: await toB64(t.wav) }); }
       if (!items.length) throw new Error("Chưa đọc được bản ghi âm nào. Em ghi âm lại nhé.");
       // 1) tải ghi âm lên Drive cho thầy cô (khi có bài giao)
       const fileIds = {};
       if (asg.length && IS_HS) {
         let done = 0;
-        const up = async (it) => { const t = takes[it.i]; const f = await uploadOne(asg[0].id, new File([t.wav], `${B.id}_trang${it.n || "bia"}.wav`, { type: "audio/wav" })); fileIds[it.i] = f.id; prog((++done / items.length) * 0.45, `Gửi ghi âm cho thầy cô: ${done}/${items.length}`); };
+        const up = async (it) => { const t = takes[it.i]; const f = await uploadOne(asg[0].id, new File([t.wav], `${B.id}_trang${it.pn || "bia"}${it.pn !== it.n ? "_" + it.n : ""}.wav`, { type: "audio/wav" })); fileIds[it.i] = f.id; prog((++done / items.length) * 0.45, `Gửi ghi âm cho thầy cô: ${done}/${items.length}`); };
         for (let k = 0; k < items.length; k += 3) await Promise.all(items.slice(k, k + 3).map((it) => up(it).catch(() => {})));
       }
       // 2) AI chấm
@@ -574,16 +610,16 @@
       const byN = {}; (ai && ai.pages || []).forEach((p) => (byN[p.n] = p));
       aiRes = { byN, summary: ai ? ai.summary : "", err: aiErr, left: ai ? ai.left : null };
       // 3) điểm cả sách
-      const scoreOf = (i) => { const p = B.pages[i]; return byN[p.n] ? byN[p.n].score : takes[i] && takes[i].quick ? takes[i].quick.score : null; };
+      const scoreOf = (i) => { const p = B.pages[i]; return byN[p.k] ? byN[p.k].score : takes[i] && takes[i].quick ? takes[i].quick.score : null; };
       const scored = B.pages.map((p, i) => scoreOf(i));
       const pct = asg.length ? Math.round(scored.reduce((s, v) => s + (v || 0), 0) / n) : Math.round(scored.filter((v) => v != null).reduce((s, v) => s + v, 0) / Math.max(1, scored.filter((v) => v != null).length));
       aiRes.pct = pct;
-      B.pages.forEach((p, i) => { const v = scoreOf(i); if (v != null) saveBest(B.id, p.n, v); });
+      B.pages.forEach((p, i) => { const v = scoreOf(i); if (v != null) saveBest(B.id, p.k, v); });
       if (ai) saveBest(B.id, null, 0, { pct });
       // 4) gửi kết quả về bài giao
       if (asg.length && IS_HS && C.reportWork) {
         const log = B.pages.map((p, i) => {
-          const a = byN[p.n], t = takes[i], q = t && t.quick, v = scoreOf(i);
+          const a = byN[p.k], t = takes[i], q = t && t.quick, v = scoreOf(i);
           return { q: `${p.label}: ${p.t}`, k: p.t, a: !t ? "(chưa ghi âm)" : a ? a.heard : q ? q.said || "(máy chưa nghe rõ)" : "(đã ghi âm – chưa có điểm)", ok: v == null ? null : v >= PASS, t: v == null ? "" : `${v}/100`, au: fileIds[i] || undefined,
             x: a ? `Đúng từ ${a.accuracy} · Phát âm ${a.pronunciation} · Trôi chảy ${a.fluency} · Giống mẫu ${a.prosody}${a.errors && a.errors.length ? " · Lỗi: " + a.errors.map((e) => e.word + (e.issue ? " (" + e.issue + ")" : "")).join("; ") : ""}` : q ? `Điểm máy: đúng từ ${q.acc}%, tốc độ ${q.flu}%` : "" };
         });
@@ -596,7 +632,7 @@
   }
   function drawAI() {
     const r = aiRes, box = $("ai"); if (!r || !box || r.pct == null) return;
-    const rows = B.pages.map((p, i) => ({ p, i, a: r.byN[p.n], t: takes[i] }));
+    const rows = B.pages.map((p, i) => ({ p, i, a: r.byN[p.k], t: takes[i] }));
     box.innerHTML = `<div class="box"><div class="rrow">${ring(r.pct || 0)}<div style="flex:1;min-width:220px"><h2>Kết quả “${esc(B.title)}”</h2>
         <div class="muted">${r.err ? `⚠️ ${esc(r.err)}` : `AI chấm chặt phát âm · đạt từ ${PASS} điểm mỗi đoạn${r.left != null ? ` · còn ${r.left} lượt chấm AI hôm nay` : ""}`}${r.sent ? " · ✓ đã gửi kết quả và ghi âm cho thầy cô" : ""}</div></div></div>
       ${r.summary ? `<div class="cmt" style="margin-top:12px">🧑‍🏫 ${esc(r.summary)}</div>` : ""}</div>
@@ -618,11 +654,21 @@
   }
 
   /* ================= khởi động ================= */
-  function route() { stopRef(); if (busy && stopFn) stopFn(); busy = false; const h = decodeURIComponent(location.hash.slice(1)).split(/[/?]/)[0]; if (h) openBook(h); else library(); window.scrollTo(0, 0); }
+  async function route() {
+    stopRef(); if (busy && stopFn) stopFn(); busy = false;
+    const raw = decodeURIComponent(location.hash.slice(1)), h = raw.split(/[/?]/)[0];
+    if (h === "lv") { const L = (raw.split("/")[1] || "").toUpperCase(); if (LEVELS.some((x) => x.L === L)) ls.set("ivy-shadow-lv", L); try { await loadLevel(ls.get("ivy-shadow-lv", "B")); } catch (e) {} B = null; library(); }
+    else if (h) await openBook(h);
+    else { try { await loadLevel(ls.get("ivy-shadow-lv", "B")); } catch (e) { await loadLevel("B"); } B = null; library(); }
+    window.scrollTo(0, 0);
+  }
   window.addEventListener("beforeunload", (e) => { if (B && Object.keys(takes).length && !(aiRes && aiRes.sent) && assignedFor(B.id).length) { e.preventDefault(); e.returnValue = ""; } });
-  fetch("books.json?v=202612042130").then((r) => r.json()).then(async (d) => {
-    DATA = d; route(); window.addEventListener("hashchange", route);
-    await loadAssignments(); if (!ASG.length) return; if (!location.hash) library(); else if (B && !busy) renderBook();
+  fetch(`levels/index.json?v=${VER}`).then((r) => (r.ok ? r.json() : { levels: [] })).catch(() => ({ levels: [] })).then(async (ix) => {
+    LEVELS = ix.levels || [];
+    await route(); window.addEventListener("hashchange", route);
+    await loadAssignments(); if (!ASG.length) return;
+    await Promise.all([...new Set(ASG.map((x) => levelOf(x.t.book)))].map((L) => (LVC[L] ? LVC[L] : fetch(L === "B" ? "books.json?v=202612042130" : `levels/${L}.json?v=${VER}`).then((r) => r.json()).then((d) => { LVD[L] = prep(d, L); LVC[L] = Promise.resolve(LVD[L]); })).catch(() => {})));
+    if (!B) library(); else if (!busy) renderBook();
   }).catch(() => { app.innerHTML = `<p class="err" style="padding:40px 0">Không tải được kho sách. Em tải lại trang nhé.</p>`; });
   window.IVY_SHADOW = { words, align, quickScore }; // để kiểm thử
 })();
