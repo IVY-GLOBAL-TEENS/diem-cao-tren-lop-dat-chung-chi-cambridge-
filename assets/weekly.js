@@ -1,30 +1,39 @@
-/* IVY Teen – Thống kê tuần (thứ 2 → chủ nhật, chốt 23:59 CN) và ảnh báo cáo gửi phụ huynh */
+/* IVY Teen – Báo cáo tuần (thứ 2 → chủ nhật, chốt 23:59 CN), nằm trong tab 📊 Báo cáo của lớp.
+   Phần 1: bài thầy cô giao (đúng hạn 100% · muộn trong tuần 85% · muộn sang tuần sau / chưa nộp 0%; chất lượng = điểm web hoặc điểm thầy cô chấm thang 10).
+   Phần 2: tự luyện trên web. Ảnh báo cáo từng học sinh để gửi phụ huynh. */
 (function () {
   const K = () => window.IVY_CORE;
   const D = () => window.IVY_DOJO;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const DOW = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
   const dm = (d) => { const [, m, dd] = d.split("-"); return `${+dd}/${+m}`; };
+  const dow = (d) => DOW[(new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7];
   const addDays = (d, n) => new Date(new Date(d + "T12:00:00Z").getTime() + n * 864e5).toISOString().slice(0, 10);
   const pct = (v) => (v == null ? "–" : v + "%");
-  /* Cột chất lượng: bài nộp ảnh/video/ghi âm chưa chấm thì để trống "chờ chấm", cô chấm xong tự cộng vào */
-  const qualCell = (x) => (x.qual == null ? (x.pend ? `<span class="wk-pend">⏳ Chờ chấm ${x.pend} bài</span>` : "–") : `<b>${x.qual}%</b>${x.pend ? `<br><small class="wk-pend">⏳ còn ${x.pend} bài chờ chấm</small>` : ""}`);
-  const monOf = (d) => addDays(d, -((new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7));
+  const ST = {
+    ontime: ["Đúng hạn", "#15803d", "#dcfce7", "✅"],
+    late: ["Muộn trong tuần (85%)", "#b45309", "#fef3c7", "🕒"],
+    next: ["Muộn sang tuần sau", "#9f1239", "#ffe4e6", "⏭"],
+    miss: ["Chưa nộp", "#b91c1c", "#fee2e2", "✗"],
+    wait: ["Chưa đến hạn", "#475569", "#e2e8f0", "…"],
+  };
+  const F = (w, s) => `${w} ${s}px "Baloo 2", "Be Vietnam Pro", sans-serif`, FT = (w, s) => `${w} ${s}px "Be Vietnam Pro", sans-serif`;
 
   /* ---------- lời nhận xét tự động ---------- */
-  function remark(x, total) {
-    const v = x.vol, q = x.qual;
-    const a = [];
+  function remark(x, data) {
+    const a = [], T = (i) => `“${data.asg[i].title}”`;
     if (x.rank === 1) a.push("Xuất sắc! Con đứng nhất lớp tuần này.");
-    else if (x.rank && x.rank <= 3 && total >= 6 && (v || 0) >= 80) a.push("Rất tốt! Con nằm trong top 3 của lớp.");
-    if (v == null && !x.extra) a.push("Tuần này chưa có bài tập được giao.");
-    else if (v != null && v >= 110) a.push("Con làm nhiều hơn khối lượng được giao, rất chăm chỉ.");
-    else if (v != null && v >= 100) a.push("Con hoàn thành đủ bài được giao.");
-    else if (v != null && v >= 60) a.push("Con còn thiếu một số bài, cần làm đều mỗi ngày hơn.");
-    else if (v != null) a.push("Con làm chưa đủ bài, gia đình nhắc con dành thời gian làm bài mỗi ngày nhé.");
-    if (q == null && x.pend) a.push(`Thầy cô đang chấm ${x.pend} bài con nộp, điểm chất lượng sẽ cập nhật sau.`);
-    if (q != null) a.push(q >= 85 ? "Chất lượng bài làm tốt." : q >= 65 ? "Chất lượng khá, cần cẩn thận hơn để tăng điểm." : "Chất lượng bài cần cải thiện, con nên xem lại các lỗi sai.");
-    return a.slice(0, 3).join(" ");
+    const miss = x.items.map((it, i) => (it.st === "miss" || it.st === "next" ? i : -1)).filter((i) => i >= 0);
+    if (!x.nAsg) a.push("Tuần này chưa có bài thầy cô giao đến hạn.");
+    else if (!miss.length && !x.nLate) a.push(`Con nộp đủ và đúng hạn cả ${x.nOn} bài thầy cô giao.`);
+    else {
+      if (miss.length) a.push(`Con còn ${miss.length} bài chưa nộp trong tuần: ${miss.slice(0, 2).map(T).join(", ")}${miss.length > 2 ? "…" : ""}.`);
+      if (x.nLate) a.push(`Con có ${x.nLate} bài nộp muộn, lần sau con nộp trước hạn để được tính đủ điểm.`);
+    }
+    if (x.qual != null) a.push(x.qual >= 85 ? "Chất lượng bài làm tốt." : x.qual >= 65 ? "Chất lượng bài khá, con cần cẩn thận hơn để tăng điểm." : "Chất lượng bài chưa tốt, con nên xem lại các lỗi sai.");
+    if (x.self.n >= 5) a.push(`Con chăm tự luyện thêm ${x.self.n} bài trên web, rất đáng khen!`);
+    else if (!x.self.n) a.push("Gia đình khuyến khích con tự luyện thêm trên web mỗi ngày nhé.");
+    return a.join(" ");
   }
 
   /* ---------- vẽ ảnh ---------- */
@@ -60,94 +69,105 @@
   }
   function star(c, x, y, r, col) { c.save(); c.translate(x, y); c.fillStyle = col; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr2 = i % 2 ? r * 0.45 : r; c.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } c.fill(); c.restore(); }
 
+
+  function lines(c, s, maxW) { const out = []; let line = ""; for (const w of s.split(" ")) { const t = line ? line + " " + w : w; if (c.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
+  function pill(c, x, y, s, col, bg, right) { c.font = F(800, 20); const w = c.measureText(s).width + 28; const x0 = right ? x - w : x; rr(c, x0, y, w, 36, 18); c.fillStyle = bg; c.fill(); txt(c, s, x0 + w / 2, y + 25, F(800, 20), col, "center"); return w; }
+
   async function draw(x, data) {
-    const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+    const rows = x.items.length, listH = rows ? rows * 58 + 20 : 70;
+    const m = document.createElement("canvas").getContext("2d"); m.font = FT(600, 22);
+    const RL = lines(m, remark(x, data), W - 140);
+    const HH = Math.max(1350, 360 + (290 + listH) + 20 + 210 + 70 + RL.length * 32 + 30 + 50);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = HH; const c = cv.getContext("2d");
     const top = x.rank === 1;
-    // nền
-    const bg = c.createLinearGradient(0, 0, 0, H);
-    if (top) { bg.addColorStop(0, "#3b1d00"); bg.addColorStop(0.35, "#8a5a00"); bg.addColorStop(1, "#2a1600"); } else { bg.addColorStop(0, "#1238c9"); bg.addColorStop(1, "#0a1f7a"); }
-    c.fillStyle = bg; c.fillRect(0, 0, W, H);
-    // hoa văn
-    c.globalAlpha = top ? 0.18 : 0.08; for (let i = 0; i < 46; i++) star(c, (i * 197) % W, (i * 311) % H, 8 + (i % 4) * 4, top ? "#ffd84a" : "#ffffff"); c.globalAlpha = 1;
-    if (top) { const cols = ["#ffd84a", "#ff6b6b", "#5ee6a8", "#7ab8ff", "#ffffff"]; for (let i = 0; i < 70; i++) { c.save(); c.translate((i * 151) % W, (i * 89) % 420); c.rotate(i); c.fillStyle = cols[i % 5]; c.fillRect(-6, -3, 12, 6); c.restore(); } }
+    const bg = c.createLinearGradient(0, 0, 0, HH);
+    if (top) { bg.addColorStop(0, "#3b1d00"); bg.addColorStop(0.3, "#8a5a00"); bg.addColorStop(1, "#2a1600"); } else { bg.addColorStop(0, "#1238c9"); bg.addColorStop(1, "#0a1f7a"); }
+    c.fillStyle = bg; c.fillRect(0, 0, W, HH);
+    c.globalAlpha = top ? 0.18 : 0.08; for (let i = 0; i < 50; i++) star(c, (i * 197) % W, (i * 311) % HH, 8 + (i % 4) * 4, top ? "#ffd84a" : "#fff"); c.globalAlpha = 1;
+    if (top) { const cols = ["#ffd84a", "#ff6b6b", "#5ee6a8", "#7ab8ff", "#fff"]; for (let i = 0; i < 70; i++) { c.save(); c.translate((i * 151) % W, (i * 89) % 400); c.rotate(i); c.fillStyle = cols[i % 5]; c.fillRect(-6, -3, 12, 6); c.restore(); } }
+    const sub = top ? "#ffe9a6" : "#c9d6ff";
     // đầu trang
-    rr(c, 40, 36, 210, 74, 14); c.fillStyle = "#ffffff"; c.fill(); txt(c, "IVY", 145, 82, "800 40px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#d6262f", "center"); txt(c, "ENGLISH", 145, 102, "700 16px \"Be Vietnam Pro\", sans-serif", "#1238c9", "center");
-    txt(c, "BÁO CÁO HỌC TẬP TUẦN", W - 40, 70, "800 34px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#ffffff", "right");
-    txt(c, `${dm(data.from)} – ${dm(data.to)}/${data.to.slice(0, 4)} · ${data.cls.name}`, W - 40, 104, "600 24px \"Be Vietnam Pro\", sans-serif", top ? "#ffe9a6" : "#c9d6ff", "right");
+    rr(c, 40, 36, 210, 74, 14); c.fillStyle = "#fff"; c.fill(); txt(c, "IVY", 145, 82, F(800, 40), "#d6262f", "center"); txt(c, "ENGLISH", 145, 102, FT(700, 16), "#1238c9", "center");
+    txt(c, "BÁO CÁO HỌC TẬP TUẦN", W - 40, 70, F(800, 34), "#fff", "right");
+    txt(c, `${dm(data.from)} – ${dm(data.to)}/${data.to.slice(0, 4)} · Lớp ${data.cls.name}`, W - 40, 104, FT(600, 24), sub, "right");
     // thẻ tên
-    const cardY = 140; rr(c, 40, cardY, W - 80, 250, 34); c.fillStyle = top ? "#fff6dc" : "#ffffff"; c.fill();
-    if (top) { c.lineWidth = 8; c.strokeStyle = "#f5b400"; c.stroke(); }
+    const cy = 136; rr(c, 40, cy, W - 80, 200, 30); c.fillStyle = top ? "#fff6dc" : "#fff"; c.fill(); if (top) { c.lineWidth = 8; c.strokeStyle = "#f5b400"; c.stroke(); }
     const av = await svgImg(D().monster(x.avatar, x.code));
-    c.save(); c.beginPath(); c.arc(170, cardY + 125, 100, 0, Math.PI * 2); c.fillStyle = top ? "#ffe28a" : "#e8eeff"; c.fill(); c.clip(); if (av) c.drawImage(av, 70, cardY + 25, 200, 200); c.restore();
-    txt(c, "Học sinh", 300, cardY + 70, "700 24px \"Be Vietnam Pro\", sans-serif", "#6b7280");
-    txt(c, x.name, 300, cardY + 130, fit(c, x.name, top ? 470 : 560, 60, 800), "#0a1f7a");
-    if (x.rank) {
-      txt(c, "Thứ hạng trong lớp", 300, cardY + 180, "700 24px \"Be Vietnam Pro\", sans-serif", "#6b7280");
-      txt(c, `${x.rank}`, 300, cardY + 228, "800 54px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", top ? "#c97a00" : "#d6262f");
-      const w0 = (c.measureText(`${x.rank}`).width); txt(c, `/ ${data.total} bạn`, 310 + w0, cardY + 226, "700 30px \"Be Vietnam Pro\", sans-serif", "#374151");
-    } else txt(c, "Chưa có kết quả để xếp hạng", 300, cardY + 200, "700 26px \"Be Vietnam Pro\", sans-serif", "#6b7280");
-    if (top) { trophy(c, W - 185, cardY + 98, 1.0); rr(c, W - 300, cardY + 196, 230, 44, 22); c.fillStyle = "#d6262f"; c.fill(); txt(c, "NHẤT TUẦN", W - 185, cardY + 228, "800 28px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#ffffff", "center"); }
-    else if (x.rank === 2 || x.rank === 3) medal(c, W - 130, cardY + 120, 1.1, x.rank === 2 ? "#c7ccd6" : "#d9925a", x.rank);
-    // vòng tròn khối lượng & chất lượng
-    const ry = 560;
-    [[W / 2 - 230, "KHỐI LƯỢNG", x.vol, "#41c47b", "so với bài được giao"], [W / 2 + 230, "CHẤT LƯỢNG", x.qual, "#ff9f1c", x.qual == null && x.pend ? `chờ thầy cô chấm ${x.pend} bài` : "điểm trung bình / 100%"]].forEach(([cx, lb, v, col, sub]) => {
-      ring(c, cx, ry, 118, v, 100, col, top ? "rgba(255,255,255,.18)" : "rgba(255,255,255,.14)");
-      txt(c, v == null ? "–" : v + "%", cx, ry + 22, "800 64px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#ffffff", "center");
-      txt(c, lb, cx, ry + 176, "800 30px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#ffffff", "center");
-      txt(c, sub, cx, ry + 208, "600 22px \"Be Vietnam Pro\", sans-serif", top ? "#ffe9a6" : "#c9d6ff", "center");
+    c.save(); c.beginPath(); c.arc(140, cy + 100, 78, 0, Math.PI * 2); c.fillStyle = top ? "#ffe28a" : "#e8eeff"; c.fill(); c.clip(); if (av) c.drawImage(av, 62, cy + 22, 156, 156); c.restore();
+    txt(c, "Học sinh", 245, cy + 58, FT(700, 22), "#6b7280");
+    txt(c, x.name, 245, cy + 112, fit(c, x.name, top ? 470 : 560, 54, 800), "#0a1f7a");
+    if (x.rank) { txt(c, "Thứ hạng trong lớp:", 245, cy + 164, FT(700, 24), "#6b7280"); c.font = FT(700, 24); const w0 = c.measureText("Thứ hạng trong lớp: ").width; txt(c, `${x.rank}`, 245 + w0, cy + 168, F(800, 40), top ? "#c97a00" : "#d6262f"); c.font = F(800, 40); const w1 = c.measureText(`${x.rank}`).width; txt(c, ` / ${data.total} bạn`, 245 + w0 + w1, cy + 164, FT(700, 24), "#374151"); }
+    else txt(c, "Chưa có kết quả để xếp hạng", 245, cy + 164, FT(700, 24), "#6b7280");
+    if (top) { trophy(c, W - 170, cy + 86, 0.9); rr(c, W - 290, cy + 150, 220, 40, 20); c.fillStyle = "#d6262f"; c.fill(); txt(c, "NHẤT TUẦN", W - 180, cy + 179, F(800, 26), "#fff", "center"); }
+    else if (x.rank === 2 || x.rank === 3) medal(c, W - 130, cy + 108, 1.0, x.rank === 2 ? "#c7ccd6" : "#d9925a", x.rank);
+
+    // PHẦN 1: bài thầy cô giao
+    const ay = 360, aH = 290 + listH; rr(c, 40, ay, W - 80, aH, 28); c.fillStyle = "#fff"; c.fill();
+    txt(c, "1. BÀI THẦY CÔ GIAO", 70, ay + 50, F(800, 30), "#0a1f7a");
+    txt(c, x.nAsg ? `${x.nAsg} bài đến hạn · ${x.nOn} đúng hạn · ${x.nLate} muộn · ${x.nMiss + x.nNext} chưa nộp` : "Chưa có bài đến hạn trong tuần", W - 70, ay + 48, FT(700, 21), "#374151", "right");
+    [[W / 2 - 220, "SỐ LƯỢNG", x.vol, "#22b35e", "đúng hạn 100% · muộn 85%"], [W / 2 + 220, "CHẤT LƯỢNG", x.qual, "#ff9f1c", x.qual == null && x.pend ? `${x.pend} bài chờ chấm` : "điểm trung bình các bài"]].forEach(([cx, lb, v, col, s2]) => {
+      const ry = ay + 150; c.lineCap = "round"; c.lineWidth = 20; c.strokeStyle = "#eef1f6"; c.beginPath(); c.arc(cx - 110, ry, 62, 0, Math.PI * 2); c.stroke();
+      if (v) { c.strokeStyle = col; c.beginPath(); c.arc(cx - 110, ry, 62, -Math.PI / 2, -Math.PI / 2 + Math.min(v, 100) / 100 * Math.PI * 2); c.stroke(); }
+      txt(c, v == null ? "–" : v + "%", cx - 110, ry + 13, F(800, v >= 100 ? 32 : 38), "#0a1f7a", "center");
+      txt(c, lb, cx - 30, ry - 6, F(800, 28), "#0a1f7a"); txt(c, s2, cx - 30, ry + 26, FT(600, 19), "#6b7280");
     });
-    txt(c, `Bài cô giao: ${x.done}/${x.asg}${x.extra ? `  ·  Tự luyện thêm: ${x.extra} bài` : ""}`, W / 2, ry + 262, "700 26px \"Be Vietnam Pro\", sans-serif", "#ffffff", "center");
-    // bảng từng ngày
-    const ty = 870; rr(c, 40, ty, W - 80, 300, 28); c.fillStyle = "#ffffff"; c.fill();
-    txt(c, "Từng ngày trong tuần", 70, ty + 46, "800 28px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#0a1f7a");
-    txt(c, "vạch đứt = 100% bài được giao", 70, ty + 74, "600 18px \"Be Vietnam Pro\", sans-serif", "#9ca3af");
-    c.fillStyle = "#41c47b"; c.fillRect(W - 420, ty + 28, 22, 22); txt(c, "Khối lượng", W - 390, ty + 47, "700 21px \"Be Vietnam Pro\", sans-serif", "#374151");
-    c.fillStyle = "#ff9f1c"; c.beginPath(); c.arc(W - 225, ty + 39, 11, 0, Math.PI * 2); c.fill(); txt(c, "Chất lượng", W - 205, ty + 47, "700 21px \"Be Vietnam Pro\", sans-serif", "#374151");
-    const cw = (W - 140) / 7, by = ty + 220, bh = 130;
-    c.strokeStyle = "#e5e7eb"; c.lineWidth = 2; c.setLineDash([6, 6]); c.beginPath(); c.moveTo(70, by - bh * (100 / 150)); c.lineTo(W - 70, by - bh * (100 / 150)); c.stroke(); c.setLineDash([]);
-    if (0) txt(c, "100%", W - 66, by - bh * (100 / 150) - 6, "700 16px \"Be Vietnam Pro\", sans-serif", "#9ca3af", "right");
-    x.days.forEach((d, i) => {
-      const cx = 70 + cw * i + cw / 2;
-      if (d.vol != null || d.extra) {
-        const v = d.vol != null ? d.vol : 100 + Math.min(50, d.extra * 10), hh = (Math.min(v, 150) / 150) * bh;
-        if (hh >= 8) { rr(c, cx - 26, by - hh, 52, hh, Math.min(10, hh / 2)); c.fillStyle = v > 100 ? "#22a862" : "#41c47b"; c.fill(); } else { c.fillStyle = "#fca5a5"; c.fillRect(cx - 26, by - 4, 52, 4); }
-        txt(c, d.vol != null ? d.vol + "%" : `+${d.extra}`, cx - 4, by - Math.max(hh, 4) - 10, "800 20px \"Be Vietnam Pro\", sans-serif", "#14532d", "center");
-      } else txt(c, "–", cx, by - 10, "700 24px \"Be Vietnam Pro\", sans-serif", "#cbd5e1", "center");
-      if (d.q != null) { const qy = by - (d.q / 100) * bh * (100 / 150); c.strokeStyle = "#fff"; c.lineWidth = 3; c.fillStyle = "#ff9f1c"; c.beginPath(); c.arc(cx + 30, qy, 11, 0, Math.PI * 2); c.fill(); c.stroke(); txt(c, d.q + "", cx + 46, qy + 6, "800 17px \"Be Vietnam Pro\", sans-serif", "#b45309", "left"); }
-      txt(c, DOW[i], cx, by + 34, "800 24px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#0a1f7a", "center");
-      txt(c, dm(d.d), cx, by + 58, "600 18px \"Be Vietnam Pro\", sans-serif", "#6b7280", "center");
+    let ly = ay + 270;
+    if (!rows) txt(c, "Tuần này thầy cô chưa giao bài.", 70, ly + 30, FT(600, 22), "#6b7280");
+    x.items.forEach((it, i) => {
+      const A = data.asg[i], S = ST[it.st];
+      if (i % 2 === 0) { rr(c, 56, ly - 4, W - 112, 54, 12); c.fillStyle = "#f6f8fc"; c.fill(); }
+      txt(c, `${dow(A.due)} ${dm(A.due)}`, 74, ly + 31, FT(700, 19), "#6b7280");
+      txt(c, A.title, 170, ly + 31, (() => { let f = 22; c.font = FT(700, f); while (c.measureText(A.title).width > 430 && f > 15) { f--; c.font = FT(700, f); } return FT(700, f); })(), "#111827");
+      pill(c, 620, ly + 6, S[0] + (it.part ? ` · ${it.part}` : ""), S[1], S[2]);
+      const qs = it.q != null ? it.q + "%" : it.pend ? "Chờ chấm" : "–";
+      txt(c, qs, W - 74, ly + 32, it.q != null ? F(800, 24) : FT(600, 19), it.q != null ? (it.q >= 80 ? "#15803d" : it.q >= 65 ? "#b45309" : "#b91c1c") : "#9ca3af", "right");
+      ly += 58;
     });
+    if (rows) { txt(c, "Hạn nộp", 74, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Tên bài", 170, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Tình trạng", 620, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Chất lượng", W - 74, ay + 258, FT(700, 16), "#9ca3af", "right"); }
+
+    // PHẦN 2: tự luyện trên web
+    const sy = ay + aH + 20; rr(c, 40, sy, W - 80, 190, 28); c.fillStyle = "#fff"; c.fill();
+    txt(c, "2. TỰ LUYỆN TRÊN WEB", 70, sy + 48, F(800, 30), "#0a1f7a");
+    txt(c, `${x.self.n}`, 70, sy + 128, F(800, 64), "#12a4a0"); c.font = F(800, 64); const nw = c.measureText(`${x.self.n}`).width;
+    txt(c, "bài tự luyện", 80 + nw, sy + 108, FT(700, 22), "#374151"); txt(c, `Chất lượng: ${pct(x.self.q)}`, 80 + nw, sy + 140, FT(700, 22), x.self.q != null ? "#b45309" : "#9ca3af");
+    data.days.forEach((d, i) => { const cx = 520 + i * 72, n = x.self.days[i]; c.fillStyle = n ? "#12a4a0" : "#eef1f6"; c.beginPath(); c.arc(cx, sy + 104, 24, 0, Math.PI * 2); c.fill(); txt(c, n ? `${n}` : "", cx, sy + 112, F(800, 22), "#fff", "center"); txt(c, DOW[i], cx, sy + 158, F(800, 18), "#0a1f7a", "center"); });
+    txt(c, "không tính trò may rủi vào chất lượng", W - 70, sy + 48, FT(600, 16), "#9ca3af", "right");
+
     // nhận xét
-    const ny = 1196; rr(c, 40, ny, W - 80, 110, 24); c.fillStyle = top ? "#fff1c2" : "#eef3ff"; c.fill();
-    c.font = "600 23px \"Be Vietnam Pro\", sans-serif"; c.fillStyle = "#1f2937"; c.textAlign = "left";
-    const words = remark(x, data.total).split(" "); let line = "", ly = ny + 40, lines = 0;
-    words.forEach((w) => { const t = line ? line + " " + w : w; if (c.measureText(t).width > W - 140 && line) { if (lines < 2) c.fillText(line, 70, ly); ly += 32; lines++; line = w; } else line = t; });
-    if (lines < 3) c.fillText(line, 70, ly);
-    txt(c, "IVY English · Số liệu chốt lúc 23:59 Chủ nhật", W / 2, H - 14, "600 18px \"Be Vietnam Pro\", sans-serif", top ? "#ffe9a6" : "#9fb3ff", "center");
+    const ny = sy + 210; rr(c, 40, ny, W - 80, HH - ny - 56, 24); c.fillStyle = top ? "#fff1c2" : "#eef3ff"; c.fill();
+    txt(c, "Nhận xét", 70, ny + 42, F(800, 26), "#0a1f7a");
+    c.font = FT(600, 22); c.fillStyle = "#1f2937"; c.textAlign = "left"; RL.forEach((l, i) => c.fillText(l, 70, ny + 80 + i * 32));
+    txt(c, "IVY English · Số liệu chốt lúc 23:59 Chủ nhật", W / 2, HH - 20, FT(600, 18), top ? "#ffe9a6" : "#9fb3ff", "center");
     return cv;
   }
 
-  /* ---------- trang thống kê tuần (tab trong lớp) ---------- */
+  /* ---------- giao diện (trong tab 📊 Báo cáo) ---------- */
   async function view(box, cl) {
     let week = K().ls.get("dj-week-" + cl.id, "") || "";
     const load = async () => {
-      box.innerHTML = `<div class="card empty">Đang tổng hợp số liệu tuần…</div>`;
+      box.innerHTML = `<div class="card empty">Đang tổng hợp báo cáo tuần…</div>`;
       let d; try { d = await K().api("weekly", { id: cl.id, week }); } catch (e) { box.innerHTML = `<div class="card empty">${esc(D().srvMsg(e))}</div>`; return; }
-      const prevW = addDays(d.from, -7), nextW = addDays(d.from, 7), canNext = !d.ended ? false : true;
+      const cell = (it) => { const S = ST[it.st]; return `<td class="wk-c" style="background:${S[2]};color:${S[1]}" title="${esc(S[0])}${it.at ? " · nộp " + esc(it.at) : ""}"><b>${S[3]}</b>${it.part ? `<small>${esc(it.part)}</small>` : ""}<small>${it.q != null ? it.q + "%" : it.pend ? "chờ chấm" : ""}</small></td>`; };
       box.innerHTML = `<div class="card wk-head"><div class="wk-nav"><button class="btn sm" id="wkPrev">← Tuần trước</button>
-          <div><select id="wkPick" class="inp wk-pick" aria-label="Chọn tuần">${(() => { const cur = monOf(K().isoDay(new Date())); const o = []; for (let i = 0; i < 26; i++) { const m = addDays(cur, -7 * i), e = addDays(m, 6); o.push(`<option value="${m}" ${m === d.from ? "selected" : ""}>${i === 0 ? "Tuần này · " : i === 1 ? "Tuần trước · " : ""}${dm(m)} – ${dm(e)}/${e.slice(0, 4)}</option>`); } if (!o.some((s) => s.includes(`value="${d.from}"`))) o.push(`<option value="${d.from}" selected>${dm(d.from)} – ${dm(d.to)}/${d.to.slice(0, 4)}</option>`); return o.join(""); })()}</select><small class="muted">${d.ended ? "✅ Đã chốt lúc 23:59 Chủ nhật" : "⏳ Đang tạm tính · tự chốt lúc 23:59 Chủ nhật"}</small></div>
-          <button class="btn sm" id="wkNext" ${canNext ? "" : "disabled"}>Tuần sau →</button></div>
-          <p class="muted" style="margin:10px 0 0;font-size:14px">Mỗi sáng thứ 2, mở tab này là có sẵn ảnh báo cáo của tuần vừa rồi. <b>Khối lượng</b> = (bài cô giao đã làm + bài tự luyện thêm) ÷ bài được giao, có thể vượt 100%. <b>Chất lượng</b> = điểm trung bình các bài (không tính trò may rủi: Lật thẻ ghép cặp, Vòng quay, Mở ô bí mật). Bài nộp ảnh / video / ghi âm <b>chưa chấm</b> thì để trống (⏳ chờ chấm), cô chấm điểm xong tự cộng vào. Bài bị <b>trả lại</b> tính là chưa làm cho tới khi em nộp lại. <b>Xếp hạng</b> theo điểm tuần = 40% khối lượng (tối đa 150%) + 60% chất lượng. Ảnh của mỗi em chỉ có tên em đó, không lộ tên bạn khác.</p>
-          <div class="btn-row" style="margin-top:10px"><button class="btn primary" id="wkAll">⬇ Tải tất cả ảnh</button></div></div>
-        <div class="card"><table class="wk-tbl"><thead><tr><th>Hạng</th><th>Học sinh</th><th>Bài giao</th><th>Tự luyện</th><th>Khối lượng</th><th>Chất lượng</th><th>Điểm tuần</th></tr></thead><tbody>
-          ${d.students.map((x) => `<tr class="${x.rank === 1 ? "gold" : ""}"><td>${x.rank === 1 ? "🏆 1" : x.rank === 2 ? "🥈 2" : x.rank === 3 ? "🥉 3" : x.rank || "–"}</td><td>${esc(x.name)}</td><td>${x.done}/${x.asg}</td><td>${x.extra}</td><td><b>${pct(x.vol)}</b></td><td>${qualCell(x)}</td><td>${x.score}</td></tr>`).join("")}</tbody></table></div>
-        <div class="wk-grid" id="wkGrid">${d.students.map((x, i) => `<div class="wk-item"><div class="wk-img" id="wkI${i}">Đang vẽ ảnh…</div><div class="btn-row"><button class="btn sm primary" data-cp="${i}">📋 Copy ảnh</button><button class="btn sm" data-dl="${i}">⬇ Tải ảnh</button></div></div>`).join("")}</div>`;
-      document.getElementById("wkPrev").onclick = () => { week = prevW; K().ls.set("dj-week-" + cl.id, week); load(); };
-      document.getElementById("wkPick").onchange = (e) => { week = e.target.value; K().ls.set("dj-week-" + cl.id, week); load(); };
-      document.getElementById("wkNext").onclick = () => { week = nextW; K().ls.set("dj-week-" + cl.id, week); load(); };
-      const cvs = [];
+          <div><b>📅 Báo cáo tuần ${dm(d.from)} – ${dm(d.to)}/${d.to.slice(0, 4)}</b><small class="muted">${d.ended ? "✅ Đã chốt lúc 23:59 Chủ nhật" : "⏳ Đang tạm tính · tự chốt lúc 23:59 Chủ nhật"}</small></div>
+          <button class="btn sm" id="wkNext">Tuần sau →</button></div>
+          <details class="wk-how"><summary>Cách tính</summary><ul>
+            <li><b>Bài thầy cô giao</b> (theo hạn nộp trong tuần) · <b>Số lượng</b>: nộp đúng hạn = 100%, muộn nhưng vẫn trong tuần = 85%, muộn sang tuần sau hoặc chưa nộp = 0%. Bài chưa đến hạn không tính.</li>
+            <li><b>Chất lượng</b>: bài làm trên web lấy điểm web tự chấm (không tính trò may rủi); bài nộp ảnh/ghi âm/bài viết lấy điểm thầy cô chấm thang 10 (8,5 → 85%). Bài chưa chấm để trống và không tính vào trung bình.</li>
+            <li><b>Tự luyện trên web</b>: số bài/trạm em tự làm thêm trong tuần và điểm trung bình.</li>
+            <li><b>Xếp hạng</b>: 40% số lượng + 60% chất lượng bài giao, cộng tối đa 5 điểm tự luyện (0,5 điểm/bài).</li></ul></details>
+          <div class="btn-row" style="margin-top:10px"><button class="btn primary" id="wkAll">⬇ Tải tất cả ảnh</button>${d.students.some((x) => x.pend) ? `<a class="btn" href="#/lop-cua-toi/${encodeURIComponent(cl.id)}?tab=giao-bai">⏳ Chấm ${d.students.reduce((t, x) => t + x.pend, 0)} bài đang chờ</a>` : ""}</div></div>
+        <div class="card"><h3 style="margin-top:0">1. Bài thầy cô giao</h3>
+          <div class="wk-legend">${Object.values(ST).map((S) => `<span style="background:${S[2]};color:${S[1]}">${S[3]} ${S[0]}</span>`).join("")}</div>
+          <div class="us-scroll"><table class="wk-tbl wk-mx"><thead><tr><th>Hạng</th><th>Học sinh</th>${d.asg.map((A) => `<th class="wk-ah" title="${esc(A.title)}">${dow(A.due)} ${dm(A.due)}<small>${esc(A.title)}</small></th>`).join("")}<th>Số lượng</th><th>Chất lượng</th><th>Tự luyện</th><th>Điểm tuần</th></tr></thead><tbody>
+          ${d.students.map((x) => `<tr class="${x.rank === 1 ? "gold" : ""}"><td>${x.rank === 1 ? "🏆 1" : x.rank === 2 ? "🥈 2" : x.rank === 3 ? "🥉 3" : x.rank || "–"}</td><td class="us-name">${esc(x.name)}</td>${x.items.map(cell).join("")}<td><b>${pct(x.vol)}</b><small class="muted">${x.nOn}✅ ${x.nLate}🕒 ${x.nMiss + x.nNext}✗</small></td><td><b>${pct(x.qual)}</b>${x.pend ? `<small class="wk-pend">⏳ ${x.pend} chờ chấm</small>` : ""}</td><td><b>${x.self.n}</b> bài<small class="muted">${x.self.q != null ? x.self.q + "%" : ""}</small></td><td>${x.score}</td></tr>`).join("")}</tbody></table></div></div>
+        <div class="card"><h3 style="margin-top:0">🖼️ Ảnh báo cáo gửi phụ huynh</h3><p class="muted" style="margin:0;font-size:14px">Mỗi ảnh chỉ có tên một em (không lộ tên bạn khác). Bạn đứng nhất tuần có ảnh vàng với cúp và dải NHẤT TUẦN.</p><div class="wk-grid" id="wkGrid">${d.students.map((x, i) => `<div class="wk-item"><div class="wk-img" id="wkI${i}">Đang vẽ ảnh…</div><div class="btn-row"><button class="btn sm primary" data-cp="${i}">📋 Copy ảnh</button><button class="btn sm" data-dl="${i}">⬇ Tải ảnh</button></div></div>`).join("")}</div></div>`;
+      box.querySelector("#wkPrev").onclick = () => { week = addDays(d.from, -7); K().ls.set("dj-week-" + cl.id, week); load(); };
+      box.querySelector("#wkNext").onclick = () => { week = addDays(d.from, 7); K().ls.set("dj-week-" + cl.id, week); load(); };
+      if (d.to >= d.today) box.querySelector("#wkNext").disabled = true;
       try { await Promise.race([Promise.all(['800 40px "Baloo 2"', '600 20px "Be Vietnam Pro"', '700 20px "Be Vietnam Pro"', '800 20px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, "Ạ ắ ề ữ"))), new Promise((r) => setTimeout(r, 3000))]); } catch (e) {}
-      for (let i = 0; i < d.students.length; i++) { const cv = await draw(d.students[i], d); cvs[i] = cv; const el = document.getElementById("wkI" + i); if (!el) return; el.innerHTML = ""; const im = new Image(); im.src = cv.toDataURL("image/png"); im.alt = "Báo cáo tuần " + d.students[i].name; el.appendChild(im); }
+      const cvs = [];
+      for (let i = 0; i < d.students.length; i++) { const cv = await draw(d.students[i], d); cvs[i] = cv; const el = box.querySelector("#wkI" + i); if (!el) return; el.innerHTML = ""; el.style.aspectRatio = `${cv.width}/${cv.height}`; const im = new Image(); im.src = cv.toDataURL("image/png"); im.alt = "Báo cáo tuần " + d.students[i].name; el.appendChild(im); }
       const fname = (x) => `BaoCaoTuan_${d.from}_${x.name.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/\s+/g, "-")}.png`;
       const dl = (i) => { const a = document.createElement("a"); a.href = cvs[i].toDataURL("image/png"); a.download = fname(d.students[i]); document.body.appendChild(a); a.click(); a.remove(); };
       box.querySelectorAll("[data-dl]").forEach((b) => (b.onclick = () => cvs[+b.dataset.dl] && dl(+b.dataset.dl)));
@@ -157,7 +177,7 @@
         catch (e) { dl(+b.dataset.cp); b.textContent = "Đã tải ảnh về máy"; }
         setTimeout(() => (b.textContent = "📋 Copy ảnh"), 2500);
       }));
-      document.getElementById("wkAll").onclick = async () => { for (let i = 0; i < cvs.length; i++) { if (cvs[i]) { dl(i); await new Promise((r) => setTimeout(r, 400)); } } };
+      box.querySelector("#wkAll").onclick = async () => { for (let i = 0; i < cvs.length; i++) { if (cvs[i]) { dl(i); await new Promise((r) => setTimeout(r, 400)); } } };
     };
     load();
   }

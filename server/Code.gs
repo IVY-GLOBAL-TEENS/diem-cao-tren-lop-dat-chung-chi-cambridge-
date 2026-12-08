@@ -20,9 +20,9 @@ const SHEETS = {
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd', 'gio']],
-  sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc', 'tra_lai', 'tra_luc']],
+  sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc', 'tra_lai', 'tra_luc', 'nop_dau']],
   unit: ['DiemUnit', ['id', 'lop', 'unit', 'ma', 'ho_ten', 'tv', 'np', 'nghe', 'doc', 'nguoi_nhap', 'luc']],
-  web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet']],
+  web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet', 'luc_dau']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
 const COURSES = { fd: 'FD', bu: 'BU', ko: 'KO', bo: 'BO', pi: 'PI' };
@@ -191,69 +191,73 @@ const ACTIONS = {
   },
 
   /** Bảng điều khiển giáo viên / quản lý: lớp + học sinh + tiến độ. */
-  /** Thống kê tuần (thứ 2 → chủ nhật) của một lớp: khối lượng (có thể > 100%), chất lượng (/100%) từng ngày và xếp hạng.
-   *  Số liệu chốt lúc 23:59 chủ nhật: chỉ tính bài nộp / bài luyện có thời gian trong tuần đó. Mặc định là tuần gần nhất đã kết thúc. */
+  /** Báo cáo tuần (thứ 2 → chủ nhật) của một lớp, tách 2 phần:
+   *  1) Bài thầy cô giao (theo hạn nộp trong tuần): đúng hạn = 100%, muộn nhưng trong tuần = 85%, muộn sang tuần sau / chưa nộp = 0%.
+   *     Chất lượng: bài làm trên web lấy điểm tự chấm; bài nộp lấy điểm thầy cô chấm (thang 10 → %); chưa chấm thì để trống.
+   *  2) Tự luyện trên web (Phòng thi ảo, đề thi): số bài và chất lượng (không tính trò may rủi). */
   weekly(req) {
     const a = auth_(req, ['gv', 'ql', 'cv']);
     const c = ownClass_(a, req.id);
     const tz = Session.getScriptTimeZone();
     const fmt = (d) => Utilities.formatDate(d, tz, 'yyyy-MM-dd');
-    // làm việc trên ngày dạng yyyy-mm-dd (giờ Việt Nam) để không lệch múi giờ
     const ymd = (d) => new Date(d + 'T12:00:00Z'), add = (d, n) => ymd(d).getTime() + n * 864e5, iso = (ms) => new Date(ms).toISOString().slice(0, 10);
-    let ref = /^\d{4}-\d{2}-\d{2}$/.test(String(req.week || '')) ? String(req.week) : iso(add(fmt(new Date()), -7));
+    const today = fmt(new Date());
+    let ref = /^\d{4}-\d{2}-\d{2}$/.test(String(req.week || '')) ? String(req.week) : iso(add(today, -7));
     const monD = iso(add(ref, -((ymd(ref).getUTCDay() + 6) % 7)));
     const days = []; for (let i = 0; i < 7; i++) days.push(iso(add(monD, i)));
     const from = days[0], to = days[6], inW = (d) => d >= from && d <= to;
-    const day = (v) => (v instanceof Date ? fmt(v) : String(v || '').slice(0, 10));
-    const ended = fmt(new Date()) > to;
+    const tm = (v) => (v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd HH:mm') : String(v || ''));
+    const ended = today > to;
     const sts = rows_('acc').filter((x) => x.vai_tro === 'hs' && x.lop === c.ma_lop);
-    const asg = rows_('asg').filter((x) => x.lop === c.ma_lop && inW(str_(x.han) || str_(x.ngay)));
+    const asg = rows_('asg').filter((x) => x.lop === c.ma_lop && inW(str_(x.han) || str_(x.ngay))).sort((p, q) => ((str_(p.han) || str_(p.ngay)) + tm(p.luc) > (str_(q.han) || str_(q.ngay)) + tm(q.luc) ? 1 : -1));
     const aIds = {}; asg.forEach((x) => (aIds[x.id] = x));
-    const subs = rows_('sub').filter((x) => aIds[x.bai] && day(x.luc) <= to);
-    const web = rows_('web').filter((x) => x.lop === c.ma_lop && day(x.luc) <= to);
+    const subs = rows_('sub').filter((x) => aIds[x.bai]);
+    const webAll = rows_('web').filter((x) => x.lop === c.ma_lop);
     const prog = {}; rows_('prog').forEach((x) => (prog[x.ma] = x));
+    const avg = (a) => (a.length ? Math.round(a.reduce((t, x) => t + x, 0) / a.length) : null);
     const list = sts.map((st) => {
-      const D = days.map((d) => ({ d: d, asg: 0, done: 0, extra: 0, q: [], pend: 0 }));
-      asg.forEach((x) => {
-        const di = days.indexOf(str_(x.han) || str_(x.ngay)); if (di < 0) return;
-        const o = D[di]; o.asg++;
+      const items = asg.map((x) => {
+        const due = str_(x.han) || str_(x.ngay);
         const sb0 = subs.find((r) => r.bai === x.id && r.ma === st.ma), sb = sb0 && !sb0.tra_lai ? sb0 : null;
-        const wr = web.filter((r) => r.bai === x.id && r.ma === st.ma);
+        const wr = webAll.filter((r) => r.bai === x.id && r.ma === st.ma);
         const parts = wr.length ? Math.max(1, +wr[0].so_phan || 1) : 1;
-        const isWeb = mode_(x.che_do) !== 'nop' && wr.length > 0;
-        if (sb || (isWeb && wr.length >= parts)) o.done++;
-        else if (isWeb) o.done += wr.length / parts;
-        const sp = sb ? scorePct_(sb.diem) : null;
-        if (sp != null) o.q.push(sp);
-        else { const wq = wr.filter((r) => !luck_(r.phan)); if (wq.length) o.q.push(Math.round(wq.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / wq.length)); else if (sb && (sb.tep || sb.anh || sb.bai_viet)) o.pend++; }
+        let at = '', partial = '';
+        if (sb) at = tm(sb.nop_dau || sb.luc);
+        else if (wr.length >= parts) at = wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop();
+        else if (wr.length) partial = wr.length + '/' + parts;
+        const d = at.slice(0, 10);
+        let stt = !at ? (due >= today ? 'wait' : 'miss') : d <= due ? 'ontime' : d <= to ? 'late' : 'next';
+        let q = null, src = '', pend = false;
+        if (stt === 'ontime' || stt === 'late') {
+          const wq = wr.filter((r) => !luck_(r.phan));
+          const sp = sb ? scorePct_(sb.diem) : null;
+          if (sp != null) { q = sp; src = 'gv'; }
+          else if (wq.length) { q = avg(wq.map((r) => +r.cao_nhat || +r.diem || 0)); src = 'web'; }
+          else if (sb && (sb.tep || sb.anh || sb.bai_viet)) pend = true;
+        }
+        return { id: x.id, st: stt, at: at, part: partial, q: q, src: src, pend: pend, score: sb ? String(sb.diem || '') : '' };
       });
-      // Tự luyện thêm trên Phòng thi ảo / đề thi (không tính các phần đã nộp cho bài cô giao)
+      const cnt = (k) => items.filter((i) => i.st === k).length;
+      const counted = items.filter((i) => i.st !== 'wait');
+      const vol = counted.length ? Math.round(counted.reduce((t, i) => t + (i.st === 'ontime' ? 100 : i.st === 'late' ? 85 : 0), 0) / counted.length) : null;
+      const qual = avg(items.filter((i) => i.q != null).map((i) => i.q));
+      // tự luyện: các trạm / đề làm trong tuần, không tính phần đã nộp cho bài thầy cô giao
       let snap = null; try { snap = prog[st.ma] && prog[st.ma].du_lieu ? JSON.parse(prog[st.ma].du_lieu) : null; } catch (e) {}
       const ex = (snap && snap.exam) || {};
+      const used = {}; webAll.filter((r) => r.ma === st.ma && aIds[r.bai]).forEach((r) => (used[r.phan] = 1));
       const acts = [];
-      Object.keys(ex.act || {}).forEach((k) => { const v = ex.act[k] || []; if (v[2]) acts.push({ d: fmt(new Date(+v[2])), p: +v[1] || 0, luck: luck_(k) }); });
-      (ex.mocks || []).forEach((m) => { if (m && m.at) acts.push({ d: fmt(new Date(+m.at)), p: +m.pct || 0 }); });
-      D.forEach((o) => {
-        const mine = acts.filter((x) => x.d === o.d);
-        const used = web.filter((r) => r.ma === st.ma && day(r.luc) === o.d).length;
-        const n = Math.max(0, mine.length - used);
-        o.extra = n;
-        if (n) { const ps = mine.filter((x) => !x.luck).map((x) => x.p).sort((p, q) => q - p).slice(0, n); ps.forEach((x) => o.q.push(x)); }
-      });
-      let A = 0, Dn = 0, E = 0, P = 0; const Q = [];
-      const out = D.map((o) => { A += o.asg; Dn += o.done; E += o.extra; P += o.pend; o.q.forEach((x) => Q.push(x));
-        const work = o.done + o.extra;
-        return { d: o.d, asg: o.asg, done: Math.round(o.done * 10) / 10, extra: o.extra, vol: o.asg ? Math.round((work / o.asg) * 100) : null, q: o.q.length ? Math.round(o.q.reduce((t, x) => t + x, 0) / o.q.length) : null, pend: o.pend };
-      });
-      const vol = A ? Math.round(((Dn + E) / A) * 100) : E ? null : 0;
-      const qual = Q.length ? Math.round(Q.reduce((t, x) => t + x, 0) / Q.length) : null;
-      const volPts = A ? Math.min(vol, 150) / 150 * 40 : Math.min(E, 10) * 4;
-      const score = Math.round((volPts + (qual || 0) * 0.6) * 10) / 10;
-      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', days: out, asg: A, done: Math.round(Dn * 10) / 10, extra: E, vol: vol, qual: qual, pend: P, score: score };
+      Object.keys(ex.act || {}).forEach((k) => { const v = ex.act[k] || []; if (!v[2] || used[k]) return; const d = fmt(new Date(+v[2])); if (inW(d)) acts.push({ d: d, p: +v[1] || 0, luck: luck_(k) }); });
+      (ex.mocks || []).forEach((m) => { if (m && m.at) { const d = fmt(new Date(+m.at)); if (inW(d)) acts.push({ d: d, p: +m.pct || 0 }); } });
+      const self = { n: acts.length, q: avg(acts.filter((x) => !x.luck).map((x) => x.p)), days: days.map((d) => acts.filter((x) => x.d === d).length) };
+      const base = vol == null ? null : qual == null ? vol : 0.4 * vol + 0.6 * qual;
+      const score = Math.round(((base || 0) + Math.min(5, self.n * 0.5)) * 10) / 10;
+      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', items: items, nAsg: counted.length, nOn: cnt('ontime'), nLate: cnt('late'), nNext: cnt('next'), nMiss: cnt('miss'), nWait: cnt('wait'),
+        pend: items.filter((i) => i.pend).length, vol: vol, qual: qual, self: self, score: score };
     });
-    const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0));
-    let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = (x.score > 0) ? rk : null; });
-    return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, ended: ended, total: list.length, students: ord };
+    const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0) || q.self.n - p.self.n);
+    let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = x.nAsg || x.self.n ? rk : null; });
+    return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, today: today, ended: ended, total: list.length,
+      asg: asg.map((x) => ({ id: x.id, title: x.tieu_de || x.link || 'Bài tập', due: str_(x.han) || str_(x.ngay), web: mode_(x.che_do) !== 'nop' && /phong-thi|#\/shadowing|ket|pet/i.test(String(x.link || '')) })), students: ord };
   },
 
   /** Điểm theo dõi trên lớp theo Unit: Từ vựng, Ngữ pháp, Nghe, Đọc (số câu đúng). Dòng ma = '__max' lưu tổng số câu của từng bài test. */
@@ -781,7 +785,9 @@ const ACTIONS = {
     });
     const old = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
     if (old) { const keep = {}; files.forEach((f) => (keep[f.id] = 1)); trashFiles_(old.tep, keep); }
-    const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_(), tep: files.length ? JSON.stringify(files) : '', bai_viet: String(req.text == null ? '' : req.text).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 3000), tra_lai: '', tra_luc: '' });
+    // giờ nộp lần đầu (để biết đúng hạn / muộn); bài bị trả lại thì tính lại từ lần nộp mới
+    const first = old && !old.tra_lai ? (old.nop_dau || old.luc) : now_();
+    const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { nop_dau: first, bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_(), tep: files.length ? JSON.stringify(files) : '', bai_viet: String(req.text == null ? '' : req.text).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 3000), tra_lai: '', tra_luc: '' });
     const wasRet = !!(old && old.tra_lai);
     writeRow_('sub', o);
     let bonus = 0;
@@ -871,7 +877,7 @@ const ACTIONS = {
     const o = Object.assign(old || { id: 'W' + Date.now().toString(36).toUpperCase() + rand_(3), lan: 0, cao_nhat: 0 }, {
       bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, phan: key, tieu_de: clean_(req.title, 120), diem: pct,
       dung: Math.max(0, Math.floor(+req.ok || 0)), tong: Math.max(0, Math.floor(+req.n || 0)), so_phan: Math.max(1, Math.min(200, Math.floor(+req.of || 1))),
-      lan: (+(old && old.lan) || 0) + 1, cao_nhat: Math.max(pct, +(old && old.cao_nhat) || 0), luc: now_(), chi_tiet: det,
+      lan: (+(old && old.lan) || 0) + 1, cao_nhat: Math.max(pct, +(old && old.cao_nhat) || 0), luc: now_(), luc_dau: old ? (old.luc_dau || old.luc) : now_(), chi_tiet: det,
     });
     writeRow_('web', o);
     const mine = rows_('web').filter((r) => r.bai === x.id && r.ma === a.ma).map(webOut_);

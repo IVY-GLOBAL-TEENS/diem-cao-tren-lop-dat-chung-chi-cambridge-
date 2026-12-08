@@ -551,6 +551,8 @@
   }
   const kindsOf = (a) => (a && a.types && a.types.length ? a.types : ["anh"]).filter((k) => KIND[k]);
   const driveThumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w || 600}`;
+  /* điểm thầy cô chấm: thang 10 ("8.5/10" hoặc "8.5") → số để hiện trong ô */
+  const ten = (v) => { const m = String(v || "").trim().match(/^(\d+(?:[.,]\d+)?)(?:\s*\/\s*10)?$/); return m && +m[1].replace(",", ".") <= 10 ? String(+m[1].replace(",", ".")) : ""; };
   const driveView = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
   /* Ảnh hướng dẫn thầy cô đính kèm bài tập – bấm để xem to */
   const guideView = (a, small) => (a && (a.guide || []).length ? `<div class="gd-imgs ${small ? "sm" : ""}">${small ? "" : `<b class="gd-h">🖼️ Ảnh hướng dẫn của thầy cô <small class="muted">· bấm để xem to</small></b>`}${a.guide.map((f) => `<img src="${driveThumb(f.id, small ? 200 : 800)}" data-big="${driveThumb(f.id, 2000)}" alt="Ảnh hướng dẫn" loading="lazy">`).join("")}</div>` : "");
@@ -929,7 +931,7 @@
       const m = modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(aa ? aa.title || aa.link : "")} · nộp ${esc(ago(x.at))}</span></div></div>
         <div id="mvBox">${mediaView(x, "")}</div>
         ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div><div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
-        <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm<input id="gScore" maxlength="20" value="${esc(x.score)}" placeholder="VD: 9/10, A, ⭐⭐⭐"></label></div><label class="field">Nhận xét<textarea id="gCmt" class="g-cmt" rows="6" maxlength="2000" placeholder="VD: Phát âm rõ, cần nói to hơn. Em chú ý âm cuối /s/ ở các từ số nhiều…">${esc(x.comment)}</textarea></label>
+        <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm <small class="muted">(thang 10 · để trống nếu chỉ nhận xét)</small><span class="g10"><input id="gScore" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="${esc(ten(x.score))}" placeholder="VD: 8.5"><b>/ 10</b><em id="gPct"></em></span>${x.score && ten(x.score) === "" ? `<small class="muted">Điểm cũ: ${esc(x.score)}</small>` : ""}</label></div><label class="field">Nhận xét<textarea id="gCmt" class="g-cmt" rows="6" maxlength="2000" placeholder="VD: Phát âm rõ, cần nói to hơn. Em chú ý âm cuối /s/ ở các từ số nhiều…">${esc(x.comment)}</textarea></label>
         <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>
         <div class="card sm-retf" id="rBox"></div>`, "wide");
       const rDraw = () => {
@@ -949,13 +951,15 @@
       rDraw();
       const smx = wsOf(x.aid, x.code);
       if (smx) {
-        if (!x.score) { $("gScore").placeholder = `Gợi ý: ${smx.pct}%`; $("gScore").insertAdjacentHTML("afterend", `<button type="button" class="btn sm" id="gUseWeb" style="margin-top:6px">Dùng điểm web: ${smx.pct}%</button>`); $("gUseWeb").onclick = () => { $("gScore").value = smx.pct + "%"; }; }
+        if (!x.score) { $("gScore").placeholder = `Gợi ý: ${Math.round(smx.pct / 10 * 4) / 4}`; $("gScore").insertAdjacentHTML("afterend", `<button type="button" class="btn sm" id="gUseWeb" style="margin-top:6px">Dùng điểm web: ${smx.pct}%</button>`); $("gUseWeb").onclick = () => { $("gScore").value = Math.round(smx.pct / 10 * 4) / 4; $("gScore").oninput(); }; }
         K().api("webDetail", { aid: x.aid, code: x.code }).then((j) => { if ($("wvBox")) $("wvBox").innerHTML = webDetailHTML(j.web); }).catch((e) => { if ($("wvBox")) $("wvBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(e))}</p>`; });
       }
       if (x.img) K().api("submissionImg", { sid: x.id }).then((j) => { if (j.img && $("mvBox")) $("mvBox").innerHTML = mediaView(x, j.img); }).catch(() => {});
-      $("gForm").onsubmit = async (e) => {
+      $("gScore").oninput = () => { const v = $("gScore").value.trim(); $("gPct").textContent = v !== "" && +v >= 0 && +v <= 10 ? `= ${Math.round(+v * 10)}%` : ""; }; $("gScore").oninput();
+        $("gForm").onsubmit = async (e) => {
         e.preventDefault(); const g = $("gMsg2");
-        try { const j = await K().api("grade", { sid: x.id, score: $("gScore").value, comment: $("gCmt").value }); Object.assign(x, j.submission); g.className = "auth-msg ok"; g.textContent = "Đã lưu ✓ – học sinh nhận được thông báo 🔔 và thấy nhận xét trong mục Bài tập."; draw(); }
+        try { const sv = $("gScore").value.trim(); if (sv !== "" && !(+sv >= 0 && +sv <= 10)) { g.className = "auth-msg err"; g.textContent = "Điểm phải từ 0 đến 10."; return; }
+          const j = await K().api("grade", { sid: x.id, score: sv === "" ? "" : `${+sv}/10`, comment: $("gCmt").value }); Object.assign(x, j.submission); g.className = "auth-msg ok"; g.textContent = "Đã lưu ✓ – học sinh nhận được thông báo 🔔 và thấy nhận xét trong mục Bài tập."; draw(); }
         catch (err) { g.className = "auth-msg err"; g.textContent = srvMsg(err); }
       };
     };

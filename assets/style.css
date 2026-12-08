@@ -990,3 +990,12 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .cam-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
 .wk-pend{color:#b45309;font-weight:700;font-size:13px}
 .wk-pick{font-weight:700;padding:6px 10px;border-radius:10px;max-width:260px}
+/* báo cáo tuần trong tab Báo cáo */
+.wk-how{margin-top:10px;font-size:14px}.wk-how summary{cursor:pointer;font-weight:700;color:#1238c9}.wk-how ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
+.wk-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.wk-legend span{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.wk-mx th,.wk-mx td{text-align:center}.wk-mx td small{display:block;font-size:11.5px}
+.wk-ah{min-width:86px;max-width:120px;font-size:12px}.wk-ah small{display:block;font-weight:600;color:#dbe4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+.wk-c{font-size:15px;border:2px solid #fff}
+.wk-pend{display:block;color:#b45309;font-weight:700;font-size:12px}
+.rp-stars summary{cursor:pointer;font-size:16px}
+.g10{display:flex;align-items:center;gap:8px}.g10 input{max-width:120px}.g10 em{font-style:normal;font-weight:800;color:#15803d}
