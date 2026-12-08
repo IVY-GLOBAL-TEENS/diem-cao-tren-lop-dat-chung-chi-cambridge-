@@ -4,7 +4,7 @@ on:
     inputs:
       levels: { description: "Các level, cách nhau dấu cách (để trống = tất cả)", default: "" }
   push:
-    paths: ['tools/raz/levels.txt', 'tools/raz/build_level.py']
+    paths: ['tools/raz/levels.txt']
 env:
   MAXB: "0"
 permissions:

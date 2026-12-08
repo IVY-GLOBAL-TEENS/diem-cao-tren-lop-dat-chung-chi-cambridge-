@@ -95,8 +95,10 @@ def clip_items(words, ptoks):
     if ok:  # cắt phần ngoài khoảng khớp
         i0, i1 = min(amap), max(amap) + 1
         words = words[i0:i1]; amap = {i - i0: j for i, j in amap.items() if i0 <= i < i1}
-    else:  # không khớp PDF: giữ từ Whisper chắc chắn
-        words = [w for w in words if w[3] >= 0.55]
+    else:  # không khớp PDF
+        if 0 < len(ptoks) <= 20 and words:  # trang ngắn: tin chữ trong sách
+            return [(" ".join(ptoks), words[0][1], words[-1][2])]
+        words = [w for w in words if w[3] >= 0.55]  # giữ từ Whisper chắc chắn
         if len(words) < 2: return []
     parts = chunks(words); out = []; pos = 0; start = 0
     for ci, ws in enumerate(parts):
@@ -151,6 +153,11 @@ for a, p, sc in (pairs[:MAXB] if MAXB else pairs):
             if len(parts) > 1:
                 it["s"] = round(max(0, s0 - 0.15), 2); it["e"] = round(e0 + 0.3, 2)
             pages.append(it)
+    if pages and pages[0]["n"] == 0:  # bìa: tên sách + tác giả đầy đủ
+        t0 = pages[0]["t"]; m0 = re.search(r"\b(Written|Illustrated) by\b", t0)
+        if m0:
+            T = a["name"].strip(); T += "" if T.endswith(("?", "!", ".")) else "."
+            pages[0]["t"] = " ".join([T] + ([f"Written by {au.group(1).strip().rstrip('.')}."] if "Written by" in t0 and au else []) + ([f"Illustrated by {il.group(1).strip().rstrip('.')}."] if "Illustrated by" in t0 and il else []))
     if len(pages) < 2: print("  bỏ (không đủ đoạn)", bid, len(clips), "clip,", sum(1 for x in paths if x), "tải được", flush=True); continue
     # ảnh: bìa (repo) + ảnh trang ghép dọc (Release)
     body = open(get(p["id"], f"/tmp/a/{bid}.pdf") or "/dev/null", "rb").read()
