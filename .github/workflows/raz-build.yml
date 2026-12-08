@@ -1,0 +1,57 @@
+name: "RAZ · Dựng kho Shadowing theo level"
+on:
+  workflow_dispatch:
+    inputs:
+      levels: { description: "Các level, cách nhau dấu cách (để trống = tất cả)", default: "" }
+  push:
+    paths: ['tools/raz/levels.txt']
+permissions:
+  contents: write
+concurrency:
+  group: raz-build
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools/raz" }
+      - id: p
+        run: |
+          L="${{ github.event.inputs.levels }}"; [ -z "$L" ] && L="$(cat tools/raz/levels.txt)"
+          echo "m=$(printf '%s\n' $L | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+  level:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { L: "${{ fromJson(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools/raz" }
+      - run: pip install pymupdf pillow faster-whisper
+      - run: python3 tools/raz/build_level.py ${{ matrix.L }} 2>&1 | tee build-${{ matrix.L }}.log
+      - name: Đưa ảnh trang lên Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          T="raz-$(echo ${{ matrix.L }} | tr A-Z a-z)"
+          gh release view "$T" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$T" -R "$GITHUB_REPOSITORY" --title "RAZ level ${{ matrix.L }} – ảnh trang" --notes "Ảnh trang sách cho kho Shadowing (tự động)." --latest=false
+          ls out/spr/*.jpg >/dev/null 2>&1 && gh release upload "$T" out/spr/*.jpg --clobber -R "$GITHUB_REPOSITORY"
+          mkdir -p res; cp out/${{ matrix.L }}.json res/; cp -r out/img res/; cp build-${{ matrix.L }}.log res/
+      - uses: actions/upload-artifact@v4
+        with: { name: "lv-${{ matrix.L }}", path: res }
+  commit:
+    needs: level
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - run: |
+          mkdir -p phong-thi/shadowing/levels phong-thi/shadowing/img tools/raz/logs
+          for d in arts/lv-*; do cp $d/*.json phong-thi/shadowing/levels/; cp $d/img/*.jpg phong-thi/shadowing/img/ 2>/dev/null; cp $d/*.log tools/raz/logs/; done
+          python3 tools/raz/index.py
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add phong-thi/shadowing tools/raz/logs
+          git commit -m "Kho Shadowing: dựng dữ liệu các level RAZ" || exit 0
+          git pull --rebase && git push
