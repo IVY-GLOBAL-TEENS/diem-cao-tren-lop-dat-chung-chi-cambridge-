@@ -1,0 +1,859 @@
+{
+ "id": "t00-8",
+ "topic": "00",
+ "testNo": 8,
+ "title": "Wild World",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "sign",
+     "header": "NATIONAL PARK",
+     "text": "Keep dogs on a lead.\nSheep and young lambs in these fields.",
+     "options": [
+      "Dogs are not allowed in the park.",
+      "Your dog must stay close to you here.",
+      "You can take a lamb home with you."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Sam",
+     "text": "Mum, I'm at the vet with Bella. She's OK – she just needs some medicine for her ear. We'll be home by 5.",
+     "options": [
+      "Bella has hurt her leg.",
+      "Sam is worried that Bella is very ill.",
+      "Bella is going to be fine."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "notice",
+     "header": "AQUARIUM",
+     "text": "Feeding time for the penguins: 11.30 and 3.30.\nPlease do not knock on the glass.",
+     "options": [
+      "You can watch the penguins eat twice a day.",
+      "Visitors can feed the penguins.",
+      "You should knock to make the fish come closer."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "BIRD FOOD",
+     "text": "Put out in winter when food is hard to find.\nNot suitable for pet birds.",
+     "options": [
+      "This food is for birds kept at home.",
+      "Give this to wild birds in cold months.",
+      "Birds can't find this food in winter."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Nature Club  To: Members",
+     "text": "This Saturday's bird-watching walk is cancelled because of the storm. We'll do it next Saturday instead – same time and place.",
+     "options": [
+      "The walk will happen a week later.",
+      "The walk will be at a different place next week.",
+      "Members should bring something for the storm."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Grandpa",
+     "text": "Tim – please give the rabbits some fresh water and vegetables. Don't give them the bread – it's bad for them.",
+     "options": [
+      "The rabbits should have bread and water.",
+      "Tim must buy some vegetables for the rabbits.",
+      "Tim shouldn't feed the rabbits bread."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their pets.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Chloe",
+     "text": "I've got a parrot called Kiwi. He's twenty years old – older than me! He belonged to my grandmother, and when she moved into a small flat, he came to live with us. Kiwi can say about fifty words, and he copies my dad's laugh perfectly. He's noisy in the mornings, which my neighbours don't like very much."
+    },
+    {
+     "label": "B",
+     "title": "Daniel",
+     "text": "My dog, Rocky, is a big black Labrador. We got him from an animal centre two years ago. Nobody wanted him because he was a bit old, but he's the friendliest dog I know. I take him for a long walk every day before school, and it's helped me get fit. He sleeps on my bed, although my mum says he shouldn't."
+    },
+    {
+     "label": "C",
+     "title": "Aisha",
+     "text": "I've got two hamsters, Salt and Pepper. They're very small and easy to look after, which is good because I'm busy with school. I clean their cage every Sunday. They sleep all day and play at night, so sometimes they wake me up. I'd love to have a dog, but our flat is too small."
+    }
+   ],
+   "items": [
+    {
+     "q": "Whose pet used to live with another family member?",
+     "answer": "A"
+    },
+    {
+     "q": "Who would like a different kind of pet?",
+     "answer": "C"
+    },
+    {
+     "q": "Whose pet has made them healthier?",
+     "answer": "B"
+    },
+    {
+     "q": "Whose pet annoys other people?",
+     "answer": "A"
+    },
+    {
+     "q": "Whose pet does something a parent doesn't like?",
+     "answer": "B"
+    },
+    {
+     "q": "Who chose a pet that doesn't need much time?",
+     "answer": "C"
+    },
+    {
+     "q": "Whose pet is very good at copying sounds?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The girl who saves turtles",
+   "text": "When Maya Torres was eleven, she was on holiday with her family on a beach in Costa Rica. One night, she saw something amazing: hundreds of baby turtles coming out of the sand and walking towards the sea. 'But some of them went the wrong way,' she remembers. 'They followed the lights from the hotels.'\n\nMaya helped the baby turtles get to the water, and she couldn't stop thinking about them. When she got home to Florida, she started reading everything about sea turtles. She learned that only about one in a thousand baby turtles lives until it is an adult.\n\nNow fifteen, Maya volunteers every summer with a group that protects turtle nests on Florida beaches. They put small fences around the nests and ask people who live near the beach to turn off their lights at night. 'Most people are happy to help,' says Maya. 'They just didn't know.'\n\nMaya also gives talks at schools. 'Plastic in the sea is a big problem,' she tells students. 'Turtles think plastic bags are jellyfish and eat them.' She wants to study marine biology at university. 'The sea is full of animals that need our help,' she says.",
+   "items": [
+    {
+     "q": "What problem did Maya see on the beach?",
+     "options": [
+      "Hotel lights confused some baby turtles.",
+      "People were taking turtle eggs.",
+      "The sea was too rough for the turtles."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Maya learn about baby turtles?",
+     "options": [
+      "They can live for a thousand years.",
+      "Very few of them become adults.",
+      "They only live in Costa Rica."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does the group ask people to do?",
+     "options": [
+      "build fences on the beach",
+      "keep away from the beach",
+      "switch off lights after dark"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Maya say about the people near the beach?",
+     "options": [
+      "They don't care about turtles.",
+      "They want to help once they understand.",
+      "They complain about the fences."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why is plastic dangerous for turtles?",
+     "options": [
+      "They eat it by mistake.",
+      "It makes the water too warm.",
+      "It stops them laying eggs."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Bees in the city",
+   "text": "Bees are very important insects. They help plants to grow fruit and vegetables, so without them we would {19} a lot of our food. But the number of bees in the world is falling.\n\nNow some people in cities are trying to help. In London, there are more than five thousand beehives on roofs, in gardens and {20} on top of famous buildings. Some hotels keep bees and use the honey in their restaurants.\n\nYou don't need a beehive to help bees. You can {21} flowers on your balcony or in your garden. Bees love bright flowers like lavender and sunflowers. You should also try not to use chemicals that kill insects, {22} they can hurt bees too.\n\nSome schools have started bee clubs where students learn {23} to look after bees safely. 'At first I was scared of being stung,' says one student, 'but bees are very gentle if you don't {24} them.'",
+   "items": [
+    {
+     "options": [
+      "lose",
+      "drop",
+      "fail"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "just",
+      "even",
+      "also"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "put",
+      "grow",
+      "make"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "so",
+      "but",
+      "because"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "what",
+      "how",
+      "which"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "like",
+      "annoy",
+      "enjoy"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Lily  To: Grace",
+     "text": "Hi Grace,\nGuess what? We've got a new kitten! She's grey {25} white and she's only eight weeks old. We haven't chosen a name yet. Can you think of a good one? She's very playful and she runs after everything. Would you like to come and see her {26} the weekend?\nLily"
+    },
+    {
+     "header": "From: Grace  To: Lily",
+     "text": "Hi Lily,\nThat's amazing! I love kittens. What about calling her Cloud, because she's grey and white? Or Snowy? I'd love to come and see her. Is Sunday afternoon OK? I'll bring her a little toy. My cat, Max, is fourteen now, so he's much lazier {27} your kitten! He sleeps {28} day. Have you bought her a bed yet? Kittens sleep a lot too. Make sure you keep her inside for the first few weeks so she doesn't get lost. I can't wait {29} meet her! See you {30} Sunday.\nGrace"
+    }
+   ],
+   "answers": [
+    [
+     "and"
+    ],
+    [
+     "at",
+     "over",
+     "on",
+     "during"
+    ],
+    [
+     "than"
+    ],
+    [
+     "all"
+    ],
+    [
+     "to"
+    ],
+    [
+     "on"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You visited a zoo or animal park last weekend. Write an email to your English friend, Alex.",
+   "points": [
+    "say who you went with",
+    "say which animal you liked best",
+    "say why you liked it"
+   ],
+   "model": "Hi Alex,\nLast weekend I went to the zoo with my cousins. My favourite animal was the elephant. I liked it because it was huge and it played with water. It was really funny!\nLan"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🐦🌧️",
+     "caption": "a girl finds a small bird with a hurt wing in the rain"
+    },
+    {
+     "emoji": "👧📦🐦",
+     "caption": "she looks after the bird in a box at home"
+    },
+    {
+     "emoji": "🐦🕊️👋",
+     "caption": "weeks later the bird is better and flies away"
+    }
+   ],
+   "model": "One rainy afternoon, Linh was walking home when she saw a small bird on the ground. Its wing was hurt and it couldn't fly. She carefully took it home and put it in a box. Every day she gave it water and seeds. After three weeks, the bird was better. Linh opened the window and it flew away happily."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Which animal did the boy see in the garden?",
+     "options": [
+      {
+       "emoji": "🦊",
+       "label": "a fox"
+      },
+      {
+       "emoji": "🦔",
+       "label": "a hedgehog"
+      },
+      {
+       "emoji": "🐿️",
+       "label": "a squirrel"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Mum, there's an animal in the garden! I think it's a fox."
+      },
+      {
+       "s": "F",
+       "t": "Foxes are bigger than that. Is it a squirrel?"
+      },
+      {
+       "s": "M",
+       "t": "No, it's very small and round, with lots of spikes."
+      },
+      {
+       "s": "F",
+       "t": "Oh, it's a hedgehog! Don't touch it."
+      }
+     ]
+    },
+    {
+     "q": "What does the girl want to be?",
+     "options": [
+      {
+       "emoji": "👩‍⚕️",
+       "label": "a vet"
+      },
+      {
+       "emoji": "👩‍🌾",
+       "label": "a farmer"
+      },
+      {
+       "emoji": "🧑‍🔬",
+       "label": "a scientist"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you still want to be a vet, Jo?"
+      },
+      {
+       "s": "F",
+       "t": "Not any more. I hate seeing animals when they're ill. I want to be a scientist and study animals in the wild."
+      },
+      {
+       "s": "M",
+       "t": "Like your uncle?"
+      },
+      {
+       "s": "F",
+       "t": "No, he's a farmer!"
+      }
+     ]
+    },
+    {
+     "q": "Where is the cat now?",
+     "options": [
+      {
+       "emoji": "🌳",
+       "label": "in a tree"
+      },
+      {
+       "emoji": "🏠",
+       "label": "on the roof"
+      },
+      {
+       "emoji": "🚗",
+       "label": "under the car"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Have you seen Tiger? He was under the car this morning."
+      },
+      {
+       "s": "M",
+       "t": "Yes, he's climbed up the big tree in the garden."
+      },
+      {
+       "s": "F",
+       "t": "Oh no. Last time he got onto the roof!"
+      },
+      {
+       "s": "M",
+       "t": "Don't worry, he'll come down when he's hungry."
+      }
+     ]
+    },
+    {
+     "q": "What was the weather like on the walk?",
+     "options": [
+      {
+       "emoji": "🌫️",
+       "label": "foggy"
+      },
+      {
+       "emoji": "🌬️",
+       "label": "windy"
+      },
+      {
+       "emoji": "☀️",
+       "label": "sunny"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "How was your walk in the hills? Was it foggy?"
+      },
+      {
+       "s": "M",
+       "t": "It was foggy in the morning, but that went away. Then it was so windy that my hat flew off!"
+      },
+      {
+       "s": "F",
+       "t": "Did the sun come out?"
+      },
+      {
+       "s": "M",
+       "t": "Not once."
+      }
+     ]
+    },
+    {
+     "q": "How many fish has the boy got?",
+     "options": [
+      {
+       "emoji": "🐟",
+       "label": "3"
+      },
+      {
+       "emoji": "🐠",
+       "label": "5"
+      },
+      {
+       "emoji": "🐡",
+       "label": "7"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "How many fish have you got in your tank now? Three?"
+      },
+      {
+       "s": "M",
+       "t": "I had three, but I bought two more last week."
+      },
+      {
+       "s": "F",
+       "t": "So five?"
+      },
+      {
+       "s": "M",
+       "t": "Yes. I want seven, but the tank isn't big enough."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a guide talking to visitors at a wildlife park.",
+   "title": "Oak Valley Wildlife Park",
+   "items": [
+    {
+     "label": "Park closes at:",
+     "answer": [
+      "5.30",
+      "5:30",
+      "half past five"
+     ]
+    },
+    {
+     "label": "Talk about wolves starts at:",
+     "answer": [
+      "2.15",
+      "2:15",
+      "quarter past two",
+      "a quarter past two"
+     ]
+    },
+    {
+     "label": "Visitors can feed the:",
+     "answer": [
+      "goats",
+      "goat"
+     ]
+    },
+    {
+     "label": "Animal born last month:",
+     "answer": [
+      "giraffe",
+      "a giraffe",
+      "baby giraffe",
+      "a baby giraffe"
+     ]
+    },
+    {
+     "label": "Map costs: £",
+     "answer": [
+      "1.50",
+      "1.5",
+      "one fifty",
+      "one pound fifty"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Welcome to Oak Valley Wildlife Park! We're open until half past five today, so you've got lots of time to look around. There are some special events today. At a quarter past two, one of our keepers will give a talk about the wolves. It's very popular, so get there early. You can't feed most of the animals, but in the children's farm you can feed the goats. You can buy food for them at the entrance. And don't miss our newest arrival – a baby giraffe! She was born last month and she's already taller than me. If you'd like a map of the park, they cost one pound fifty from the shop. Enjoy your visit!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Jake talking to his friend Amy about a trip to the mountains.",
+   "items": [
+    {
+     "q": "Who did Jake go on the trip with?",
+     "options": [
+      "his school",
+      "his family",
+      "a walking club"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was the best part of the trip for Jake?",
+     "options": [
+      "seeing an eagle",
+      "sleeping in a hut",
+      "climbing to the top"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What went wrong on the second day?",
+     "options": [
+      "Jake hurt his ankle.",
+      "They got lost.",
+      "It snowed."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Jake forget to take?",
+     "options": [
+      "a warm hat",
+      "his camera",
+      "enough water"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Jake want to do next?",
+     "options": [
+      "go on a longer walk",
+      "learn to climb rocks",
+      "join a nature photography course"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Jake. How was your trip to the mountains?"
+    },
+    {
+     "s": "M",
+     "t": "Great, thanks, Amy. I went with the walking club from the sports centre. My parents wanted to come, but they were working."
+    },
+    {
+     "s": "F",
+     "t": "What was the best thing?"
+    },
+    {
+     "s": "M",
+     "t": "We slept in a little wooden hut, which was fun, and the view from the top was amazing. But the best moment was when we saw a golden eagle. It flew right above us!"
+    },
+    {
+     "s": "F",
+     "t": "Wow! Did anything go wrong?"
+    },
+    {
+     "s": "M",
+     "t": "On the second day, the guide took the wrong path and we walked for two hours in the wrong direction! Nobody got hurt, though, and the weather stayed dry."
+    },
+    {
+     "s": "F",
+     "t": "Did you take everything you needed?"
+    },
+    {
+     "s": "M",
+     "t": "I took lots of water and my camera, but I left my woolly hat at home. It was so cold at night!"
+    },
+    {
+     "s": "F",
+     "t": "Are you going to do another walk?"
+    },
+    {
+     "s": "M",
+     "t": "Maybe. But what I really want to do now is try rock climbing. There's a course at the sports centre in the spring."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about his holiday on a farm.",
+     "q": "What did he enjoy most?",
+     "options": [
+      "riding the horses",
+      "feeding the pigs",
+      "collecting eggs"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "The farm was great. I rode a horse, but I was a bit scared. The pigs were funny, but they smelled terrible! Every morning I collected the eggs from the chickens – that was the best job."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking on the radio about the weather.",
+     "q": "What will the weather be like at the weekend?",
+     "options": [
+      "cold and dry",
+      "warm and wet",
+      "cold and snowy"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "After a wet week, the rain will stop on Friday evening. Saturday and Sunday will be dry, but much colder, with temperatures of only three or four degrees. There's no snow on the way yet."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her friend about a nature programme.",
+     "q": "What did she learn from the programme?",
+     "options": [
+      "Elephants can swim.",
+      "Some birds can't fly.",
+      "Sharks are not dangerous."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you see that nature programme last night? I didn't know that elephants are good swimmers! They use their trunks to breathe in deep water."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a lost pet.",
+     "q": "What kind of pet has he lost?",
+     "options": [
+      "a rabbit",
+      "a tortoise",
+      "a parrot"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Our tortoise, Speedy, went missing from our garden yesterday. He's quite small and very slow, so he can't be far. Please check your garden. He likes eating lettuce."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a school trip to the zoo.",
+     "q": "Why didn't the girl enjoy the trip?",
+     "options": [
+      "It was too crowded.",
+      "She felt ill.",
+      "The animals were sleeping."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Did you like the zoo?"
+      },
+      {
+       "s": "F",
+       "t": "Not really. It wasn't busy and I felt fine, but it was so hot that most of the animals were asleep. We didn't see the lions move once!"
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Noah talking to his aunt about the animals his friends have. What animal does each friend have?",
+   "people": [
+    "Kate",
+    "Ali",
+    "Ruby",
+    "Ethan",
+    "Zara"
+   ],
+   "options": [
+    "a cat",
+    "a dog",
+    "a horse",
+    "a lizard",
+    "a rabbit",
+    "a snake",
+    "a spider",
+    "a tortoise"
+   ],
+   "answers": [
+    "C",
+    "F",
+    "A",
+    "H",
+    "D"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Have any of your friends got pets, Noah?"
+    },
+    {
+     "s": "M",
+     "t": "Lots! Kate's got a horse. She keeps it on a farm near the river and rides it every weekend."
+    },
+    {
+     "s": "F",
+     "t": "Lucky Kate! What about Ali?"
+    },
+    {
+     "s": "M",
+     "t": "Ali's got a snake. It's two metres long! His mum wanted him to get a rabbit, but he said rabbits are boring."
+    },
+    {
+     "s": "F",
+     "t": "A snake! And Ruby?"
+    },
+    {
+     "s": "M",
+     "t": "Ruby's got a cat. It's very old and sleeps all day."
+    },
+    {
+     "s": "F",
+     "t": "And Ethan?"
+    },
+    {
+     "s": "M",
+     "t": "Ethan's got a tortoise. It's older than his dad – it's fifty!"
+    },
+    {
+     "s": "F",
+     "t": "Amazing. And Zara?"
+    },
+    {
+     "s": "M",
+     "t": "Zara's got a lizard. She wanted a spider, but her sister is scared of them."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Animals",
+     "questions": [
+      "Have you got a pet?",
+      "What's your favourite animal?"
+     ],
+     "extended": "Please tell me something about an animal you like."
+    },
+    {
+     "topic": "The countryside",
+     "questions": [
+      "Do you like going to the countryside?",
+      "What can you do in the countryside?"
+     ],
+     "extended": "Please tell me something about a place in nature you like."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different places to see animals. Do you like these places? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🦁",
+     "label": "a zoo"
+    },
+    {
+     "emoji": "🐠",
+     "label": "an aquarium"
+    },
+    {
+     "emoji": "🐄",
+     "label": "a farm"
+    },
+    {
+     "emoji": "🌲",
+     "label": "a forest"
+    },
+    {
+     "emoji": "📺",
+     "label": "a nature programme on TV"
+    }
+   ],
+   "prompts": [
+    "Do you think going to the zoo is exciting?",
+    "Is an aquarium interesting?",
+    "Do you think visiting a farm is fun?",
+    "Is walking in a forest a good way to see animals?",
+    "Which of these do you like best?"
+   ],
+   "followup": [
+    "Do you think animals should live in zoos? Why or why not?",
+    "Would you like to have a pet? Why?",
+    "What animal would you like to see in the wild?"
+   ],
+   "usefulLanguage": [
+    "I'd love to see ... because ...",
+    "I don't like ... very much because ...",
+    "... is better than ... because ...",
+    "I think animals should ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

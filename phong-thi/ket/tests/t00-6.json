@@ -1,0 +1,847 @@
+{
+ "id": "t00-6",
+ "topic": "00",
+ "testNo": 6,
+ "title": "Weekend Plans",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "CINEMA",
+     "text": "Saturday morning films for children: £3.\nAdults must come with children under 8.",
+     "options": [
+      "Adults can't watch the Saturday morning films.",
+      "Young children need an adult with them.",
+      "Children under 8 get free tickets."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Kim",
+     "text": "Lucy, Mum says you can stay at our house on Saturday night! Bring your sleeping bag – our spare bed is broken.",
+     "options": [
+      "Lucy should bring something to sleep in.",
+      "Kim wants Lucy to fix the spare bed.",
+      "Lucy's mum is going to stay at Kim's house."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "SWIMMING POOL",
+     "text": "Family swim: Sundays 10–12.\nInflatable toys allowed at this time only.",
+     "options": [
+      "The pool is only open on Sunday mornings.",
+      "Families can't swim on Sundays.",
+      "You can use inflatable toys in the pool on Sunday mornings."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "email",
+     "header": "From: Aunt Jo  To: Sam",
+     "text": "Sam, we're having a barbecue on Sunday for Grandad's birthday. Can you make your famous lemon cake? I'll buy everything else.",
+     "options": [
+      "Sam's aunt wants him to cook some food.",
+      "Sam needs to buy food for the barbecue.",
+      "The barbecue is for Sam's birthday."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "MARKET STALL",
+     "text": "Second-hand books – 50p each or 3 for £1.",
+     "options": [
+      "New books cost 50p.",
+      "It's cheaper to buy three books.",
+      "You can only buy three books at a time."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Ellie – I've gone to the garage to get the car washed. Back by 11. Then we can go to the shopping centre.",
+     "options": [
+      "Ellie's dad is buying a new car.",
+      "Ellie and her dad will go shopping after 11.",
+      "Ellie needs to wash the car before 11."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about how they spend their Saturdays.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Freya",
+     "text": "Saturday is my busiest day! In the morning I have a dance class for two hours, and after lunch I meet my friends in town. We don't buy much – we just look in the shops and get a milkshake. In the evening I'm usually so tired that I fall asleep in front of the TV. My mum says I should rest more, but I love it."
+    },
+    {
+     "label": "B",
+     "title": "Omar",
+     "text": "I play in a football team, and our matches are on Saturday mornings. My dad drives me and watches every game, even when it's raining. In the afternoon I go to my grandparents' flat. My grandma cooks a huge lunch, and my grandad teaches me to play chess. I've never won a game against him yet!"
+    },
+    {
+     "label": "C",
+     "title": "Hana",
+     "text": "I'm not a sporty person, so I spend Saturdays quietly. I get up late, then I go to the library and choose some books. In the afternoon I often help my mum in the garden – we grow our own vegetables. In the evening our family watches a film together and eats pizza. It's my favourite evening of the week."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who learns a game from an older family member?",
+     "answer": "B"
+    },
+    {
+     "q": "Who spends time with friends without spending much money?",
+     "answer": "A"
+    },
+    {
+     "q": "Who stays in bed longer than usual?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has a parent who thinks they do too much?",
+     "answer": "A"
+    },
+    {
+     "q": "Who does something outside even in bad weather?",
+     "answer": "B"
+    },
+    {
+     "q": "Who helps grow food?",
+     "answer": "C"
+    },
+    {
+     "q": "Who enjoys a meal with their whole family in the evening?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The Saturday market kid",
+   "text": "Every Saturday morning, fourteen-year-old Theo Grant gets up at six o'clock and goes to the town market. He isn't there to shop. He has his own stall, where he sells old toys and games.\n\nIt started last year when Theo's mum asked him to clear out his bedroom. 'I had boxes of toys I never played with,' he says. 'I didn't want to throw them away, so I decided to sell them.' On his first day he made twenty-five pounds.\n\nNow Theo buys old toys at car boot sales and online, cleans them and sometimes repairs them. 'Some old toys are worth a lot of money,' he explains. 'Last month I found a toy train for two pounds and sold it for forty.'\n\nTheo's parents help him carry the table and boxes, but he does everything else himself. 'The hardest part is the weather,' he says. 'In winter my hands get really cold, and when it rains, fewer people come.'\n\nTheo saves most of the money he makes. 'I want to buy a good computer,' he says. 'But I also give some money to the children's hospital, because I think every child should have toys to play with.'",
+   "items": [
+    {
+     "q": "Why did Theo start selling toys?",
+     "options": [
+      "He needed money for a computer.",
+      "He had toys he didn't use any more.",
+      "His mum wanted him to get a job."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Theo do with the toys he buys?",
+     "options": [
+      "He keeps the best ones.",
+      "He gives them to a hospital.",
+      "He makes them look better before selling them."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What do we learn about the toy train?",
+     "options": [
+      "Theo made a big profit on it.",
+      "It was Theo's favourite toy.",
+      "Theo bought it for forty pounds."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Theo find difficult?",
+     "options": [
+      "carrying the table",
+      "working in cold or wet weather",
+      "talking to customers"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Theo do with his money?",
+     "options": [
+      "He spends it all on toys.",
+      "He gives it all to his parents.",
+      "He keeps most of it."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part4": {
+   "title": "Parkrun",
+   "text": "Every Saturday at nine o'clock, thousands of people around the world {19} part in a free five-kilometre run called parkrun. It started in London in 2004 {20} just thirteen runners. Now there are parkruns in more than twenty countries.\n\nYou don't have to be a fast runner. Some people walk the whole way, and others run with their dogs or push babies in buggies. There is also a junior parkrun on Sundays {21} children aged four to fourteen.\n\nEveryone who finishes gets a time, and you can see your results online. Many people say parkrun has {22} their lives. 'I couldn't run for one minute when I started,' says Lisa, 52. 'Now I run every week and I've made lots of new friends.'\n\nParkrun needs volunteers to help each week. They {23} the times, give directions and clap for the runners. Volunteering is a great way to {24} involved if you don't want to run.",
+   "items": [
+    {
+     "options": [
+      "take",
+      "make",
+      "have"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "by",
+      "with",
+      "from"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "for",
+      "to",
+      "at"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "moved",
+      "turned",
+      "changed"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "look",
+      "record",
+      "listen"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "become",
+      "be",
+      "get"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Jack  To: Ben",
+     "text": "Hi Ben,\nAre you doing anything this Saturday? My cousin has given me two tickets {25} the ice hockey match in the city. Would you like to come with me? It starts at seven o'clock. My mum can drive us there, {26} we'll need to get the train home.\nJack"
+    },
+    {
+     "header": "From: Ben  To: Jack",
+     "text": "Hi Jack,\nWow, thanks! I've never seen {27} ice hockey match before. I'd love to come. My dad can pick us up from the station after the match, so that's no problem. What time should I come to {28} house? I'll bring some money for snacks. Do you know {29} it's cold inside the stadium? I don't want to freeze! I'm really looking forward to it. Thanks again {30} asking me.\nBen"
+    }
+   ],
+   "answers": [
+    [
+     "for",
+     "to"
+    ],
+    [
+     "but"
+    ],
+    [
+     "an",
+     "one"
+    ],
+    [
+     "your"
+    ],
+    [
+     "if",
+     "whether"
+    ],
+    [
+     "for"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You want to go to the cinema with your English friend, Kit, this weekend. Write an email to Kit.",
+   "points": [
+    "say which film you want to see",
+    "suggest a time to meet",
+    "say how you will get there"
+   ],
+   "model": "Hi Kit,\nDo you want to see the new superhero film this weekend? Let's meet at the cinema at two o'clock on Saturday. I'll go by bus because it stops near the cinema. Let me know!\nHuy"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦⚽🪟",
+     "caption": "a boy playing football in the garden kicks the ball towards a neighbour's window"
+    },
+    {
+     "emoji": "💥🪟😨",
+     "caption": "the ball breaks the neighbour's window"
+    },
+    {
+     "emoji": "👦👴🔧",
+     "caption": "the boy says sorry and helps the old neighbour repair the window"
+    }
+   ],
+   "model": "On Saturday afternoon, Leo was playing football in his garden. He kicked the ball very hard and it flew over the fence. Suddenly he heard a loud noise – the ball broke his neighbour's window! Leo felt terrible. He went next door and said sorry to Mr Brown. Then he helped him repair the window."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What are they going to do on Saturday?",
+     "options": [
+      {
+       "emoji": "🎳",
+       "label": "go bowling"
+      },
+      {
+       "emoji": "⛸️",
+       "label": "go ice skating"
+      },
+      {
+       "emoji": "🎬",
+       "label": "go to the cinema"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Do you want to go bowling on Saturday?"
+      },
+      {
+       "s": "M",
+       "t": "We went bowling last week. What about the new ice rink? I've never been ice skating."
+      },
+      {
+       "s": "F",
+       "t": "OK, let's try it! We can go to the cinema another time."
+      },
+      {
+       "s": "M",
+       "t": "Great."
+      }
+     ]
+    },
+    {
+     "q": "What did the girl buy at the market?",
+     "options": [
+      {
+       "emoji": "👜",
+       "label": "a bag"
+      },
+      {
+       "emoji": "🕯️",
+       "label": "a candle"
+      },
+      {
+       "emoji": "🖼️",
+       "label": "a picture"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Did you get anything at the market?"
+      },
+      {
+       "s": "F",
+       "t": "I wanted a bag, but they were all too big. There were some lovely candles too."
+      },
+      {
+       "s": "M",
+       "t": "So you didn't buy anything?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, I did – a small picture of the harbour for my bedroom wall."
+      }
+     ]
+    },
+    {
+     "q": "Where will the family have lunch on Sunday?",
+     "options": [
+      {
+       "emoji": "🏠",
+       "label": "at home"
+      },
+      {
+       "emoji": "🍽️",
+       "label": "at a restaurant"
+      },
+      {
+       "emoji": "🧺",
+       "label": "in the park"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are we having a picnic in the park on Sunday, Mum?"
+      },
+      {
+       "s": "F",
+       "t": "It's going to rain, so no. I wanted to try the new Italian restaurant, but it's closed on Sundays."
+      },
+      {
+       "s": "M",
+       "t": "Oh no."
+      },
+      {
+       "s": "F",
+       "t": "Don't worry, I'll cook roast chicken here."
+      }
+     ]
+    },
+    {
+     "q": "How much is a ticket for the concert?",
+     "options": [
+      {
+       "emoji": "🎟️",
+       "label": "£8"
+      },
+      {
+       "emoji": "🎟️",
+       "label": "£12"
+      },
+      {
+       "emoji": "🎟️",
+       "label": "£15"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "How much are the tickets for the school concert? Fifteen pounds?"
+      },
+      {
+       "s": "M",
+       "t": "No, that's for adults. Students pay twelve."
+      },
+      {
+       "s": "F",
+       "t": "And if we buy them early?"
+      },
+      {
+       "s": "M",
+       "t": "They're the same. It's only eight for children under ten."
+      }
+     ]
+    },
+    {
+     "q": "What time will they meet?",
+     "options": [
+      {
+       "emoji": "🕙",
+       "label": "10.00"
+      },
+      {
+       "emoji": "🕥",
+       "label": "10.30"
+      },
+      {
+       "emoji": "🕚",
+       "label": "11.00"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Shall we meet at ten?"
+      },
+      {
+       "s": "F",
+       "t": "I've got a piano lesson until half past ten."
+      },
+      {
+       "s": "M",
+       "t": "So half past ten?"
+      },
+      {
+       "s": "F",
+       "t": "I need time to get there. Let's say eleven."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a weekend festival in the park.",
+   "title": "Greenfield Park Festival",
+   "items": [
+    {
+     "label": "Festival starts on:",
+     "answer": [
+      "saturday"
+     ]
+    },
+    {
+     "label": "Opens at:",
+     "answer": [
+      "11",
+      "11.00",
+      "11:00",
+      "eleven",
+      "11 am",
+      "11 a.m."
+     ]
+    },
+    {
+     "label": "Children can try:",
+     "answer": [
+      "face painting"
+     ]
+    },
+    {
+     "label": "Best place for food: near the",
+     "answer": [
+      "lake",
+      "the lake"
+     ]
+    },
+    {
+     "label": "Bring:",
+     "answer": [
+      "a blanket",
+      "blanket",
+      "blankets"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hello, listeners! This weekend is the Greenfield Park Festival. It starts on Saturday and finishes on Sunday evening. The gates open at eleven in the morning, and the first band starts playing at twelve. There are lots of things for children. They can try face painting, and there's a magic show every hour. Last year we had a climbing wall, but not this year, I'm afraid. If you're hungry, the best place to go is near the lake, where you'll find food from all over the world. There aren't many seats, so bring a blanket to sit on the grass. Tickets are free for everyone. See you there!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Lily talking to her friend Max about her weekend.",
+   "items": [
+    {
+     "q": "Where did Lily go on Saturday?",
+     "options": [
+      "to the beach",
+      "to a theme park",
+      "to a farm"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who did Lily go with?",
+     "options": [
+      "her cousins",
+      "her classmates",
+      "her parents"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Which ride did Lily like best?",
+     "options": [
+      "the water ride",
+      "the big wheel",
+      "the roller coaster"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What problem did they have?",
+     "options": [
+      "They lost a bag.",
+      "The car broke down.",
+      "It started raining."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What will Lily do next weekend?",
+     "options": [
+      "study for a test",
+      "go to a party",
+      "visit her cousins"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Lily. Did you have a good weekend?"
+    },
+    {
+     "s": "F",
+     "t": "Brilliant, Max! On Saturday I went to Adventure World. My parents were busy, so my cousins took me. They're both eighteen."
+    },
+    {
+     "s": "M",
+     "t": "Cool. Did you go on the roller coaster?"
+    },
+    {
+     "s": "F",
+     "t": "Yes, but I was so scared that I closed my eyes! And the big wheel was a bit slow. The water ride was the best. We got completely wet and couldn't stop laughing."
+    },
+    {
+     "s": "M",
+     "t": "Sounds fun. Did anything go wrong?"
+    },
+    {
+     "s": "F",
+     "t": "Well, at about four o'clock it started to rain really hard, so lots of rides closed. We sat in a café for an hour. Luckily nobody lost anything!"
+    },
+    {
+     "s": "M",
+     "t": "Are you doing anything fun next weekend?"
+    },
+    {
+     "s": "F",
+     "t": "No – I've got a big science test on Monday, so I'll be at home with my books. My cousins invited me to a party, but I can't go."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about a shopping trip.",
+     "q": "What did she buy?",
+     "options": [
+      "shoes",
+      "a jacket",
+      "jeans"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "I went to town to buy new shoes, but I didn't like any of them. I tried on a nice jacket, but it was too expensive. In the end I got some jeans in the sale."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking about his weekend job.",
+     "q": "What does he like about the job?",
+     "options": [
+      "the money",
+      "the people",
+      "the hours"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "I work in a café on Sundays. The pay isn't very good, and I have to start at seven, which is early. But the other people who work there are really friendly – that's why I stay."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a mother talking to her son.",
+     "q": "What does she want him to do?",
+     "options": [
+      "clean his room",
+      "walk the dog",
+      "do his homework"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "I've already walked the dog, and you can do your homework tomorrow. But your bedroom is a mess. Please tidy it before your friends come."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a film.",
+     "q": "What did the boy think of the film?",
+     "options": [
+      "It was too long.",
+      "It was frightening.",
+      "It was funny."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you like the film?"
+      },
+      {
+       "s": "M",
+       "t": "The story was good, and it wasn't as scary as I thought. But three hours is too long for a film. I almost fell asleep."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about a sports centre.",
+     "q": "What is new at the sports centre?",
+     "options": [
+      "a gym",
+      "a café",
+      "a climbing wall"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "The sports centre has always had a gym and a small café. But this month they opened a climbing wall, and it's already very popular with young people."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Sophie talking to her mum about what her friends are doing this weekend. What is each friend doing?",
+   "people": [
+    "Emma",
+    "Jake",
+    "Mia",
+    "Noah",
+    "Grace"
+   ],
+   "options": [
+    "going camping",
+    "visiting a museum",
+    "playing tennis",
+    "going to a wedding",
+    "having a party",
+    "working in a shop",
+    "going fishing",
+    "seeing a band"
+   ],
+   "answers": [
+    "D",
+    "C",
+    "H",
+    "B",
+    "E"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "What are your friends doing this weekend, Sophie?"
+    },
+    {
+     "s": "F2",
+     "t": "Well, Emma's going to her aunt's wedding. She's got a new dress."
+    },
+    {
+     "s": "F",
+     "t": "Lovely. And Jake?"
+    },
+    {
+     "s": "F2",
+     "t": "Jake's playing tennis in a competition. He wanted to go fishing with his dad, but the competition is more important."
+    },
+    {
+     "s": "F",
+     "t": "What about Mia?"
+    },
+    {
+     "s": "F2",
+     "t": "Mia's going to see her favourite band in the city. She bought the tickets months ago."
+    },
+    {
+     "s": "F",
+     "t": "And Noah?"
+    },
+    {
+     "s": "F2",
+     "t": "Noah's visiting a science museum with his grandparents. He usually works in his uncle's shop on Saturdays, but not this week."
+    },
+    {
+     "s": "F",
+     "t": "And Grace?"
+    },
+    {
+     "s": "F2",
+     "t": "It's Grace's birthday, so she's having a party at her house. She invited me, but I'm going camping, remember?"
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Weekends",
+     "questions": [
+      "What do you usually do on Saturdays?",
+      "Who do you spend your weekends with?"
+     ],
+     "extended": "Please tell me something about your perfect weekend."
+    },
+    {
+     "topic": "Shopping",
+     "questions": [
+      "Where do you like going shopping?",
+      "What did you buy last time you went shopping?"
+     ],
+     "extended": "Please tell me something about your favourite shop."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things to do at the weekend. Do you like these different things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🛒",
+     "label": "going shopping"
+    },
+    {
+     "emoji": "🚴",
+     "label": "going for a bike ride"
+    },
+    {
+     "emoji": "🎮",
+     "label": "playing video games"
+    },
+    {
+     "emoji": "🍳",
+     "label": "cooking with your family"
+    },
+    {
+     "emoji": "🎡",
+     "label": "going to a theme park"
+    }
+   ],
+   "prompts": [
+    "Do you think going shopping is fun?",
+    "Is going for a bike ride healthy?",
+    "Do you think playing video games is boring?",
+    "Is cooking with your family interesting?",
+    "Which of these things do you like doing best?"
+   ],
+   "followup": [
+    "Do you prefer busy weekends or quiet weekends? Why?",
+    "What did you do last weekend?",
+    "Do you think young people should help at home at the weekend? Why?"
+   ],
+   "usefulLanguage": [
+    "I like ... because ...",
+    "I'm not keen on ...",
+    "... is more relaxing than ...",
+    "At the weekend I usually ...",
+    "What about you?"
+   ]
+  }
+ }
+}

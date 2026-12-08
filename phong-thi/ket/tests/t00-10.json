@@ -1,0 +1,861 @@
+{
+ "id": "t00-10",
+ "topic": "00",
+ "testNo": 10,
+ "title": "Game On",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "TENNIS CLUB",
+     "text": "Courts must be booked online.\nPlayers can use a court for one hour at a time.",
+     "options": [
+      "You can play for as long as you like.",
+      "You need to reserve a court on the internet.",
+      "You can book a court when you arrive."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Coach Dan",
+     "text": "Team – the match on Saturday is now at our ground, not at Hill School. Meet at 9.30 in the changing rooms.",
+     "options": [
+      "The team will play at home.",
+      "The team will travel to Hill School.",
+      "The match has been moved to a different day."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "SKATE PARK",
+     "text": "Helmets must be worn.\nChildren under 10 must have an adult with them.",
+     "options": [
+      "Only adults can use the skate park.",
+      "Helmets are only for children under 10.",
+      "Everyone needs to protect their head here."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "FOOTBALL BOOTS",
+     "text": "Size 5.\nFor use on grass only – not for indoor pitches.",
+     "options": [
+      "Don't wear these boots inside a sports hall.",
+      "These boots are good for any surface.",
+      "You can wear these boots indoors if they're clean."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: Swimming Club  To: Members",
+     "text": "The pool will be closed for two weeks from 1st August. Training will take place at the lake instead – bring a wetsuit.",
+     "options": [
+      "Training is cancelled in August.",
+      "Members will swim outdoors for two weeks.",
+      "Members can borrow wetsuits from the club."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Ollie – I've washed your basketball shirt. It's on the chair. Don't forget your water bottle this time!",
+     "options": [
+      "Ollie needs to wash his shirt.",
+      "Ollie's mum has bought him a new shirt.",
+      "Ollie forgot his water bottle before."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three young people talk about the sports they do.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Zoe",
+     "text": "I play water polo, which is like football in a swimming pool. You can't touch the bottom, so you have to swim the whole game – it's really tiring! I started last year because my older sister plays. We train three evenings a week. Next month our team is going to Spain for a tournament. I've never been abroad before, so I'm really excited."
+    },
+    {
+     "label": "B",
+     "title": "Ethan",
+     "text": "I do judo. My dad did it when he was young, and he took me to my first class when I was six. It's not just about fighting – you have to respect your partner and stay calm. I've got a brown belt now. I hurt my shoulder last year and couldn't train for three months, which was hard. Now I help teach the little kids."
+    },
+    {
+     "label": "C",
+     "title": "Mila",
+     "text": "I love climbing. There's an indoor climbing wall near my house, and I go every Saturday with my friends. It's great for your arms and your brain, because you have to plan how to get to the top. I'm a bit scared of heights, actually, but climbing is helping me with that. One day I'd like to climb a real mountain."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who began their sport because of a sister?",
+     "answer": "A"
+    },
+    {
+     "q": "Who had to stop for a while because of an injury?",
+     "answer": "B"
+    },
+    {
+     "q": "Who says their sport needs you to think carefully?",
+     "answer": "C"
+    },
+    {
+     "q": "Who will soon travel to another country?",
+     "answer": "A"
+    },
+    {
+     "q": "Who teaches younger people?",
+     "answer": "B"
+    },
+    {
+     "q": "Who is getting over a fear?",
+     "answer": "C"
+    },
+    {
+     "q": "Who does their sport with friends at the weekend?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The boy who couldn't swim",
+   "text": "Two years ago, thirteen-year-old Lucas Pereira couldn't swim at all. 'I was always the boy who sat by the pool,' he says. 'My friends went to the beach without me.'\n\nEverything changed when his family moved to a town by the sea. 'I knew I had to learn,' says Lucas. His mum found a teacher called Mr Hughes, who gave lessons at the local pool early every morning. 'For the first two weeks, I only practised putting my face in the water,' Lucas remembers. 'I felt silly, but Mr Hughes was very patient.'\n\nAfter six months, Lucas could swim a whole length of the pool. After a year, he joined the town swimming club. Last summer, he swam one kilometre in the sea to raise money for a lifeboat charity. 'The water was cold and the waves were big,' he says, 'but I didn't stop.'\n\nNow Lucas wants to train as a lifeguard. 'I want to help people,' he says. 'And I want to show other kids that it's never too late to learn something.'",
+   "items": [
+    {
+     "q": "How did Lucas feel before he could swim?",
+     "options": [
+      "He didn't mind.",
+      "He felt left out.",
+      "He was angry with his friends."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did Lucas decide to learn to swim?",
+     "options": [
+      "His school made him.",
+      "His friends asked him to.",
+      "His family moved near the sea."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Lucas say about his first lessons?",
+     "options": [
+      "He made very fast progress.",
+      "He did a very simple activity.",
+      "His teacher was strict."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Lucas do last summer?",
+     "options": [
+      "He swam to help a charity.",
+      "He won a swimming race.",
+      "He saved someone in the sea."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What message does Lucas want to give other young people?",
+     "options": [
+      "You can learn new things at any age.",
+      "Swimming in the sea is dangerous.",
+      "Everyone should become a lifeguard."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "The Olympic Games",
+   "text": "The modern Olympic Games {19} place for the first time in Athens, Greece, in 1896. There were only 241 athletes, and all of them were men. Today, more than ten thousand athletes from over two hundred countries {20} part, and there are almost as many women as men.\n\nThe Olympics happen every four years. There are Summer Games and Winter Games, and they are held in a {21} city each time. Cities spend years getting ready – they build new stadiums, hotels and even train lines.\n\nThe Olympic flag has five rings of different colours. They show that people from all over the world come {22} for the Games. At the opening ceremony, one athlete from each country carries their national flag.\n\nNew sports are sometimes {23} to the Olympics. In 2021, skateboarding and surfing appeared for the first time, and they were very popular with young {24}.",
+   "items": [
+    {
+     "options": [
+      "made",
+      "took",
+      "had"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "make",
+      "take",
+      "join"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "different",
+      "another",
+      "other"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "together",
+      "along",
+      "near"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "added",
+      "joined",
+      "put"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "winners",
+      "teams",
+      "fans"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Ryan  To: Alex",
+     "text": "Hi Alex,\nDo you want to come and watch me play basketball on Saturday? It's the final of the school competition! We're playing against Park School, who won last year. The match starts at two o'clock in {25} sports hall. My parents are coming, so you can sit {26} them.\nRyan"
+    },
+    {
+     "header": "From: Alex  To: Ryan",
+     "text": "Hi Ryan,\nOf course I'll come! I wouldn't miss it. I hope you win! Park School are very good, but your team has been playing really well this year. You've won every game {27} October! I'll bring my brother {28} – he loves basketball. I'm going to make a big sign to hold up. What colour {29} your team shirts? I want to make the sign the same colour. Good luck, and see you {30} Saturday!\nAlex"
+    }
+   ],
+   "answers": [
+    [
+     "the",
+     "our"
+    ],
+    [
+     "with",
+     "near",
+     "behind"
+    ],
+    [
+     "since"
+    ],
+    [
+     "too",
+     "along"
+    ],
+    [
+     "are"
+    ],
+    [
+     "on"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You watched a sports match last weekend. Write an email to your English friend, Charlie.",
+   "points": [
+    "say what sport you watched",
+    "say who you went with",
+    "say what happened in the match"
+   ],
+   "model": "Hi Charlie,\nLast Sunday I watched a football match at the city stadium. I went with my dad and my uncle. Our team was losing at half-time, but then they scored two goals and won!\nTuan"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🏃‍♀️🏁",
+     "caption": "a girl is running in a school race"
+    },
+    {
+     "emoji": "👧🤕👟",
+     "caption": "another girl falls down and hurts her knee"
+    },
+    {
+     "emoji": "👧🤝👧🏅",
+     "caption": "the first girl stops to help her and they finish the race together"
+    }
+   ],
+   "model": "It was sports day at school, and Lan was running in the 800-metre race. She was in second place when the girl in front of her fell and hurt her knee. Lan stopped and helped her get up. They walked to the finish line together. They didn't win, but everyone clapped and the teacher gave them a special prize."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Which sport does the boy do on Wednesdays?",
+     "options": [
+      {
+       "emoji": "🏊",
+       "label": "swimming"
+      },
+      {
+       "emoji": "🥋",
+       "label": "karate"
+      },
+      {
+       "emoji": "🏓",
+       "label": "table tennis"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Do you go swimming on Wednesdays?"
+      },
+      {
+       "s": "M",
+       "t": "I used to, but now I go on Mondays. On Wednesdays I play table tennis."
+      },
+      {
+       "s": "F",
+       "t": "And you still do karate?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, on Fridays."
+      }
+     ]
+    },
+    {
+     "q": "What did the girl win?",
+     "options": [
+      {
+       "emoji": "🏆",
+       "label": "a cup"
+      },
+      {
+       "emoji": "🥇",
+       "label": "a medal"
+      },
+      {
+       "emoji": "📜",
+       "label": "a certificate"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Congratulations on the race! Did you get a cup?"
+      },
+      {
+       "s": "F",
+       "t": "No, the cups were for the team competition. I got a gold medal!"
+      },
+      {
+       "s": "M",
+       "t": "Brilliant. Did everyone get a certificate?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, but the medal is much better."
+      }
+     ]
+    },
+    {
+     "q": "What time does the match start?",
+     "options": [
+      {
+       "emoji": "🕒",
+       "label": "3.00"
+      },
+      {
+       "emoji": "🕞",
+       "label": "3.30"
+      },
+      {
+       "emoji": "🕓",
+       "label": "4.00"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Does the hockey match start at half past three?"
+      },
+      {
+       "s": "F",
+       "t": "No, that's when the bus leaves. The match starts at three."
+      },
+      {
+       "s": "M",
+       "t": "So we need to get there before three."
+      },
+      {
+       "s": "F",
+       "t": "Yes, and it finishes at about four."
+      }
+     ]
+    },
+    {
+     "q": "What does the boy need to buy?",
+     "options": [
+      {
+       "emoji": "🧤",
+       "label": "gloves"
+      },
+      {
+       "emoji": "👟",
+       "label": "trainers"
+      },
+      {
+       "emoji": "🎒",
+       "label": "a sports bag"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What do you need for the running club? A new sports bag?"
+      },
+      {
+       "s": "M",
+       "t": "No, my bag's fine. And I've got gloves for winter."
+      },
+      {
+       "s": "F",
+       "t": "So what do you need?"
+      },
+      {
+       "s": "M",
+       "t": "New trainers. My old ones have got holes in them."
+      }
+     ]
+    },
+    {
+     "q": "Where is the girl's tennis racket?",
+     "options": [
+      {
+       "emoji": "🚗",
+       "label": "in the car"
+      },
+      {
+       "emoji": "🚪",
+       "label": "behind the door"
+      },
+      {
+       "emoji": "🛏️",
+       "label": "under the bed"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Dad, have you seen my tennis racket? It's not behind the door."
+      },
+      {
+       "s": "M",
+       "t": "Did you look under your bed?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, it's not there."
+      },
+      {
+       "s": "M",
+       "t": "Oh, I remember. It's in the car. You left it there after your lesson."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a charity bike ride.",
+   "title": "Coast Bike Ride",
+   "items": [
+    {
+     "label": "Length of ride:",
+     "answer": [
+      "40 km",
+      "40 kilometres",
+      "40",
+      "forty kilometres",
+      "40km"
+     ]
+    },
+    {
+     "label": "Starts from the:",
+     "answer": [
+      "harbour",
+      "the harbour"
+     ]
+    },
+    {
+     "label": "Riders must be at least:",
+     "answer": [
+      "12",
+      "twelve",
+      "12 years old"
+     ]
+    },
+    {
+     "label": "Lunch stop at:",
+     "answer": [
+      "seaview farm"
+     ]
+    },
+    {
+     "label": "Money will help the:",
+     "answer": [
+      "children's hospital",
+      "childrens hospital",
+      "the children's hospital"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi everyone. On Sunday the twentieth of May, we're having our Coast Bike Ride. It's forty kilometres long, and it's quite flat, so you don't need to be an expert. The ride starts from the harbour at nine o'clock and finishes at the lighthouse. Riders must be at least twelve years old, and if you're under sixteen, you need to ride with an adult. Everyone must wear a helmet. Halfway, we'll stop for lunch at Seaview Farm – that's S-E-A-V-I-E-W Farm. The farmer will give everyone free soup! All the money we collect will help the children's hospital in our town. Last year we raised three thousand pounds. Let's do even better this year!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Mia talking to her friend Leo about a new sport she has tried.",
+   "items": [
+    {
+     "q": "What new sport has Mia tried?",
+     "options": [
+      "sailing",
+      "kayaking",
+      "surfing"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why did Mia try the sport?",
+     "options": [
+      "She saw it in a film.",
+      "Her cousin does it.",
+      "It was a birthday present."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Mia find difficult?",
+     "options": [
+      "standing up on the board",
+      "swimming in big waves",
+      "carrying the board"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Mia say about the teacher?",
+     "options": [
+      "He was very funny.",
+      "He was very young.",
+      "He was very strict."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What will Mia do next?",
+     "options": [
+      "buy her own board",
+      "have more lessons",
+      "enter a competition"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Mia. What did you do at the weekend?"
+    },
+    {
+     "s": "F",
+     "t": "I went surfing for the first time, Leo! My parents gave me a lesson for my birthday. I've always wanted to try it."
+    },
+    {
+     "s": "M",
+     "t": "Is that because of your cousin? He goes sailing, doesn't he?"
+    },
+    {
+     "s": "F",
+     "t": "Yes, he sails, but I prefer surfing. It looks so cool."
+    },
+    {
+     "s": "M",
+     "t": "Was it hard?"
+    },
+    {
+     "s": "F",
+     "t": "The board was really heavy, but the teacher helped me carry it. The waves weren't very big, so swimming was fine. The really hard part was standing up – I fell off about fifty times!"
+    },
+    {
+     "s": "M",
+     "t": "What was the teacher like?"
+    },
+    {
+     "s": "F",
+     "t": "He was about forty, and he made jokes all the time. He made everyone laugh, even when we fell in the water."
+    },
+    {
+     "s": "M",
+     "t": "Are you going to buy a board?"
+    },
+    {
+     "s": "F",
+     "t": "Not yet – they're really expensive. I'm going to have five more lessons first. Then maybe!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about a football match.",
+     "q": "Why was she disappointed?",
+     "options": [
+      "Her team lost.",
+      "She didn't play.",
+      "It rained all the time."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Our team won 3–0, and the weather was lovely. But the coach kept me on the bench the whole game. I really wanted to play."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his mum.",
+     "q": "What does he want to do?",
+     "options": [
+      "join a gym",
+      "go to a match",
+      "play golf"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Mum, can I join the gym in town? My friends go every Tuesday. It's only ten pounds a month for teenagers."
+      },
+      {
+       "s": "F",
+       "t": "Let me talk to your dad first."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a teacher talking to students.",
+     "q": "What must students bring for the PE lesson?",
+     "options": [
+      "a towel",
+      "a racket",
+      "a drink"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Tomorrow we're going swimming instead of playing badminton, so you won't need your rackets. Please bring a towel. There's a water machine at the pool, so you don't need a drink."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a game on TV.",
+     "q": "Who won the game?",
+     "options": [
+      "the Lions",
+      "the Tigers",
+      "Nobody won."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Did you watch the game last night? Did the Lions win?"
+      },
+      {
+       "s": "F",
+       "t": "They were winning until the last minute. Then the Tigers scored, so it was 2–2."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a sports centre.",
+     "q": "What is the problem at the sports centre?",
+     "options": [
+      "The pool is too cold.",
+      "The changing rooms are dirty.",
+      "There isn't enough parking."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "I like the new sports centre. The pool is warm and the changing rooms are always clean. But the car park is far too small. I often have to park in the next street."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Jake talking to his grandmother about the sports his cousins do. Which sport does each cousin do?",
+   "people": [
+    "Anna",
+    "Max",
+    "Sophie",
+    "Tom",
+    "Lily"
+   ],
+   "options": [
+    "basketball",
+    "cycling",
+    "dancing",
+    "golf",
+    "horse riding",
+    "ice skating",
+    "running",
+    "volleyball"
+   ],
+   "answers": [
+    "F",
+    "B",
+    "E",
+    "A",
+    "G"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Tell me about your cousins, Jake. Is Anna still dancing?"
+    },
+    {
+     "s": "M",
+     "t": "No, Grandma. She stopped dancing last year. Now she does ice skating. She's really good!"
+    },
+    {
+     "s": "F",
+     "t": "And Max?"
+    },
+    {
+     "s": "M",
+     "t": "Max goes cycling every weekend. He rode a hundred kilometres last month."
+    },
+    {
+     "s": "F",
+     "t": "Goodness! What about Sophie?"
+    },
+    {
+     "s": "M",
+     "t": "Sophie goes horse riding. She wants her own horse, but they're very expensive."
+    },
+    {
+     "s": "F",
+     "t": "And Tom? He's very tall now."
+    },
+    {
+     "s": "M",
+     "t": "Yes, that's why he plays basketball. He thought about volleyball, but his school doesn't have a team."
+    },
+    {
+     "s": "F",
+     "t": "And little Lily?"
+    },
+    {
+     "s": "M",
+     "t": "Lily goes running with her mum. She's doing a five-kilometre race next month. Her dad plays golf, but Lily thinks it's boring."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Sport",
+     "questions": [
+      "What sports do you play?",
+      "Do you like watching sport on TV?"
+     ],
+     "extended": "Please tell me something about your favourite sport."
+    },
+    {
+     "topic": "Free time",
+     "questions": [
+      "What do you do after school?",
+      "Who do you play sport with?"
+     ],
+     "extended": "Please tell me something about a sport you would like to try."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different sports. Do you like these sports? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "⚽",
+     "label": "football"
+    },
+    {
+     "emoji": "🏊",
+     "label": "swimming"
+    },
+    {
+     "emoji": "🧗",
+     "label": "climbing"
+    },
+    {
+     "emoji": "🏸",
+     "label": "badminton"
+    },
+    {
+     "emoji": "🚴",
+     "label": "cycling"
+    }
+   ],
+   "prompts": [
+    "Do you think football is exciting?",
+    "Is swimming good for you?",
+    "Do you think climbing is dangerous?",
+    "Is badminton easy?",
+    "Which of these sports do you like best?"
+   ],
+   "followup": [
+    "Do you prefer team sports or doing sport on your own? Why?",
+    "What sport do people in your country like most?",
+    "Do you think everyone should do sport? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I think ... is fun because ...",
+    "I'm not very good at ...",
+    "... is more dangerous than ...",
+    "I'd like to try ...",
+    "How about you?"
+   ]
+  }
+ }
+}

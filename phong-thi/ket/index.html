@@ -362,7 +362,7 @@ function route(){
   if(typeof closeExam==="function" && document.getElementById("xp")) closeExam();
   TTS.stop(); clearInterval(timerInt);
   const h = location.hash.replace("#","");
-  const mt = h.match(/^(t\d\d-\d)(?:\/(rw|l|s|v))?$/);
+  const mt = h.match(/^(t\d\d-\d+)(?:\/(rw|l|s|v))?$/);
   if(h.startsWith("bo/")) setPage(h.slice(3));
   else if(mt && cache[mt[1]]){ if(kGrant(mt[1])) openTest(mt[1], mt[2]); else lockPage(mt[1]); }
   else home();
@@ -383,7 +383,7 @@ function lastScore(id){ const r = store.get("res:"+id, null); if(!r) return ""; 
   f("rw-all-test","R"); f("l-all-test","L"); if(p.length) return "Test: "+p.join(" · ");
   const n = Object.keys(r).length; return n ? `✓ đã làm ${n} phần` : ""; }
 function mixBox(){
-  const ids = Object.keys(cache).filter(id=>id.startsWith("t00-")).sort();
+  const ids = Object.keys(cache).filter(id=>id.startsWith("t00-")).sort((x,y)=>cache[x].testNo-cache[y].testNo);
   if(!ids.length) return "";
   return `<section class="box mixbox"><h2 style="margin-top:0">🧩 Đề tổng hợp <small style="font-weight:400;color:var(--muted);font-size:14px">không theo chủ điểm · đủ 4 kỹ năng · đúng format thi hiện hành</small></h2>
     <p style="margin:0 0 10px;color:var(--muted)">Mỗi đề trộn từ vựng và tình huống của nhiều chủ điểm, giống đề thi thật: Reading & Writing 7 part, Listening 5 part, Speaking 2 part.</p>
@@ -763,6 +763,6 @@ boot();
 </script>
 <script src="player.js?v=202612081100"></script>
 <script src="../../assets/config.js"></script>
-<script src="../../assets/core.js?v=202612081100"></script>
+<script src="../../assets/core.js?v=202612081300"></script>
 </body>
 </html>

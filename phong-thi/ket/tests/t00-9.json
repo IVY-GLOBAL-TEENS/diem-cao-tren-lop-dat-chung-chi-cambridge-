@@ -1,0 +1,862 @@
+{
+ "id": "t00-9",
+ "topic": "00",
+ "testNo": 9,
+ "title": "Food for Thought",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "PIZZA PLACE",
+     "text": "Order two large pizzas and get a free drink.\nOffer not available at weekends.",
+     "options": [
+      "You can get a free drink on Saturdays.",
+      "Drinks are free with every pizza.",
+      "The offer is only from Monday to Friday."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "message",
+     "header": "Nina",
+     "text": "Mum, I'm making pancakes for breakfast tomorrow, but we've got no eggs. Can you buy some on your way home?",
+     "options": [
+      "Nina wants her mum to get something from the shop.",
+      "Nina has already made the pancakes.",
+      "Nina's mum is making breakfast tomorrow."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "CHOCOLATE BISCUITS",
+     "text": "May contain nuts.\nStore in a cool, dry place.",
+     "options": [
+      "These biscuits are made only with nuts.",
+      "Keep these biscuits somewhere that isn't warm.",
+      "You must put these biscuits in the fridge."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sign",
+     "header": "SCHOOL KITCHEN",
+     "text": "Staff only beyond this point.\nStudents please wait at the counter.",
+     "options": [
+      "Students mustn't go into the kitchen.",
+      "The kitchen staff will bring food to your table.",
+      "Students can help in the kitchen."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: Cooking Club  To: Members",
+     "text": "Next week we're making curry. If you don't eat meat, tell Mrs Wood by Friday and she'll buy vegetables for you.",
+     "options": [
+      "Everyone will make a vegetable curry.",
+      "Members who don't eat meat should contact the teacher.",
+      "Members need to buy their own vegetables."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Kids – dinner is in the oven. It needs 20 more minutes. Don't eat the cake – it's for Grandma's visit tomorrow!",
+     "options": [
+      "The children can eat the cake after dinner.",
+      "The dinner is ready to eat now.",
+      "The cake is for a family member."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about cooking.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Lucas",
+     "text": "I started cooking when I was nine because my mum worked late and I was always hungry when I got home from school. At first I only made toast and eggs, but now I can make lots of things. My speciality is spaghetti with tomato sauce. My little sisters say it's better than a restaurant's! I don't follow recipes – I just try things."
+    },
+    {
+     "label": "B",
+     "title": "Priya",
+     "text": "My grandmother is the best cook I know, and she's teaching me to make Indian food. Every Sunday I go to her house and we cook together. It takes hours, but it's fun. I'm going to enter a young chefs' competition next month with one of her recipes. I'm nervous, but she says I'm ready."
+    },
+    {
+     "label": "C",
+     "title": "Josh",
+     "text": "I don't really like cooking, but I love baking. Cakes, cookies, bread – I make something almost every weekend. Last year I started selling my cupcakes at school events, and I made enough money to buy a new mixer. My friends always ask me to make their birthday cakes. Baking is like science – you have to measure everything exactly."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who learned to cook because they had to?",
+     "answer": "A"
+    },
+    {
+     "q": "Who has earned money from their food?",
+     "answer": "C"
+    },
+    {
+     "q": "Who is going to take part in a contest?",
+     "answer": "B"
+    },
+    {
+     "q": "Who cooks without using instructions?",
+     "answer": "A"
+    },
+    {
+     "q": "Who compares their hobby to a school subject?",
+     "answer": "C"
+    },
+    {
+     "q": "Who spends a long time on their cooking?",
+     "answer": "B"
+    },
+    {
+     "q": "Who gets praise from younger family members?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The restaurant run by teenagers",
+   "text": "Once a month, a small restaurant in Bristol becomes very special. For one evening, all the cooks, waiters and managers are teenagers from local schools.\n\nThe idea came from a chef called Sarah Bell. 'I wanted to show young people that working in a restaurant can be exciting,' she says. 'Many of them think it's just washing dishes.' The teenagers plan the menu, buy the food and cook everything themselves. Sarah only helps if there is a problem.\n\nSixteen-year-old Kieran has worked there five times. 'The first night was a disaster,' he laughs. 'We burnt the potatoes and forgot to put sugar in the dessert! But we learned from our mistakes.' Now Kieran is the head cook, and he gives instructions to the younger students.\n\nThe evenings are always full. Customers pay what they want, and all the money goes to a food bank that helps poor families. Last year the teenagers raised more than eight thousand pounds.\n\nSeveral students have found jobs in restaurants after school. 'I never thought I'd be a chef,' says Kieran. 'Now it's my dream.'",
+   "items": [
+    {
+     "q": "Why did Sarah Bell start the project?",
+     "options": [
+      "to find cheap workers for her restaurant",
+      "to change young people's ideas about restaurant work",
+      "to teach teenagers to wash dishes"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Sarah do on the restaurant nights?",
+     "options": [
+      "She cooks the main dishes.",
+      "She chooses the menu.",
+      "She helps only when it's necessary."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happened on Kieran's first night?",
+     "options": [
+      "They made some mistakes with the food.",
+      "Not many customers came.",
+      "Kieran was the head cook."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How much do customers pay?",
+     "options": [
+      "a fixed price",
+      "whatever they decide",
+      "nothing at all"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How has Kieran changed?",
+     "options": [
+      "He now wants a career as a chef.",
+      "He has started his own restaurant.",
+      "He doesn't enjoy cooking any more."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "The history of the sandwich",
+   "text": "The sandwich is one of the most popular foods in the world, but where did it {19} from? The story says that in the 1760s, an Englishman called John Montagu, the Earl of Sandwich, was playing cards. He didn't want to {20} the game to eat, so he asked for some meat between two pieces of bread. His friends liked the idea and {21} asking for 'the same as Sandwich'.\n\nOf course, people ate bread with food inside it long {22} the Earl. But his name is the one we still use today.\n\nNow there are thousands of different sandwiches. In the UK, people eat about eleven billion sandwiches every year! The most popular {23} is chicken, followed by cheese. Some people think the perfect sandwich is very simple. Others like to {24} lots of different things on top of each other.",
+   "items": [
+    {
+     "options": [
+      "go",
+      "become",
+      "come"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "stop",
+      "close",
+      "shut"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "stopped",
+      "started",
+      "opened"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "after",
+      "before",
+      "since"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "type",
+      "sort",
+      "filling"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "put",
+      "make",
+      "do"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Tom  To: Anna",
+     "text": "Hi Anna,\nIt's my mum's birthday on Saturday and I want to cook her a special dinner. You're really good at cooking. Can you give me some ideas? It can't be too difficult because I'm not {25} good cook! She loves fish and she doesn't eat much meat. I've got about twenty pounds to spend {26} the food.\nTom"
+    },
+    {
+     "header": "From: Anna  To: Tom",
+     "text": "Hi Tom,\nWhat a lovely idea! Why don't you make salmon with potatoes and green beans? It's easy and it doesn't take long. You just put the salmon in the oven {27} about fifteen minutes. For dessert, you could make a fruit salad – your mum will love it. If you want, I can come to your house on Saturday afternoon and help you. I'm not doing {28} that day. Make sure you buy everything on Friday so you don't run out {29} time. Your mum is lucky to have a son like you! Let me know {30} you need me.\nAnna"
+    }
+   ],
+   "answers": [
+    [
+     "a"
+    ],
+    [
+     "on"
+    ],
+    [
+     "for"
+    ],
+    [
+     "anything"
+    ],
+    [
+     "of"
+    ],
+    [
+     "if",
+     "when",
+     "whether"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You cooked a meal for your family last weekend. Write an email to your English friend, Jamie.",
+   "points": [
+    "say what you cooked",
+    "say who helped you",
+    "say what your family thought of it"
+   ],
+   "model": "Hi Jamie,\nLast Sunday I cooked fried rice with chicken and vegetables for my family. My older sister helped me cut the vegetables. Everyone said it was delicious, and my dad ate two plates!\nKhoa"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦🍳📖",
+     "caption": "a boy reads a recipe and starts making pancakes"
+    },
+    {
+     "emoji": "🥞🔥😱",
+     "caption": "the pancake burns and there is smoke in the kitchen"
+    },
+    {
+     "emoji": "👨👦🥞😊",
+     "caption": "his father helps him and they eat pancakes together"
+    }
+   ],
+   "model": "On Sunday morning, Duc wanted to make pancakes for his family. He found a recipe in a book and started cooking. But he forgot about the first pancake and it burnt! There was smoke everywhere. His dad came into the kitchen and helped him. Together they made lots of delicious pancakes and ate them with honey."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What will they have for dessert?",
+     "options": [
+      {
+       "emoji": "🍰",
+       "label": "cake"
+      },
+      {
+       "emoji": "🍎",
+       "label": "fruit"
+      },
+      {
+       "emoji": "🍦",
+       "label": "ice cream"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is there any cake left for dessert?"
+      },
+      {
+       "s": "F",
+       "t": "No, your brother ate the last piece. There's some fruit."
+      },
+      {
+       "s": "M",
+       "t": "I had an apple at lunch. Is there any ice cream?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, in the freezer. Let's have that."
+      }
+     ]
+    },
+    {
+     "q": "What does the girl need for the recipe?",
+     "options": [
+      {
+       "emoji": "🧈",
+       "label": "butter"
+      },
+      {
+       "emoji": "🥛",
+       "label": "milk"
+      },
+      {
+       "emoji": "🍯",
+       "label": "honey"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Dad, I'm making cookies. Have we got butter?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, there's lots. And milk."
+      },
+      {
+       "s": "F",
+       "t": "Good. The recipe also needs honey."
+      },
+      {
+       "s": "M",
+       "t": "Oh, we finished it yesterday. I'll go and buy some."
+      }
+     ]
+    },
+    {
+     "q": "Where are they going to eat tonight?",
+     "options": [
+      {
+       "emoji": "🍜",
+       "label": "noodle bar"
+      },
+      {
+       "emoji": "🍔",
+       "label": "burger restaurant"
+      },
+      {
+       "emoji": "🍕",
+       "label": "pizza restaurant"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we go to the pizza restaurant tonight?"
+      },
+      {
+       "s": "M",
+       "t": "We went there on Friday. What about burgers?"
+      },
+      {
+       "s": "F",
+       "t": "I'm trying not to eat so much meat. Let's go to the new noodle bar."
+      },
+      {
+       "s": "M",
+       "t": "OK, good idea."
+      }
+     ]
+    },
+    {
+     "q": "How much did the boy pay for lunch?",
+     "options": [
+      {
+       "emoji": "💷",
+       "label": "£4.50"
+      },
+      {
+       "emoji": "💷",
+       "label": "£5.20"
+      },
+      {
+       "emoji": "💷",
+       "label": "£6.00"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "How much was your lunch? Six pounds?"
+      },
+      {
+       "s": "M",
+       "t": "The pasta was four fifty, and I had a juice for seventy pence."
+      },
+      {
+       "s": "F",
+       "t": "So five pounds twenty."
+      },
+      {
+       "s": "M",
+       "t": "That's right."
+      }
+     ]
+    },
+    {
+     "q": "What does the boy usually have for breakfast?",
+     "options": [
+      {
+       "emoji": "🥣",
+       "label": "cereal"
+      },
+      {
+       "emoji": "🍞",
+       "label": "toast"
+      },
+      {
+       "emoji": "🍳",
+       "label": "eggs"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What do you have for breakfast? Cereal?"
+      },
+      {
+       "s": "M",
+       "t": "I used to, but now I usually have toast with jam."
+      },
+      {
+       "s": "F",
+       "t": "Not eggs?"
+      },
+      {
+       "s": "M",
+       "t": "Only at the weekend, when my dad cooks."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a cooking course for teenagers.",
+   "title": "Summer Cooking Course",
+   "items": [
+    {
+     "label": "Course lasts:",
+     "answer": [
+      "5 days",
+      "five days"
+     ]
+    },
+    {
+     "label": "Lessons start at:",
+     "answer": [
+      "10",
+      "10.00",
+      "10:00",
+      "ten",
+      "10 am",
+      "10 a.m."
+     ]
+    },
+    {
+     "label": "On the last day, cook for your:",
+     "answer": [
+      "family",
+      "families",
+      "parents"
+     ]
+    },
+    {
+     "label": "Bring an:",
+     "answer": [
+      "apron"
+     ]
+    },
+    {
+     "label": "Teacher's name: Chef",
+     "answer": [
+      "morrow"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hello, everyone. This summer we're running a cooking course for teenagers at the community centre. The course lasts five days, from Monday to Friday. Lessons start at ten o'clock and finish at two, and you'll eat what you cook for lunch! Each day we'll cook food from a different country – Italy, Mexico, Japan, India and France. On the last day, your families are invited, and you'll cook a big meal for them. We give you all the food and equipment, but please bring an apron to keep your clothes clean. Your teacher is Chef Morrow – that's M-O-R-R-O-W. He has worked in restaurants in London and Paris. Places cost sixty pounds, and you can book at reception."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Katie talking to her friend Sam about a food festival.",
+   "items": [
+    {
+     "q": "Who did Katie go to the festival with?",
+     "options": [
+      "her parents",
+      "her aunt",
+      "her best friend"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What food did Katie like most?",
+     "options": [
+      "Spanish paella",
+      "Thai soup",
+      "Greek salad"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Katie think of the festival?",
+     "options": [
+      "It was too expensive.",
+      "It was too crowded.",
+      "It was well organised."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Katie buy to take home?",
+     "options": [
+      "some cheese",
+      "some spices",
+      "some bread"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What will Katie do next year?",
+     "options": [
+      "help at the festival",
+      "go on a different day",
+      "have a stall"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Katie. Did you go to the food festival at the weekend?"
+    },
+    {
+     "s": "F",
+     "t": "Yes, Sam! I went with my aunt. My parents wanted to come too, but they were busy."
+    },
+    {
+     "s": "M",
+     "t": "What did you eat?"
+    },
+    {
+     "s": "F",
+     "t": "Lots! I tried a Thai soup, which was too spicy for me, and a Greek salad, which was OK. But the paella from the Spanish stall was the best thing I've ever eaten!"
+    },
+    {
+     "s": "M",
+     "t": "Sounds amazing. Was it expensive?"
+    },
+    {
+     "s": "F",
+     "t": "Not really – most things were about three pounds. The problem was that there were too many people. We had to wait twenty minutes for everything."
+    },
+    {
+     "s": "M",
+     "t": "Did you bring anything home?"
+    },
+    {
+     "s": "F",
+     "t": "I looked at the cheese and bread stalls, but I bought some Indian spices for my mum. She loves cooking curry."
+    },
+    {
+     "s": "M",
+     "t": "Will you go again next year?"
+    },
+    {
+     "s": "F",
+     "t": "Definitely! But I'll go on the Friday, not the Saturday. My aunt says it's much quieter then."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about school lunches.",
+     "q": "What does he say about the new lunches?",
+     "options": [
+      "They're healthier.",
+      "They're cheaper.",
+      "They're bigger."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "The school changed the lunch menu this term. The price is the same and the portions aren't bigger, but there are more vegetables and less fried food. My mum is very happy."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to a shop assistant.",
+     "q": "What does she want to buy?",
+     "options": [
+      "a birthday cake",
+      "some bread",
+      "some biscuits"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Hello. I'd like a box of those chocolate biscuits, please. Oh, and do you make birthday cakes? Not today – I just want to know for next month."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a restaurant.",
+     "q": "Why does he like the restaurant?",
+     "options": [
+      "the friendly staff",
+      "the beautiful view",
+      "the low prices"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "The food at the Harbour Café is good but quite expensive, and the waiters are a bit slow. But you can sit by the window and look at the boats and the sea. That's why I always go back."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a picnic.",
+     "q": "What will the boy bring?",
+     "options": [
+      "drinks",
+      "sandwiches",
+      "fruit"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "I'll make the sandwiches for the picnic, and Ella's bringing fruit."
+      },
+      {
+       "s": "M",
+       "t": "OK, so I'll bring the drinks. Lemonade?"
+      },
+      {
+       "s": "F",
+       "t": "Perfect."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a mother talking to her daughter.",
+     "q": "Why can't the daughter have a snack?",
+     "options": [
+      "It's too late.",
+      "Dinner is nearly ready.",
+      "She has already eaten too much."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F2",
+       "t": "Mum, can I have a biscuit?"
+      },
+      {
+       "s": "F",
+       "t": "Not now, darling. Dinner will be ready in ten minutes, and I don't want you to spoil your appetite."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Ella talking to her dad about the food each friend is bringing to a class party. What is each person bringing?",
+   "people": [
+    "Ben",
+    "Lucy",
+    "Omar",
+    "Hannah",
+    "Leo"
+   ],
+   "options": [
+    "biscuits",
+    "cake",
+    "crisps",
+    "fruit",
+    "juice",
+    "pizza",
+    "sandwiches",
+    "sweets"
+   ],
+   "answers": [
+    "F",
+    "B",
+    "G",
+    "D",
+    "E"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "So, Ella, what's everyone bringing to the class party?"
+    },
+    {
+     "s": "F",
+     "t": "Ben's bringing pizza. His dad works in a pizza restaurant, so he can get it cheaply."
+    },
+    {
+     "s": "M",
+     "t": "Great! And Lucy?"
+    },
+    {
+     "s": "F",
+     "t": "Lucy's making a big chocolate cake. She wanted to bring biscuits, but cake is more special."
+    },
+    {
+     "s": "M",
+     "t": "What about Omar?"
+    },
+    {
+     "s": "F",
+     "t": "Omar's bringing sandwiches – cheese and chicken ones."
+    },
+    {
+     "s": "M",
+     "t": "And Hannah?"
+    },
+    {
+     "s": "F",
+     "t": "Hannah's bringing fruit. Her mum doesn't want her to bring sweets."
+    },
+    {
+     "s": "M",
+     "t": "Sensible. And Leo?"
+    },
+    {
+     "s": "F",
+     "t": "Leo's bringing juice. Lots of bottles! And I'm bringing crisps, remember?"
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Food",
+     "questions": [
+      "What's your favourite food?",
+      "What do you usually eat for lunch?"
+     ],
+     "extended": "Please tell me something about a meal you enjoyed recently."
+    },
+    {
+     "topic": "Cooking",
+     "questions": [
+      "Can you cook?",
+      "Who cooks in your family?"
+     ],
+     "extended": "Please tell me something about a dish from your country."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different places to eat. Do you like eating in these places? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏠",
+     "label": "at home"
+    },
+    {
+     "emoji": "🍽️",
+     "label": "in a restaurant"
+    },
+    {
+     "emoji": "🍔",
+     "label": "at a fast food restaurant"
+    },
+    {
+     "emoji": "🧺",
+     "label": "at a picnic"
+    },
+    {
+     "emoji": "🏫",
+     "label": "in the school canteen"
+    }
+   ],
+   "prompts": [
+    "Do you think eating at home is nice?",
+    "Is eating in a restaurant exciting?",
+    "Do you think fast food is good for you?",
+    "Is having a picnic fun?",
+    "Which of these places do you like eating in best?"
+   ],
+   "followup": [
+    "Do you prefer eating with your family or with friends? Why?",
+    "What food do you never eat?",
+    "Do you think young people should learn to cook? Why?"
+   ],
+   "usefulLanguage": [
+    "I love eating ... because ...",
+    "I don't often eat ... because ...",
+    "... is healthier than ...",
+    "My favourite dish is ...",
+    "Do you like ...?"
+   ]
+  }
+ }
+}

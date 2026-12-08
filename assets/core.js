@@ -196,7 +196,7 @@
   }
   function ketSet(code) {
     const out = [];
-    String(code || "").split("~").forEach((g) => { const [id, ...ps] = g.split("."); if (!/^t\d\d-\d$/.test(id)) return;
+    String(code || "").split("~").forEach((g) => { const [id, ...ps] = g.split("."); if (!/^t\d\d-\d+$/.test(id)) return;
       ps.forEach((x) => { const m = x.match(/^(rw|l|s)(\d?)$/); if (m) out.push({ id, paper: m[1], pn: m[2] ? +m[2] : 0 }); }); });
     return out;
   }

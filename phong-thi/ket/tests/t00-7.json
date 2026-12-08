@@ -1,0 +1,862 @@
+{
+ "id": "t00-7",
+ "topic": "00",
+ "testNo": 7,
+ "title": "School Days",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "EXAM ROOM",
+     "text": "Mobile phones must be switched off and left in your bag at the back of the room.",
+     "options": [
+      "You can keep your phone with you if it's switched off.",
+      "Put your phone away before the exam starts.",
+      "Bags are not allowed in the exam room."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Rosa",
+     "text": "Hi Ana, can you lend me your history notes? I missed Tuesday's lesson because I was at the dentist. I'll give them back tomorrow.",
+     "options": [
+      "Rosa wants to borrow something from Ana.",
+      "Rosa wants to help Ana with history.",
+      "Rosa was ill on Tuesday."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "SCIENCE LAB",
+     "text": "Wear safety glasses at all times.\nNo eating or drinking.",
+     "options": [
+      "You can have a drink in the lab if you're careful.",
+      "You only need glasses for some experiments.",
+      "You must always protect your eyes in here."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "email",
+     "header": "From: Mr Lee  To: Class 9C",
+     "text": "There's no PE tomorrow because the sports hall is being painted. We'll have an extra maths lesson instead. Bring your calculators.",
+     "options": [
+      "Students will do maths instead of sport.",
+      "PE will be outside tomorrow.",
+      "Students need to buy calculators."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "LOST PROPERTY",
+     "text": "Items left here for more than one month will be given to charity.",
+     "options": [
+      "You can buy lost things here for charity.",
+      "Collect your things within a month.",
+      "Lost things are kept here for a year."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Mrs Hill",
+     "text": "Josh – your story was excellent, but please check your spelling before you hand in your work next time.",
+     "options": [
+      "Josh needs to write his story again.",
+      "Mrs Hill didn't like Josh's story.",
+      "Josh should look for spelling mistakes in future."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three students talk about their favourite school subjects.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Leo",
+     "text": "My favourite subject is art. Our teacher, Ms Reed, lets us try lots of different things – painting, clay, even making short films. Last term one of my paintings was chosen for an exhibition in the town hall, which made my parents very proud. I'm not very good at maths, but in art there's no wrong answer, so I feel relaxed."
+    },
+    {
+     "label": "B",
+     "title": "Isabel",
+     "text": "I love geography because I want to travel all over the world. We learn about volcanoes, rivers and different countries. Last month we went on a trip to the coast to study the cliffs, and we had to write a report. It was hard work, but I got the top mark in the class. I'd like to be a scientist who studies the weather."
+    },
+    {
+     "label": "C",
+     "title": "Ryan",
+     "text": "Music is my favourite subject. I play the drums in the school band, and we practise twice a week after school. I didn't like music at primary school because we only sang songs, but now we use computers to write our own music. We're performing at the end-of-year concert in July, and I'm a bit nervous!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who had their work shown in a public place?",
+     "answer": "A"
+    },
+    {
+     "q": "Who did better than everyone else in their class?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has changed their opinion of the subject?",
+     "answer": "C"
+    },
+    {
+     "q": "Who feels calm in their favourite lesson?",
+     "answer": "A"
+    },
+    {
+     "q": "Who is worried about a future event?",
+     "answer": "C"
+    },
+    {
+     "q": "Who went somewhere outside school to learn?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has a job in mind for the future?",
+     "answer": "B"
+    }
+   ]
+  },
+  "part3": {
+   "title": "A school on the water",
+   "text": "In the north of Bangladesh, many villages are under water for several months every year because of heavy rain. In the past, this meant children couldn't go to school. Then an architect called Mohammed Rezwan had an idea: if the children can't get to school, the school can go to the children.\n\nIn 2002, he started schools on boats. Each boat has one classroom with desks, books and a computer. The roof has solar panels, so the computers work even without electricity from the village. Every morning, the boat travels along the river and stops at different villages to pick up students. Then it parks, and lessons begin.\n\nAbout thirty children study on each boat. After school, the boat takes them home again. Some boats are also libraries, and in the evening adults come to borrow books and learn new skills, such as farming in wet conditions.\n\nToday there are more than twenty school boats, and the idea has been copied in other countries, including Nigeria and Cambodia. 'Every child has the right to learn,' says Rezwan. 'Water shouldn't stop them.'",
+   "items": [
+    {
+     "q": "Why couldn't some children go to school in the past?",
+     "options": [
+      "Their villages were too far from a city.",
+      "Their parents needed them to work.",
+      "Water made it impossible to get there."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How do the computers on the boats get power?",
+     "options": [
+      "from the sun",
+      "from the village",
+      "from the boat's engine"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happens every morning?",
+     "options": [
+      "Children swim to the boat.",
+      "The boat collects children from villages.",
+      "Teachers walk to each village."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who uses the boats in the evening?",
+     "options": [
+      "older people who want to learn",
+      "teachers who need to prepare lessons",
+      "children who need extra help"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do we learn about the school boats today?",
+     "options": [
+      "They only exist in Bangladesh.",
+      "There are fewer than before.",
+      "People in other places have started them too."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part4": {
+   "title": "Why do students wear uniforms?",
+   "text": "In many countries, students wear a school uniform every day. In the UK, uniforms have been common {19} more than a hundred years, but in other places, like Canada and the USA, most students wear their own clothes.\n\nPeople who like uniforms say they make everyone {20} equal. Nobody worries about wearing the most fashionable clothes, and parents don't have to {21} so much money on new things. Some teachers also think students work better when they are dressed for school.\n\nHowever, many students say uniforms are uncomfortable and boring. They want to {22} their own style. In some schools, students have a 'non-uniform day' once a term. They pay a small amount of money to wear their own clothes, and the school gives the money to {23}.\n\nWhat do you think? Would you {24} wear a uniform or your own clothes to school?",
+   "items": [
+    {
+     "options": [
+      "since",
+      "for",
+      "during"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "watch",
+      "look",
+      "see"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "pay",
+      "spend",
+      "buy"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "show",
+      "tell",
+      "say"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "charity",
+      "help",
+      "gift"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "prefer",
+      "rather",
+      "better"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Mia  To: Lucas",
+     "text": "Hi Lucas,\nDid you finish the science homework? I'm stuck on question four. I don't understand {25} we have to do. Mr Shaw said we need to draw a graph, but I don't know which numbers to use. Can you help me? We could meet in the library before school tomorrow {26} you have time.\nMia"
+    },
+    {
+     "header": "From: Lucas  To: Mia",
+     "text": "Hi Mia,\nYes, I finished it last night. Question four was the {27} difficult one! You need to use the numbers from the table on page 32. Put the days of the week along the bottom {28} the temperatures up the side. Then join the points with a line. It's easier {29} it sounds! I'll meet you in the library at 8.15. I'll bring my homework so you can see what I did. Don't worry – you'll be fine. See you {30} the morning!\nLucas"
+    }
+   ],
+   "answers": [
+    [
+     "what"
+    ],
+    [
+     "if"
+    ],
+    [
+     "most"
+    ],
+    [
+     "and"
+    ],
+    [
+     "than"
+    ],
+    [
+     "in"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You have started a new school club. Write an email to your English friend, Sam.",
+   "points": [
+    "say what the club is",
+    "say who is in the club",
+    "say what you did at the first meeting"
+   ],
+   "model": "Hi Sam,\nI've started a photography club at my school! There are eight students in it, and our art teacher helps us. At the first meeting, we took photos of the school garden and chose the best ones.\nVy"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧📚😴",
+     "caption": "a girl falls asleep while studying late at night"
+    },
+    {
+     "emoji": "⏰😱🏃‍♀️",
+     "caption": "in the morning she wakes up late and runs to school"
+    },
+    {
+     "emoji": "🏫📝😊",
+     "caption": "she arrives just in time for the test and does well"
+    }
+   ],
+   "model": "The night before her English test, Mai studied until very late and fell asleep at her desk. In the morning she didn't hear her alarm clock. When she woke up, it was already half past seven! She ran all the way to school and arrived just in time. The test was easy, and she got a great mark."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Which lesson is first today?",
+     "options": [
+      {
+       "emoji": "🔬",
+       "label": "science"
+      },
+      {
+       "emoji": "🗺️",
+       "label": "geography"
+      },
+      {
+       "emoji": "🎨",
+       "label": "art"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Have we got science first today?"
+      },
+      {
+       "s": "F",
+       "t": "No, that's on Tuesdays. Today we start with geography, and art is after lunch."
+      },
+      {
+       "s": "M",
+       "t": "Oh no, I didn't bring my geography book."
+      },
+      {
+       "s": "F",
+       "t": "You can share mine."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy lose?",
+     "options": [
+      {
+       "emoji": "🧮",
+       "label": "calculator"
+      },
+      {
+       "emoji": "✏️",
+       "label": "pencil case"
+      },
+      {
+       "emoji": "🔑",
+       "label": "locker key"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "What are you looking for, Tom? Your pencil case?"
+      },
+      {
+       "s": "M",
+       "t": "No, that's in my bag. I can't find the key for my locker, and my calculator's in there."
+      },
+      {
+       "s": "F",
+       "t": "Ask Mr Price. He's got another key."
+      },
+      {
+       "s": "M",
+       "t": "Good idea."
+      }
+     ]
+    },
+    {
+     "q": "How will the girl get to school tomorrow?",
+     "options": [
+      {
+       "emoji": "🚌",
+       "label": "by bus"
+      },
+      {
+       "emoji": "🚶‍♀️",
+       "label": "on foot"
+      },
+      {
+       "emoji": "🚗",
+       "label": "by car"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you walking to school tomorrow?"
+      },
+      {
+       "s": "F",
+       "t": "No, I've got to take my big art project, so Mum's driving me."
+      },
+      {
+       "s": "M",
+       "t": "Lucky you. I'm getting the bus as usual."
+      },
+      {
+       "s": "F",
+       "t": "Do you want a lift?"
+      }
+     ]
+    },
+    {
+     "q": "What time does the school trip leave?",
+     "options": [
+      {
+       "emoji": "🕗",
+       "label": "8.00"
+      },
+      {
+       "emoji": "🕣",
+       "label": "8.30"
+      },
+      {
+       "emoji": "🕘",
+       "label": "9.00"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Does the coach leave at nine on Friday?"
+      },
+      {
+       "s": "M",
+       "t": "Mrs Clark changed it. It leaves at eight now, so we need to be there at half past seven."
+      },
+      {
+       "s": "F",
+       "t": "That's so early!"
+      },
+      {
+       "s": "M",
+       "t": "I know."
+      }
+     ]
+    },
+    {
+     "q": "Which club does the boy want to join?",
+     "options": [
+      {
+       "emoji": "♟️",
+       "label": "chess club"
+      },
+      {
+       "emoji": "🎭",
+       "label": "drama club"
+      },
+      {
+       "emoji": "🤖",
+       "label": "robot club"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you going to join the chess club again this year?"
+      },
+      {
+       "s": "M",
+       "t": "I'm bored of chess. My friends want me to do drama, but I'd rather join the new robot club."
+      },
+      {
+       "s": "F",
+       "t": "That sounds great."
+      },
+      {
+       "s": "M",
+       "t": "Yes, we're going to build a robot that can play football!"
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a head teacher talking about a school sports day.",
+   "title": "Sports Day",
+   "items": [
+    {
+     "label": "Date:",
+     "answer": [
+      "14th june",
+      "14 june",
+      "june 14th",
+      "june 14",
+      "the 14th of june",
+      "14th of june"
+     ]
+    },
+    {
+     "label": "Students should arrive at:",
+     "answer": [
+      "8.30",
+      "8:30",
+      "half past eight"
+     ]
+    },
+    {
+     "label": "Wear a T-shirt in the colour of your:",
+     "answer": [
+      "team"
+     ]
+    },
+    {
+     "label": "New race this year:",
+     "answer": [
+      "egg and spoon race",
+      "egg-and-spoon race",
+      "egg and spoon"
+     ]
+    },
+    {
+     "label": "Parents can buy:",
+     "answer": [
+      "sandwiches",
+      "sandwich"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Good morning, everyone. Our sports day will be on the fourteenth of June. If it rains, we'll move it to the following Monday. Please arrive at school at half past eight – that's fifteen minutes earlier than usual. You don't need to wear your school uniform. Instead, wear a T-shirt in the colour of your team – red, blue, green or yellow. There will be running races, the long jump and the high jump, and this year we've got something new – an egg and spoon race for everyone! Parents are welcome to come and watch. They can buy sandwiches and drinks from the stall near the main entrance. The money will go towards new books for the library."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Ella talking to her friend Jamie about a school project.",
+   "items": [
+    {
+     "q": "What is the project about?",
+     "options": [
+      "the history of the town",
+      "animals in the park",
+      "the town's old buildings"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who is Ella working with?",
+     "options": [
+      "her best friend",
+      "two classmates",
+      "her older brother"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Ella find the most useful information?",
+     "options": [
+      "on the internet",
+      "at the museum",
+      "in her grandmother's photos"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What has Ella still got to do?",
+     "options": [
+      "take some photos",
+      "write the introduction",
+      "make a poster"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When must the project be finished?",
+     "options": [
+      "next Monday",
+      "next Wednesday",
+      "next Friday"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Ella. How's your project going?"
+    },
+    {
+     "s": "F",
+     "t": "Quite well, Jamie. We're doing the history of our town, from the old market to the new shopping centre."
+    },
+    {
+     "s": "M",
+     "t": "Are you doing it with Katie?"
+    },
+    {
+     "s": "F",
+     "t": "No, Katie's in a different group. I'm working with Tom and Sara from our class. My brother offered to help, but we wanted to do it ourselves."
+    },
+    {
+     "s": "M",
+     "t": "Where did you get your information?"
+    },
+    {
+     "s": "F",
+     "t": "We looked online, and we went to the museum, but the best thing was my grandmother's old photos. She's got hundreds of the town from fifty years ago!"
+    },
+    {
+     "s": "M",
+     "t": "Wow. Is it nearly finished?"
+    },
+    {
+     "s": "F",
+     "t": "Almost. We've taken photos of the town today and made the poster. I just need to write the introduction."
+    },
+    {
+     "s": "M",
+     "t": "When do you have to give it to the teacher? Friday?"
+    },
+    {
+     "s": "F",
+     "t": "No, Wednesday. And we're presenting it to the class on Friday."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about his new teacher.",
+     "q": "What does he like about her?",
+     "options": [
+      "She's very funny.",
+      "She explains things clearly.",
+      "She gives little homework."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Our new maths teacher isn't very funny, and she gives us lots of homework. But when she explains something, I understand it immediately. I've never been good at maths before."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her mother about lunch.",
+     "q": "What does the girl want for lunch tomorrow?",
+     "options": [
+      "a sandwich",
+      "pasta",
+      "soup"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Mum, can I take a sandwich to school tomorrow? The canteen has pasta on Thursdays and I don't like it."
+      },
+      {
+       "s": "F2",
+       "t": "What about the soup?"
+      },
+      {
+       "s": "F",
+       "t": "It's always cold. Just a cheese sandwich, please."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a teacher talking to a class.",
+     "q": "Why is the class going to the library?",
+     "options": [
+      "to return books",
+      "to do research",
+      "to meet a writer"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "This afternoon we're going to the library, but not to borrow or return books. A famous children's writer is visiting, and she's going to talk to us about her new book."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about an exam.",
+     "q": "How does the boy feel about the exam?",
+     "options": [
+      "confident",
+      "nervous",
+      "bored"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you worried about the English exam tomorrow?"
+      },
+      {
+       "s": "M",
+       "t": "Not really. I've revised every evening this week, and I did well in the practice test. I think I'll be fine."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking about her school.",
+     "q": "What would she like to change?",
+     "options": [
+      "the start time",
+      "the uniform",
+      "the lunch break"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "I like my school. The uniform's OK, and starting at half past eight isn't too bad. But we only have thirty minutes for lunch, which isn't enough. I wish it was longer."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Ben talking to his dad about which subject each of his teachers teaches. What does each teacher teach?",
+   "people": [
+    "Mr Ford",
+    "Ms Ali",
+    "Mrs Kent",
+    "Mr Blake",
+    "Miss Young"
+   ],
+   "options": [
+    "art",
+    "English",
+    "French",
+    "history",
+    "maths",
+    "music",
+    "PE",
+    "science"
+   ],
+   "answers": [
+    "G",
+    "C",
+    "D",
+    "H",
+    "F"
+   ],
+   "script": [
+    {
+     "s": "M2",
+     "t": "So, Ben, tell me about your new teachers. Who's Mr Ford?"
+    },
+    {
+     "s": "M",
+     "t": "He teaches PE. He's really strict – we have to run round the field ten times!"
+    },
+    {
+     "s": "M2",
+     "t": "And Ms Ali?"
+    },
+    {
+     "s": "M",
+     "t": "She's our French teacher. She lived in Paris for ten years. She wanted to teach English, but they needed a French teacher."
+    },
+    {
+     "s": "M2",
+     "t": "What about Mrs Kent?"
+    },
+    {
+     "s": "M",
+     "t": "Mrs Kent teaches history. She tells us great stories about kings and queens."
+    },
+    {
+     "s": "M2",
+     "t": "And Mr Blake?"
+    },
+    {
+     "s": "M",
+     "t": "He teaches science. We did an experiment with fire on the first day!"
+    },
+    {
+     "s": "M2",
+     "t": "And Miss Young?"
+    },
+    {
+     "s": "M",
+     "t": "She's the music teacher. She plays the piano and the guitar. She also helps with art club, but she doesn't teach art."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "School",
+     "questions": [
+      "What's your favourite subject?",
+      "How do you get to school?"
+     ],
+     "extended": "Please tell me something about your school."
+    },
+    {
+     "topic": "Teachers",
+     "questions": [
+      "Who is your favourite teacher?",
+      "What does he or she teach?"
+     ],
+     "extended": "Please tell me something about a lesson you enjoyed."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different school activities. Do you like these different activities? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🔬",
+     "label": "doing science experiments"
+    },
+    {
+     "emoji": "🎼",
+     "label": "playing in the school band"
+    },
+    {
+     "emoji": "🏃",
+     "label": "doing sports day"
+    },
+    {
+     "emoji": "📖",
+     "label": "reading in the library"
+    },
+    {
+     "emoji": "🧑‍🤝‍🧑",
+     "label": "working in groups"
+    }
+   ],
+   "prompts": [
+    "Do you think doing science experiments is exciting?",
+    "Is playing in the school band fun?",
+    "Do you think sports day is a good idea?",
+    "Is reading in the library boring?",
+    "Which of these activities do you like best?"
+   ],
+   "followup": [
+    "Do you prefer working alone or in groups? Why?",
+    "What clubs are there at your school?",
+    "Do you think students have too much homework? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I think ... is useful because ...",
+    "I'm not very good at ...",
+    "... is more interesting than ...",
+    "At my school we ...",
+    "Do you agree?"
+   ]
+  }
+ }
+}
