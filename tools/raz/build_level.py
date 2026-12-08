@@ -50,8 +50,8 @@ def asr(path):
     raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, np.float32)
     if audio.size < 1600: return []
-    segs, _ = model.transcribe(audio, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
-    return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or []) if w.word.strip()]
+    segs, _ = model.transcribe(audio, language="en", beam_size=1, word_timestamps=True, vad_filter=True, condition_on_previous_text=False, hallucination_silence_threshold=1.0)
+    return [(w.word.strip(), w.start, w.end, w.probability) for s in segs for w in (s.words or []) if w.word.strip()]
 # ---------- chữ trang PDF ----------
 JUNK = re.compile(r"(readinga-z|LEVELED BOOK|BENCHMARK|•\s*Level\s|Level\s+\w+\s*$|^\s*\d+\s*$)", re.I)
 def page_idx(p, n):
@@ -65,18 +65,8 @@ def page_tokens(p, n):
     t = t.replace("-\n", "").replace(" ", " ").replace("­", "")
     lines = [ln for ln in t.split("\n") if ln.strip() and not JUNK.search(ln)]
     return " ".join(lines).split()
-def textify(words, ptoks):
-    """Chữ hiển thị cho 1 đoạn: lấy nguyên văn PDF (đúng chính tả, dấu câu) ở phần khớp giọng đọc; khớp kém thì dùng chữ nhận dạng."""
-    a = [norm(w) for w, *_ in words]; b = [norm(x) for x in ptoks]
-    if not a: return ""
-    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
-    hit = [(blk.b, blk.b + blk.size) for blk in sm.get_matching_blocks() if blk.size]
-    got = sum(e - s for s, e in hit)
-    if hit and got / len(a) >= 0.6:
-        lo, hi = hit[0][0], hit[-1][1]
-        return " ".join(ptoks[lo:hi]).strip()
-    s = " ".join(w for w, *_ in words).strip(); return s[:1].upper() + s[1:]
 def chunks(words):
+    """Chia lời đọc dài thành đoạn ngắn theo câu (≤ ~24 từ, ≤ ~13 giây) để em nhại dễ và AI chấm chính xác."""
     if len(words) <= 26: return [words]
     sents, cur = [], []
     for w in words:
@@ -84,12 +74,47 @@ def chunks(words):
         if re.search(r"[.!?…][\"'”’)]*$", w[0]): sents.append(cur); cur = []
     if cur: sents.append(cur)
     out, acc = [], []
-    for s in sents:
-        if acc and (len(acc) + len(s) > 24 or s[-1][2] - acc[0][1] > 13): out.append(acc); acc = []
-        acc = acc + s
+    for s_ in sents:
+        if acc and (len(acc) + len(s_) > 24 or s_[-1][2] - acc[0][1] > 13): out.append(acc); acc = []
+        acc = acc + s_
     if acc:
         if out and len(acc) <= 4: out[-1] = out[-1] + acc
         else: out.append(acc)
+    return out
+def clip_items(words, ptoks):
+    """Ghép lời đọc mẫu (Whisper) với chữ trang PDF.
+    Trả về các đoạn [(chữ hiển thị, s, e)] – chữ lấy nguyên văn PDF (đúng chính tả, dấu câu); bỏ phần Whisper 'bịa' ở cuối/đầu (nhạc, im lặng)."""
+    a = [norm(w) for w, *_ in words]; b = [norm(x) for x in ptoks]
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    amap = {}
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            if a[blk.a + k]: amap[blk.a + k] = blk.b + k
+    real = [i for i, x in enumerate(a) if x]
+    ok = len(amap) >= max(2, 0.5 * len(real))
+    if ok:  # cắt phần ngoài khoảng khớp
+        i0, i1 = min(amap), max(amap) + 1
+        words = words[i0:i1]; amap = {i - i0: j for i, j in amap.items() if i0 <= i < i1}
+    else:  # không khớp PDF: giữ từ Whisper chắc chắn
+        words = [w for w in words if w[3] >= 0.55]
+        if len(words) < 2: return []
+    parts = chunks(words); out = []; pos = 0; start = 0
+    for ci, ws in enumerate(parts):
+        i_end = pos + len(ws)
+        if ok:
+            idx = [amap[i] for i in range(pos, i_end) if i in amap]
+            if ci == len(parts) - 1: end = max(amap.values()) + 1
+            else:
+                nxt = [amap[i] for i in range(i_end, i_end + len(parts[ci + 1])) if i in amap]
+                lead = next((k for k in range(i_end, i_end + len(parts[ci + 1])) if k in amap), i_end) - i_end
+                end = (nxt[0] - lead) if nxt else (max(idx) + 1 if idx else start)
+                end = max(end, start)
+            if ci == 0: start = min(amap.values())
+            t = " ".join(ptoks[start:end]).strip(); start = end
+        else:
+            t = " ".join(w for w, *_ in ws).strip(); t = t[:1].upper() + t[1:]
+        if t: out.append((t, ws[0][1], ws[-1][2]))
+        pos = i_end
     return out
 # ---------- dựng từng sách ----------
 books, seen = [], set()
@@ -120,13 +145,11 @@ for a, p, sc in (pairs[:MAXB] if MAXB else pairs):
         if not words: continue
         ptoks = page_tokens(p, n)
         base = "Bìa" if n == 0 else f"Trang {n}" + (" · khung phụ" if kind in ("side", "capt") else "")
-        parts = chunks(words)
-        for j, ws in enumerate(parts):
-            t = textify(ws, ptoks)
-            if not t: continue
+        parts = clip_items(words, ptoks)
+        for j, (t, s0, e0) in enumerate(parts):
             it = {"n": n, "label": base + (f" ({j + 1}/{len(parts)})" if len(parts) > 1 else ""), "t": t, "a": k["id"]}
             if len(parts) > 1:
-                it["s"] = round(max(0, ws[0][1] - 0.12), 2); it["e"] = round(ws[-1][2] + 0.3, 2)
+                it["s"] = round(max(0, s0 - 0.15), 2); it["e"] = round(e0 + 0.3, 2)
             pages.append(it)
     if len(pages) < 2: print("  bỏ (không đủ đoạn)", bid, len(clips), "clip,", sum(1 for x in paths if x), "tải được", flush=True); continue
     # ảnh: bìa (repo) + ảnh trang ghép dọc (Release)
