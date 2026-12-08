@@ -520,7 +520,9 @@ const ACTIONS = {
     const P = PropertiesService.getScriptProperties();
     const region = String(req.region || P.getProperty('AZURE_SPEECH_REGION') || 'southeastasia').trim().toLowerCase();
     if (!/^[a-z0-9]{3,30}$/.test(region)) fail_('Vùng (region) không hợp lệ, ví dụ: southeastasia.');
-    const az = String(req.azure || '').trim(), gm = String(req.gemini || '').trim();
+    let az = String(req.azure || '').trim(), gm = String(req.gemini || '').trim();
+    // Khoá Google (AIza… hoặc dạng mới AQ.…) lỡ dán vào ô Azure → tự chuyển sang Gemini.
+    if (/^(AIza|AQ\.)/.test(az) && !gm) { gm = az; az = ''; }
     if (az === '-') P.deleteProperty('AZURE_SPEECH_KEY');
     else if (az) {
       if (!/^[A-Za-z0-9]{20,100}$/.test(az)) fail_('Khoá Azure không đúng dạng (chép KEY 1 trong mục Keys and Endpoint).');
@@ -531,7 +533,7 @@ const ACTIONS = {
     P.setProperty('AZURE_SPEECH_REGION', region);
     if (gm === '-') P.deleteProperty('GEMINI_API_KEY');
     else if (gm) {
-      if (!/^[\w-]{20,120}$/.test(gm)) fail_('Khoá Gemini không đúng dạng.');
+      if (!/^[\w.\-]{20,250}$/.test(gm)) fail_('Khoá Gemini không đúng dạng.');
       const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { muteHttpExceptions: true, headers: { 'x-goog-api-key': gm } });
       if (r.getResponseCode() !== 200) fail_('Google từ chối khoá Gemini này (mã ' + r.getResponseCode() + ').');
       P.setProperty('GEMINI_API_KEY', gm);
@@ -608,7 +610,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 14 }; },
+  ping() { return { version: 15 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
