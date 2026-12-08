@@ -39,6 +39,7 @@ cands.sort(reverse=True); usedA, usedP, pairs = set(), set(), []
 for sc, ai, pi in cands:
     if sc < 0.55 or ai in usedA or pi in usedP: continue
     usedA.add(ai); usedP.add(pi); pairs.append((auds[ai], pdfs[pi], round(sc, 2)))
+for a, p, sc in pairs[:5]: print("  ghép:", a["name"], "<->", p["name"], sc, flush=True)
 print(L, "ghép được", len(pairs), "/", len(auds), "thư mục audio;", len(pdfs), "PDF", flush=True)
 noaudio = [{"file": p["name"], "pdf": p["id"]} for i, p in enumerate(pdfs) if i not in usedP]
 # ---------- Whisper ----------
@@ -89,7 +90,8 @@ def chunks(words):
 # ---------- dựng từng sách ----------
 books, seen = [], set()
 KORD = {"text": 0, "capt": 1, "side": 2}
-for a, p, sc in pairs:
+MAXB = int(os.environ.get('MAXB') or 0)
+for a, p, sc in (pairs[:MAXB] if MAXB else pairs):
     bid = f"{LO}-{pslug(p['name'])}"[:60]
     while bid in seen: bid += "x"
     seen.add(bid); os.makedirs(f"/tmp/a/{bid}", exist_ok=True)
@@ -109,7 +111,8 @@ for a, p, sc in pairs:
         if not path: continue
         n, _, _, kind, k = c
         try: words = asr(path)
-        except Exception as e: print("  lỗi nhận dạng", path, e, flush=True); continue
+        except Exception as e:
+            import traceback; traceback.print_exc(); print("  lỗi nhận dạng", path, e, flush=True); continue
         if not words: continue
         ptoks = page_tokens(p, n)
         base = "Bìa" if n == 0 else f"Trang {n}" + (" · khung phụ" if kind in ("side", "capt") else "")
@@ -121,7 +124,7 @@ for a, p, sc in pairs:
             if len(parts) > 1:
                 it["s"] = round(max(0, ws[0][1] - 0.12), 2); it["e"] = round(ws[-1][2] + 0.3, 2)
             pages.append(it)
-    if len(pages) < 2: print("  bỏ (không đủ đoạn)", bid, flush=True); continue
+    if len(pages) < 2: print("  bỏ (không đủ đoạn)", bid, len(clips), "clip,", sum(1 for x in paths if x), "tải được", flush=True); continue
     # ảnh: bìa (repo) + ảnh trang ghép dọc (Release)
     body = open(get(p["id"], f"/tmp/a/{bid}.pdf") or "/dev/null", "rb").read()
     try: doc = fitz.open(stream=body, filetype="pdf")
