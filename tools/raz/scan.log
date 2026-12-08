@@ -1,0 +1,30 @@
+A {'Audio': 39, 'PDF': 43, 'Worksheet': 42}
+AA {'Audio': 39, 'PDF': 43, 'Worksheet': 42}
+B {'Audio': 39, 'PDF': 44, 'Worksheet': 45}
+C {'Audio': 39, 'PDF': 44, 'Worksheet': 44}
+D {'Audio': 39, 'PDF': 45, 'Worksheet': 46}
+F {'Audio': 39, 'PDF': 43, 'Worksheet': 45}
+G {'Audio': 39, 'PDF': 45, 'Worksheet': 46}
+H {'Audio': 40, 'PDF': 44, 'Worksheet': 45}
+I {'Audio': 38, 'PDF': 45, 'Worksheet': 45}
+J {'Audio': 41, 'PDF': 46, 'Worksheet': 45}
+K {'Audio': 40, 'PDF': 43, 'Worksheet': 41}
+L {'Audio': 41, 'PDF': 46, 'Worksheet': 45}
+M {'Audio': 39, 'PDF': 44, 'Worksheet': 43}
+N {'Audio': 39, 'PDF': 45, 'Worksheet': 48}
+O {'Audio': 7, 'PDF': 46, 'Worksheet': 48}
+P {'Audio': 39, 'PDF': 45, 'Worksheet': 45}
+Q {'Audio': 43, 'PDF': 47, 'Worksheet': 49}
+R {'Audio': 47, 'PDF': 50, 'Worksheet': 50}
+S {'Audio': 32, 'PDF': 42, 'Worksheet': 42}
+T {'Audio': 25, 'PDF': 40, 'Worksheet': 40}
+U {'Audio': 35, 'PDF': 38, 'Worksheet': 41}
+V {'Audio': 36, 'PDF': 39, 'Worksheet': 39}
+W {'Audio': 37, 'PDF': 39, 'Worksheet': 39}
+X {'Audio': 30, 'PDF': 38, 'Worksheet': 5}
+Y {'Audio': 35, 'PDF': 42, 'Worksheet': 7}
+Z {'Audio': 35, 'PDF': 37, 'Worksheet': 9}
+Tổng số tệp: 17414
+/home/runner/.local/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+Dung lượng theo loại (MB): {'jpg': 264, 'mp3': 4028, 'pdf': 3032, 'dab': 21, 'do': 0, 'gif': 0, 'db': 0}
