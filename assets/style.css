@@ -973,3 +973,20 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .pk-test.mix{background:linear-gradient(135deg,#fff,#fff6dc)}
 
 .sh-lvrow{display:flex;gap:8px;flex-wrap:wrap}.sh-lvrow select{max-width:300px}.sh-lvrow input{flex:1;min-width:200px}
+
+/* Trả bài · quay video trên web · chờ chấm trong báo cáo tuần */
+.td-ret{margin:6px 0 2px;background:#ffe8e3;border-left:4px solid #e5484d;border-radius:12px;padding:6px 10px;font-size:14px;white-space:pre-wrap}
+.td-ret.big{font-size:15px;margin-bottom:12px}
+.pf-badge.ret{background:#e5484d;font-size:13px}
+.as-ret{color:#c62828}
+.nt-card.nt-ret .nt-ic{background:#ffe8e3}
+.sm-retf{margin-top:12px;border:1px dashed #f3b0a5}
+.sm-retf summary{cursor:pointer}
+.rec-btn.cam{background:#fff1ea}
+.rec-btn.cam .dot{background:#ff6a3d;box-shadow:0 0 0 4px #ffd5c4}
+.cam-box{position:relative;margin-top:8px;max-width:420px;border-radius:14px;overflow:hidden;background:#000}
+.cam-box video{display:block;width:100%;max-height:60vh;object-fit:cover}
+.cam-t{position:absolute;left:10px;top:8px;color:#fff;font-weight:800;text-shadow:0 1px 3px #000;font-size:14px}
+.cam-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.wk-pend{color:#b45309;font-weight:700;font-size:13px}
+.wk-pick{font-weight:700;padding:6px 10px;border-radius:10px;max-width:260px}

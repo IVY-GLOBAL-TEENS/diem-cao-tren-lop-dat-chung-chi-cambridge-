@@ -7,6 +7,9 @@
   const dm = (d) => { const [, m, dd] = d.split("-"); return `${+dd}/${+m}`; };
   const addDays = (d, n) => new Date(new Date(d + "T12:00:00Z").getTime() + n * 864e5).toISOString().slice(0, 10);
   const pct = (v) => (v == null ? "–" : v + "%");
+  /* Cột chất lượng: bài nộp ảnh/video/ghi âm chưa chấm thì để trống "chờ chấm", cô chấm xong tự cộng vào */
+  const qualCell = (x) => (x.qual == null ? (x.pend ? `<span class="wk-pend">⏳ Chờ chấm ${x.pend} bài</span>` : "–") : `<b>${x.qual}%</b>${x.pend ? `<br><small class="wk-pend">⏳ còn ${x.pend} bài chờ chấm</small>` : ""}`);
+  const monOf = (d) => addDays(d, -((new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7));
 
   /* ---------- lời nhận xét tự động ---------- */
   function remark(x, total) {
@@ -19,6 +22,7 @@
     else if (v != null && v >= 100) a.push("Con hoàn thành đủ bài được giao.");
     else if (v != null && v >= 60) a.push("Con còn thiếu một số bài, cần làm đều mỗi ngày hơn.");
     else if (v != null) a.push("Con làm chưa đủ bài, gia đình nhắc con dành thời gian làm bài mỗi ngày nhé.");
+    if (q == null && x.pend) a.push(`Thầy cô đang chấm ${x.pend} bài con nộp, điểm chất lượng sẽ cập nhật sau.`);
     if (q != null) a.push(q >= 85 ? "Chất lượng bài làm tốt." : q >= 65 ? "Chất lượng khá, cần cẩn thận hơn để tăng điểm." : "Chất lượng bài cần cải thiện, con nên xem lại các lỗi sai.");
     return a.slice(0, 3).join(" ");
   }
@@ -86,7 +90,7 @@
     else if (x.rank === 2 || x.rank === 3) medal(c, W - 130, cardY + 120, 1.1, x.rank === 2 ? "#c7ccd6" : "#d9925a", x.rank);
     // vòng tròn khối lượng & chất lượng
     const ry = 560;
-    [[W / 2 - 230, "KHỐI LƯỢNG", x.vol, "#41c47b", "so với bài được giao"], [W / 2 + 230, "CHẤT LƯỢNG", x.qual, "#ff9f1c", "điểm trung bình / 100%"]].forEach(([cx, lb, v, col, sub]) => {
+    [[W / 2 - 230, "KHỐI LƯỢNG", x.vol, "#41c47b", "so với bài được giao"], [W / 2 + 230, "CHẤT LƯỢNG", x.qual, "#ff9f1c", x.qual == null && x.pend ? `chờ thầy cô chấm ${x.pend} bài` : "điểm trung bình / 100%"]].forEach(([cx, lb, v, col, sub]) => {
       ring(c, cx, ry, 118, v, 100, col, top ? "rgba(255,255,255,.18)" : "rgba(255,255,255,.14)");
       txt(c, v == null ? "–" : v + "%", cx, ry + 22, "800 64px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#ffffff", "center");
       txt(c, lb, cx, ry + 176, "800 30px \"Baloo 2\", \"Be Vietnam Pro\", sans-serif", "#ffffff", "center");
@@ -131,14 +135,15 @@
       let d; try { d = await K().api("weekly", { id: cl.id, week }); } catch (e) { box.innerHTML = `<div class="card empty">${esc(D().srvMsg(e))}</div>`; return; }
       const prevW = addDays(d.from, -7), nextW = addDays(d.from, 7), canNext = !d.ended ? false : true;
       box.innerHTML = `<div class="card wk-head"><div class="wk-nav"><button class="btn sm" id="wkPrev">← Tuần trước</button>
-          <div><b>Tuần ${dm(d.from)} – ${dm(d.to)}/${d.to.slice(0, 4)}</b><small class="muted">${d.ended ? "✅ Đã chốt lúc 23:59 Chủ nhật" : "⏳ Đang tạm tính · tự chốt lúc 23:59 Chủ nhật"}</small></div>
+          <div><select id="wkPick" class="inp wk-pick" aria-label="Chọn tuần">${(() => { const cur = monOf(K().isoDay(new Date())); const o = []; for (let i = 0; i < 26; i++) { const m = addDays(cur, -7 * i), e = addDays(m, 6); o.push(`<option value="${m}" ${m === d.from ? "selected" : ""}>${i === 0 ? "Tuần này · " : i === 1 ? "Tuần trước · " : ""}${dm(m)} – ${dm(e)}/${e.slice(0, 4)}</option>`); } if (!o.some((s) => s.includes(`value="${d.from}"`))) o.push(`<option value="${d.from}" selected>${dm(d.from)} – ${dm(d.to)}/${d.to.slice(0, 4)}</option>`); return o.join(""); })()}</select><small class="muted">${d.ended ? "✅ Đã chốt lúc 23:59 Chủ nhật" : "⏳ Đang tạm tính · tự chốt lúc 23:59 Chủ nhật"}</small></div>
           <button class="btn sm" id="wkNext" ${canNext ? "" : "disabled"}>Tuần sau →</button></div>
-          <p class="muted" style="margin:10px 0 0;font-size:14px">Mỗi sáng thứ 2, mở tab này là có sẵn ảnh báo cáo của tuần vừa rồi. <b>Khối lượng</b> = (bài cô giao đã làm + bài tự luyện thêm) ÷ bài được giao, có thể vượt 100%. <b>Chất lượng</b> = điểm trung bình các bài (không tính trò may rủi: Lật thẻ ghép cặp, Vòng quay, Mở ô bí mật). <b>Xếp hạng</b> theo điểm tuần = 40% khối lượng (tối đa 150%) + 60% chất lượng. Ảnh của mỗi em chỉ có tên em đó, không lộ tên bạn khác.</p>
+          <p class="muted" style="margin:10px 0 0;font-size:14px">Mỗi sáng thứ 2, mở tab này là có sẵn ảnh báo cáo của tuần vừa rồi. <b>Khối lượng</b> = (bài cô giao đã làm + bài tự luyện thêm) ÷ bài được giao, có thể vượt 100%. <b>Chất lượng</b> = điểm trung bình các bài (không tính trò may rủi: Lật thẻ ghép cặp, Vòng quay, Mở ô bí mật). Bài nộp ảnh / video / ghi âm <b>chưa chấm</b> thì để trống (⏳ chờ chấm), cô chấm điểm xong tự cộng vào. Bài bị <b>trả lại</b> tính là chưa làm cho tới khi em nộp lại. <b>Xếp hạng</b> theo điểm tuần = 40% khối lượng (tối đa 150%) + 60% chất lượng. Ảnh của mỗi em chỉ có tên em đó, không lộ tên bạn khác.</p>
           <div class="btn-row" style="margin-top:10px"><button class="btn primary" id="wkAll">⬇ Tải tất cả ảnh</button></div></div>
         <div class="card"><table class="wk-tbl"><thead><tr><th>Hạng</th><th>Học sinh</th><th>Bài giao</th><th>Tự luyện</th><th>Khối lượng</th><th>Chất lượng</th><th>Điểm tuần</th></tr></thead><tbody>
-          ${d.students.map((x) => `<tr class="${x.rank === 1 ? "gold" : ""}"><td>${x.rank === 1 ? "🏆 1" : x.rank === 2 ? "🥈 2" : x.rank === 3 ? "🥉 3" : x.rank || "–"}</td><td>${esc(x.name)}</td><td>${x.done}/${x.asg}</td><td>${x.extra}</td><td><b>${pct(x.vol)}</b></td><td><b>${pct(x.qual)}</b></td><td>${x.score}</td></tr>`).join("")}</tbody></table></div>
+          ${d.students.map((x) => `<tr class="${x.rank === 1 ? "gold" : ""}"><td>${x.rank === 1 ? "🏆 1" : x.rank === 2 ? "🥈 2" : x.rank === 3 ? "🥉 3" : x.rank || "–"}</td><td>${esc(x.name)}</td><td>${x.done}/${x.asg}</td><td>${x.extra}</td><td><b>${pct(x.vol)}</b></td><td>${qualCell(x)}</td><td>${x.score}</td></tr>`).join("")}</tbody></table></div>
         <div class="wk-grid" id="wkGrid">${d.students.map((x, i) => `<div class="wk-item"><div class="wk-img" id="wkI${i}">Đang vẽ ảnh…</div><div class="btn-row"><button class="btn sm primary" data-cp="${i}">📋 Copy ảnh</button><button class="btn sm" data-dl="${i}">⬇ Tải ảnh</button></div></div>`).join("")}</div>`;
       document.getElementById("wkPrev").onclick = () => { week = prevW; K().ls.set("dj-week-" + cl.id, week); load(); };
+      document.getElementById("wkPick").onchange = (e) => { week = e.target.value; K().ls.set("dj-week-" + cl.id, week); load(); };
       document.getElementById("wkNext").onclick = () => { week = nextW; K().ls.set("dj-week-" + cl.id, week); load(); };
       const cvs = [];
       try { await Promise.race([Promise.all(['800 40px "Baloo 2"', '600 20px "Be Vietnam Pro"', '700 20px "Be Vietnam Pro"', '800 20px "Be Vietnam Pro"'].map((f) => document.fonts.load(f, "Ạ ắ ề ữ"))), new Promise((r) => setTimeout(r, 3000))]); } catch (e) {}

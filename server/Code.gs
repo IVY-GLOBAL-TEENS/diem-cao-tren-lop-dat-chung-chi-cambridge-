@@ -20,7 +20,7 @@ const SHEETS = {
   pts: ['Diem', ['id', 'ma', 'ho_ten', 'lop', 'ky_nang', 'diem', 'nguoi_cham', 'luc']],
   story: ['BangTin', ['id', 'lop', 'nguoi_dang', 'ten_nguoi_dang', 'noi_dung', 'anh', 'luc']],
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd', 'gio']],
-  sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc']],
+  sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc', 'tra_lai', 'tra_luc']],
   unit: ['DiemUnit', ['id', 'lop', 'unit', 'ma', 'ho_ten', 'tv', 'np', 'nghe', 'doc', 'nguoi_nhap', 'luc']],
   web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet']],
 };
@@ -213,11 +213,11 @@ const ACTIONS = {
     const web = rows_('web').filter((x) => x.lop === c.ma_lop && day(x.luc) <= to);
     const prog = {}; rows_('prog').forEach((x) => (prog[x.ma] = x));
     const list = sts.map((st) => {
-      const D = days.map((d) => ({ d: d, asg: 0, done: 0, extra: 0, q: [] }));
+      const D = days.map((d) => ({ d: d, asg: 0, done: 0, extra: 0, q: [], pend: 0 }));
       asg.forEach((x) => {
         const di = days.indexOf(str_(x.han) || str_(x.ngay)); if (di < 0) return;
         const o = D[di]; o.asg++;
-        const sb = subs.find((r) => r.bai === x.id && r.ma === st.ma);
+        const sb0 = subs.find((r) => r.bai === x.id && r.ma === st.ma), sb = sb0 && !sb0.tra_lai ? sb0 : null;
         const wr = web.filter((r) => r.bai === x.id && r.ma === st.ma);
         const parts = wr.length ? Math.max(1, +wr[0].so_phan || 1) : 1;
         const isWeb = mode_(x.che_do) !== 'nop' && wr.length > 0;
@@ -225,7 +225,7 @@ const ACTIONS = {
         else if (isWeb) o.done += wr.length / parts;
         const sp = sb ? scorePct_(sb.diem) : null;
         if (sp != null) o.q.push(sp);
-        else { const wq = wr.filter((r) => !luck_(r.phan)); if (wq.length) o.q.push(Math.round(wq.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / wq.length)); }
+        else { const wq = wr.filter((r) => !luck_(r.phan)); if (wq.length) o.q.push(Math.round(wq.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / wq.length)); else if (sb && (sb.tep || sb.anh || sb.bai_viet)) o.pend++; }
       });
       // Tự luyện thêm trên Phòng thi ảo / đề thi (không tính các phần đã nộp cho bài cô giao)
       let snap = null; try { snap = prog[st.ma] && prog[st.ma].du_lieu ? JSON.parse(prog[st.ma].du_lieu) : null; } catch (e) {}
@@ -240,16 +240,16 @@ const ACTIONS = {
         o.extra = n;
         if (n) { const ps = mine.filter((x) => !x.luck).map((x) => x.p).sort((p, q) => q - p).slice(0, n); ps.forEach((x) => o.q.push(x)); }
       });
-      let A = 0, Dn = 0, E = 0; const Q = [];
-      const out = D.map((o) => { A += o.asg; Dn += o.done; E += o.extra; o.q.forEach((x) => Q.push(x));
+      let A = 0, Dn = 0, E = 0, P = 0; const Q = [];
+      const out = D.map((o) => { A += o.asg; Dn += o.done; E += o.extra; P += o.pend; o.q.forEach((x) => Q.push(x));
         const work = o.done + o.extra;
-        return { d: o.d, asg: o.asg, done: Math.round(o.done * 10) / 10, extra: o.extra, vol: o.asg ? Math.round((work / o.asg) * 100) : null, q: o.q.length ? Math.round(o.q.reduce((t, x) => t + x, 0) / o.q.length) : null };
+        return { d: o.d, asg: o.asg, done: Math.round(o.done * 10) / 10, extra: o.extra, vol: o.asg ? Math.round((work / o.asg) * 100) : null, q: o.q.length ? Math.round(o.q.reduce((t, x) => t + x, 0) / o.q.length) : null, pend: o.pend };
       });
       const vol = A ? Math.round(((Dn + E) / A) * 100) : E ? null : 0;
       const qual = Q.length ? Math.round(Q.reduce((t, x) => t + x, 0) / Q.length) : null;
       const volPts = A ? Math.min(vol, 150) / 150 * 40 : Math.min(E, 10) * 4;
       const score = Math.round((volPts + (qual || 0) * 0.6) * 10) / 10;
-      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', days: out, asg: A, done: Math.round(Dn * 10) / 10, extra: E, vol: vol, qual: qual, score: score };
+      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', days: out, asg: A, done: Math.round(Dn * 10) / 10, extra: E, vol: vol, qual: qual, pend: P, score: score };
     });
     const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0));
     let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = (x.score > 0) ? rk : null; });
@@ -781,10 +781,11 @@ const ACTIONS = {
     });
     const old = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
     if (old) { const keep = {}; files.forEach((f) => (keep[f.id] = 1)); trashFiles_(old.tep, keep); }
-    const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_(), tep: files.length ? JSON.stringify(files) : '', bai_viet: String(req.text == null ? '' : req.text).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 3000) });
+    const o = Object.assign(old || { id: 'N' + Date.now().toString(36).toUpperCase() + rand_(3) }, { bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, anh: img || (old && req.keepImg ? old.anh : ''), ghi_chu: clean_(req.note, 300), luc: now_(), tep: files.length ? JSON.stringify(files) : '', bai_viet: String(req.text == null ? '' : req.text).replace(/[\u0000-\u0008\u000b-\u001f<>]/g, '').slice(0, 3000), tra_lai: '', tra_luc: '' });
+    const wasRet = !!(old && old.tra_lai);
     writeRow_('sub', o);
     let bonus = 0;
-    if (!old) bonus = autoHwStar_(a, x);
+    if (!old || wasRet) bonus = autoHwStar_(a, x);
     return { submission: subOut_(o), stars: bonus };
   },
 
@@ -899,6 +900,24 @@ const ACTIONS = {
     if (!x) fail_('Không tìm thấy bài nộp.');
     if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
     x.diem = clean_(req.score, 20); x.nhan_xet = cleanML_(req.comment, 2000); x.cham_luc = (x.diem || x.nhan_xet) ? now_() : '';
+    writeRow_('sub', x);
+    return { submission: subOut_(x) };
+  },
+
+  /** Trả bài: học sinh nộp chưa đúng dạng bài yêu cầu → bài quay lại mục "Cần làm", em sửa rồi nộp lại. undo = huỷ trả bài. */
+  returnSub(req) {
+    const a = auth_(req, ['gv', 'ql', 'cv']);
+    const x = rows_('sub').find((r) => r.id === String(req.sid || ''));
+    if (!x) fail_('Không tìm thấy bài nộp.');
+    if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
+    if (req.undo) { x.tra_lai = ''; x.tra_luc = ''; }
+    else {
+      x.tra_lai = clean_(req.reason, 300) || 'Bài chưa đúng dạng bài thầy cô yêu cầu. Em làm lại và nộp lại nhé.';
+      x.tra_luc = now_();
+      // bỏ sao tự động "nộp BTVN đúng hạn" của lần nộp này; nộp lại đúng hạn sẽ được cộng lại
+      const p = rows_('pts').find((r) => r.id === 'AUTO-' + x.bai + '-' + x.ma);
+      if (p) sheet_('pts').deleteRow(p._row);
+    }
     writeRow_('sub', x);
     return { submission: subOut_(x) };
   },
@@ -1035,7 +1054,7 @@ function webOut_(x) {
 }
 function subOut_(x) {
   let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
-  return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc), files: files, text: x.bai_viet || '', score: x.diem || '', comment: x.nhan_xet || '', graded: str_(x.cham_luc) };
+  return { id: x.id, aid: x.bai, code: x.ma, name: x.ho_ten, img: !!x.anh, note: x.ghi_chu || '', at: str_(x.luc), files: files, text: x.bai_viet || '', score: x.diem || '', comment: x.nhan_xet || '', graded: str_(x.cham_luc), ret: x.tra_lai || '', retAt: str_(x.tra_luc) };
 }
 /** Lớp bật "tự cộng sao khi nộp BTVN đúng hạn": cộng sao lần nộp đầu tiên nếu nộp trong hạn. */
 function autoHwStar_(a, x) {

@@ -464,7 +464,8 @@
     // bài mới được giao (đã đến giờ giao) trong 14 ngày gần đây
     const lim = K().isoDay(new Date(Date.now() - 14 * 864e5)), now = nowS();
     const fresh = (j.assignments || []).filter((a) => a.rel && a.rel <= now && a.rel.slice(0, 10) >= lim).map((a) => ({ t: "n", at: a.rel, a, sub: (j.submissions || []).find((x) => x.aid === a.id) || null }));
-    const items = graded.concat(fresh).sort((p, q) => (q.at > p.at ? 1 : q.at < p.at ? -1 : 0));
+    const returned = (j.submissions || []).filter((x) => x.ret && x.retAt && A[x.aid]).map((x) => ({ t: "r", at: x.retAt, sub: x, a: A[x.aid] }));
+    const items = graded.filter((g) => !g.sub.ret).concat(fresh, returned).sort((p, q) => (q.at > p.at ? 1 : q.at < p.at ? -1 : 0));
     notiCache = { items, web: j.web || [] }; notiAt = Date.now(); return notiCache;
   }
   const notiSeen = () => { let v = K().ls.get("dj-noti-seen", "") || ""; if (!v) { v = K().isoDay(new Date(Date.now() - 3 * 864e5)) + " 00:00"; K().ls.set("dj-noti-seen", v); } return v; };
@@ -486,6 +487,9 @@
       if (x.t === "n") return `<div class="card nt-card nt-asg ${nw ? "new" : ""}"><div class="nt-ic">📋</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô giao bài mới: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
           <div>⏳ Hạn nộp: <b>${esc(dayLbl(a.due))}</b> (trước 23:59)</div>${a.note ? `<div class="nt-cmt">📌 ${esc(a.note)}</div>` : ""}
           ${x.sub ? `<span class="muted">✅ Em đã nộp bài này</span>` : `<button class="btn sm primary" data-nt="${i}">Làm bài ngay</button>`}</div></div>`;
+      if (x.t === "r") return `<div class="card nt-card nt-ret ${nw ? "new" : ""}"><div class="nt-ic">↩️</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô trả bài: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
+          <div class="nt-cmt">💬 ${esc(x.sub.ret)}</div>
+          <button class="btn sm primary" data-nt="${i}">Làm lại & nộp lại</button></div></div>`;
       return `<div class="card nt-card ${nw ? "new" : ""}"><div class="nt-ic">🏅</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô đã chấm bài: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
           ${x.sub.score ? `<div class="nt-score">Điểm: <b>${esc(x.sub.score)}</b></div>` : ""}
           ${x.sub.comment ? `<div class="nt-cmt">💬 ${esc(x.sub.comment)}</div>` : ""}
@@ -623,6 +627,50 @@
     };
   }
 
+  /* Quay video ngay trên trình duyệt (camera trước/sau), tối đa 3 phút */
+  function camRecorder(box, onBlob) {
+    let stream = null, rec = null, chunks = [], t0 = 0, tick = null, facing = "user";
+    const MAX = 180;
+    const idle = () => { box.innerHTML = `<button type="button" class="rec-btn cam" id="camOn"><span class="dot"></span><b>🎥 Quay video trên web</b></button>`; box.querySelector("#camOn").onclick = open; };
+    const stop = () => { clearInterval(tick); if (stream) stream.getTracks().forEach((x) => x.stop()); stream = null; };
+    const pickType = () => ["video/mp4;codecs=avc1,mp4a", "video/mp4", "video/webm;codecs=vp8,opus", "video/webm;codecs=vp9,opus", "video/webm"].find((x) => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || "";
+    async function start() {
+      stop();
+      try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: true }); }
+      catch (e) { box.querySelector("#camT").textContent = "Không bật được camera – hãy cho phép trình duyệt dùng camera và micro."; return false; }
+      const v = box.querySelector("video"); v.srcObject = stream; v.muted = true; try { await v.play(); } catch (e) {}
+      v.style.transform = facing === "user" ? "scaleX(-1)" : "";
+      return true;
+    }
+    async function open() {
+      if (!navigator.mediaDevices || !window.MediaRecorder) { box.innerHTML = `<small class="muted">Trình duyệt này chưa quay video trên web được – em bấm “chọn video có sẵn” hoặc dùng Chrome / Safari mới nhất.</small>`; return; }
+      box.innerHTML = `<div class="cam-box"><video playsinline autoplay muted></video><span class="cam-t" id="camT"></span></div>
+        <div class="cam-bar"><button type="button" class="rec-btn" id="camGo"><span class="dot"></span><b>Bắt đầu quay</b></button><button type="button" class="btn sm" id="camFlip">🔄 Đổi camera</button><button type="button" class="btn sm" id="camX">Đóng camera</button></div>`;
+      if (!(await start())) return;
+      const watch = setInterval(() => { if (!box.isConnected) { clearInterval(watch); if (rec && rec.state === "recording") { rec.onstop = null; rec.stop(); } stop(); } }, 800);
+      box.querySelector("#camX").onclick = () => { if (rec && rec.state === "recording") rec.onstop = null, rec.stop(); stop(); idle(); };
+      box.querySelector("#camFlip").onclick = async () => { if (rec && rec.state === "recording") return; facing = facing === "user" ? "environment" : "user"; await start(); };
+      box.querySelector("#camGo").onclick = () => {
+        const btn = box.querySelector("#camGo"), tm = box.querySelector("#camT");
+        if (rec && rec.state === "recording") { rec.stop(); return; }
+        const type = pickType();
+        try { rec = new MediaRecorder(stream, Object.assign(type ? { mimeType: type } : {}, { videoBitsPerSecond: 1200000, audioBitsPerSecond: 96000 })); } catch (e) { rec = new MediaRecorder(stream); }
+        chunks = [];
+        rec.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
+        rec.onstop = () => {
+          clearInterval(tick); stop();
+          const mime = (rec.mimeType || type || "video/webm").split(";")[0], ext = mime.includes("mp4") ? "mp4" : "webm";
+          const f = new File(chunks, `video-${new Date().toTimeString().slice(0, 5).replace(":", "h")}.${ext}`, { type: mime });
+          idle(); box.querySelector("#camOn b").textContent = "🎥 Quay thêm video"; onBlob(f);
+        };
+        rec.start(1000); t0 = Date.now(); btn.classList.add("on"); btn.querySelector("b").textContent = "Đang quay… bấm để dừng";
+        box.querySelector("#camFlip").disabled = true;
+        tick = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = `● ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} / 3:00`; if (s >= MAX) rec.stop(); }, 300);
+      };
+    }
+    idle();
+  }
+
   /* ---------- Kết quả làm bài trên web (Phòng thi ảo, Kho đề KET/PET): % từng phần + từng câu ---------- */
   const scCol = (p) => (p >= 80 ? "#13a35a" : p >= 50 ? "#e8a200" : "#e5484d");
   const ring = (p, sz, inner) => `<span class="wr-ring" style="--p:${p};--c:${scCol(p)};--sz:${sz || 56}px"><b>${inner == null ? p + "%" : inner}</b></span>`;
@@ -670,7 +718,7 @@
     try { const j = await K().api("assignments"); asg = j.assignments || []; (j.submissions || []).forEach((x) => (subs[x.aid] = x)); (j.web || []).forEach((w) => (web[w.aid] = web[w.aid] || []).push(w)); } catch (e) {}
     const today = K().isoDay(new Date());
     const draw = () => {
-      const items = asg.map((a) => ({ kind: "asg", a, key: a.id, date: a.date, due: a.due || a.date, title: a.title || "Bài tập", text: a.note, link: a.link, done: !!subs[a.id], sub: subs[a.id] })).concat(cls && cls.auto ? curriculumItems(cls) : []);
+      const items = asg.map((a) => ({ kind: "asg", a, key: a.id, date: a.date, due: a.due || a.date, title: a.title || "Bài tập", text: a.note, link: a.link, done: !!subs[a.id] && !subs[a.id].ret, sub: subs[a.id] })).concat(cls && cls.auto ? curriculumItems(cls) : []);
       const now = items.filter((x) => x.date <= today && x.due >= today && !x.done).sort((p, q) => (q.date > p.date ? 1 : q.date < p.date ? -1 : 0));
       const soon = items.filter((x) => x.kind === "asg" && x.date > today && !x.done).sort((p, q) => (p.date > q.date ? 1 : -1));
       const owe = items.filter((x) => x.due < today && !x.done && (x.kind === "asg" || (x.due >= addDays(today, -21) && x.due >= ((cls && cls.auto_from) || "")))).sort((p, q) => (q.due > p.due ? 1 : -1));
@@ -690,7 +738,7 @@
       const shot = x.kind === "asg" ? `<button class="td-shot ${x.done ? "has" : ""}" data-sub="${esc(x.key)}" title="${x.done ? "Xem / sửa bài nộp" : "Nộp bài: " + ks.map((k) => KIND[k].l).join(", ")}" style="--kc:${KIND[ks[0]].c}">${firstImg ? `<img src="${driveThumb(firstImg.id, 300)}" alt="" loading="lazy">` : art(ks[0])}${ks.length > 1 ? `<i class="td-more">+${ks.length - 1}</i>` : ""}${x.done ? `<i class="td-ok">✓</i>` : ""}</button>` : `<span class="td-shot lt">📘</span>`;
       const go = x.kind === "asg" ? (linkOk(x.link) ? `<a class="td-go" href="${esc(x.link)}" target="_blank" rel="noopener" data-start="${esc(x.key)}">Bắt đầu</a>` : "") : "";
       const act = x.kind === "asg"
-        ? (x.done ? `<button class="td-done on" data-sub="${esc(x.key)}">✓ Đã nộp</button>` : `<button class="td-done" data-sub="${esc(x.key)}">Nộp bài</button>`)
+        ? (x.done ? `<button class="td-done on" data-sub="${esc(x.key)}">✓ Đã nộp</button>` : `<button class="td-done" data-sub="${esc(x.key)}">${x.sub && x.sub.ret ? "↩ Nộp lại" : "Nộp bài"}</button>`)
         : `<button class="td-done ${x.done ? "on" : ""}" data-lt="${esc(x.key)}" data-course="${esc(x.course)}">${x.done ? "✓ Đã làm" : "Đánh dấu xong"}</button>`;
       return `<div class="td-card ${x.done ? "done" : ""} ${late ? "late" : ""}">${shot}
         <div class="td-main"><h3>${dayLbl(x.date)}</h3>
@@ -699,6 +747,7 @@
           ${x.kind === "asg" ? guideView(x.a, true) : ""}
           ${x.kind === "asg" ? `<div class="td-kinds">${ks.map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div>` : ""}
           ${x.kind === "asg" ? wsumLine(wsum(web[x.key]), x.done ? "Em làm" : "Đã làm") : ""}
+          ${x.sub && x.sub.ret ? `<div class="td-ret">↩️ <b>Thầy cô trả bài:</b> ${esc(x.sub.ret)}</div>` : ""}
           ${x.sub && (x.sub.score || x.sub.comment) ? `<div class="td-grade">🏅 ${x.sub.score ? `<b>${esc(x.sub.score)}</b>` : ""} ${esc(x.sub.comment || "")}</div>` : ""}
           <small>${late ? `<span class="td-late">Quá hạn ${dayLbl(x.due)}</span>` : `Hạn: ${dayLbl(x.due)}`} · ${x.kind === "asg" ? "Thầy cô giao" : "Lộ trình"}${cls ? " · " + esc(cls.name) : ""}${x.sub ? ` · nộp ${esc(fmtAt(x.sub.at))}` : ""}</small></div>
         <div class="td-act">${go}${act}</div></div>`;
@@ -720,14 +769,15 @@
     const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? (a.lock ? `<span class="td-go" style="opacity:.65;cursor:not-allowed" title="Thầy cô đang khoá quyền làm bài này">🔒 Đang khoá</span>` : `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>`) : ""}</div>
       ${a.note ? `<p class="sm-note">📌 ${esc(a.note)}</p>` : ""}
       ${guideView(a)}
+      ${sub && sub.ret ? `<div class="td-ret big">↩️ <b>Thầy cô trả bài, em làm lại nhé:</b> ${esc(sub.ret)}</div>` : ""}
       ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
       ${wsm ? `<div class="wr-box">${ring(wsm.pct, 64)}<div style="flex:1">${wsumLine(wsm, "Em đã làm")}<small class="muted">Kết quả tự gửi cho thầy cô mỗi khi em làm xong một phần trên web. Làm lại thì thầy cô thấy lần mới nhất.</small><div><button type="button" class="btn sm" id="wrMine">🔍 Xem lại bài em đã làm</button></div></div></div><div id="wrMineBox"></div>`
         : linkOk(a.link) && K().parseWork && K().parseWork(a.link) ? `<p class="sm-note">📊 Làm bài trên web xong, điểm từng phần sẽ tự gửi cho thầy cô.</p>` : ""}
       ${sub && ((sub.files || []).length || sub.text || sub.img) ? `<details class="sm-mine" open><summary>📎 Bài em đã nộp <small class="muted">· ${esc(ago(sub.at))} · bấm vào ảnh để xem to</small></summary><div id="smMine">${mediaView(sub, "")}</div></details>` : ""}
-      <p class="sm-ask">${sub ? "Muốn sửa bài? Thêm / bỏ tệp rồi bấm Nộp lại." : `Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:`}</p>
+      <p class="sm-ask">${sub && sub.ret ? "Sửa bài theo đúng yêu cầu: bỏ tệp chưa đúng, thêm bài mới rồi bấm Nộp lại." : sub ? "Muốn sửa bài? Thêm / bỏ tệp rồi bấm Nộp lại." : `Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:`}</p>
       ${ks.includes("xong") ? `<div class="sm-drop" style="--kc:${KIND.xong.c};cursor:default">${art("xong")}<span><b>✅ Làm bài trên web</b><small>${linkOk(a.link) ? "Bấm “Bắt đầu ↗” để làm bài, làm xong quay lại bấm Nộp bài" : "Làm xong bài thì bấm Nộp bài"}</small></span></div>` : ""}
       ${ks.includes("anh") ? `<label class="sm-drop" style="--kc:${KIND.anh.c}">${art("anh")}<span><b>📷 Chụp / chọn ảnh</b><small>Chọn được nhiều ảnh một lúc (tối đa ${LIM.image})</small></span><input type="file" accept="image/*" multiple hidden id="smImg"></label>` : ""}
-      ${ks.includes("video") ? `<label class="sm-drop" style="--kc:${KIND.video.c}">${art("video")}<span><b>🎬 Quay / chọn video</b><small>Nên quay ngắn dưới 2 phút · tối đa 150 MB</small></span><input type="file" accept="video/*" hidden id="smVid"></label>` : ""}
+      ${ks.includes("video") ? `<div class="sm-drop rec" style="--kc:${KIND.video.c}">${art("video")}<span><b>🎬 Quay video</b><small>Quay ngay trên web (tối đa 3 phút) · hoặc <label class="lnk">chọn video có sẵn<input type="file" accept="video/*" hidden id="smVid"></label> (tối đa 150 MB)</small><div id="smCam"></div></span></div>` : ""}
       ${ks.includes("audio") ? `<div class="sm-drop rec" style="--kc:${KIND.audio.c}">${art("audio")}<span><b>🎙️ Ghi âm</b><small>Bấm nút đỏ, nói, rồi bấm lại để dừng · hoặc <label class="lnk">chọn tệp ghi âm<input type="file" accept="audio/*" hidden id="smAud"></label></small><div id="smRec"></div></span></div>` : ""}
       ${ks.includes("viet") ? `<label class="field">✍️ Bài viết của em<textarea id="smText" rows="5" maxlength="3000" placeholder="Gõ câu trả lời / bài viết vào đây…">${esc(sub ? sub.text : "")}</textarea></label>` : ""}
       <div class="sm-files" id="smFiles"></div>
@@ -755,6 +805,7 @@
     if ($("smVid")) $("smVid").onchange = (e) => { addFiles([...e.target.files], "video"); e.target.value = ""; };
     if ($("smAud")) $("smAud").onchange = (e) => { addFiles([...e.target.files], "audio"); e.target.value = ""; };
     if ($("smRec")) recorder($("smRec"), (blob) => addFiles([blob], "audio"));
+    if ($("smCam")) camRecorder($("smCam"), (blob) => addFiles([blob], "video"));
     if (preBlobs && preBlobs.length) addFiles(preBlobs.filter(Boolean), "audio");
     if (sub && sub.img && $("smMine")) K().api("submissionImg", { sid: sub.id }).then((j) => { if (j.img && $("smMine")) $("smMine").innerHTML = mediaView(sub, j.img); }).catch(() => {});
     if ($("smMine")) $("smMine").addEventListener("click", (e) => { const im = e.target.closest(".mv-imgs img"); if (!im) return; e.preventDefault(); lightbox(im.src.replace(/sz=w\d+/, "sz=w2000")); });
@@ -829,7 +880,7 @@
       return `<span class="pf-art">${art("xong")}</span>`; };
     const draw = () => {
       const list = asg.slice().sort((p, q) => (q.date > p.date ? 1 : q.date < p.date ? -1 : q.at > p.at ? 1 : -1));
-      $("pfList").innerHTML = list.length ? list.map((a) => { const n = subs.filter((x) => x.aid === a.id).length, k = kindsOf(a)[0];
+      $("pfList").innerHTML = list.length ? list.map((a) => { const n = subs.filter((x) => x.aid === a.id && !x.ret).length, k = kindsOf(a)[0];
         return `<button class="pf-act ${cur === a.id ? "on" : ""}" data-cur="${esc(a.id)}"><span class="pf-ic" style="--kc:${KIND[k].c}">${art(k)}</span><span class="pf-at"><b>${dayLbl(a.date)}${a.time ? " · " + a.time : ""}${relLater(a) ? " ⏰" : ""}</b><small>${esc(a.title || a.link)}</small><span class="pf-bar"><i style="width:${sts.length ? (n / sts.length) * 100 : 0}%"></i></span>${(() => { const c = classAvg(a.id); return c ? `<small class="pf-avg" style="color:${scCol(c.avg)}">📊 TB ${c.avg}% · ${c.n} em làm</small>` : ""; })()}</span><em>${n}/${sts.length}</em></button>`; }).join("") : `<p class="muted" style="font-size:14px">Chưa giao bài nào.</p>`;
       box.querySelectorAll("[data-cur]").forEach((b) => (b.onclick = () => { cur = b.dataset.cur; draw(); }));
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
@@ -837,12 +888,13 @@
       const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
       const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)}${a.time ? " " + a.time : ""} · hạn ${dayLbl(a.due)}</span>${relLater(a) ? `<span class="pf-sched">⏰ Hẹn giờ: học sinh sẽ thấy bài và nhận thông báo lúc ${a.time} ${dayLbl(a.date)}</span>` : ""}<h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}${guideView(a, true)}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}${K().parseTarget(a.link) ? `<span style="--kc:${a.lock ? "#e5484d" : "#13a35a"}">${a.lock ? "🔒 Đang khoá quyền làm" : "🔓 Đang mở quyền làm"} · ${MODE_LBL[a.mode || ""]}</span>` : ""}</div></div>${RO ? "" : `<div class="pf-hb">${K().parseTarget(a.link) ? `<button class="btn sm" id="pfLock">${a.lock ? "🔓 Mở quyền làm" : "🔒 Khoá quyền làm"}</button>` : ""}<button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
         : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
-      const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code)) : [];
+      const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code && !y.ret)) : [];
+      const retOf = (code) => a && subs.some((y) => y.aid === a.id && y.code === code && y.ret);
       $("pfMain").innerHTML = head + (shown.length ? `<div class="pf-grid">${shown.map((x) => { const st = byStu[x.code], aa = asg.find((y) => y.id === x.aid);
-          return `<button class="pf-card" data-sid="${esc(x.id)}"><span class="pf-th">${thumb(x)}${x.score || x.comment ? `<i class="pf-badge ok">${x.score ? esc(x.score) : "✓"}</i>` : `<i class="pf-badge">🔔</i>`}</span>
+          return `<button class="pf-card" data-sid="${esc(x.id)}"><span class="pf-th">${thumb(x)}${x.ret ? `<i class="pf-badge ret">↩ Đã trả bài</i>` : x.score || x.comment ? `<i class="pf-badge ok">${x.score ? esc(x.score) : "✓"}</i>` : `<i class="pf-badge">🔔</i>`}</span>
             <span class="pf-who"><span class="dj-av sm">${monster(st.avatar, st.code)}</span><b>${esc(st.name)}</b><small>${esc(ago(x.at))}</small></span>${(() => { const sm = wsOf(x.aid, x.code); return sm ? wsumLine(sm, "Làm") : ""; })()}${!a && aa ? `<span class="pf-of">${esc(aa.title || dayLbl(aa.date))}</span>` : ""}</button>`; }).join("")}</div>`
         : `<div class="card empty">${a ? "Chưa em nào nộp bài này." : asg.length ? "Chưa có bài nộp nào." : "Bấm “＋ Giao bài mới” để giao bài đầu tiên cho lớp."}</div>`)
-        + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => { const sm = wsOf(a.id, x.code); return `<span class="as-chip ${sm ? "wip" : ""}" ${sm ? `data-wcode="${esc(x.code)}" title="Xem bài em đang làm"` : ""}><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}${sm ? ` <b>· đang làm ${sm.done}/${sm.of} · ${sm.pct}%</b>` : ""}</span>`; }).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "")
+        + (a ? `<h3 style="margin-top:18px">⏳ Chưa nộp (${not.length})</h3><div class="as-chips">${not.map((x) => { const sm = wsOf(a.id, x.code); return `<span class="as-chip ${sm ? "wip" : ""}" ${sm ? `data-wcode="${esc(x.code)}" title="Xem bài em đang làm"` : ""}><span class="dj-av sm">${monster(x.avatar, x.code)}</span>${esc(x.name.split(" ").slice(-2).join(" "))}${retOf(x.code) ? ` <b class="as-ret">· ↩ đã trả, chờ nộp lại</b>` : ""}${sm ? ` <b>· đang làm ${sm.done}/${sm.of} · ${sm.pct}%</b>` : ""}</span>`; }).join("") || `<p class="muted">Cả lớp đã nộp 🎉</p>`}</div>` : "")
         + (a && (web.some((w) => w.aid === a.id) || (K().parseWork && K().parseWork(a.link))) ? webTable(a) : "");
       $("pfMain").querySelectorAll("[data-sid]").forEach((b) => (b.onclick = () => viewSub(subs.find((x) => x.id === b.dataset.sid))));
       $("pfMain").querySelectorAll("[data-wst]").forEach((b) => (b.onclick = () => { const sb = subs.find((x) => x.aid === a.id && x.code === b.dataset.wst); if (sb) viewSub(sb); else viewWork(a, byStu[b.dataset.wst]); }));
@@ -878,7 +930,23 @@
         <div id="mvBox">${mediaView(x, "")}</div>
         ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div><div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
         <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm<input id="gScore" maxlength="20" value="${esc(x.score)}" placeholder="VD: 9/10, A, ⭐⭐⭐"></label></div><label class="field">Nhận xét<textarea id="gCmt" class="g-cmt" rows="6" maxlength="2000" placeholder="VD: Phát âm rõ, cần nói to hơn. Em chú ý âm cuối /s/ ở các từ số nhiều…">${esc(x.comment)}</textarea></label>
-        <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>`, "wide");
+        <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>
+        <div class="card sm-retf" id="rBox"></div>`, "wide");
+      const rDraw = () => {
+        $("rBox").innerHTML = x.ret
+          ? `<h3>↩️ Đã trả bài <small class="muted">· ${esc(ago(x.retAt))}</small></h3><p class="td-ret">${esc(x.ret)}</p><p class="muted" style="margin:6px 0">Bài đang hiện lại ở mục “Cần làm” của học sinh. Em nộp lại thì bài mới thay bài này.</p><div class="btn-row"><button class="btn" id="rUndo">Huỷ trả bài</button></div><div class="auth-msg" id="rMsg"></div>`
+          : `<details><summary><b>↩️ Trả bài</b> <small class="muted">– học sinh làm chưa đúng dạng bài cô yêu cầu</small></summary>
+            <label class="field" style="margin-top:8px">Lý do / hướng dẫn làm lại<textarea id="rWhy" rows="3" maxlength="300" placeholder="VD: Cô yêu cầu quay video nói, em đang nộp ảnh chép tay. Em quay video nói 1 phút rồi nộp lại nhé."></textarea></label>
+            <div class="as-chips">${["Bài chưa đúng dạng cô yêu cầu, em làm lại nhé.", "Ảnh mờ / thiếu trang, em chụp lại rõ và đủ các trang.", "Cô yêu cầu quay video, em quay video rồi nộp lại.", "Cô yêu cầu ghi âm, em ghi âm rồi nộp lại.", "Em nộp nhầm bài, em nộp đúng bài này nhé."].map((s) => `<button type="button" class="as-chip" data-rw="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+            <div class="btn-row" style="margin-top:8px"><button class="btn danger" id="rGo">↩ Trả bài cho học sinh</button></div><div class="auth-msg" id="rMsg"></div></details>`;
+        $("rBox").querySelectorAll("[data-rw]").forEach((b) => (b.onclick = () => { $("rWhy").value = b.dataset.rw; }));
+        const run = async (undo) => { const r = $("rMsg"); r.className = "auth-msg"; r.textContent = "Đang lưu…";
+          try { const j = await K().api("returnSub", { sid: x.id, reason: undo ? "" : $("rWhy").value, undo: !!undo }); Object.assign(x, j.submission); rDraw(); const r2 = $("rMsg"); r2.className = "auth-msg ok"; r2.textContent = undo ? "Đã huỷ trả bài ✓" : "Đã trả bài ✓ – học sinh nhận thông báo 🔔 và thấy bài trong mục Cần làm."; draw(); }
+          catch (err) { r.className = "auth-msg err"; r.textContent = srvMsg(err); } };
+        if ($("rGo")) $("rGo").onclick = () => run(false);
+        if ($("rUndo")) $("rUndo").onclick = () => run(true);
+      };
+      rDraw();
       const smx = wsOf(x.aid, x.code);
       if (smx) {
         if (!x.score) { $("gScore").placeholder = `Gợi ý: ${smx.pct}%`; $("gScore").insertAdjacentHTML("afterend", `<button type="button" class="btn sm" id="gUseWeb" style="margin-top:6px">Dùng điểm web: ${smx.pct}%</button>`); $("gUseWeb").onclick = () => { $("gScore").value = smx.pct + "%"; }; }
