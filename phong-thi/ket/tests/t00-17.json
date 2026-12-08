@@ -1,0 +1,852 @@
+{
+ "id": "t00-17",
+ "topic": "00",
+ "testNo": 17,
+ "title": "Style and Shopping",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "CLOTHES SHOP",
+     "text": "Bring back any item within 28 days with your receipt for a full refund.",
+     "options": [
+      "You can't return clothes after you buy them.",
+      "You need your receipt to get your money back.",
+      "You can only change clothes for a different size."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sign",
+     "header": "SHOE SHOP",
+     "text": "SALE – all trainers half price this week only.",
+     "options": [
+      "Trainers are cheaper for a short time.",
+      "All shoes in the shop are half price.",
+      "The shop is closing next week."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "message",
+     "header": "Maya",
+     "text": "Hi Zara, I borrowed your blue dress for the party, hope that's OK! I'll wash it and give it back on Monday.",
+     "options": [
+      "Maya wants Zara to wash the dress.",
+      "Maya is going to buy a new dress on Monday.",
+      "Maya will return the dress after cleaning it."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "WOOL SCARF",
+     "text": "Hand wash only in cold water.\nDo not iron.",
+     "options": [
+      "You can wash this scarf in a washing machine.",
+      "You should wash this scarf by hand.",
+      "Iron the scarf after washing it."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Online Shop  To: Ben Lee",
+     "text": "Your order has been sent and will arrive in 3–5 days. You will get a text message on the day of delivery.",
+     "options": [
+      "Ben will receive a message when his order arrives.",
+      "Ben's order will arrive tomorrow.",
+      "Ben needs to collect his order from a shop."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Josh – your school shoes are too small. We'll buy new ones on Saturday. Wear your trainers until then.",
+     "options": [
+      "Josh's mum bought new shoes on Saturday.",
+      "Josh should wear his trainers for a few days.",
+      "Josh needs to buy new trainers."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about clothes.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Eva",
+     "text": "I buy most of my clothes from second-hand shops. They're much cheaper, and it's better for the environment because clothes don't get thrown away. I love finding unusual things – last month I found a 1980s jacket for five pounds! My friends always ask where I get my clothes. I also change old clothes, like cutting jeans into shorts."
+    },
+    {
+     "label": "B",
+     "title": "Liam",
+     "text": "Honestly, I'm not interested in fashion. I wear jeans and a T-shirt almost every day. My mum buys most of my clothes, and I don't mind what they look like if they're comfortable. The only thing I care about is my trainers – I've got six pairs! I save my pocket money for months to buy a new pair."
+    },
+    {
+     "label": "C",
+     "title": "Sofia",
+     "text": "I want to be a fashion designer, so I make some of my own clothes. My grandmother taught me how to use a sewing machine when I was ten. Last year I made a dress for my cousin's wedding, and everyone loved it. I get ideas from fashion magazines and from old films. I'd like to study fashion in Milan or Paris."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who doesn't choose most of their own clothes?",
+     "answer": "B"
+    },
+    {
+     "q": "Who made something for a special event?",
+     "answer": "C"
+    },
+    {
+     "q": "Who thinks about the environment when buying clothes?",
+     "answer": "A"
+    },
+    {
+     "q": "Who has a large collection of one kind of thing?",
+     "answer": "B"
+    },
+    {
+     "q": "Who learned a skill from a grandparent?",
+     "answer": "C"
+    },
+    {
+     "q": "Who got a bargain recently?",
+     "answer": "A"
+    },
+    {
+     "q": "Who hopes to study abroad?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The T-shirt that started a business",
+   "text": "When fourteen-year-old Leah Okafor couldn't find a T-shirt she liked for her school's charity day, she decided to make her own. She drew a picture of a smiling sun, printed it on a plain white T-shirt using special paper and an iron, and wore it to school.\n\n'My friends loved it,' says Leah. 'By lunchtime, ten people had asked me to make one for them.' That evening, she made eight more T-shirts at her kitchen table. Her mum helped her buy the T-shirts, but Leah did all the designs herself.\n\nSoon Leah was getting orders from people she didn't know. Her older brother helped her make a simple website, and she started selling her T-shirts online. Now, two years later, she sells about fifty T-shirts a month. Each one has a different design, and many have messages about being kind or protecting nature.\n\nLeah gives ten per cent of the money she makes to charity. 'The business started on a charity day,' she says, 'so I want it to help other people too.'\n\nRunning a business isn't always easy. 'I have to do it after my homework,' says Leah. 'But I love seeing people wearing my designs. Last week I saw a stranger in town wearing one of my T-shirts. That was amazing!'",
+   "items": [
+    {
+     "q": "Why did Leah make her first T-shirt?",
+     "options": [
+      "She wanted to sell it.",
+      "She didn't like the ones in the shops.",
+      "Her teacher asked her to."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Leah's mum help?",
+     "options": [
+      "She bought the T-shirts.",
+      "She drew the designs.",
+      "She made the website."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What do many of Leah's T-shirts have on them?",
+     "options": [
+      "pictures of the sun",
+      "the name of her school",
+      "positive messages"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Why does Leah give money to charity?",
+     "options": [
+      "She has to by law.",
+      "Her business began on a charity event.",
+      "Her brother told her to."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What made Leah very happy last week?",
+     "options": [
+      "She sold a hundred T-shirts.",
+      "She saw someone she didn't know wearing her T-shirt.",
+      "She finished her homework early."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "The story of jeans",
+   "text": "Jeans are one of the most popular kinds of clothes in the world. But they were not always fashionable. In the 1870s, a man called Levi Strauss and a tailor called Jacob Davis {19} the first jeans in America. They were made for workers like farmers and miners, who needed strong trousers that would not {20} easily.\n\nFor many years, only workers wore jeans. Then, in the 1950s, film stars started wearing them, and young people wanted to look {21} them. Some schools even stopped students from wearing jeans because they were seen as a sign of {22}.\n\nToday, people of all ages wear jeans, and you can buy them in many different styles and colours. But jeans are not very good for the environment. It {23} about seven thousand litres of water to make one pair! So some companies are now trying to make jeans in a cleaner way, and many people buy second-hand jeans {24} of new ones.",
+   "items": [
+    {
+     "options": [
+      "did",
+      "built",
+      "made"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "tear",
+      "break",
+      "cut"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "as",
+      "like",
+      "same"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "trouble",
+      "peace",
+      "quiet"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "has",
+      "gives",
+      "takes"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "except",
+      "instead",
+      "rather"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Hana  To: Chloe",
+     "text": "Hi Chloe,\nI need a new dress for my cousin's party next Saturday. Do you want to go shopping {25} me tomorrow afternoon? There's a big sale at the shopping centre. I don't have much money, so I want to find something cheap. You're good at choosing clothes, so I'd love your help! We {26} also get a milkshake after.\nHana"
+    },
+    {
+     "header": "From: Chloe  To: Hana",
+     "text": "Hi Hana,\nI'd love to! I need some new jeans too. What time shall we meet? I can be at the shopping centre at two o'clock. Have you thought {27} what colour you want? I think red would look great on you. There's a small shop near the cinema {28} sells really nice dresses, and it's not expensive. Let's go there first. If we don't find anything, we can try the department store. Don't forget to bring your money {29} the bus! See you tomorrow – this is going to be {30} fun!\nChloe"
+    }
+   ],
+   "answers": [
+    [
+     "with"
+    ],
+    [
+     "can",
+     "could"
+    ],
+    [
+     "about",
+     "of"
+    ],
+    [
+     "that",
+     "which"
+    ],
+    [
+     "for"
+    ],
+    [
+     "so",
+     "really",
+     "great"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You bought some new clothes last weekend. Write an email to your English friend, Andy.",
+   "points": [
+    "say what you bought",
+    "say where you bought it",
+    "say why you like it"
+   ],
+   "model": "Hi Andy,\nLast weekend I bought a new blue jacket. I got it from a shop in the city centre – it was in the sale. I like it because it's warm and it has lots of pockets.\nTrang"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧👗🛍️",
+     "caption": "a girl buys a beautiful dress for a party"
+    },
+    {
+     "emoji": "👧🎉👗👗",
+     "caption": "at the party another girl is wearing the same dress"
+    },
+    {
+     "emoji": "👧👧📸😂",
+     "caption": "the two girls laugh and take a photo together"
+    }
+   ],
+   "model": "Lan bought a beautiful yellow dress for her friend's birthday party. She felt very happy when she put it on. But when she arrived at the party, she saw another girl wearing the same dress! At first Lan felt embarrassed. Then the other girl started to laugh, and Lan laughed too. They took a funny photo together."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What did the boy buy?",
+     "options": [
+      {
+       "emoji": "🧥",
+       "label": "a coat"
+      },
+      {
+       "emoji": "👟",
+       "label": "trainers"
+      },
+      {
+       "emoji": "🧢",
+       "label": "a cap"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you buy a new coat?"
+      },
+      {
+       "s": "M",
+       "t": "No, they were too expensive. I looked at trainers too, but I didn't like any of them."
+      },
+      {
+       "s": "F",
+       "t": "So you didn't buy anything?"
+      },
+      {
+       "s": "M",
+       "t": "Just a cap. It was only five pounds."
+      }
+     ]
+    },
+    {
+     "q": "How much did the girl pay for the jeans?",
+     "options": [
+      {
+       "emoji": "👖",
+       "label": "£18"
+      },
+      {
+       "emoji": "👖",
+       "label": "£25"
+      },
+      {
+       "emoji": "👖",
+       "label": "£30"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Were those jeans expensive? Thirty pounds?"
+      },
+      {
+       "s": "F",
+       "t": "They're usually thirty, but they were in the sale for twenty-five."
+      },
+      {
+       "s": "M",
+       "t": "That's not bad."
+      },
+      {
+       "s": "F",
+       "t": "And I had a discount card, so I only paid eighteen!"
+      }
+     ]
+    },
+    {
+     "q": "Which T-shirt does the girl choose?",
+     "options": [
+      {
+       "emoji": "⭐",
+       "label": "with a star"
+      },
+      {
+       "emoji": "🐱",
+       "label": "with a cat"
+      },
+      {
+       "emoji": "〰️",
+       "label": "with stripes"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Which T-shirt do you think? The one with stripes or the one with a star?"
+      },
+      {
+       "s": "M",
+       "t": "I like the star."
+      },
+      {
+       "s": "F",
+       "t": "Hmm. Actually, I prefer this one with the cat on it. I'll take that."
+      },
+      {
+       "s": "M",
+       "t": "Good choice."
+      }
+     ]
+    },
+    {
+     "q": "Where is the shoe shop?",
+     "options": [
+      {
+       "emoji": "🏦",
+       "label": "next to the bank"
+      },
+      {
+       "emoji": "🍔",
+       "label": "opposite the café"
+      },
+      {
+       "emoji": "🎬",
+       "label": "near the cinema"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Excuse me, where's the shoe shop? Is it next to the bank?"
+      },
+      {
+       "s": "F",
+       "t": "No, that's the bookshop. The shoe shop is near the cinema, on the second floor."
+      },
+      {
+       "s": "M",
+       "t": "Opposite the café?"
+      },
+      {
+       "s": "F",
+       "t": "No, the café's downstairs."
+      }
+     ]
+    },
+    {
+     "q": "What does the woman want to buy?",
+     "options": [
+      {
+       "emoji": "👜",
+       "label": "a handbag"
+      },
+      {
+       "emoji": "🧣",
+       "label": "a scarf"
+      },
+      {
+       "emoji": "🧤",
+       "label": "gloves"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Can I help you? We've got some lovely scarves today."
+      },
+      {
+       "s": "F",
+       "t": "Thanks, but I've got lots of scarves. I'm looking for a handbag."
+      },
+      {
+       "s": "M",
+       "t": "Over here, next to the gloves."
+      },
+      {
+       "s": "F",
+       "t": "Perfect."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a clothes swap event.",
+   "title": "Clothes Swap",
+   "items": [
+    {
+     "label": "Day:",
+     "answer": [
+      "sunday"
+     ]
+    },
+    {
+     "label": "Place: community",
+     "answer": [
+      "centre",
+      "center"
+     ]
+    },
+    {
+     "label": "Maximum items you can bring:",
+     "answer": [
+      "5",
+      "five"
+     ]
+    },
+    {
+     "label": "Clothes must be:",
+     "answer": [
+      "clean"
+     ]
+    },
+    {
+     "label": "Clothes nobody takes will go to a:",
+     "answer": [
+      "charity shop",
+      "the charity shop"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Do you have clothes you never wear? Bring them to our clothes swap! It's on Sunday from ten until four at the community centre on Park Road. It's very simple. You bring clothes you don't want, and you can take home clothes that other people bring. You can bring up to five things – that's the maximum. Please make sure that all your clothes are clean and not broken. We don't take shoes, I'm sorry. At the end of the day, any clothes that nobody takes will go to the charity shop in town. Entry is free, so tell your friends!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Oscar talking to his friend Ella about a shopping trip.",
+   "items": [
+    {
+     "q": "Why did Oscar go shopping?",
+     "options": [
+      "to buy a present",
+      "to get clothes for a holiday",
+      "to find a school uniform"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Who did Oscar go shopping with?",
+     "options": [
+      "his dad",
+      "his sister",
+      "his friend"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Oscar think of the shopping centre?",
+     "options": [
+      "It was too big.",
+      "It was too noisy.",
+      "It was too expensive."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Oscar buy?",
+     "options": [
+      "swimming shorts",
+      "a sun hat",
+      "sandals"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What will Oscar do next weekend?",
+     "options": [
+      "go shopping online",
+      "go back to the shopping centre",
+      "borrow clothes from a friend"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Oscar. What did you do on Saturday?"
+    },
+    {
+     "s": "M",
+     "t": "I went shopping, Ella. We're going to Greece next month, and I didn't have any summer clothes that fit me."
+    },
+    {
+     "s": "F",
+     "t": "Did you go with your dad?"
+    },
+    {
+     "s": "M",
+     "t": "No, my sister took me. Dad hates shopping! We went to the new shopping centre outside town."
+    },
+    {
+     "s": "F",
+     "t": "I haven't been there yet. Is it good?"
+    },
+    {
+     "s": "M",
+     "t": "The shops aren't too expensive, but it's enormous. We walked for hours and still didn't see everything. My legs hurt!"
+    },
+    {
+     "s": "F",
+     "t": "What did you get?"
+    },
+    {
+     "s": "M",
+     "t": "Some swimming shorts. I wanted a sun hat and some sandals, but they didn't have my size."
+    },
+    {
+     "s": "F",
+     "t": "Are you going back?"
+    },
+    {
+     "s": "M",
+     "t": "No way! Next weekend I'll look online. It's much easier."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about her school uniform.",
+     "q": "What does she want to change about it?",
+     "options": [
+      "the colour",
+      "the shoes",
+      "the tie"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "I don't mind the colour of our uniform, and we can wear any black shoes. But I hate wearing a tie. It's uncomfortable, especially in summer."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man in a shop.",
+     "q": "Why does he want to return the shirt?",
+     "options": [
+      "It's the wrong size.",
+      "It's the wrong colour.",
+      "It has a hole in it."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Hello, I bought this shirt yesterday. I like the colour and there's nothing wrong with it, but it's too small. Have you got a larger one?"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking.",
+     "q": "What will the boy wear to the party?",
+     "options": [
+      "a suit",
+      "jeans and a shirt",
+      "a costume"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "What are you wearing to Tom's party? Jeans?"
+      },
+      {
+       "s": "M",
+       "t": "It's a fancy dress party! I'm going as a pirate. My mum's making my costume."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking about shopping.",
+     "q": "Why does he prefer shopping online?",
+     "options": [
+      "It's cheaper.",
+      "There's more choice.",
+      "It's quicker."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Online shopping isn't always cheaper, and it takes a few days to arrive. But there are thousands of things to choose from, not just what's in one shop."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about a shop.",
+     "q": "What is special about the shop?",
+     "options": [
+      "It only sells clothes for children.",
+      "It sells clothes made from old ones.",
+      "It is open all night."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Green Threads is a really interesting shop. All the clothes are made from old clothes that people didn't want. The designers turn them into new, fashionable things."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Mia talking to her mum about what her friends bought at the market. What did each friend buy?",
+   "people": [
+    "Jess",
+    "Kim",
+    "Ollie",
+    "Ravi",
+    "Lucy"
+   ],
+   "options": [
+    "a belt",
+    "boots",
+    "earrings",
+    "a hat",
+    "a jacket",
+    "a sweater",
+    "sunglasses",
+    "a watch"
+   ],
+   "answers": [
+    "C",
+    "F",
+    "G",
+    "A",
+    "H"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Did your friends buy anything at the market, Mia?"
+    },
+    {
+     "s": "F2",
+     "t": "Yes! Jess bought some earrings. They're silver stars."
+    },
+    {
+     "s": "F",
+     "t": "Pretty. And Kim?"
+    },
+    {
+     "s": "F2",
+     "t": "Kim bought a sweater for the winter. She wanted a jacket too, but she didn't have enough money."
+    },
+    {
+     "s": "F",
+     "t": "What about Ollie?"
+    },
+    {
+     "s": "F2",
+     "t": "Ollie bought some sunglasses. He's going to Spain next week."
+    },
+    {
+     "s": "F",
+     "t": "And Ravi?"
+    },
+    {
+     "s": "F2",
+     "t": "Ravi bought a belt. His trousers are too big!"
+    },
+    {
+     "s": "F",
+     "t": "And Lucy?"
+    },
+    {
+     "s": "F2",
+     "t": "Lucy bought a watch for her dad's birthday. She tried on some boots, but they hurt her feet."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Clothes",
+     "questions": [
+      "What clothes do you like wearing?",
+      "What's your favourite colour for clothes?"
+     ],
+     "extended": "Please tell me something about the clothes you wear at the weekend."
+    },
+    {
+     "topic": "Shopping",
+     "questions": [
+      "Who do you go shopping with?",
+      "Do you like shopping online?"
+     ],
+     "extended": "Please tell me something about the last thing you bought."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different places to buy things. Do you like shopping in these places? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏬",
+     "label": "a shopping centre"
+    },
+    {
+     "emoji": "🧺",
+     "label": "a street market"
+    },
+    {
+     "emoji": "💻",
+     "label": "an online shop"
+    },
+    {
+     "emoji": "🏪",
+     "label": "a small local shop"
+    },
+    {
+     "emoji": "♻️",
+     "label": "a second-hand shop"
+    }
+   ],
+   "prompts": [
+    "Do you think shopping centres are fun?",
+    "Is a street market a good place to shop?",
+    "Do you think shopping online is easy?",
+    "Is shopping in a small local shop better?",
+    "Which of these places do you like best?"
+   ],
+   "followup": [
+    "Do you prefer shopping alone or with friends? Why?",
+    "Do you think young people spend too much money on clothes?",
+    "Would you buy second-hand clothes? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I like shopping at ... because ...",
+    "I don't often go to ... because ...",
+    "... is cheaper than ...",
+    "I think it's better to ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

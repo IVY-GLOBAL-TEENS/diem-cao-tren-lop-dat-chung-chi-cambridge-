@@ -1,0 +1,176 @@
+{
+ "id": "t00-18",
+ "reading": {
+  "1": "Đáp án B. Được mượn tối đa 8 cuốn mỗi lần. Phải trả trong 3 tuần.",
+  "2": "Đáp án C. Anna muốn lấy lại sách sớm – tuần sau cũng được. Không cần ngay lập tức (A sai). Sách là của Anna.",
+  "3": "Đáp án A. Tác giả ký tặng sách từ 2 đến 4 giờ chiều nay.",
+  "4": "Đáp án B. Có cả bản e-book – đọc trên màn hình.",
+  "5": "Đáp án A. Thảo luận về hai chương trong lớp vào thứ Năm.",
+  "6": "Đáp án B. Trả sách ngay hôm nay để khỏi bị phạt.",
+  "7": "Đáp án A. Kai từng không thích đọc, giờ đọc truyện tranh mỗi tuần.",
+  "8": "Đáp án C. Sam thích sách lịch sử và chuyện người thật.",
+  "9": "Đáp án B. Đọc cả bộ 7 cuốn 3 lần.",
+  "10": "Đáp án C. Ông nói Sam lười vì nghe sách thay vì đọc.",
+  "11": "Đáp án B. Kết bạn mới ở câu lạc bộ sách.",
+  "12": "Đáp án A. Kai bắt đầu tự vẽ truyện tranh.",
+  "13": "Đáp án C. Nghe sách nói khi chạy bộ.",
+  "14": "Đáp án A. Truyện về một cô gái và con mèo biết nói.",
+  "15": "Đáp án B. Một giám khảo làm ở nhà xuất bản liên hệ Zara. Zara không thắng giải.",
+  "16": "Đáp án B. Truyện “very funny” – làm giám khảo cười.",
+  "17": "Đáp án C. Anh trai vẽ tranh minh hoạ.",
+  "18": "Đáp án A. Giáo viên không đối xử đặc biệt với Zara.",
+  "19": "Đáp án B (publish). Sau “to” cần động từ nguyên mẫu: “find someone to publish it” = tìm người xuất bản. “publisher” là danh từ.",
+  "20": "Đáp án C (wrote). “wrote the story by hand” = viết tay.",
+  "21": "Đáp án A (gave). “gave it to his daughter” = đưa cho con gái đọc. “said/spoke” không đi với tân ngữ “it” theo cách này.",
+  "22": "Đáp án B (into). “translated into” = dịch sang.",
+  "23": "Đáp án C (like). Sau “didn't” dùng động từ nguyên mẫu: “didn't like reading”.",
+  "24": "Đáp án B (up). “give up” = bỏ cuộc.",
+  "25": "Đáp án: at (chấp nhận “in”). “at the back of his wardrobe”.",
+  "26": "Đáp án: on (chấp nhận “next”). “on Monday”.",
+  "27": "Đáp án: of. “all of his other ones”.",
+  "28": "Đáp án: last (chấp nhận “this”). “my favourite book last year”.",
+  "29": "Đáp án: to. “I want it to be a surprise.”",
+  "30": "Đáp án: so (chấp nhận “very”). “Thanks so much!”"
+ },
+ "listening": {
+  "1": "Đáp án A (trinh thám). Đã đọc nhiều truyện giả tưởng.",
+  "2": "Đáp án C (trên sofa). Dưới đệm sofa.",
+  "3": "Đáp án B (4). Muốn mượn 6 nhưng chỉ mang được 4.",
+  "4": "Đáp án A (nhà văn). Mẹ từng bán sách, giờ viết sách thiếu nhi.",
+  "5": "Đáp án C (thứ Sáu). Thư viện đóng cửa thứ Ba; thứ Tư là câu lạc bộ phim.",
+  "6": "Đáp án: Saturday 12th October.",
+  "7": "Đáp án: town hall.",
+  "8": "Đáp án: Maya Stone.",
+  "9": "Đáp án: comic.",
+  "10": "Đáp án: 3. Trẻ dưới 5 tuổi miễn phí.",
+  "11": "Đáp án B. Kịch do một bạn nữ Year 10 viết.",
+  "12": "Đáp án A. Lucy đóng vai chính.",
+  "13": "Đáp án B. Phải hát đơn ca hai bài.",
+  "14": "Đáp án C. Tuần cuối học kỳ.",
+  "15": "Đáp án C. Nhờ Adam giúp tập thoại.",
+  "16": "Đáp án B. Sách dài nhưng rất hấp dẫn.",
+  "17": "Đáp án C. Đặt trước (reserve) cuốn sách đang có người mượn.",
+  "18": "Đáp án A. Ông vẽ tranh minh hoạ.",
+  "19": "Đáp án A. Nhẹ hơn khi mang theo.",
+  "20": "Đáp án C. Viết bài nhận xét sách.",
+  "21": "Tom – D (a book about football).",
+  "22": "Ella – F (a mystery).",
+  "23": "Sam – G (a science fiction book). Thường đọc sách truyện cười (B).",
+  "24": "Lily – C (a book about animals).",
+  "25": "Max – E (a history book). Có sách nấu ăn (A) nhưng chưa mở."
+ },
+ "vocab": [
+  {
+   "w": "borrow",
+   "pos": "v",
+   "ipa": "/ˈbɒrəʊ/",
+   "vi": "mượn",
+   "ex": "You can borrow up to 8 books."
+  },
+  {
+   "w": "author",
+   "pos": "n",
+   "ipa": "/ˈɔːθə/",
+   "vi": "tác giả",
+   "ex": "Author signing today."
+  },
+  {
+   "w": "copy",
+   "pos": "n",
+   "ipa": "/ˈkɒpi/",
+   "vi": "bản (sách)",
+   "ex": "Bring your own copy."
+  },
+  {
+   "w": "chapter",
+   "pos": "n",
+   "ipa": "/ˈtʃæptə/",
+   "vi": "chương",
+   "ex": "Read chapters 4 and 5."
+  },
+  {
+   "w": "summary",
+   "pos": "n",
+   "ipa": "/ˈsʌməri/",
+   "vi": "bản tóm tắt",
+   "ex": "Write a short summary."
+  },
+  {
+   "w": "graphic novel",
+   "pos": "n",
+   "ipa": "/ˌɡræfɪk ˈnɒvl/",
+   "vi": "tiểu thuyết đồ hoạ",
+   "ex": "My teacher gave me a graphic novel."
+  },
+  {
+   "w": "fantasy",
+   "pos": "n",
+   "ipa": "/ˈfæntəsi/",
+   "vi": "giả tưởng",
+   "ex": "I love fantasy books."
+  },
+  {
+   "w": "series",
+   "pos": "n",
+   "ipa": "/ˈsɪəriːz/",
+   "vi": "bộ, loạt",
+   "ex": "My favourite series has seven books."
+  },
+  {
+   "w": "audiobook",
+   "pos": "n",
+   "ipa": "/ˈɔːdiəʊbʊk/",
+   "vi": "sách nói",
+   "ex": "I listen to audiobooks."
+  },
+  {
+   "w": "publish",
+   "pos": "v",
+   "ipa": "/ˈpʌblɪʃ/",
+   "vi": "xuất bản",
+   "ex": "find someone to publish it"
+  },
+  {
+   "w": "translate",
+   "pos": "v",
+   "ipa": "/trænzˈleɪt/",
+   "vi": "dịch",
+   "ex": "translated into eighty languages"
+  },
+  {
+   "w": "wardrobe",
+   "pos": "n",
+   "ipa": "/ˈwɔːdrəʊb/",
+   "vi": "tủ quần áo",
+   "ex": "a door at the back of his wardrobe"
+  },
+  {
+   "w": "attic",
+   "pos": "n",
+   "ipa": "/ˈætɪk/",
+   "vi": "gác mái",
+   "ex": "in his grandmother's attic"
+  },
+  {
+   "w": "reserve",
+   "pos": "v",
+   "ipa": "/rɪˈzɜːv/",
+   "vi": "đặt trước",
+   "ex": "Can I reserve it, please?"
+  },
+  {
+   "w": "review",
+   "pos": "n",
+   "ipa": "/rɪˈvjuː/",
+   "vi": "bài nhận xét, đánh giá",
+   "ex": "Write a review of it."
+  },
+  {
+   "w": "character",
+   "pos": "n",
+   "ipa": "/ˈkærəktə/",
+   "vi": "nhân vật",
+   "ex": "the main character"
+  }
+ ]
+}

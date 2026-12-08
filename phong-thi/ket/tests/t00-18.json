@@ -1,0 +1,858 @@
+{
+ "id": "t00-18",
+ "topic": "00",
+ "testNo": 18,
+ "title": "Stories and Books",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "TOWN LIBRARY",
+     "text": "You can now borrow up to 8 books at a time.\nBooks must be returned within 3 weeks.",
+     "options": [
+      "You can keep library books for as long as you want.",
+      "You can take more than one book home.",
+      "You must return books after 8 days."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Anna",
+     "text": "Ellie, have you finished the book I lent you? My sister wants to read it next. No hurry – next week is fine!",
+     "options": [
+      "Anna wants the book back immediately.",
+      "Anna's sister wants to borrow Ellie's book.",
+      "Anna would like her book back soon."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sign",
+     "header": "BOOKSHOP",
+     "text": "Author signing today 2–4 p.m.\nBring your own copy or buy one here.",
+     "options": [
+      "You can meet a writer this afternoon.",
+      "The bookshop is closed from 2 to 4.",
+      "Books are free today."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "PAPERBACK BOOK",
+     "text": "Suitable for readers aged 10+.\nAlso available as an e-book.",
+     "options": [
+      "This book is only for adults.",
+      "You can also read this book on a screen.",
+      "This book is only available on paper."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Mrs Price  To: Class 8A",
+     "text": "For homework, please read chapters 4 and 5 and write a short summary. We'll discuss them in class on Thursday.",
+     "options": [
+      "Students will talk about the chapters in class.",
+      "Students need to read the whole book.",
+      "Students must write a long story."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Tom – your library book is late! Please take it back today, or you'll have to pay.",
+     "options": [
+      "Tom needs to buy a new library book.",
+      "Tom should return the book today.",
+      "Tom's dad has taken the book back."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about reading.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Kai",
+     "text": "I didn't like reading until last year, when my teacher gave me a graphic novel – that's a story told with pictures, like a long comic. I read it in one evening! Now I read graphic novels every week. My parents say they're not 'real' books, but I don't agree. I've even started drawing my own."
+    },
+    {
+     "label": "B",
+     "title": "Nora",
+     "text": "I read every night before I go to sleep, usually for about an hour. I love fantasy books with dragons and magic. My favourite series has seven books, and I've read them all three times! I'm in a book club at the library, where we meet once a month to talk about a book. It's great because I've made new friends there."
+    },
+    {
+     "label": "C",
+     "title": "Sam",
+     "text": "I prefer listening to books rather than reading them. I listen to audiobooks on the bus to school and when I go running. My favourite are history books and stories about real people. My grandad says I'm lazy, but I think listening is just as good. Last month I finished a book about a man who climbed Everest – it was amazing."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who changed their opinion of reading?",
+     "answer": "A"
+    },
+    {
+     "q": "Who enjoys true stories?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has read the same books more than once?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has a family member who disagrees with how they read?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has met new people through reading?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has been inspired to do something creative?",
+     "answer": "A"
+    },
+    {
+     "q": "Who reads while doing exercise?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The youngest writer in the bookshop",
+   "text": "When twelve-year-old Zara Ahmed walked into her local bookshop last month, she saw something she never expected: her own book on the shelf.\n\nZara started writing stories when she was eight. 'I wrote in notebooks every day after school,' she says. 'Most of my stories were about a girl and her talking cat.' Her mum suggested she send one of the stories to a writing competition for young people. Zara didn't win, but one of the judges, who worked for a small publishing company, contacted her.\n\n'She said my story was very funny and asked if I had more,' says Zara. Zara sent her five more stories about the girl and the cat, and the company decided to put them together in one book.\n\nThe book has pictures by Zara's older brother, who is studying art at college. 'It was great to work together,' says Zara. 'We argued a bit about how the cat should look, but in the end we agreed!'\n\nZara has already sold more than two thousand copies. She is now writing a second book, but she still has to do her homework. 'My teachers don't give me any special treatment,' she laughs. 'I'm a writer, but I'm still a student.'",
+   "items": [
+    {
+     "q": "What were most of Zara's early stories about?",
+     "options": [
+      "a girl and an animal",
+      "her family",
+      "her school"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened after the competition?",
+     "options": [
+      "Zara won first prize.",
+      "Someone from a publishing company got in touch.",
+      "Zara's mum sent more stories."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the judge like about Zara's story?",
+     "options": [
+      "It was very long.",
+      "It made her laugh.",
+      "It had beautiful pictures."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What do we learn about Zara's brother?",
+     "options": [
+      "He wrote part of the book.",
+      "He didn't want to help.",
+      "He drew the pictures for the book."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Zara say about school?",
+     "options": [
+      "Her teachers treat her the same as other students.",
+      "She has stopped doing homework.",
+      "She writes during lessons."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Harry Potter: the book that nobody wanted",
+   "text": "Today, the Harry Potter books are some of the best-selling books in history. But when J.K. Rowling first finished the book, it was not easy to find someone to {19} it. Twelve different publishers said no!\n\nRowling wrote much of the first book in cafés in Edinburgh. She was a single mother and did not have much money. She {20} the story by hand and then typed it on an old typewriter.\n\nFinally, in 1997, a small publisher in London agreed to print the book. The boss {21} it to his eight-year-old daughter, who loved it and asked for the next part immediately. At first, only five hundred copies were printed.\n\nThe book soon became popular all over the world. There are now seven books in the series, and they have been translated {22} more than eighty languages. Millions of children who didn't {23} reading started to love books because of Harry Potter. Rowling's story shows that you should never give {24}.",
+   "items": [
+    {
+     "options": [
+      "publisher",
+      "publish",
+      "published"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "made",
+      "drew",
+      "wrote"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "gave",
+      "said",
+      "spoke"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "to",
+      "into",
+      "in"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "liking",
+      "liked",
+      "like"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "in",
+      "up",
+      "away"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Ben  To: Sophie",
+     "text": "Hi Sophie,\nHave you read the new book by Tom Black? I've just finished it and it's brilliant! It's about a boy who finds a door to another world {25} the back of his wardrobe. I couldn't stop reading! I finished it at two o'clock in the morning. Do you want to borrow it? I can bring it to school {26} Monday.\nBen"
+    },
+    {
+     "header": "From: Sophie  To: Ben",
+     "text": "Hi Ben,\nYes, please! I love his books. I've read all {27} his other ones. Is it as good as his last book? That was my favourite book {28} year. I'm reading a book about a girl who lives on a boat at the moment, but I've nearly finished it. I'll give it to you when I've finished – I think you'll like it too. Don't tell me what happens at the end of your book! I want it {29} be a surprise. Thanks {30} much!\nSophie"
+    }
+   ],
+   "answers": [
+    [
+     "at",
+     "in"
+    ],
+    [
+     "on",
+     "next"
+    ],
+    [
+     "of"
+    ],
+    [
+     "last",
+     "this"
+    ],
+    [
+     "to"
+    ],
+    [
+     "so",
+     "very"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You have just finished a good book. Write an email to your English friend, Charlie.",
+   "points": [
+    "say what the book is about",
+    "say why you liked it",
+    "suggest Charlie reads it"
+   ],
+   "model": "Hi Charlie,\nI've just finished a great book about a girl who travels back in time. I liked it because it was exciting and funny. You should read it – I can lend it to you!\nNgoc"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦📚🏚️",
+     "caption": "a boy finds an old book in his grandmother's attic"
+    },
+    {
+     "emoji": "📖🗺️✨",
+     "caption": "inside the book he finds an old map"
+    },
+    {
+     "emoji": "👦👵🌳📦",
+     "caption": "he and his grandmother follow the map and find a box under a tree"
+    }
+   ],
+   "model": "One rainy afternoon, Minh was playing in his grandmother's attic when he found a very old book. When he opened it, an old map fell out. It showed their garden and a big X under the apple tree. Minh and his grandmother went outside and started digging. Under the tree they found a small box full of old photos and coins."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What kind of book does the girl want?",
+     "options": [
+      {
+       "emoji": "🕵️",
+       "label": "detective"
+      },
+      {
+       "emoji": "🐉",
+       "label": "fantasy"
+      },
+      {
+       "emoji": "😂",
+       "label": "funny"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Can I help you? Are you looking for a fantasy book?"
+      },
+      {
+       "s": "F",
+       "t": "I've read lots of those. I'd like a good detective story this time."
+      },
+      {
+       "s": "M",
+       "t": "What about a funny book?"
+      },
+      {
+       "s": "F",
+       "t": "No, a detective story, please."
+      }
+     ]
+    },
+    {
+     "q": "Where did the boy leave his book?",
+     "options": [
+      {
+       "emoji": "🚌",
+       "label": "on the bus"
+      },
+      {
+       "emoji": "🎒",
+       "label": "in his bag"
+      },
+      {
+       "emoji": "🛋️",
+       "label": "on the sofa"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Have you lost your book again? Is it in your bag?"
+      },
+      {
+       "s": "M",
+       "t": "No, I looked. Maybe I left it on the bus."
+      },
+      {
+       "s": "F",
+       "t": "Wait – look, it's on the sofa, under the cushion!"
+      },
+      {
+       "s": "M",
+       "t": "Oh, great!"
+      }
+     ]
+    },
+    {
+     "q": "How many books did the girl borrow?",
+     "options": [
+      {
+       "emoji": "📕",
+       "label": "2"
+      },
+      {
+       "emoji": "📗",
+       "label": "4"
+      },
+      {
+       "emoji": "📘",
+       "label": "6"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "How many books did you get from the library? Six?"
+      },
+      {
+       "s": "F",
+       "t": "I wanted six, but I could only carry four."
+      },
+      {
+       "s": "M",
+       "t": "Four is a lot."
+      },
+      {
+       "s": "F",
+       "t": "Last time I only got two."
+      }
+     ]
+    },
+    {
+     "q": "What does the boy's mother do?",
+     "options": [
+      {
+       "emoji": "✍️",
+       "label": "writer"
+      },
+      {
+       "emoji": "📚",
+       "label": "librarian"
+      },
+      {
+       "emoji": "🏪",
+       "label": "bookseller"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Does your mum work in a library?"
+      },
+      {
+       "s": "M",
+       "t": "No, she used to sell books in a bookshop. But now she writes children's books!"
+      },
+      {
+       "s": "F",
+       "t": "Really? That's cool."
+      },
+      {
+       "s": "M",
+       "t": "She's written three."
+      }
+     ]
+    },
+    {
+     "q": "When is the book club meeting?",
+     "options": [
+      {
+       "emoji": "📅",
+       "label": "Tuesday"
+      },
+      {
+       "emoji": "📅",
+       "label": "Wednesday"
+      },
+      {
+       "emoji": "📅",
+       "label": "Friday"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is the book club on Tuesday this week?"
+      },
+      {
+       "s": "F",
+       "t": "Usually it is, but the library is closed on Tuesday. So it's on Friday."
+      },
+      {
+       "s": "M",
+       "t": "Not Wednesday?"
+      },
+      {
+       "s": "F",
+       "t": "No, Wednesday is the film club."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a children's book festival.",
+   "title": "Book Festival",
+   "items": [
+    {
+     "label": "Festival starts on:",
+     "answer": [
+      "saturday 12th october",
+      "12th october",
+      "12 october",
+      "october 12th",
+      "october 12",
+      "saturday the 12th of october",
+      "the 12th of october"
+     ]
+    },
+    {
+     "label": "Main events in the:",
+     "answer": [
+      "town hall",
+      "the town hall"
+     ]
+    },
+    {
+     "label": "Famous writer visiting:",
+     "answer": [
+      "maya stone"
+     ]
+    },
+    {
+     "label": "Children can make their own:",
+     "answer": [
+      "comic",
+      "comics",
+      "a comic"
+     ]
+    },
+    {
+     "label": "Tickets cost: £",
+     "answer": [
+      "3",
+      "three"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hello! I'm here to tell you about our children's book festival. It starts on Saturday the twelfth of October and lasts for a week. Most events are in the town hall, but some are in the library. Our special guest this year is Maya Stone – that's Maya, M-A-Y-A, Stone, S-T-O-N-E – who wrote the 'Space Cat' books. She'll talk about her books and sign copies. There are also workshops where children can make their own comic. You can draw the pictures and write the story! Tickets for each event cost three pounds, and children under five go free."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Lucy talking to her friend Adam about a school play.",
+   "items": [
+    {
+     "q": "Which play is the school doing?",
+     "options": [
+      "a famous fairy tale",
+      "a story by a student",
+      "a play by Shakespeare"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Which part does Lucy have?",
+     "options": [
+      "the main character",
+      "the narrator",
+      "a small part"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Lucy find most difficult?",
+     "options": [
+      "learning the lines",
+      "singing",
+      "dancing"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "When is the play?",
+     "options": [
+      "next week",
+      "next month",
+      "at the end of term"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Lucy ask Adam to do?",
+     "options": [
+      "help with the lights",
+      "come and watch",
+      "practise with her"
+     ],
+     "answer": 2
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Lucy. I heard you're in the school play this year!"
+    },
+    {
+     "s": "F",
+     "t": "Yes, Adam! It's not Shakespeare or a fairy tale – it's a story that a girl in Year 10 wrote. It's about a girl who can talk to animals."
+    },
+    {
+     "s": "M",
+     "t": "Cool. What part have you got?"
+    },
+    {
+     "s": "F",
+     "t": "I'm the girl who talks to animals – the main character! I'm so excited."
+    },
+    {
+     "s": "M",
+     "t": "That's a lot of lines to learn."
+    },
+    {
+     "s": "F",
+     "t": "I've already learned most of them. And the dancing is fun. The hard part is that I have to sing two songs on my own. I'm not a good singer!"
+    },
+    {
+     "s": "M",
+     "t": "When is it?"
+    },
+    {
+     "s": "F",
+     "t": "Not until the last week of term, so I've got time to practise."
+    },
+    {
+     "s": "M",
+     "t": "I'll definitely come and watch."
+    },
+    {
+     "s": "F",
+     "t": "Thanks! Actually, could you help me practise my lines one day? You could read the other parts."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about a book.",
+     "q": "What did he think of the book?",
+     "options": [
+      "It was too long.",
+      "It was exciting.",
+      "It was sad."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "The book was quite long – four hundred pages! But I couldn't stop reading. Every chapter ended with a surprise. It was really exciting."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to a librarian.",
+     "q": "What does she want to do?",
+     "options": [
+      "renew a book",
+      "return a book",
+      "reserve a book"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Hello. I'd like to read 'The Silver Key', but someone has borrowed it. Can I reserve it, please? Then you can tell me when it comes back."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about his job.",
+     "q": "What is his job?",
+     "options": [
+      "a book illustrator",
+      "a writer",
+      "a printer"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "I don't write the stories, but I make them come alive. I draw all the pictures for children's books. I've worked on more than fifty books!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about reading.",
+     "q": "Why does the girl read e-books?",
+     "options": [
+      "They're lighter to carry.",
+      "They're cheaper.",
+      "She can read in the dark."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Why do you read e-books? Paper books are nicer."
+      },
+      {
+       "s": "F",
+       "t": "I know, and e-books aren't always cheaper. But I can carry a hundred books on one small reader. My bag is so much lighter!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a teacher talking to her class.",
+     "q": "What is the homework?",
+     "options": [
+      "write a poem",
+      "read a chapter",
+      "write a book review"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "You've all finished reading the book now. For homework, please write a review of it – say what you liked and didn't like, and give it a score out of ten."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Jake talking to his mum about which book each of his friends is reading. What kind of book is each friend reading?",
+   "people": [
+    "Tom",
+    "Ella",
+    "Sam",
+    "Lily",
+    "Max"
+   ],
+   "options": [
+    "a cookbook",
+    "a joke book",
+    "a book about animals",
+    "a book about football",
+    "a history book",
+    "a mystery",
+    "a science fiction book",
+    "a travel book"
+   ],
+   "answers": [
+    "D",
+    "F",
+    "G",
+    "C",
+    "E"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "What are your friends reading at the moment, Jake?"
+    },
+    {
+     "s": "M",
+     "t": "Tom's reading a book about football, of course. It's about a famous player's life."
+    },
+    {
+     "s": "F",
+     "t": "And Ella?"
+    },
+    {
+     "s": "M",
+     "t": "Ella's reading a mystery. She's trying to guess who stole the diamonds!"
+    },
+    {
+     "s": "F",
+     "t": "What about Sam?"
+    },
+    {
+     "s": "M",
+     "t": "Sam's reading science fiction – it's about robots on Mars. He usually reads joke books, but he wanted something different."
+    },
+    {
+     "s": "F",
+     "t": "And Lily?"
+    },
+    {
+     "s": "M",
+     "t": "Lily's reading a book about animals in Africa. She wants to be a vet."
+    },
+    {
+     "s": "F",
+     "t": "And Max?"
+    },
+    {
+     "s": "M",
+     "t": "Max is reading a history book about the Romans. His mum gave him a cookbook, but he hasn't opened it!"
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Reading",
+     "questions": [
+      "Do you like reading?",
+      "What are you reading at the moment?"
+     ],
+     "extended": "Please tell me something about a book you enjoyed."
+    },
+    {
+     "topic": "Films and stories",
+     "questions": [
+      "What kind of films do you like?",
+      "Who is your favourite character in a story?"
+     ],
+     "extended": "Please tell me something about your favourite film."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to enjoy stories. Do you like these things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "📖",
+     "label": "reading a book"
+    },
+    {
+     "emoji": "🎧",
+     "label": "listening to an audiobook"
+    },
+    {
+     "emoji": "🎬",
+     "label": "watching a film"
+    },
+    {
+     "emoji": "📚",
+     "label": "reading comics"
+    },
+    {
+     "emoji": "🎭",
+     "label": "going to the theatre"
+    }
+   ],
+   "prompts": [
+    "Do you think reading a book is relaxing?",
+    "Is listening to an audiobook a good idea?",
+    "Do you think films are better than books?",
+    "Is reading comics fun?",
+    "Which of these do you like best?"
+   ],
+   "followup": [
+    "Do you prefer reading on paper or on a screen? Why?",
+    "Do you think young people read enough today?",
+    "Would you like to write a book? What would it be about?"
+   ],
+   "usefulLanguage": [
+    "I enjoy ... because ...",
+    "I don't really like ...",
+    "... is more interesting than ...",
+    "My favourite ... is ...",
+    "Do you agree?"
+   ]
+  }
+ }
+}

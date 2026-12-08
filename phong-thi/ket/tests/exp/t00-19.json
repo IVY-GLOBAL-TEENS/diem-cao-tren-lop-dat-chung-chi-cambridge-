@@ -1,0 +1,176 @@
+{
+ "id": "t00-19",
+ "reading": {
+  "1": "Đáp án B. Xe số 12 tạm thời đón ở trạm C thay vì trạm A (“until further notice” = cho đến khi có thông báo mới).",
+  "2": "Đáp án B. Đến cửa ra máy bay muộn sẽ không được lên máy bay.",
+  "3": "Đáp án A. Leo về nhà cùng dì Sara, không đợi mẹ ở ga.",
+  "4": "Đáp án B. Công ty không gửi chìa khoá mới nếu bạn làm mất.",
+  "5": "Đáp án A. Mang hộ chiếu – một giấy tờ quan trọng.",
+  "6": "Đáp án B. Nếu trời mưa thì đi taxi đến trường.",
+  "7": "Đáp án C. Jamal dắt em gái đi học.",
+  "8": "Đáp án B. Chuyến xe buýt mất 45 phút.",
+  "9": "Đáp án A. Noah học khoá an toàn khi đạp xe nên bố mẹ yên tâm.",
+  "10": "Đáp án C. Thỉnh thoảng mua bánh ở tiệm bánh trên đường.",
+  "11": "Đáp án B. Đường xóc nên khó viết đẹp.",
+  "12": "Đáp án A. Đạp xe nhanh hơn đi xe buýt vì không bị kẹt xe.",
+  "13": "Đáp án C. Đi bộ giúp cậu tỉnh táo trước giờ học.",
+  "14": "Đáp án B. Ý tưởng của ông Peter.",
+  "15": "Đáp án A. “I never had the time.” – quá bận.",
+  "16": "Đáp án B. Lúc đầu khó ngủ, sau vài đêm thì dễ chịu hơn.",
+  "17": "Đáp án B. Họ chia sẻ đồ ăn và dạy chơi bài.",
+  "18": "Đáp án C. Từ Bắc Kinh bay về.",
+  "19": "Đáp án B (hire). “hire a scooter” = thuê xe.",
+  "20": "Đáp án A (person). “the next person” – danh từ số ít sau “the next”. “people” là số nhiều.",
+  "21": "Đáp án C (travel). Sau “to” cần động từ: “use them to travel to work”. “trip” và “journey” là danh từ.",
+  "22": "Đáp án B (over). “fall over them” = vấp ngã vì chúng.",
+  "23": "Đáp án A (allowed). “you are not allowed to ride on the pavement” = không được phép.",
+  "24": "Đáp án C (ride). “ride a scooter”. Xe máy, xe đạp, xe scooter dùng “ride”.",
+  "25": "Đáp án: at. “arrives at 10.30”.",
+  "26": "Đáp án: from. “far from the station”.",
+  "27": "Đáp án: it. “It only takes about fifteen minutes to walk.”",
+  "28": "Đáp án: at (chấp nhận “on”, “over”, “during”). “at the weekend”.",
+  "29": "Đáp án: over (chấp nhận “across”). “go over the bridge” = đi qua cầu.",
+  "30": "Đáp án: if. “Call me if your train is late.”"
+ },
+ "listening": {
+  "1": "Đáp án C (tàu hoả). Taxi quá đắt, xe buýt mất 2 tiếng.",
+  "2": "Đáp án B (sân ga 5). Thường là sân ga 2.",
+  "3": "Đáp án A (mũ lưỡi trai). Ô và điện thoại vẫn còn.",
+  "4": "Đáp án C (4 tiếng). Thường là 3 tiếng, hôm nay tắc đường.",
+  "5": "Đáp án C (dưới đồng hồ). Quầy vé quá đông; quán cà phê đóng cửa Chủ nhật.",
+  "6": "Đáp án: Monday.",
+  "7": "Đáp án: ferry. Đi xe khách đến Dover rồi đi phà.",
+  "8": "Đáp án: youth hostel.",
+  "9": "Đáp án: euros.",
+  "10": "Đáp án: Gale. Đánh vần G-A-L-E.",
+  "11": "Đáp án A. Cắm trại cạnh hồ. Thường đi biển.",
+  "12": "Đáp án B. Đi xe đạp 2 ngày.",
+  "13": "Đáp án A. Đêm đầu rất lạnh. Lều đủ rộng, ít côn trùng.",
+  "14": "Đáp án C. Ngắm sao.",
+  "15": "Đáp án C. Muốn cắm trại trên đảo. Mẹ muốn đi núi.",
+  "16": "Đáp án A. Chuyến tàu bị huỷ.",
+  "17": "Đáp án C. Rất sợ, nắm tay mẹ suốt.",
+  "18": "Đáp án B. Muốn khoẻ hơn cho cuộc chạy tháng sau.",
+  "19": "Đáp án A. Động cơ không khởi động vào buổi sáng.",
+  "20": "Đáp án B. Nhờ bạn đợi ngoài rạp phim. Đã có vé.",
+  "21": "Lucy – G (by plane).",
+  "22": "Omar – B (by boat).",
+  "23": "Grace – H (by train).",
+  "24": "Daniel – E (by helicopter). Thường đi khắp nơi bằng xe đạp (A).",
+  "25": "Sara – D (by car)."
+ },
+ "vocab": [
+  {
+   "w": "until further notice",
+   "pos": "phr",
+   "ipa": "/ʌnˈtɪl ˈfɜːðə ˈnəʊtɪs/",
+   "vi": "cho đến khi có thông báo mới",
+   "ex": "Buses leave from Stop C until further notice."
+  },
+  {
+   "w": "passenger",
+   "pos": "n",
+   "ipa": "/ˈpæsɪndʒə/",
+   "vi": "hành khách",
+   "ex": "Passengers must be at the gate."
+  },
+  {
+   "w": "board",
+   "pos": "v",
+   "ipa": "/bɔːd/",
+   "vi": "lên (máy bay, tàu)",
+   "ex": "Late passengers will not be allowed to board."
+  },
+  {
+   "w": "lock",
+   "pos": "n",
+   "ipa": "/lɒk/",
+   "vi": "ổ khoá",
+   "ex": "bicycle lock"
+  },
+  {
+   "w": "passport",
+   "pos": "n",
+   "ipa": "/ˈpɑːspɔːt/",
+   "vi": "hộ chiếu",
+   "ex": "Bring your passport."
+  },
+  {
+   "w": "stuck",
+   "pos": "adj",
+   "ipa": "/stʌk/",
+   "vi": "bị kẹt",
+   "ex": "I don't get stuck in traffic."
+  },
+  {
+   "w": "bumpy",
+   "pos": "adj",
+   "ipa": "/ˈbʌmpi/",
+   "vi": "gập ghềnh, xóc",
+   "ex": "The roads are bumpy."
+  },
+  {
+   "w": "retired",
+   "pos": "adj",
+   "ipa": "/rɪˈtaɪəd/",
+   "vi": "đã nghỉ hưu",
+   "ex": "Now I'm retired."
+  },
+  {
+   "w": "cabin",
+   "pos": "n",
+   "ipa": "/ˈkæbɪn/",
+   "vi": "khoang (tàu)",
+   "ex": "We shared our cabin with a family."
+  },
+  {
+   "w": "scooter",
+   "pos": "n",
+   "ipa": "/ˈskuːtə/",
+   "vi": "xe scooter",
+   "ex": "an electric scooter"
+  },
+  {
+   "w": "pavement",
+   "pos": "n",
+   "ipa": "/ˈpeɪvmənt/",
+   "vi": "vỉa hè",
+   "ex": "in the middle of the pavement"
+  },
+  {
+   "w": "platform",
+   "pos": "n",
+   "ipa": "/ˈplætfɔːm/",
+   "vi": "sân ga",
+   "ex": "Platform 5"
+  },
+  {
+   "w": "ferry",
+   "pos": "n",
+   "ipa": "/ˈferi/",
+   "vi": "phà",
+   "ex": "We'll cross to France by ferry."
+  },
+  {
+   "w": "youth hostel",
+   "pos": "n",
+   "ipa": "/ˈjuːθ hɒstl/",
+   "vi": "nhà nghỉ thanh niên",
+   "ex": "We'll stay in a youth hostel."
+  },
+  {
+   "w": "take off",
+   "pos": "phr v",
+   "ipa": "/teɪk ɒf/",
+   "vi": "cất cánh",
+   "ex": "I was scared when we took off."
+  },
+  {
+   "w": "engine",
+   "pos": "n",
+   "ipa": "/ˈendʒɪn/",
+   "vi": "động cơ",
+   "ex": "The engine won't start."
+  }
+ ]
+}

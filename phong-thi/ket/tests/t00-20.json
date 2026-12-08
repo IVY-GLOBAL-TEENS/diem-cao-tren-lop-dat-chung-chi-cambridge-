@@ -1,0 +1,860 @@
+{
+ "id": "t00-20",
+ "topic": "00",
+ "testNo": 20,
+ "title": "Celebrations",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "message",
+     "header": "Grace",
+     "text": "Hi Jen! Don't forget it's Mum's birthday tomorrow. I've bought a card – can you sign it at school and bring it home?",
+     "options": [
+      "Grace wants Jen to buy a birthday card.",
+      "Jen needs to write her name on a card.",
+      "Grace forgot their mum's birthday."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "notice",
+     "header": "COMMUNITY CENTRE",
+     "text": "New Year's Eve party – tickets £10, children under 12 free. Food and drinks included.",
+     "options": [
+      "Adults don't have to pay for the party.",
+      "You need to bring your own food.",
+      "Young children can go to the party without paying."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sign",
+     "header": "WEDDING RECEPTION",
+     "text": "Guests please sit at the table shown on your card.\nPhotos in the garden at 3 p.m.",
+     "options": [
+      "Guests can sit anywhere they like.",
+      "The photos will be taken outside.",
+      "Guests must bring their own cards."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "label",
+     "header": "BIRTHDAY CANDLES",
+     "text": "Never leave burning candles alone.\nKeep away from children.",
+     "options": [
+      "Stay with the candles when they are lit.",
+      "These candles are made for children.",
+      "You can leave candles burning all night."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: Mr and Mrs Lee  To: Neighbours",
+     "text": "We're having a garden party on Saturday from 4 p.m. to celebrate our 25th wedding anniversary. Please come – no presents, just bring yourselves!",
+     "options": [
+      "Neighbours should bring a present.",
+      "The Lees are getting married on Saturday.",
+      "The neighbours are invited to a celebration."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Kids – Grandma's surprise party starts at 7. Please be home by 6 to help with the decorations. Don't tell her!",
+     "options": [
+      "The children should keep the party a secret.",
+      "Grandma will help with the decorations.",
+      "The party starts at 6."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their favourite celebrations.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Mai",
+     "text": "My favourite celebration is Lunar New Year. My whole family comes to my grandparents' house – about thirty people! We clean the house before the holiday because it's good luck. The children get red envelopes with money in them. I always save mine. The best part is the food – my grandmother cooks for three days."
+    },
+    {
+     "label": "B",
+     "title": "Lucas",
+     "text": "I love Halloween. Every year my friends and I make our own costumes – last year I was a zombie, and it took me a week to make! We go round our street asking for sweets. My dad decorates the whole house with spiders and pumpkins. Some of the younger children are too scared to knock on our door!"
+    },
+    {
+     "label": "C",
+     "title": "Amira",
+     "text": "For me, the best celebration is Eid. We wake up early, put on new clothes and visit our relatives. Everyone is happy and kind. We give presents and money to children, and we also give food to people who need it. In the evening, my family has a big dinner. This year I helped my mum make the desserts for the first time."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who spends a long time preparing something to wear?",
+     "answer": "B"
+    },
+    {
+     "q": "Who keeps money they are given?",
+     "answer": "A"
+    },
+    {
+     "q": "Who helps people who are poor?",
+     "answer": "C"
+    },
+    {
+     "q": "Whose home frightens some visitors?",
+     "answer": "B"
+    },
+    {
+     "q": "Who did something for the first time this year?",
+     "answer": "C"
+    },
+    {
+     "q": "Who gets ready by making the house clean?",
+     "answer": "A"
+    },
+    {
+     "q": "Who celebrates with a very large group of family members?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The street party that brought neighbours together",
+   "text": "Two years ago, fifteen-year-old Ella Morgan realised that she didn't know most of the people who lived in her street. 'We said hello sometimes, but nobody really talked,' she says. 'I thought that was sad.'\n\nSo Ella decided to organise a street party. She wrote invitations by hand and put one through every door. She asked the local council for permission to close the road for a day, and she asked neighbours to bring food to share.\n\n'I was nervous that nobody would come,' says Ella. But on the day, more than a hundred people came. Families put tables in the middle of the road, and there were games for children, music and dancing. An old man who had lived in the street for sixty years told stories about how it looked when he was young.\n\nThe party was so successful that it's now an event every summer. Neighbours have also started a group chat, where they offer to help each other, for example by watering plants when someone is on holiday.\n\n'Now I know everyone,' says Ella. 'It feels like one big family. And it all started with one party.'",
+   "items": [
+    {
+     "q": "Why did Ella decide to organise a party?",
+     "options": [
+      "It was her birthday.",
+      "She wanted neighbours to get to know each other.",
+      "The council asked her to."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Ella invite people?",
+     "options": [
+      "She sent emails.",
+      "She made posters.",
+      "She delivered letters to each house."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How did Ella feel before the party?",
+     "options": [
+      "worried",
+      "excited",
+      "bored"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did the old man do at the party?",
+     "options": [
+      "He played music.",
+      "He talked about the past.",
+      "He organised games."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What has happened since the party?",
+     "options": [
+      "Neighbours help each other more.",
+      "Ella has moved to a different street.",
+      "The street is closed every weekend."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Birthday traditions around the world",
+   "text": "People celebrate birthdays in many different ways. In the UK and the USA, most people have a cake with candles. Before blowing out the candles, the birthday person makes a {19}, but they mustn't tell anyone what it is.\n\nIn China, people often eat long noodles on their birthday. The long noodles are a {20} of a long life, so you shouldn't cut them!\n\nIn Mexico, children have a piñata at their party. This is a colourful paper animal full of sweets. Children {21} turns to hit it with a stick until it breaks and the sweets fall out.\n\nIn some parts of Canada, people put butter on a birthday child's nose! This is supposed to bring good {22}, because the butter makes bad luck slide off.\n\nIn Vietnam, everybody used to celebrate their birthday on the same day – at the Lunar New Year. Today, most young people celebrate on their real birthday, {23} older people still follow the tradition. However you celebrate, birthdays are a time to {24} fun with the people you love.",
+   "items": [
+    {
+     "options": [
+      "hope",
+      "wish",
+      "dream"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "symbol",
+      "symbolise",
+      "symbolic"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "have",
+      "make",
+      "take"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "lucky",
+      "luckily",
+      "luck"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "so",
+      "but",
+      "because"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "have",
+      "make",
+      "do"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Rosie  To: Megan",
+     "text": "Hi Megan,\nIt's my birthday next Saturday and I'm having a party at the bowling alley. Would you like to come? It starts at three o'clock and finishes {25} six. After bowling, we're going to have pizza. My mum is making a chocolate cake too! Let me know {26} you can come.\nRosie"
+    },
+    {
+     "header": "From: Megan  To: Rosie",
+     "text": "Hi Rosie,\nThank you {27} inviting me! I'd love to come. I'm not very good at bowling, but I'll try my best. I love chocolate cake – your mum makes the best cakes in the world! What would you like {28} your birthday? I want to get you something special. My mum can drive me {29} the bowling alley, but can your dad take me home after the party? I'll see you on Saturday. I can't wait – it's going to be {30} great party!\nMegan"
+    }
+   ],
+   "answers": [
+    [
+     "at"
+    ],
+    [
+     "if",
+     "whether"
+    ],
+    [
+     "for"
+    ],
+    [
+     "for"
+    ],
+    [
+     "to"
+    ],
+    [
+     "a"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You went to a party last weekend. Write an email to your English friend, Alex.",
+   "points": [
+    "say whose party it was",
+    "say what you did at the party",
+    "say what you liked best"
+   ],
+   "model": "Hi Alex,\nLast Saturday I went to my cousin's birthday party. We played games, danced and ate a big cake. The best thing was the karaoke – my uncle sang really badly and everyone laughed!\nHieu"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🎁🛍️",
+     "caption": "a girl buys a present for her friend's birthday"
+    },
+    {
+     "emoji": "🎁🐶😱",
+     "caption": "her dog chews the present"
+    },
+    {
+     "emoji": "👧🎨🎁😊",
+     "caption": "she makes a card and a present herself and her friend loves it"
+    }
+   ],
+   "model": "It was Lan's best friend's birthday on Saturday, so Lan bought her a beautiful notebook. But when she came home from school, her dog had chewed the present! Lan was very upset. She didn't have any more money, so she made a card and painted a picture for her friend instead. Her friend loved it and put it on her wall."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What did the boy get for his birthday?",
+     "options": [
+      {
+       "emoji": "🚲",
+       "label": "a bike"
+      },
+      {
+       "emoji": "🎮",
+       "label": "a video game"
+      },
+      {
+       "emoji": "🎸",
+       "label": "a guitar"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you get a new bike for your birthday?"
+      },
+      {
+       "s": "M",
+       "t": "No, my old bike's fine. I wanted a video game, but my parents gave me a guitar!"
+      },
+      {
+       "s": "F",
+       "t": "That's great! Can you play it?"
+      },
+      {
+       "s": "M",
+       "t": "Not yet, but I'm going to have lessons."
+      }
+     ]
+    },
+    {
+     "q": "When is the party?",
+     "options": [
+      {
+       "emoji": "📅",
+       "label": "Friday"
+      },
+      {
+       "emoji": "📅",
+       "label": "Saturday"
+      },
+      {
+       "emoji": "📅",
+       "label": "Sunday"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is Emma's party on Saturday?"
+      },
+      {
+       "s": "F",
+       "t": "No, she's busy on Saturday. It's on Friday evening."
+      },
+      {
+       "s": "M",
+       "t": "I thought it was Sunday."
+      },
+      {
+       "s": "F",
+       "t": "No, Sunday's her family party."
+      }
+     ]
+    },
+    {
+     "q": "What will they make for the party?",
+     "options": [
+      {
+       "emoji": "🍕",
+       "label": "pizza"
+      },
+      {
+       "emoji": "🧁",
+       "label": "cupcakes"
+      },
+      {
+       "emoji": "🥪",
+       "label": "sandwiches"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we make pizza for the party?"
+      },
+      {
+       "s": "M",
+       "t": "Tom's mum is bringing pizza. And Lily's making sandwiches."
+      },
+      {
+       "s": "F",
+       "t": "Then let's make cupcakes!"
+      },
+      {
+       "s": "M",
+       "t": "Good idea."
+      }
+     ]
+    },
+    {
+     "q": "What is the girl going to wear?",
+     "options": [
+      {
+       "emoji": "👗",
+       "label": "a dress"
+      },
+      {
+       "emoji": "👘",
+       "label": "traditional clothes"
+      },
+      {
+       "emoji": "👖",
+       "label": "jeans and a top"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you wearing a dress to the festival?"
+      },
+      {
+       "s": "F",
+       "t": "No, I'm wearing traditional clothes. My grandma made them for me."
+      },
+      {
+       "s": "M",
+       "t": "I'm just wearing jeans and a top."
+      },
+      {
+       "s": "F",
+       "t": "That's fine too!"
+      }
+     ]
+    },
+    {
+     "q": "How old is the girl's grandfather?",
+     "options": [
+      {
+       "emoji": "🎂",
+       "label": "70"
+      },
+      {
+       "emoji": "🎂",
+       "label": "75"
+      },
+      {
+       "emoji": "🎂",
+       "label": "80"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is it your grandfather's seventieth birthday?"
+      },
+      {
+       "s": "F",
+       "t": "No, he was seventy ten years ago! He's eighty on Sunday."
+      },
+      {
+       "s": "M",
+       "t": "Wow. And your grandmother?"
+      },
+      {
+       "s": "F",
+       "t": "She's seventy-five."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a town festival.",
+   "title": "Summer Lantern Festival",
+   "items": [
+    {
+     "label": "Date:",
+     "answer": [
+      "saturday 20th july",
+      "20th july",
+      "20 july",
+      "july 20th",
+      "july 20",
+      "saturday the 20th of july",
+      "the 20th of july"
+     ]
+    },
+    {
+     "label": "Lantern workshop in the:",
+     "answer": [
+      "library",
+      "the library"
+     ]
+    },
+    {
+     "label": "Walk starts from the:",
+     "answer": [
+      "school",
+      "the school",
+      "primary school"
+     ]
+    },
+    {
+     "label": "Fireworks at:",
+     "answer": [
+      "10",
+      "10.00",
+      "10:00",
+      "ten",
+      "10 pm",
+      "10 p.m."
+     ]
+    },
+    {
+     "label": "Lantern costs: £",
+     "answer": [
+      "2",
+      "two"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hello everyone! Our Summer Lantern Festival will be on Saturday the twentieth of July. During the day, there's a lantern workshop in the library where you can make your own paper lantern. It costs two pounds, and you can take your lantern home. In the evening, at eight o'clock, everyone will walk through the town with their lanterns. The walk starts from the primary school and finishes at the park. At ten o'clock there will be fireworks over the river. Food stalls will be open all evening. It's going to be a wonderful night!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Josh talking to his friend Amy about his sister's wedding.",
+   "items": [
+    {
+     "q": "Where was the wedding?",
+     "options": [
+      "in a church",
+      "on a beach",
+      "in a castle"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Josh do at the wedding?",
+     "options": [
+      "He gave a speech.",
+      "He played the piano.",
+      "He took the photos."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the weather like?",
+     "options": [
+      "sunny",
+      "rainy",
+      "windy"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Josh enjoy most?",
+     "options": [
+      "the food",
+      "the dancing",
+      "meeting relatives"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where are his sister and her husband now?",
+     "options": [
+      "in Italy",
+      "in Japan",
+      "at home"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Josh. How was your sister's wedding?"
+    },
+    {
+     "s": "M",
+     "t": "Amazing, Amy! It was in an old castle in the countryside. My sister wanted to get married on a beach, but it was too far for my grandparents."
+    },
+    {
+     "s": "F",
+     "t": "Did you do anything special?"
+    },
+    {
+     "s": "M",
+     "t": "I played the piano while my sister walked in. I was so nervous! My uncle gave a speech, and a friend took the photos."
+    },
+    {
+     "s": "F",
+     "t": "Was the weather OK?"
+    },
+    {
+     "s": "M",
+     "t": "Everyone was worried because it rained all week, but on the day it was sunny and warm."
+    },
+    {
+     "s": "F",
+     "t": "What was the best part?"
+    },
+    {
+     "s": "M",
+     "t": "The food was good, and I met cousins I hadn't seen for years. But the dancing was the best – everyone danced until midnight, even my grandma!"
+    },
+    {
+     "s": "F",
+     "t": "Where are they now? On their honeymoon?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, they're in Japan for two weeks. They wanted to go to Italy, but they've been there before."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about her birthday.",
+     "q": "What did she do on her birthday?",
+     "options": [
+      "had a party",
+      "went to a restaurant",
+      "went to the cinema"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "I didn't want a big party this year, and there was nothing good at the cinema. So my family took me to my favourite Italian restaurant. It was lovely."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a festival.",
+     "q": "Why was the festival cancelled?",
+     "options": [
+      "because of bad weather",
+      "because there was no money",
+      "because the main band was ill"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "I'm sorry to say that this weekend's music festival has been cancelled. There's going to be a big storm, and it's not safe to be outside. We hope to have it next month instead."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a present.",
+     "q": "What will they buy for their teacher?",
+     "options": [
+      "flowers",
+      "chocolates",
+      "a book"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Shall we get Mrs Hill some flowers?"
+      },
+      {
+       "s": "F",
+       "t": "Everyone gives flowers. And she doesn't eat chocolate. She loves reading – let's get her a book."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his mum.",
+     "q": "What does he need for the party?",
+     "options": [
+      "a costume",
+      "a present",
+      "some money"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Mum, I've already got a present for Sam, and I don't need any money. But it's a fancy dress party, and I need a costume. Can you help me make one?"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about New Year.",
+     "q": "What does her family do at New Year?",
+     "options": [
+      "watch fireworks",
+      "eat a special meal",
+      "visit friends"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "We don't go out to watch the fireworks or visit friends at New Year. Instead, the whole family cooks a special meal together and we eat it at midnight."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Ben talking to his mum about what each person will bring to his grandmother's party. What will each person bring?",
+   "people": [
+    "Uncle Joe",
+    "Aunt Lisa",
+    "Cousin Tom",
+    "Cousin Kate",
+    "Ben"
+   ],
+   "options": [
+    "balloons",
+    "a cake",
+    "drinks",
+    "flowers",
+    "music",
+    "photos",
+    "salad",
+    "a present"
+   ],
+   "answers": [
+    "E",
+    "B",
+    "C",
+    "F",
+    "A"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "So, Ben, let's check who's bringing what to Grandma's party. Uncle Joe?"
+    },
+    {
+     "s": "M",
+     "t": "He's bringing music. He's got some of Grandma's favourite old songs."
+    },
+    {
+     "s": "F",
+     "t": "Lovely. And Aunt Lisa?"
+    },
+    {
+     "s": "M",
+     "t": "She's making a cake. A big one with eighty candles!"
+    },
+    {
+     "s": "F",
+     "t": "And Tom?"
+    },
+    {
+     "s": "M",
+     "t": "Tom's bringing the drinks – lemonade and juice."
+    },
+    {
+     "s": "F",
+     "t": "What about Kate?"
+    },
+    {
+     "s": "M",
+     "t": "Kate's bringing old family photos. She's going to put them on the walls."
+    },
+    {
+     "s": "F",
+     "t": "And you?"
+    },
+    {
+     "s": "M",
+     "t": "I'll bring balloons. You're bringing the flowers and the salad, Mum, and Dad's bought the present."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Birthdays",
+     "questions": [
+      "When is your birthday?",
+      "How do you usually celebrate your birthday?"
+     ],
+     "extended": "Please tell me something about your best birthday."
+    },
+    {
+     "topic": "Festivals",
+     "questions": [
+      "What's the most important festival in your country?",
+      "What do people eat at that festival?"
+     ],
+     "extended": "Please tell me something about how your family celebrates New Year."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to celebrate. Do you like these ways of celebrating? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🎉",
+     "label": "having a party at home"
+    },
+    {
+     "emoji": "🍽️",
+     "label": "going to a restaurant"
+    },
+    {
+     "emoji": "🎆",
+     "label": "watching fireworks"
+    },
+    {
+     "emoji": "🎤",
+     "label": "singing karaoke"
+    },
+    {
+     "emoji": "🎳",
+     "label": "going bowling"
+    }
+   ],
+   "prompts": [
+    "Do you think having a party at home is fun?",
+    "Is going to a restaurant a good way to celebrate?",
+    "Do you think watching fireworks is exciting?",
+    "Is singing karaoke embarrassing?",
+    "Which of these ways do you like best?"
+   ],
+   "followup": [
+    "Do you prefer big parties or small ones? Why?",
+    "What's the best present you have ever received?",
+    "Do you think people spend too much money on celebrations?"
+   ],
+   "usefulLanguage": [
+    "I think ... is fun because ...",
+    "I wouldn't like ... because ...",
+    "... is more exciting than ...",
+    "For my birthday, I usually ...",
+    "What about you?"
+   ]
+  }
+ }
+}

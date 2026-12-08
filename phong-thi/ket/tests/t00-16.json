@@ -1,0 +1,850 @@
+{
+ "id": "t00-16",
+ "topic": "00",
+ "testNo": 16,
+ "title": "Seasons and Weather",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "SCHOOL",
+     "text": "If it snows heavily, check the school website before 7 a.m. to see if the school is open.",
+     "options": [
+      "The school will close every time it snows.",
+      "You can find out online whether there are lessons.",
+      "The website will be closed after 7 a.m."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Jack",
+     "text": "Hey Nick, the beach trip is off – they say it'll rain all day Saturday. Shall we go bowling instead?",
+     "options": [
+      "Jack thinks the weather will be good on Saturday.",
+      "Jack wants to do a different activity.",
+      "Jack has already been to the beach."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sign",
+     "header": "MOUNTAIN PATH",
+     "text": "Path closed in strong winds.\nPlease use the lower path to the lake.",
+     "options": [
+      "When it's very windy, you must take another way.",
+      "The lower path is closed today.",
+      "You can't go to the lake when it's windy."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "WINTER JACKET",
+     "text": "Waterproof and warm.\nSuitable for temperatures down to –10°C.",
+     "options": [
+      "This jacket is only for summer.",
+      "This jacket will keep you dry.",
+      "This jacket is not warm enough for snow."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Camp Leader  To: Parents",
+     "text": "It may get cold at night, so please pack a warm sweater and an extra blanket for your child.",
+     "options": [
+      "The camp will give each child a blanket.",
+      "Children will need some warm things for the evenings.",
+      "The camp is only during the day."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Amy – it's very sunny today. Don't forget your hat and sun cream, and take a bottle of water.",
+     "options": [
+      "Amy should protect herself from the sun.",
+      "It's going to rain later today.",
+      "Amy's mum has bought a new hat."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their favourite seasons.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Ruby",
+     "text": "I love winter. I live in the mountains in Austria, so we get lots of snow. I go skiing every weekend from December to March, and in the evenings we sit by the fire and drink hot chocolate. The only problem is that it gets dark at four o'clock, which is a bit depressing. My birthday is in January, so I always have a snow party!"
+    },
+    {
+     "label": "B",
+     "title": "Felix",
+     "text": "Summer is my favourite because we have six weeks off school. My family goes camping by the sea every August, and I spend all day swimming and surfing. I don't like it when it's too hot, though – last year it was thirty-eight degrees and I couldn't sleep. I also get really bad sunburn if I'm not careful."
+    },
+    {
+     "label": "C",
+     "title": "Mei",
+     "text": "I think autumn is the most beautiful season. The trees in the park near my house turn red and orange, and I love taking photos of them. It's not too hot or too cold, so it's perfect for long walks with my dog. I also like going back to school after the summer – I'm one of the few people who actually enjoy that!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who has a celebration during their favourite season?",
+     "answer": "A"
+    },
+    {
+     "q": "Who feels differently from most people about something?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has had problems with the heat?",
+     "answer": "B"
+    },
+    {
+     "q": "Who enjoys a hobby that uses the colours of the season?",
+     "answer": "C"
+    },
+    {
+     "q": "Who doesn't like how early the evenings start?",
+     "answer": "A"
+    },
+    {
+     "q": "Who goes on holiday with their family every year?",
+     "answer": "B"
+    },
+    {
+     "q": "Who likes the temperature in their favourite season?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "Living with the midnight sun",
+   "text": "Sixteen-year-old Erik Larsen lives in Tromsø, a town in the north of Norway. It is a very unusual place to live, because the amount of daylight changes a lot during the year.\n\nFrom late May to late July, the sun never goes down. 'It's light all night, even at two in the morning,' says Erik. 'People play football at midnight, and it's hard to know when to go to bed.' Many families put very dark curtains in their bedrooms so they can sleep.\n\nIn winter, it's the opposite. From late November to the middle of January, the sun never comes up. 'It isn't completely dark,' Erik explains. 'There's a blue light for a few hours in the middle of the day.' During this time, people use lots of candles and lights to make their homes feel warm.\n\nErik's favourite thing about winter is the northern lights. 'Sometimes the sky turns green and pink,' he says. 'Tourists travel from all over the world to see them, but we can see them from our garden!'\n\nWhen the sun comes back in January, the town has a big party. 'Everyone goes outside to see it,' says Erik. 'It's only for a few minutes, but it's the best day of the year.'",
+   "items": [
+    {
+     "q": "What is unusual about summer in Tromsø?",
+     "options": [
+      "It is very hot.",
+      "It never gets dark.",
+      "It only lasts one month."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why do families buy dark curtains?",
+     "options": [
+      "to keep their houses warm",
+      "to help them sleep",
+      "to make their rooms look nice"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Erik say about winter days?",
+     "options": [
+      "There is some light for a short time.",
+      "It is completely dark all day.",
+      "The sun shines for a few hours."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Erik say about the northern lights?",
+     "options": [
+      "He has to travel far to see them.",
+      "They are only pink.",
+      "He can see them near his home."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What happens in January?",
+     "options": [
+      "People celebrate the return of the sun.",
+      "The town has a football match.",
+      "Tourists leave the town."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Why is the sky blue?",
+   "text": "On a {19} day, the sky looks blue. But have you ever wondered why? The answer has to do {20} sunlight.\n\nLight from the sun looks white, but it is really made of all the colours of the rainbow. When sunlight travels through the air, it hits tiny pieces of gas. Blue light {21} around more than the other colours, so when we look up, we see blue everywhere.\n\nAt sunrise and sunset, the sky often looks orange or red. This is because the sun is lower, and the light has to travel {22} more air to reach our eyes. Most of the blue light is lost, so we see the warmer colours.\n\nOn other planets, the sky can be a {23} colour. On Mars, for example, the sky is usually a pinky-orange colour because of the red dust in the air. Scientists are still {24} new things about the colours of the sky.",
+   "items": [
+    {
+     "options": [
+      "clearly",
+      "clear",
+      "clearing"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "with",
+      "of",
+      "for"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "stays",
+      "stops",
+      "moves"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "across",
+      "through",
+      "over"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "various",
+      "another",
+      "different"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "learning",
+      "know",
+      "learnt"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Lucy  To: Ana",
+     "text": "Hi Ana,\nIt's snowing here! There's so much snow that school is closed today. My brother and I built a big snowman {25} the garden this morning. Now we're inside drinking hot chocolate because our hands are so cold. What's the weather like {26} Spain? Is it snowing there too?\nLucy"
+    },
+    {
+     "header": "From: Ana  To: Lucy",
+     "text": "Hi Lucy,\nYou're so lucky! I've {27} seen snow in my life. It doesn't snow in my town – it's sunny and about eighteen degrees today. In winter it sometimes rains, {28} it's never very cold. I'd love to visit you one day and see snow. Can you send me a photo of your snowman? I'm going {29} show it to my friends at school. Have fun – and don't stay outside too long, or you'll get ill! Speak {30} you soon.\nAna"
+    }
+   ],
+   "answers": [
+    [
+     "in"
+    ],
+    [
+     "in"
+    ],
+    [
+     "never"
+    ],
+    [
+     "but"
+    ],
+    [
+     "to"
+    ],
+    [
+     "to"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "It was very hot last weekend. Write an email to your English friend, Robin.",
+   "points": [
+    "say what the weather was like",
+    "say what you did",
+    "say how you stayed cool"
+   ],
+   "model": "Hi Robin,\nLast weekend it was really hot – about thirty-six degrees! On Saturday I went to the swimming pool with my cousins. To stay cool, we drank lots of cold water and ate ice cream.\nHung"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦👧⛄🌨️",
+     "caption": "two children build a snowman in the garden"
+    },
+    {
+     "emoji": "☀️⛄💧",
+     "caption": "the next day the sun comes out and the snowman starts to melt"
+    },
+    {
+     "emoji": "👦👧🧣😄",
+     "caption": "the children find the snowman's scarf and hat in the grass and laugh"
+    }
+   ],
+   "model": "On Saturday it snowed a lot, so Tom and his sister built a big snowman in their garden. They gave it a red scarf and their dad's old hat. The next morning, the sun came out and it was warm. By the afternoon, the snowman had melted! The children found only the scarf and the hat on the grass."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What will the weather be like tomorrow?",
+     "options": [
+      {
+       "emoji": "🌧️",
+       "label": "rainy"
+      },
+      {
+       "emoji": "⛅",
+       "label": "cloudy"
+      },
+      {
+       "emoji": "☀️",
+       "label": "sunny"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is it going to rain again tomorrow?"
+      },
+      {
+       "s": "F",
+       "t": "No, the rain stops tonight. It'll be cloudy all day, but dry."
+      },
+      {
+       "s": "M",
+       "t": "Will the sun come out?"
+      },
+      {
+       "s": "F",
+       "t": "Not until Sunday."
+      }
+     ]
+    },
+    {
+     "q": "What does the girl need to take on the trip?",
+     "options": [
+      {
+       "emoji": "🧤",
+       "label": "gloves"
+      },
+      {
+       "emoji": "☂️",
+       "label": "an umbrella"
+      },
+      {
+       "emoji": "🕶️",
+       "label": "sunglasses"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Do I need my umbrella for the trip to the mountains?"
+      },
+      {
+       "s": "M",
+       "t": "It won't rain, but it'll be very cold at the top. Take some gloves."
+      },
+      {
+       "s": "F",
+       "t": "What about sunglasses?"
+      },
+      {
+       "s": "M",
+       "t": "You won't need them – it'll be cloudy."
+      }
+     ]
+    },
+    {
+     "q": "What did they do when it rained?",
+     "options": [
+      {
+       "emoji": "🎬",
+       "label": "watched a film"
+      },
+      {
+       "emoji": "🛍️",
+       "label": "went shopping"
+      },
+      {
+       "emoji": "🏛️",
+       "label": "visited a museum"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "What did you do when it rained on holiday? Did you go to the cinema?"
+      },
+      {
+       "s": "F",
+       "t": "We wanted to, but the films were all in French. So we went to the science museum instead."
+      },
+      {
+       "s": "M",
+       "t": "Did you go shopping?"
+      },
+      {
+       "s": "F",
+       "t": "Only on the last day, when it was sunny."
+      }
+     ]
+    },
+    {
+     "q": "Which month is the boy's favourite?",
+     "options": [
+      {
+       "emoji": "🌸",
+       "label": "April"
+      },
+      {
+       "emoji": "🌞",
+       "label": "July"
+      },
+      {
+       "emoji": "🍂",
+       "label": "October"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Is July your favourite month because of the holidays?"
+      },
+      {
+       "s": "M",
+       "t": "I like July, but it's too hot. April's nice, but it rains a lot. My favourite is October – the colours are beautiful and my birthday's then."
+      },
+      {
+       "s": "F",
+       "t": "Oh, I didn't know that!"
+      }
+     ]
+    },
+    {
+     "q": "What is the temperature today?",
+     "options": [
+      {
+       "emoji": "🌡️",
+       "label": "12°C"
+      },
+      {
+       "emoji": "🌡️",
+       "label": "15°C"
+      },
+      {
+       "emoji": "🌡️",
+       "label": "20°C"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "It feels warm today. Is it twenty degrees?"
+      },
+      {
+       "s": "F",
+       "t": "No, it's only twelve. It was fifteen yesterday."
+      },
+      {
+       "s": "M",
+       "t": "Really? I thought it was warmer."
+      },
+      {
+       "s": "F",
+       "t": "It's the sun. It makes it feel warmer."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a winter festival.",
+   "title": "Ice and Lights Festival",
+   "items": [
+    {
+     "label": "Festival lasts:",
+     "answer": [
+      "3 days",
+      "three days"
+     ]
+    },
+    {
+     "label": "Ice sculptures are in the:",
+     "answer": [
+      "park",
+      "the park",
+      "city park"
+     ]
+    },
+    {
+     "label": "Ice skating costs: £",
+     "answer": [
+      "4",
+      "four"
+     ]
+    },
+    {
+     "label": "Lights switched on at:",
+     "answer": [
+      "6",
+      "6.00",
+      "6:00",
+      "six",
+      "6 pm",
+      "6 p.m."
+     ]
+    },
+    {
+     "label": "Free hot drinks from the:",
+     "answer": [
+      "library",
+      "the library"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "This weekend is the Ice and Lights Festival! It lasts three days, from Friday to Sunday. Artists from five countries have made amazing ice sculptures, and you can see them all in the park. There's also an outdoor ice rink in the main square. It costs four pounds to go ice skating, and that includes skates. Every evening, the lights in the town centre are switched on at six o'clock, and there's music until ten. It will be very cold, so wear warm clothes! The library will be open late, and they're giving free hot drinks to everyone. See you there!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Dan talking to his friend Lily about a storm.",
+   "items": [
+    {
+     "q": "When did the storm happen?",
+     "options": [
+      "on Friday night",
+      "on Saturday morning",
+      "on Sunday afternoon"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened to Dan's house?",
+     "options": [
+      "A window broke.",
+      "A tree fell in the garden.",
+      "Water came into the kitchen."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Dan's family do during the storm?",
+     "options": [
+      "They went to a neighbour's house.",
+      "They played games by candlelight.",
+      "They watched the news."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How long was there no electricity?",
+     "options": [
+      "two hours",
+      "eight hours",
+      "two days"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is Dan going to do this weekend?",
+     "options": [
+      "help his dad cut up the tree",
+      "buy a new fence",
+      "visit his grandmother"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Dan. Was your house OK in the storm?"
+    },
+    {
+     "s": "M",
+     "t": "Hi Lily. It was scary! It started on Friday night, about ten o'clock, and went on until Saturday morning."
+    },
+    {
+     "s": "F",
+     "t": "Was there any damage?"
+    },
+    {
+     "s": "M",
+     "t": "A big tree fell down in our garden. Luckily it didn't hit the house or break any windows. But it broke our fence."
+    },
+    {
+     "s": "F",
+     "t": "What did you do?"
+    },
+    {
+     "s": "M",
+     "t": "The electricity went off, so we couldn't watch TV. We lit some candles and played card games. It was actually quite fun!"
+    },
+    {
+     "s": "F",
+     "t": "How long did it last?"
+    },
+    {
+     "s": "M",
+     "t": "About eight hours. It came back on Saturday morning at six. Our neighbours had no electricity for two days!"
+    },
+    {
+     "s": "F",
+     "t": "Is the tree still in the garden?"
+    },
+    {
+     "s": "M",
+     "t": "Yes. This weekend I'm going to help my dad cut it up. Then we'll need to buy a new fence."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a woman talking about the weather on the radio.",
+     "q": "What should drivers do?",
+     "options": [
+      "drive slowly",
+      "stay at home",
+      "use a different road"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "There's thick fog on the roads this morning. The roads are open, but if you're driving, please drive slowly and keep your lights on."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking about a holiday.",
+     "q": "What was the weather like?",
+     "options": [
+      "hot and sunny",
+      "cold and windy",
+      "warm and wet"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "We went to Scotland. I thought it would be cold, but it was quite warm. The only problem was that it rained almost every day."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her friend.",
+     "q": "Why doesn't she want to go to the park?",
+     "options": [
+      "It's too cold.",
+      "She's tired.",
+      "She has homework."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "I'm not tired and I've finished my homework. But it's minus two degrees outside! Let's stay in and play a game."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about his garden.",
+     "q": "Why are his plants not growing?",
+     "options": [
+      "There's not enough sun.",
+      "There's too much rain.",
+      "It's too windy."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "My tomatoes aren't growing well this year. We've had enough rain, and the garden is protected from the wind. But a new building next door blocks the sun all afternoon."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a weather app.",
+     "q": "What does the girl like about the app?",
+     "options": [
+      "It's free.",
+      "It's always right.",
+      "It shows the weather for every hour."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you like your new weather app?"
+      },
+      {
+       "s": "F",
+       "t": "Yes. It wasn't free and it's not always right, but it tells you the weather for every hour of the day. That's really useful."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Holly talking to her grandfather about what her friends like doing in different seasons. What is each friend's favourite activity?",
+   "people": [
+    "Mark",
+    "Jenny",
+    "Sam",
+    "Rachel",
+    "Ed"
+   ],
+   "options": [
+    "building snowmen",
+    "camping",
+    "flying kites",
+    "ice skating",
+    "picking fruit",
+    "skiing",
+    "sunbathing",
+    "swimming in the sea"
+   ],
+   "answers": [
+    "F",
+    "C",
+    "H",
+    "E",
+    "B"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Do your friends like winter, Holly?"
+    },
+    {
+     "s": "F",
+     "t": "Some of them, Grandad. Mark loves skiing. He goes to the mountains every February. He doesn't like ice skating, though."
+    },
+    {
+     "s": "M",
+     "t": "And Jenny?"
+    },
+    {
+     "s": "F",
+     "t": "Jenny likes windy autumn days because she can fly her kites on the hill."
+    },
+    {
+     "s": "M",
+     "t": "What about Sam?"
+    },
+    {
+     "s": "F",
+     "t": "Sam's favourite thing is swimming in the sea in summer. He says sunbathing is boring."
+    },
+    {
+     "s": "M",
+     "t": "And Rachel?"
+    },
+    {
+     "s": "F",
+     "t": "Rachel loves picking fruit in the autumn. Her grandparents have apple trees."
+    },
+    {
+     "s": "M",
+     "t": "And Ed?"
+    },
+    {
+     "s": "F",
+     "t": "Ed loves camping. He goes with his scout group every summer. He built a huge snowman last winter, but he says camping is better."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Weather",
+     "questions": [
+      "What's the weather like in your country?",
+      "What weather do you like best?"
+     ],
+     "extended": "Please tell me something about what you do on a hot day."
+    },
+    {
+     "topic": "Seasons",
+     "questions": [
+      "Which season do you like best?",
+      "What do you wear in winter?"
+     ],
+     "extended": "Please tell me something about your favourite season."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different weather. Do you like these kinds of weather? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "☀️",
+     "label": "sunny and hot"
+    },
+    {
+     "emoji": "🌧️",
+     "label": "rainy"
+    },
+    {
+     "emoji": "❄️",
+     "label": "snowy"
+    },
+    {
+     "emoji": "🌬️",
+     "label": "windy"
+    },
+    {
+     "emoji": "🌫️",
+     "label": "foggy"
+    }
+   ],
+   "prompts": [
+    "Do you think hot weather is nice?",
+    "Is rainy weather boring?",
+    "Do you think snow is fun?",
+    "Is windy weather good for any activities?",
+    "Which of these kinds of weather do you like best?"
+   ],
+   "followup": [
+    "What do you like doing when it's raining?",
+    "Would you like to live somewhere very cold? Why or why not?",
+    "Do you check the weather forecast every day? Why?"
+   ],
+   "usefulLanguage": [
+    "I love ... weather because ...",
+    "I don't like it when ...",
+    "... is better than ...",
+    "When it's ..., I usually ...",
+    "What about you?"
+   ]
+  }
+ }
+}

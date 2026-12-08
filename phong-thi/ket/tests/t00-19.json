@@ -1,0 +1,851 @@
+{
+ "id": "t00-19",
+ "topic": "00",
+ "testNo": 19,
+ "title": "On the Move",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "sign",
+     "header": "BUS STATION",
+     "text": "Number 12 buses now leave from Stop C, not Stop A, until further notice.",
+     "options": [
+      "The number 12 bus has been cancelled.",
+      "For now, the number 12 bus goes from a different stop.",
+      "Stop C is closed until further notice."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "notice",
+     "header": "AIRPORT",
+     "text": "Passengers must be at the gate 30 minutes before the flight leaves. Late passengers will not be allowed to board.",
+     "options": [
+      "You can get on the plane until it leaves.",
+      "If you arrive late at the gate, you'll miss the flight.",
+      "The gate opens 30 minutes after the flight leaves."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Mum",
+     "text": "Leo, the train is 40 minutes late. Don't wait for me at the station – go home with Aunt Sara and I'll see you there.",
+     "options": [
+      "Leo should go home without his mum.",
+      "Leo's mum will meet him at the station.",
+      "Aunt Sara is on the train with Leo's mum."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "BICYCLE LOCK",
+     "text": "Keep the key in a safe place.\nWe cannot send a new key if you lose it.",
+     "options": [
+      "You can order another key from the company.",
+      "Don't lose the key, because you can't get another one.",
+      "The lock doesn't need a key."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Coach Tours  To: Mrs Brown",
+     "text": "Your coach leaves the hotel at 8.15 tomorrow. Please have breakfast early and bring your passport.",
+     "options": [
+      "Mrs Brown needs to take an important document with her.",
+      "Breakfast will be served on the coach.",
+      "The coach will arrive at the hotel at 8.15."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Kids – I've taken the car to work. If it rains, take a taxi to school. There's money on the kitchen table.",
+     "options": [
+      "Dad will drive the children to school.",
+      "The children can use a taxi if the weather is bad.",
+      "The children have to walk to school."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about how they get to school.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Noah",
+     "text": "I cycle to school every day. It takes about fifteen minutes, and it's much quicker than the bus because I don't get stuck in traffic. In winter it's cold and dark, but I've got good lights on my bike. My parents were worried at first, but I did a cycling safety course, so now they're happy."
+    },
+    {
+     "label": "B",
+     "title": "Eva",
+     "text": "I live in a village, so I take the school bus. It leaves at seven fifteen, which is really early! The journey takes forty-five minutes. I usually listen to music or chat with my friends. Sometimes I do my homework on the bus, but it's difficult to write neatly because the roads are bumpy."
+    },
+    {
+     "label": "C",
+     "title": "Jamal",
+     "text": "I walk to school with my little sister. It only takes ten minutes. My mum used to walk with us, but now I'm old enough to take my sister on my own. On the way, we pass a bakery, and sometimes we buy a cake for break time. I like walking because it wakes me up before lessons."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who looks after a younger family member on the way to school?",
+     "answer": "C"
+    },
+    {
+     "q": "Who has a long journey to school?",
+     "answer": "B"
+    },
+    {
+     "q": "Who made their parents feel better by doing a course?",
+     "answer": "A"
+    },
+    {
+     "q": "Who sometimes buys something on the way?",
+     "answer": "C"
+    },
+    {
+     "q": "Who finds it hard to work while travelling?",
+     "answer": "B"
+    },
+    {
+     "q": "Who gets to school faster than people using public transport?",
+     "answer": "A"
+    },
+    {
+     "q": "Who says the journey helps them feel awake?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "Around the world by train",
+   "text": "Last summer, seventeen-year-old Tom Fischer and his grandfather travelled from London to Beijing – almost ten thousand kilometres – without getting on a plane.\n\nThe idea came from Tom's grandfather, Peter, who is seventy-two. 'When I was young, I always wanted to take the Trans-Siberian train across Russia,' he says. 'I never had the time. Now I'm retired, and I wanted to do it with my grandson before I'm too old.'\n\nThe journey took three weeks. They travelled through nine countries and slept on trains for eleven nights. 'The beds were small and it was hard to sleep at first,' says Tom. 'But after a few nights, the movement of the train was quite relaxing.'\n\nThe best part, Tom says, was meeting people. 'We shared our cabin with a family from Mongolia. They didn't speak English, but they shared their food with us and taught us card games.' Tom kept a blog, and his friends at home followed their journey every day.\n\nWhen they arrived in Beijing, they flew home. 'It took just twelve hours to go back,' says Peter. 'It felt strange. Travelling slowly helped us really see the world.'",
+   "items": [
+    {
+     "q": "Whose idea was the trip?",
+     "options": [
+      "Tom's",
+      "Tom's grandfather's",
+      "Tom's parents'"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why didn't Peter do the trip when he was young?",
+     "options": [
+      "He was too busy.",
+      "He didn't have enough money.",
+      "He didn't like trains."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Tom say about sleeping on the train?",
+     "options": [
+      "He never slept well.",
+      "It got easier after a while.",
+      "The beds were very comfortable."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did the family from Mongolia do?",
+     "options": [
+      "They taught Tom some of their language.",
+      "They gave them food and taught them games.",
+      "They travelled with them to Beijing."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did they get home?",
+     "options": [
+      "by train",
+      "by boat",
+      "by plane"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part4": {
+   "title": "Electric scooters",
+   "text": "In many cities around the world, you can now {19} an electric scooter. You find one in the street, use an app on your phone to unlock it, and then ride it to where you want to go. When you've finished, you just leave it there for the next {20}.\n\nScooters are popular because they are quick and cheap, and they don't produce any pollution. Many people use them to {21} to work or to get to the train station.\n\nHowever, not everyone is happy. Some people leave scooters in the middle of the pavement, where people can fall {22} them. There have also been accidents when riders went too fast. In some cities, you must wear a helmet, and you are not {23} to ride on the pavement.\n\nIn most places, you have to be at least sixteen or eighteen to {24} a scooter, so teenagers will have to wait!",
+   "items": [
+    {
+     "options": [
+      "lend",
+      "hire",
+      "pay"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "person",
+      "people",
+      "persons"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "trip",
+      "journey",
+      "travel"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "down",
+      "over",
+      "off"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "allowed",
+      "let",
+      "agreed"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "drive",
+      "sail",
+      "ride"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Kate  To: Ben",
+     "text": "Hi Ben,\nI'm coming to visit you next Saturday! I'm getting the train and it arrives {25} 10.30. Can you meet me at the station? I've never been to your town before, so I don't know the way to your house. Is it far {26} the station? I'm so excited to see you!\nKate"
+    },
+    {
+     "header": "From: Ben  To: Kate",
+     "text": "Hi Kate,\nGreat news! Yes, I'll meet you at the station. My house isn't far – {27} only takes about fifteen minutes to walk. If it's raining, my mum can pick us up in the car. Don't forget to check the train times before you leave, because there are sometimes changes {28} the weekend. When you get off the train, go {29} the bridge and I'll be waiting by the ticket office. Call me {30} your train is late. See you on Saturday!\nBen"
+    }
+   ],
+   "answers": [
+    [
+     "at"
+    ],
+    [
+     "from"
+    ],
+    [
+     "it"
+    ],
+    [
+     "at",
+     "on",
+     "over",
+     "during"
+    ],
+    [
+     "over",
+     "across"
+    ],
+    [
+     "if"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are going on a trip by train next week. Write an email to your English friend, Sam.",
+   "points": [
+    "say where you are going",
+    "say who you are going with",
+    "say what you will do on the train"
+   ],
+   "model": "Hi Sam,\nNext week I'm going to Hue by train with my grandparents. The journey takes about thirteen hours! On the train, I'm going to read my book, play cards and look at the beautiful views.\nDuong"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👨‍👩‍👦🚗🗺️",
+     "caption": "a family is driving to the beach"
+    },
+    {
+     "emoji": "🚗💨🛞",
+     "caption": "the car has a flat tyre on the road"
+    },
+    {
+     "emoji": "👨‍🔧🚗🏖️",
+     "caption": "a kind man helps them change the tyre and they arrive at the beach"
+    }
+   ],
+   "model": "Last summer, Hoa and her parents were driving to the beach. They were singing songs in the car when suddenly they heard a loud noise. The car had a flat tyre! Her dad didn't know how to change it. Then a kind man stopped and helped them. Two hours later, they arrived at the beach and had a great day."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "How will the girl get to the airport?",
+     "options": [
+      {
+       "emoji": "🚌",
+       "label": "by bus"
+      },
+      {
+       "emoji": "🚕",
+       "label": "by taxi"
+      },
+      {
+       "emoji": "🚆",
+       "label": "by train"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you taking a taxi to the airport?"
+      },
+      {
+       "s": "F",
+       "t": "It's too expensive. The bus takes two hours, so I'm going by train. It's only forty minutes."
+      },
+      {
+       "s": "M",
+       "t": "Good idea."
+      },
+      {
+       "s": "F",
+       "t": "I just need to buy a ticket."
+      }
+     ]
+    },
+    {
+     "q": "Which platform does the train leave from?",
+     "options": [
+      {
+       "emoji": "🚉",
+       "label": "Platform 2"
+      },
+      {
+       "emoji": "🚉",
+       "label": "Platform 5"
+      },
+      {
+       "emoji": "🚉",
+       "label": "Platform 7"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Excuse me, does the train to Bristol leave from Platform 2?"
+      },
+      {
+       "s": "M",
+       "t": "It usually does, but today it's Platform 5."
+      },
+      {
+       "s": "F",
+       "t": "Thanks. Where's Platform 5?"
+      },
+      {
+       "s": "M",
+       "t": "Next to Platform 7, over the bridge."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy lose on the bus?",
+     "options": [
+      {
+       "emoji": "🧢",
+       "label": "his cap"
+      },
+      {
+       "emoji": "📱",
+       "label": "his phone"
+      },
+      {
+       "emoji": "☂️",
+       "label": "his umbrella"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you leave your umbrella on the bus again?"
+      },
+      {
+       "s": "M",
+       "t": "No, I've got that. And my phone's in my pocket. But I can't find my cap!"
+      },
+      {
+       "s": "F",
+       "t": "Call the bus company. Maybe someone found it."
+      },
+      {
+       "s": "M",
+       "t": "OK."
+      }
+     ]
+    },
+    {
+     "q": "How long is the journey?",
+     "options": [
+      {
+       "emoji": "⏱️",
+       "label": "2 hours"
+      },
+      {
+       "emoji": "⏱️",
+       "label": "3 hours"
+      },
+      {
+       "emoji": "⏱️",
+       "label": "4 hours"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "How long does it take to drive to Grandma's? Two hours?"
+      },
+      {
+       "s": "F",
+       "t": "It's usually three, but there's a lot of traffic today. I think it'll take four."
+      },
+      {
+       "s": "M",
+       "t": "Four hours!"
+      },
+      {
+       "s": "F",
+       "t": "Bring a book."
+      }
+     ]
+    },
+    {
+     "q": "Where will they meet?",
+     "options": [
+      {
+       "emoji": "🎟️",
+       "label": "at the ticket office"
+      },
+      {
+       "emoji": "☕",
+       "label": "at the café"
+      },
+      {
+       "emoji": "🕰️",
+       "label": "under the clock"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we meet at the ticket office?"
+      },
+      {
+       "s": "M",
+       "t": "It's always so busy there. What about the café?"
+      },
+      {
+       "s": "F",
+       "t": "It's closed on Sundays. Let's meet under the big clock."
+      },
+      {
+       "s": "M",
+       "t": "OK, see you there."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a school trip to France.",
+   "title": "School Trip to France",
+   "items": [
+    {
+     "label": "Leave school on:",
+     "answer": [
+      "monday"
+     ]
+    },
+    {
+     "label": "Travel to France by:",
+     "answer": [
+      "ferry",
+      "boat",
+      "ship"
+     ]
+    },
+    {
+     "label": "Students will stay in a:",
+     "answer": [
+      "youth hostel",
+      "hostel"
+     ]
+    },
+    {
+     "label": "Bring: a small amount of",
+     "answer": [
+      "euros"
+     ]
+    },
+    {
+     "label": "Give your form to Mr:",
+     "answer": [
+      "gale"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hello Year 8. Here's some information about our trip to France. We'll leave school on Monday at six o'clock in the morning and come back on Friday evening. We'll go by coach to Dover, and then we'll cross to France by ferry. It's cheaper than flying, and you can see the white cliffs from the boat! In France we'll stay in a youth hostel near the beach. You'll share rooms with four other students. All meals are included, but bring a small amount of euros to buy presents. Please give your form to me, Mr Gale – that's G-A-L-E – by next Friday."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Ella talking to her friend Ryan about a camping trip.",
+   "items": [
+    {
+     "q": "Where did Ella go camping?",
+     "options": [
+      "near a lake",
+      "by the sea",
+      "in a forest"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Ella's family travel there?",
+     "options": [
+      "by car",
+      "by bike",
+      "by train"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What was the problem on the first night?",
+     "options": [
+      "It was very cold.",
+      "There were lots of insects.",
+      "Their tent was too small."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Ella enjoy most?",
+     "options": [
+      "swimming",
+      "cooking outside",
+      "watching the stars"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Where would Ella like to go camping next?",
+     "options": [
+      "in the mountains",
+      "in another country",
+      "on an island"
+     ],
+     "answer": 2
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Ella. How was your camping trip?"
+    },
+    {
+     "s": "F",
+     "t": "It was great, Ryan! We camped next to a lake in the north. We usually go to the sea, but this time we wanted somewhere quieter."
+    },
+    {
+     "s": "M",
+     "t": "Did you drive there?"
+    },
+    {
+     "s": "F",
+     "t": "No – we cycled! It took two days. My dad carried the tent on his bike."
+    },
+    {
+     "s": "M",
+     "t": "Wow. Was it comfortable?"
+    },
+    {
+     "s": "F",
+     "t": "The tent was big enough, and there weren't many insects. But the first night was freezing! We had to wear all our clothes."
+    },
+    {
+     "s": "M",
+     "t": "What was the best thing?"
+    },
+    {
+     "s": "F",
+     "t": "I liked swimming in the lake, and cooking sausages on the fire. But the best thing was lying outside at night looking at the stars. There were millions!"
+    },
+    {
+     "s": "M",
+     "t": "Will you go again?"
+    },
+    {
+     "s": "F",
+     "t": "Yes. Next year I'd love to camp on an island. My mum wants to go to the mountains."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a woman at a train station.",
+     "q": "What has happened to the train?",
+     "options": [
+      "It has been cancelled.",
+      "It is late.",
+      "It is leaving from a different platform."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "We're sorry to tell you that the eleven o'clock train to Manchester has been cancelled. The next train is at twelve. Please keep your tickets – you can use them on that train."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking about a journey.",
+     "q": "How did he feel on the plane?",
+     "options": [
+      "excited",
+      "bored",
+      "scared"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "It was my first time on a plane. Everyone said it would be exciting, but I was really scared, especially when we took off. I held my mum's hand the whole time."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about travelling to school.",
+     "q": "Why does the girl want to cycle to school?",
+     "options": [
+      "to save money",
+      "to get fit",
+      "to get there faster"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Why do you want to cycle to school? The bus is free."
+      },
+      {
+       "s": "F",
+       "t": "I know, and it's not faster. But I want to get fitter for the running race next month."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about his car.",
+     "q": "What's wrong with his car?",
+     "options": [
+      "The engine won't start.",
+      "A window is broken.",
+      "The lights don't work."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "My car is at the garage again. The lights and windows are all fine, but the engine won't start in the mornings. It's very annoying!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl leaving a message.",
+     "q": "What does she want her friend to do?",
+     "options": [
+      "buy a ticket for her",
+      "wait for her",
+      "call her back"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Hi Tom, it's Amy. My bus is stuck in traffic, so I'll be about ten minutes late. I've already got my ticket. Please wait for me outside the cinema!"
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Mark talking to his teacher about how his classmates travelled during the holidays. How did each person travel?",
+   "people": [
+    "Lucy",
+    "Omar",
+    "Grace",
+    "Daniel",
+    "Sara"
+   ],
+   "options": [
+    "by bike",
+    "by boat",
+    "by bus",
+    "by car",
+    "by helicopter",
+    "by motorbike",
+    "by plane",
+    "by train"
+   ],
+   "answers": [
+    "G",
+    "B",
+    "H",
+    "E",
+    "D"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "So, Mark, where did your classmates go in the holidays? Lucy went to Spain, didn't she?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, Miss. She flew there – it was her first time on a plane."
+    },
+    {
+     "s": "F",
+     "t": "And Omar?"
+    },
+    {
+     "s": "M",
+     "t": "Omar went to an island in Scotland. They took a boat there because there's no bridge."
+    },
+    {
+     "s": "F",
+     "t": "What about Grace?"
+    },
+    {
+     "s": "M",
+     "t": "Grace went to Paris by train. It went under the sea!"
+    },
+    {
+     "s": "F",
+     "t": "And Daniel?"
+    },
+    {
+     "s": "M",
+     "t": "Daniel had an amazing trip. His uncle took him on a helicopter ride over the mountains. He usually goes everywhere by bike!"
+    },
+    {
+     "s": "F",
+     "t": "And Sara?"
+    },
+    {
+     "s": "M",
+     "t": "Sara's family drove to the Lake District in their car. It took six hours because of the traffic."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Transport",
+     "questions": [
+      "How do you get to school?",
+      "How long does it take?"
+     ],
+     "extended": "Please tell me something about the transport in your town."
+    },
+    {
+     "topic": "Journeys",
+     "questions": [
+      "Have you ever been on a plane?",
+      "Where would you like to travel?"
+     ],
+     "extended": "Please tell me something about a long journey you have made."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to travel. Do you like travelling in these ways? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "✈️",
+     "label": "by plane"
+    },
+    {
+     "emoji": "🚆",
+     "label": "by train"
+    },
+    {
+     "emoji": "🚲",
+     "label": "by bike"
+    },
+    {
+     "emoji": "⛴️",
+     "label": "by boat"
+    },
+    {
+     "emoji": "🚌",
+     "label": "by bus"
+    }
+   ],
+   "prompts": [
+    "Do you think travelling by plane is exciting?",
+    "Is travelling by train comfortable?",
+    "Do you think cycling is a good way to travel?",
+    "Is travelling by boat fun?",
+    "Which of these ways do you like best?"
+   ],
+   "followup": [
+    "What's the best way to travel in your town? Why?",
+    "Would you like to travel around the world? How?",
+    "Do you think people should use cars less? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "I prefer travelling by ... because ...",
+    "I don't like ... because ...",
+    "... is faster than ...",
+    "It's better for the environment to ...",
+    "What do you think?"
+   ]
+  }
+ }
+}
