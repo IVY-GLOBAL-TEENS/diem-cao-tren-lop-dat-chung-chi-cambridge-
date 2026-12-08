@@ -1,0 +1,857 @@
+{
+ "id": "t00-11",
+ "topic": "00",
+ "testNo": 11,
+ "title": "Screens and Gadgets",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "COMPUTER ROOM",
+     "text": "Save your work on the school drive, not on the computer.\nAll files on computers are deleted every Friday.",
+     "options": [
+      "Your files will disappear from the school drive on Friday.",
+      "You should keep your work in a different place from the computer.",
+      "You can only use the computers on Fridays."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Ben",
+     "text": "Hi Lucas, my phone's nearly out of battery. If you can't call me, send me an email – I'll check it on Dad's laptop.",
+     "options": [
+      "Ben wants Lucas to contact him another way if necessary.",
+      "Ben is going to buy a new phone battery.",
+      "Ben wants to borrow Lucas's laptop."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "WIRELESS HEADPHONES",
+     "text": "Charge for 2 hours before first use.\nBattery lasts up to 20 hours.",
+     "options": [
+      "You can use these headphones for 2 hours only.",
+      "The headphones need to be charged for 20 hours.",
+      "Charge the headphones before you use them for the first time."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sign",
+     "header": "LIBRARY",
+     "text": "Phones on silent, please.\nYou may make calls in the entrance hall.",
+     "options": [
+      "You can talk on your phone in the entrance hall.",
+      "Phones are not allowed in the library.",
+      "You must switch off your phone in the entrance."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: IT Department  To: All students",
+     "text": "The school Wi-Fi will not work on Monday morning while we fix it. It should be working again by lunchtime.",
+     "options": [
+      "Students should fix their own computers on Monday.",
+      "There will be no internet for part of Monday.",
+      "The Wi-Fi will be faster after lunch every day."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Jess – no screens after 9 tonight! You've got a test tomorrow. Get some sleep.",
+     "options": [
+      "Jess must study on her computer until 9.",
+      "Jess's mum wants her to stop using devices and rest.",
+      "Jess has to go to bed before 9."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about how they use technology.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Hugo",
+     "text": "I use my laptop mainly for making videos. I film my cat doing funny things and edit the videos with free software. I've got a channel with about three hundred followers – mostly my family and friends! I'd like to study film when I'm older. My parents let me use my laptop for two hours a day, which I think is fair."
+    },
+    {
+     "label": "B",
+     "title": "Amira",
+     "text": "I don't have my own phone yet, which is unusual in my class. My parents think I'm too young, and I don't really mind. I use the family computer for homework and to video chat with my grandparents in Egypt every Sunday. I prefer spending time outside – I'd rather play tennis than play games online."
+    },
+    {
+     "label": "C",
+     "title": "Ollie",
+     "text": "I love computer games, especially ones where you build cities. Last year I started learning to write code, and now I'm making my own simple game. It's really hard, but my older cousin, who works for a games company, helps me online. I sometimes play until really late, and then I'm tired at school. My mum isn't happy about that!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who uses technology to keep in touch with relatives abroad?",
+     "answer": "B"
+    },
+    {
+     "q": "Who creates content that other people watch?",
+     "answer": "A"
+    },
+    {
+     "q": "Who sometimes doesn't get enough sleep?",
+     "answer": "C"
+    },
+    {
+     "q": "Who agrees with their parents' rules?",
+     "answer": "A"
+    },
+    {
+     "q": "Who is different from most of their classmates?",
+     "answer": "B"
+    },
+    {
+     "q": "Who gets advice from a family member?",
+     "answer": "C"
+    },
+    {
+     "q": "Who prefers sport to screens?",
+     "answer": "B"
+    }
+   ]
+  },
+  "part3": {
+   "title": "A week without a phone",
+   "text": "Last month, fifteen-year-old Grace Kim did something most of her friends thought was crazy: she gave her phone to her mum for a whole week.\n\nIt was part of a school project. Her teacher asked the class to find out how technology changes their lives. 'Most students chose to stop using social media for a day,' says Grace. 'I wanted to try something harder.'\n\nThe first two days were difficult. 'I kept putting my hand in my pocket to check my phone, but it wasn't there,' she laughs. 'And I didn't know what was happening with my friends.' She also had problems with simple things. 'I use my phone as an alarm clock, so on the first morning I was late for school!'\n\nBut by the end of the week, Grace noticed some changes. She read two books, slept better and talked more with her family at dinner. 'My little brother said I was more fun,' she says.\n\nGrace has her phone back now, but she uses it differently. 'I switch it off at nine o'clock every night,' she says, 'and I never take it to the dinner table. I don't feel like I'm missing anything.'",
+   "items": [
+    {
+     "q": "Why did Grace give her phone to her mum?",
+     "options": [
+      "She was using it too much.",
+      "It was for a school project.",
+      "Her mum asked her to."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did most of Grace's classmates do?",
+     "options": [
+      "They didn't use social media for one day.",
+      "They gave their phones away for a week.",
+      "They wrote about their favourite apps."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What problem did Grace have on the first morning?",
+     "options": [
+      "She couldn't find her friends.",
+      "She lost her alarm clock.",
+      "She didn't wake up on time."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Grace's brother say?",
+     "options": [
+      "He wanted to try the project too.",
+      "He enjoyed her company more.",
+      "He was happy to use her phone."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does Grace use her phone now?",
+     "options": [
+      "She only uses it at weekends.",
+      "She has rules about when she uses it.",
+      "She uses it as much as before."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "The first mobile phone call",
+   "text": "In 1973, an engineer called Martin Cooper walked along a street in New York and made the world's first {19} call on a mobile phone. The phone was very different from the ones we use today. It weighed more than a kilogram, and the battery only {20} for thirty minutes. It took ten hours to charge!\n\nMobile phones did not become popular until the 1990s. At first, people could only call and send short text messages. Then, in the 2000s, phones {21} cameras and the internet.\n\nToday, more than six billion people in the world have a mobile phone. We use them to take photos, listen to music, find our way and pay for things. Some people say they couldn't {22} without their phones.\n\nBut experts say we should be careful. {23} too much time looking at a screen can be bad for our eyes and our sleep. They suggest taking regular breaks and keeping phones {24} of the bedroom at night.",
+   "items": [
+    {
+     "options": [
+      "true",
+      "real",
+      "right"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "kept",
+      "stayed",
+      "lasted"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "took",
+      "made",
+      "got"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "life",
+      "live",
+      "lived"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "Passing",
+      "Using",
+      "Spending"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "out",
+      "away",
+      "outside"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Zoe  To: Mark",
+     "text": "Hi Mark,\nI need your help! My laptop isn't working. When I switch it on, the screen stays black. I've got to finish my history project {25} Friday. You know a lot about computers. Could you have a look at it? I could bring it to your house tomorrow after school, {26} would that be a problem?\nZoe"
+    },
+    {
+     "header": "From: Mark  To: Zoe",
+     "text": "Hi Zoe,\nOf course! Bring it round at about four o'clock. Have you tried charging it? Sometimes the battery is completely empty and it takes a few minutes {27} the screen comes on. If that doesn't work, I'll try to fix it. Don't worry – your project should be safe. Did you save it {28} the school website? If you did, you can download it again {29} any computer. Also, {30} your laptop is really broken, you can use my old one until it's fixed. See you tomorrow!\nMark"
+    }
+   ],
+   "answers": [
+    [
+     "by",
+     "before",
+     "on"
+    ],
+    [
+     "or"
+    ],
+    [
+     "before",
+     "until"
+    ],
+    [
+     "on",
+     "to"
+    ],
+    [
+     "on",
+     "from"
+    ],
+    [
+     "if"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You got a new phone or computer. Write an email to your English friend, Max.",
+   "points": [
+    "say what you got",
+    "say who gave it to you",
+    "say what you use it for"
+   ],
+   "model": "Hi Max,\nI've got a new laptop! My parents gave it to me for my birthday because my old one was very slow. I use it for my homework and to make short videos.\nPhuc"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦📱🚶",
+     "caption": "a boy is looking at his phone while walking in the street"
+    },
+    {
+     "emoji": "👦💥🪧",
+     "caption": "he walks into a sign and drops his phone"
+    },
+    {
+     "emoji": "👦📵🌳",
+     "caption": "he puts his phone away and enjoys the walk in the park"
+    }
+   ],
+   "model": "Last Saturday, Nam was walking to the park with his phone in his hand. He was watching a funny video and didn't look where he was going. Suddenly he walked into a big sign and dropped his phone on the ground! Luckily it wasn't broken. Nam put it in his pocket and enjoyed the rest of his walk."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What is broken?",
+     "options": [
+      {
+       "emoji": "🖨️",
+       "label": "the printer"
+      },
+      {
+       "emoji": "🖥️",
+       "label": "the screen"
+      },
+      {
+       "emoji": "⌨️",
+       "label": "the keyboard"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Is the computer broken again? The screen looks fine."
+      },
+      {
+       "s": "M",
+       "t": "The computer's OK. It's the printer. It won't print anything."
+      },
+      {
+       "s": "F",
+       "t": "Is the keyboard working?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, everything else is fine."
+      }
+     ]
+    },
+    {
+     "q": "What does the girl want for her birthday?",
+     "options": [
+      {
+       "emoji": "📷",
+       "label": "a camera"
+      },
+      {
+       "emoji": "🎮",
+       "label": "a games console"
+      },
+      {
+       "emoji": "⌚",
+       "label": "a smartwatch"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you want a new camera for your birthday?"
+      },
+      {
+       "s": "F",
+       "t": "No, I use my phone for photos. I'd really like a smartwatch so I can see how far I run."
+      },
+      {
+       "s": "M",
+       "t": "Not a games console?"
+      },
+      {
+       "s": "F",
+       "t": "My brother's already got one."
+      }
+     ]
+    },
+    {
+     "q": "Where did the boy leave his tablet?",
+     "options": [
+      {
+       "emoji": "🚌",
+       "label": "on the bus"
+      },
+      {
+       "emoji": "🏫",
+       "label": "at school"
+      },
+      {
+       "emoji": "👵",
+       "label": "at his grandmother's"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Where's your tablet, Max? Did you leave it on the bus again?"
+      },
+      {
+       "s": "M",
+       "t": "No, Mum. I left it in my classroom. Mr Shaw will keep it safe."
+      },
+      {
+       "s": "F",
+       "t": "Are you sure? You were at Grandma's after school."
+      },
+      {
+       "s": "M",
+       "t": "I know, but I didn't take it there."
+      }
+     ]
+    },
+    {
+     "q": "What time does the online lesson start?",
+     "options": [
+      {
+       "emoji": "🕔",
+       "label": "5.00"
+      },
+      {
+       "emoji": "🕠",
+       "label": "5.30"
+      },
+      {
+       "emoji": "🕕",
+       "label": "6.00"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is your online guitar lesson at five?"
+      },
+      {
+       "s": "F",
+       "t": "It was, but my teacher moved it to half past five."
+      },
+      {
+       "s": "M",
+       "t": "So we can't have dinner at six?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, we can. It finishes at quarter to six."
+      }
+     ]
+    },
+    {
+     "q": "How did the girl find out about the concert?",
+     "options": [
+      {
+       "emoji": "📻",
+       "label": "on the radio"
+      },
+      {
+       "emoji": "📰",
+       "label": "in the newspaper"
+      },
+      {
+       "emoji": "📱",
+       "label": "on social media"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "How did you hear about the concert? On social media?"
+      },
+      {
+       "s": "F",
+       "t": "No, I don't use it much. I heard about it on the radio this morning."
+      },
+      {
+       "s": "M",
+       "t": "I saw an advert in the newspaper."
+      },
+      {
+       "s": "F",
+       "t": "Let's get tickets!"
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a technology club for teenagers.",
+   "title": "Tech Club",
+   "items": [
+    {
+     "label": "Meets every:",
+     "answer": [
+      "thursday",
+      "thursdays"
+     ]
+    },
+    {
+     "label": "Place: Room",
+     "answer": [
+      "14",
+      "fourteen"
+     ]
+    },
+    {
+     "label": "This term students will build a:",
+     "answer": [
+      "robot",
+      "robots"
+     ]
+    },
+    {
+     "label": "Cost per term: £",
+     "answer": [
+      "20",
+      "twenty"
+     ]
+    },
+    {
+     "label": "Contact: Ms",
+     "answer": [
+      "tanaka"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hello everyone. I'd like to tell you about our new Tech Club. We meet every Thursday after school, from half past three until five. It used to be on Tuesdays, but lots of students had football then. We meet in Room fourteen, which is the big computer room on the first floor. This term, students are going to build a robot that can move and pick things up. Next term we'll learn how to make apps. The club costs twenty pounds a term, which pays for all the parts. If you'd like to join, please speak to me, Ms Tanaka. That's T-A-N-A-K-A. I'm usually in the science office at lunchtime."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Ryan talking to his friend Ella about a video he made.",
+   "items": [
+    {
+     "q": "What is Ryan's video about?",
+     "options": [
+      "how to cook a meal",
+      "how to play the guitar",
+      "how to fix a bike"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "Who helped Ryan make the video?",
+     "options": [
+      "his sister",
+      "his dad",
+      "his friend"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How long did it take to make the video?",
+     "options": [
+      "one day",
+      "three days",
+      "a week"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How many people have watched the video?",
+     "options": [
+      "about 500",
+      "about 5,000",
+      "about 50,000"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What will Ryan's next video be about?",
+     "options": [
+      "skateboarding",
+      "camping",
+      "photography"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Ryan. I saw your video online. It's great!"
+    },
+    {
+     "s": "M",
+     "t": "Thanks, Ella! It shows you how to repair a bike. Lots of people don't know how to fix a flat tyre, so I thought it would be useful."
+    },
+    {
+     "s": "F",
+     "t": "Did you film it yourself?"
+    },
+    {
+     "s": "M",
+     "t": "My sister held the camera. My dad wanted to help, but he was at work. My friend Sam did the music."
+    },
+    {
+     "s": "F",
+     "t": "Did it take long?"
+    },
+    {
+     "s": "M",
+     "t": "We filmed it in one day, but editing took ages. Altogether it was about a week."
+    },
+    {
+     "s": "F",
+     "t": "How many people have seen it?"
+    },
+    {
+     "s": "M",
+     "t": "About five thousand! I only expected five hundred or so. Someone from a bike shop shared it."
+    },
+    {
+     "s": "F",
+     "t": "Are you making another one?"
+    },
+    {
+     "s": "M",
+     "t": "Yes. Next I'm going to make one about skateboarding tricks. Maybe one about camping in the summer."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about a computer game.",
+     "q": "Why does he like the game?",
+     "options": [
+      "He can play with friends.",
+      "The graphics are amazing.",
+      "It's free."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "The game wasn't cheap, and the graphics aren't that special. But I can play online with my friends from school every evening, and that's the best thing."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her dad.",
+     "q": "What does she want to do?",
+     "options": [
+      "download a film",
+      "buy an app",
+      "watch a video"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Dad, can I buy this app? It helps you learn Spanish. It's only two pounds."
+      },
+      {
+       "s": "M",
+       "t": "OK, but just this one."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking on the radio.",
+     "q": "What is he talking about?",
+     "options": [
+      "a new phone",
+      "a technology show",
+      "a computer shop"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "This weekend, the city's biggest technology show opens at the exhibition centre. You can try the newest phones, games and robots, and there are talks every hour."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a laptop.",
+     "q": "What's wrong with the boy's laptop?",
+     "options": [
+      "It's too heavy.",
+      "It's too slow.",
+      "It's too old."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Is your laptop new?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, I got it last month and it's really light. But it takes ages to open anything. I'm going to take it back to the shop."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a teacher talking to her class.",
+     "q": "What should students do for homework?",
+     "options": [
+      "write an email",
+      "make a presentation",
+      "answer some questions"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "For homework, I don't want you to answer the questions in the book. Instead, please make a short presentation about a famous inventor. You can use the computers in the library."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Lily talking to her grandfather about what her family members use most on the internet. What does each person use the internet for?",
+   "people": [
+    "Mum",
+    "Dad",
+    "Jack",
+    "Aunt Kate",
+    "Grandma"
+   ],
+   "options": [
+    "shopping",
+    "reading the news",
+    "watching films",
+    "playing games",
+    "learning a language",
+    "listening to music",
+    "video calls",
+    "looking at recipes"
+   ],
+   "answers": [
+    "H",
+    "B",
+    "D",
+    "E",
+    "G"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Tell me, Lily, what does your mum do on the internet?"
+    },
+    {
+     "s": "F",
+     "t": "She looks at recipes all the time, Grandad. She tries a new dish every weekend."
+    },
+    {
+     "s": "M",
+     "t": "And your dad?"
+    },
+    {
+     "s": "F",
+     "t": "He reads the news every morning. He never buys a newspaper any more."
+    },
+    {
+     "s": "M",
+     "t": "What about your brother Jack?"
+    },
+    {
+     "s": "F",
+     "t": "Jack plays games. Mum says he should listen to music or do something more useful!"
+    },
+    {
+     "s": "M",
+     "t": "And Aunt Kate?"
+    },
+    {
+     "s": "F",
+     "t": "She's learning Italian online. She's going to Rome in the summer."
+    },
+    {
+     "s": "M",
+     "t": "And your grandma – my wife! What does she do?"
+    },
+    {
+     "s": "F",
+     "t": "Grandma makes video calls to her friends in Australia. She doesn't like shopping online."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Technology",
+     "questions": [
+      "Have you got a phone?",
+      "How often do you use a computer?"
+     ],
+     "extended": "Please tell me something about how you use the internet."
+    },
+    {
+     "topic": "Games",
+     "questions": [
+      "Do you like computer games?",
+      "Who do you play games with?"
+     ],
+     "extended": "Please tell me something about your favourite game."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to use technology. Do you like these things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "📱",
+     "label": "chatting on your phone"
+    },
+    {
+     "emoji": "🎮",
+     "label": "playing video games"
+    },
+    {
+     "emoji": "💻",
+     "label": "doing homework on a computer"
+    },
+    {
+     "emoji": "🎧",
+     "label": "listening to music online"
+    },
+    {
+     "emoji": "📸",
+     "label": "taking photos"
+    }
+   ],
+   "prompts": [
+    "Do you think chatting on your phone is fun?",
+    "Is playing video games a waste of time?",
+    "Do you think doing homework on a computer is easier?",
+    "Is listening to music online cheap?",
+    "Which of these things do you like doing best?"
+   ],
+   "followup": [
+    "Do you think young people spend too much time on screens? Why?",
+    "What would you do without the internet for a day?",
+    "Do you prefer reading on paper or on a screen? Why?"
+   ],
+   "usefulLanguage": [
+    "I use ... to ...",
+    "I think ... is useful because ...",
+    "... is easier than ...",
+    "I don't spend much time ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

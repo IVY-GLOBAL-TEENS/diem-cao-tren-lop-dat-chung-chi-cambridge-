@@ -1,0 +1,865 @@
+{
+ "id": "t00-12",
+ "topic": "00",
+ "testNo": 12,
+ "title": "City Break",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "sign",
+     "header": "UNDERGROUND STATION",
+     "text": "Lift out of order.\nPlease use the stairs or the escalator at Exit B.",
+     "options": [
+      "You can't leave the station by Exit B.",
+      "The lift is not working today.",
+      "The escalator is closed for repairs."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "notice",
+     "header": "CITY MUSEUM",
+     "text": "Free entry on the first Sunday of every month.\nSpecial exhibitions: £5.",
+     "options": [
+      "Special exhibitions are free on some Sundays.",
+      "You never have to pay to see the museum.",
+      "On some days you can visit the museum without paying."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "message",
+     "header": "Dad",
+     "text": "Kate, we're in the café opposite the cathedral. Take a taxi from the hotel if you're tired – don't walk. Love, Dad",
+     "options": [
+      "Kate's dad wants her to meet him at the hotel.",
+      "Kate can choose to take a taxi.",
+      "Kate's dad is waiting inside the cathedral."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "label",
+     "header": "CITY TRAVEL CARD",
+     "text": "Valid on buses, trams and underground trains.\nNot valid on airport trains.",
+     "options": [
+      "You can't use this card to get to the airport by train.",
+      "This card is only for buses.",
+      "You can use this card on all trains."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: Grand Hotel  To: Mr Jones",
+     "text": "Your room will be ready at 2 p.m. If you arrive earlier, you can leave your bags with reception.",
+     "options": [
+      "Mr Jones can't arrive at the hotel before 2.",
+      "Mr Jones can't take his bags into the hotel.",
+      "Mr Jones can't get into his room until 2."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "note",
+     "header": "Mia",
+     "text": "Tom – I've gone to the market to buy presents. The bus tour leaves at 3 from outside the hotel. See you there!",
+     "options": [
+      "Mia will meet Tom at the market.",
+      "Tom and Mia will go on a bus tour later.",
+      "Tom needs to buy presents before 3."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about cities they have visited.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Leon",
+     "text": "Last spring I went to Rome with my school. We saw the Colosseum, which was huge, and we threw coins into a famous fountain. Our teacher made us walk everywhere, so by the end of each day my feet really hurt! The best thing was the ice cream – I tried a different flavour every day. I want to go back with my family."
+    },
+    {
+     "label": "B",
+     "title": "Sara",
+     "text": "I visited New York with my mum for her birthday. We went to the top of a very tall building and saw the whole city. It was scary but amazing. We also saw a musical on Broadway – the tickets were expensive, but it was worth it. The streets were so noisy, even at night, that I found it hard to sleep."
+    },
+    {
+     "label": "C",
+     "title": "Kenji",
+     "text": "My family went to London last summer. It rained almost every day, so we spent a lot of time in museums. Most of them are free, which my dad loved! I really enjoyed the Natural History Museum, with its dinosaurs. We travelled on the underground, which was busy but fast. Next time I'd like to see a football match there."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who visited a city with a parent for a special occasion?",
+     "answer": "B"
+    },
+    {
+     "q": "Who had a problem because of the weather?",
+     "answer": "C"
+    },
+    {
+     "q": "Who got tired from walking?",
+     "answer": "A"
+    },
+    {
+     "q": "Who saw a show?",
+     "answer": "B"
+    },
+    {
+     "q": "Who says a family member was pleased about not paying?",
+     "answer": "C"
+    },
+    {
+     "q": "Who would like to visit the city again with different people?",
+     "answer": "A"
+    },
+    {
+     "q": "Who had difficulty resting at night?",
+     "answer": "B"
+    }
+   ]
+  },
+  "part3": {
+   "title": "Lost in Tokyo",
+   "text": "When sixteen-year-old Emma Walsh visited Tokyo with her aunt last year, she had an adventure she will never forget.\n\nOn their third day, Emma decided to go to a famous toy shop on her own while her aunt went to a meeting. 'I thought it would be easy,' she says. 'I had a map on my phone.' But when she came out of the underground station, her phone battery died. 'All the signs were in Japanese, and I didn't know which way to go.'\n\nEmma tried to ask for help, but many people didn't speak English. Then an old man saw that she looked worried. He didn't speak much English either, but he looked at the name of the shop that Emma had written on a piece of paper. 'He walked with me for twenty minutes until we found it,' she says. 'Then he smiled, bowed and left. I didn't even know his name.'\n\nEmma learned two things from the experience. 'Always carry a charger,' she laughs. 'And people are kind everywhere, even when you can't speak the same language.' Now she is learning Japanese at school, and she hopes to go back to Tokyo after university.",
+   "items": [
+    {
+     "q": "Why was Emma alone?",
+     "options": [
+      "Her aunt was working.",
+      "She wanted some time on her own.",
+      "She got lost from her group."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened when Emma left the station?",
+     "options": [
+      "She dropped her phone.",
+      "Her phone stopped working.",
+      "She couldn't find the map."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did the old man help Emma?",
+     "options": [
+      "He gave her a map.",
+      "He phoned her aunt.",
+      "He took her to the shop."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Emma say about the man?",
+     "options": [
+      "He spoke very good English.",
+      "She never found out who he was.",
+      "He worked at the toy shop."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is Emma doing now because of the trip?",
+     "options": [
+      "studying a new language",
+      "saving money to go back",
+      "writing a book about Tokyo"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Venice: a city on water",
+   "text": "Venice, in the north of Italy, is one of the most unusual cities in the world. It is built on more than a hundred small islands, and instead of roads, it has canals. There are no cars, so people walk or {19} boats to get around.\n\nThe most famous boats in Venice are gondolas – long, black boats that are {20} by a man standing at the back. In the past, gondolas were the main way to travel. Today, they are mostly used by tourists, and a ride can be quite {21}.\n\nEvery year, about twenty million tourists visit Venice. This is a problem for the people who live there, because the streets get very {22} and prices go up. The city has started asking day visitors to pay a small {23} to enter.\n\nVenice also has problems with water. In winter, the sea sometimes {24} the streets and squares. People walk on wooden platforms to keep their feet dry.",
+   "items": [
+    {
+     "options": [
+      "drive",
+      "take",
+      "ride"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "flown",
+      "rowed",
+      "ridden"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "expense",
+      "expensively",
+      "expensive"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "crowd",
+      "crowded",
+      "crowds"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "price",
+      "cost",
+      "fee"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "rains",
+      "floods",
+      "waters"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Hannah  To: Ruby",
+     "text": "Hi Ruby,\nI'm in Paris with my family! We arrived yesterday {25} train. Our hotel is small but it's very close to the river. This morning we went up the Eiffel Tower. It was {26} windy at the top that I had to hold my hat! Tomorrow we're going to visit the Louvre museum.\nHannah"
+    },
+    {
+     "header": "From: Ruby  To: Hannah",
+     "text": "Hi Hannah,\nLucky you! I've always wanted to go to Paris. Have you tried {27} French food yet? My cousin says the cakes are amazing. When you go to the Louvre, look for the Mona Lisa. It's {28} smaller than people think! Don't forget to take lots of photos so I can see {29} when you get back. When are you coming home? I miss you – school is boring {30} you!\nRuby"
+    }
+   ],
+   "answers": [
+    [
+     "by",
+     "on"
+    ],
+    [
+     "so"
+    ],
+    [
+     "any",
+     "some"
+    ],
+    [
+     "much",
+     "a lot",
+     "far"
+    ],
+    [
+     "them"
+    ],
+    [
+     "without"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are visiting a city with your family. Write an email to your English friend, Leslie.",
+   "points": [
+    "say which city you are in",
+    "say where you are staying",
+    "say what you are going to do tomorrow"
+   ],
+   "model": "Hi Leslie,\nI'm in Hanoi with my family for three days. We're staying in a small hotel near the lake. Tomorrow we're going to visit the old town and try some street food.\nBao"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👨‍👩‍👧🗺️🏙️",
+     "caption": "a family is looking at a map in a big city"
+    },
+    {
+     "emoji": "👧🐶🎈",
+     "caption": "the girl sees a street performer with a dog and stops to watch"
+    },
+    {
+     "emoji": "👮‍♀️👧👨‍👩",
+     "caption": "a police officer helps the girl find her parents"
+    }
+   ],
+   "model": "Last summer, Linh and her parents visited London. They were walking in a busy street and looking at a map. Linh saw a man with a dog doing tricks, so she stopped to watch. When she turned around, her parents weren't there! She felt scared. A kind police officer helped her and soon she found her parents."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "How will they get to the museum?",
+     "options": [
+      {
+       "emoji": "🚇",
+       "label": "by underground"
+      },
+      {
+       "emoji": "🚕",
+       "label": "by taxi"
+      },
+      {
+       "emoji": "🚶",
+       "label": "on foot"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we walk to the museum?"
+      },
+      {
+       "s": "M",
+       "t": "It's too far. And a taxi is expensive."
+      },
+      {
+       "s": "F",
+       "t": "Then let's take the underground. There's a station next to the hotel."
+      },
+      {
+       "s": "M",
+       "t": "Good idea."
+      }
+     ]
+    },
+    {
+     "q": "Which building did the boy like most?",
+     "options": [
+      {
+       "emoji": "🏰",
+       "label": "the castle"
+      },
+      {
+       "emoji": "⛪",
+       "label": "the cathedral"
+      },
+      {
+       "emoji": "🗼",
+       "label": "the tower"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What was your favourite building? The castle?"
+      },
+      {
+       "s": "M",
+       "t": "The castle was OK, and the view from the tower was good. But the cathedral was the most beautiful – the windows were amazing."
+      },
+      {
+       "s": "F",
+       "t": "I agree."
+      },
+      {
+       "s": "M",
+       "t": "Let's go back tomorrow."
+      }
+     ]
+    },
+    {
+     "q": "What did the girl buy as a souvenir?",
+     "options": [
+      {
+       "emoji": "🧲",
+       "label": "a fridge magnet"
+      },
+      {
+       "emoji": "👕",
+       "label": "a T-shirt"
+      },
+      {
+       "emoji": "✉️",
+       "label": "some postcards"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Did you buy a T-shirt in the gift shop?"
+      },
+      {
+       "s": "F",
+       "t": "They were too expensive. I nearly bought a fridge magnet for Mum."
+      },
+      {
+       "s": "M",
+       "t": "So what did you get?"
+      },
+      {
+       "s": "F",
+       "t": "Some postcards. I'm going to send them to my friends."
+      }
+     ]
+    },
+    {
+     "q": "What time does the boat leave?",
+     "options": [
+      {
+       "emoji": "🕙",
+       "label": "10.15"
+      },
+      {
+       "emoji": "🕥",
+       "label": "10.45"
+      },
+      {
+       "emoji": "🕚",
+       "label": "11.15"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "When does the boat trip leave? Quarter past ten?"
+      },
+      {
+       "s": "M",
+       "t": "That one's full. The next one is at quarter to eleven."
+      },
+      {
+       "s": "F",
+       "t": "And it comes back at quarter past eleven?"
+      },
+      {
+       "s": "M",
+       "t": "No, it's a two-hour trip."
+      }
+     ]
+    },
+    {
+     "q": "Where is the hotel?",
+     "options": [
+      {
+       "emoji": "🌉",
+       "label": "near the bridge"
+      },
+      {
+       "emoji": "🏞️",
+       "label": "next to the park"
+      },
+      {
+       "emoji": "🚉",
+       "label": "opposite the station"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Excuse me, is the Star Hotel opposite the station?"
+      },
+      {
+       "s": "F",
+       "t": "No, that's the Station Hotel. The Star Hotel is near the bridge."
+      },
+      {
+       "s": "M",
+       "t": "Is that near the park?"
+      },
+      {
+       "s": "F",
+       "t": "No, the park's on the other side of the city."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a guide talking to a group of tourists about a bus tour.",
+   "title": "City Bus Tour",
+   "items": [
+    {
+     "label": "Tour lasts:",
+     "answer": [
+      "2 hours",
+      "two hours"
+     ]
+    },
+    {
+     "label": "First stop:",
+     "answer": [
+      "the old market",
+      "old market",
+      "market"
+     ]
+    },
+    {
+     "label": "Lunch at:",
+     "answer": [
+      "1.15",
+      "1:15",
+      "quarter past one",
+      "a quarter past one"
+     ]
+    },
+    {
+     "label": "Don't take photos in the:",
+     "answer": [
+      "palace",
+      "the palace"
+     ]
+    },
+    {
+     "label": "Bus number:",
+     "answer": [
+      "37",
+      "thirty-seven",
+      "thirty seven"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Good morning and welcome to our city bus tour. The tour lasts about two hours, and you can get on and off as often as you like. Our first stop will be the old market, where you can buy fresh fruit and local cheese. After that, we'll drive past the cathedral and stop at the palace. You can go inside the palace, but please remember that you mustn't take photos there. Lunch will be at a quarter past one in a restaurant by the river. If you get off the bus and want to get back on later, look for bus number thirty-seven. That's three, seven. Enjoy the tour!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Tom talking to his friend Lucy about a trip to Edinburgh.",
+   "items": [
+    {
+     "q": "How did Tom travel to Edinburgh?",
+     "options": [
+      "by plane",
+      "by train",
+      "by car"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Tom stay?",
+     "options": [
+      "in a hotel",
+      "with his uncle",
+      "in an apartment"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was the best thing for Tom?",
+     "options": [
+      "the castle",
+      "a ghost tour",
+      "a comedy show"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Tom think of the weather?",
+     "options": [
+      "It was colder than he expected.",
+      "It was sunny every day.",
+      "It rained all the time."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Tom bring back for Lucy?",
+     "options": [
+      "some sweets",
+      "a scarf",
+      "a book"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Tom. How was Edinburgh?"
+    },
+    {
+     "s": "M",
+     "t": "Amazing, Lucy! We went by train. It took four hours, but it was much better than flying. My mum hates planes."
+    },
+    {
+     "s": "F",
+     "t": "Did you stay in a hotel?"
+    },
+    {
+     "s": "M",
+     "t": "No, we rented an apartment in the old town. My uncle lives near there, so we had dinner at his house one night."
+    },
+    {
+     "s": "F",
+     "t": "What did you do?"
+    },
+    {
+     "s": "M",
+     "t": "We visited the castle, which was great. And there was a comedy festival, so we saw a funny show. But the best thing was a ghost tour at night. We went into old tunnels under the city. It was really scary!"
+    },
+    {
+     "s": "F",
+     "t": "Was the weather OK?"
+    },
+    {
+     "s": "M",
+     "t": "It didn't rain much, but it was much colder than I thought. I had to buy a scarf!"
+    },
+    {
+     "s": "F",
+     "t": "Did you get me anything?"
+    },
+    {
+     "s": "M",
+     "t": "Of course! I brought you some Scottish sweets. I wanted to get you a book, but the bag was too heavy."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a woman talking at a train station.",
+     "q": "Why is the train late?",
+     "options": [
+      "There's a problem with the doors.",
+      "The driver is ill.",
+      "There are leaves on the line."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "We're sorry, but the ten fifteen train to Oxford will be twenty minutes late. There's a problem with the doors, and an engineer is fixing it now. Thank you for waiting."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking about a city he visited.",
+     "q": "What did he not like about the city?",
+     "options": [
+      "the food",
+      "the traffic",
+      "the hotel"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "The food in Bangkok was delicious and our hotel had a great pool. But the traffic was terrible. Once, it took us two hours to go five kilometres!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl asking for directions.",
+     "q": "Where does she want to go?",
+     "options": [
+      "the library",
+      "the post office",
+      "the bank"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Excuse me, I'm looking for the library. Is it near the bank?"
+      },
+      {
+       "s": "M",
+       "t": "It's next to the post office. Go straight on and turn left."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a theatre.",
+     "q": "What does he say about the theatre?",
+     "options": [
+      "It's very old.",
+      "It's very big.",
+      "It's very cheap."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "The Royal Theatre isn't very big, and tickets are quite expensive. But it's more than three hundred years old, and it's one of the most beautiful buildings in the city."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a trip.",
+     "q": "What will they do first in the city?",
+     "options": [
+      "go shopping",
+      "visit a gallery",
+      "have lunch"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we go to the gallery first?"
+      },
+      {
+       "s": "M",
+       "t": "It doesn't open until two. Let's have lunch first – I'm hungry. Then the gallery, and shopping at the end."
+      },
+      {
+       "s": "F",
+       "t": "OK."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Josh talking to his mum about where his friends went on holiday. Which city did each friend visit?",
+   "people": [
+    "Amy",
+    "Ben",
+    "Chloe",
+    "Dan",
+    "Eva"
+   ],
+   "options": [
+    "Barcelona",
+    "Berlin",
+    "Dublin",
+    "Istanbul",
+    "Madrid",
+    "Prague",
+    "Rome",
+    "Vienna"
+   ],
+   "answers": [
+    "G",
+    "C",
+    "F",
+    "A",
+    "H"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Did your friends go anywhere interesting in the holidays, Josh?"
+    },
+    {
+     "s": "M",
+     "t": "Yes! Amy went to Rome with her grandparents. She saw the Pope!"
+    },
+    {
+     "s": "F",
+     "t": "Really? And Ben?"
+    },
+    {
+     "s": "M",
+     "t": "Ben went to Dublin. His dad's from Ireland, so they visited his family."
+    },
+    {
+     "s": "F",
+     "t": "What about Chloe?"
+    },
+    {
+     "s": "M",
+     "t": "Chloe went to Prague. She wanted to go to Berlin, but the flights were too expensive."
+    },
+    {
+     "s": "F",
+     "t": "And Dan?"
+    },
+    {
+     "s": "M",
+     "t": "Dan went to Barcelona to watch a football match. He was so happy!"
+    },
+    {
+     "s": "F",
+     "t": "And Eva?"
+    },
+    {
+     "s": "M",
+     "t": "Eva went to Vienna. She went to a concert there because she loves classical music. Next year she wants to visit Madrid."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Cities",
+     "questions": [
+      "Do you live in a city or a village?",
+      "What city would you like to visit?"
+     ],
+     "extended": "Please tell me something about a city you have visited."
+    },
+    {
+     "topic": "Transport",
+     "questions": [
+      "How do you usually travel around your town?",
+      "Do you like travelling by train?"
+     ],
+     "extended": "Please tell me something about a journey you enjoyed."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things to do in a city. Do you like these things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏛️",
+     "label": "visiting museums"
+    },
+    {
+     "emoji": "🛍️",
+     "label": "going shopping"
+    },
+    {
+     "emoji": "🚌",
+     "label": "going on a bus tour"
+    },
+    {
+     "emoji": "🍜",
+     "label": "trying street food"
+    },
+    {
+     "emoji": "🎭",
+     "label": "seeing a show"
+    }
+   ],
+   "prompts": [
+    "Do you think visiting museums is interesting?",
+    "Is shopping in a city fun?",
+    "Do you think a bus tour is a good way to see a city?",
+    "Is trying street food exciting?",
+    "Which of these things do you like best?"
+   ],
+   "followup": [
+    "Do you prefer visiting cities or the countryside? Why?",
+    "What should visitors see in your town?",
+    "Would you like to live in a big city? Why or why not?"
+   ],
+   "usefulLanguage": [
+    "When I visit a city, I like ...",
+    "I'm not very interested in ...",
+    "... is more exciting than ...",
+    "Visitors should ...",
+    "How about you?"
+   ]
+  }
+ }
+}

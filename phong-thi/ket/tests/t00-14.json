@@ -1,0 +1,857 @@
+{
+ "id": "t00-14",
+ "topic": "00",
+ "testNo": 14,
+ "title": "Feeling Good",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "MEDICAL CENTRE",
+     "text": "Doctor's appointments must be made by phone.\nFor emergencies, go straight to the hospital.",
+     "options": [
+      "You can't see a doctor without an appointment here.",
+      "The hospital will make your appointment.",
+      "You should phone the hospital in an emergency."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "COUGH MEDICINE",
+     "text": "Take one spoonful three times a day after meals.\nNot suitable for children under 6.",
+     "options": [
+      "Take this medicine before you eat.",
+      "Young children shouldn't take this medicine.",
+      "You need three spoonfuls each time."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Lily",
+     "text": "Hi Mrs Ford, Jamie has a temperature and won't be at school today. He'll bring his homework on Thursday. Thanks, Lily (Jamie's mum)",
+     "options": [
+      "Jamie has forgotten his homework.",
+      "Jamie will be absent because he's ill.",
+      "Jamie's mum wants to meet the teacher on Thursday."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sign",
+     "header": "SPORTS HALL",
+     "text": "Please drink water during exercise.\nWater fountain by the door.",
+     "options": [
+      "You aren't allowed to drink in the sports hall.",
+      "You should bring water from home.",
+      "There is somewhere to get water in the hall."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "email",
+     "header": "From: School Nurse  To: Parents",
+     "text": "Eye tests for Year 7 students will be on Tuesday. If your child wears glasses, please make sure they bring them.",
+     "options": [
+      "Students who wear glasses should take them to school on Tuesday.",
+      "All Year 7 students will get new glasses.",
+      "Parents need to come to school for the eye test."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Sam – your dentist appointment has moved from Wednesday to Friday at 3.30. I'll pick you up from school at 3.",
+     "options": [
+      "Sam's mum will meet him at the dentist.",
+      "Sam's appointment is now later in the week.",
+      "Sam's appointment is on Wednesday at 3."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about how they stay healthy.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Isla",
+     "text": "I try to walk at least ten thousand steps every day. I count them on my watch. I walk to school instead of taking the bus, and I take my dog for a long walk in the evenings. At first I did it to get fit, but now I just enjoy being outside. I've also stopped eating crisps, which was really hard!"
+    },
+    {
+     "label": "B",
+     "title": "Marcus",
+     "text": "I play rugby for my school, so I train four times a week. My coach says sleep is just as important as exercise, so I always go to bed by ten. I eat a lot – my mum says I'm always hungry! I've learned to cook healthy meals with lots of vegetables, because I don't want to eat junk food."
+    },
+    {
+     "label": "C",
+     "title": "Yuki",
+     "text": "I'm not very sporty, but I do yoga every morning for twenty minutes. I learned from videos online. It helps me feel calm before school, especially when I've got exams. I also drink lots of water and try not to look at my phone after nine. My grandmother is ninety and does yoga too – she's my hero!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who has given up a kind of food?",
+     "answer": "A"
+    },
+    {
+     "q": "Who follows advice from someone who trains them?",
+     "answer": "B"
+    },
+    {
+     "q": "Who taught themselves an activity?",
+     "answer": "C"
+    },
+    {
+     "q": "Who uses a gadget to check their exercise?",
+     "answer": "A"
+    },
+    {
+     "q": "Who feels less worried because of their activity?",
+     "answer": "C"
+    },
+    {
+     "q": "Who prepares their own food?",
+     "answer": "B"
+    },
+    {
+     "q": "Who admires an older relative?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The teenage doctor in the family",
+   "text": "Fourteen-year-old Ben Carter has always wanted to be a doctor. But last year, he had the chance to help someone in a real emergency.\n\nBen was at the swimming pool with his younger brother when he saw an old man fall down near the changing rooms. 'Nobody knew what to do,' says Ben. 'People were just standing and looking.' Ben had done a first aid course at school a few months before. He checked that the man was breathing and asked someone to call an ambulance. Then he stayed with him and talked to him until help arrived.\n\nThe ambulance took the man to hospital, and he got better quickly. A week later, he came to Ben's house with a big box of chocolates. 'The doctors said I helped him a lot,' says Ben. 'That felt amazing.'\n\nNow Ben wants every student to learn first aid. He gave a talk at his school, and the head teacher has agreed to make first aid lessons part of every Year 8 class. 'You don't have to be a doctor to save a life,' says Ben. 'You just need to know a few simple things.'",
+   "items": [
+    {
+     "q": "What did Ben notice about the other people at the pool?",
+     "options": [
+      "They didn't know how to help.",
+      "They ran to get a doctor.",
+      "They called an ambulance immediately."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did Ben know what to do?",
+     "options": [
+      "His father is a doctor.",
+      "He had learned first aid.",
+      "He had seen it on TV."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Ben do while waiting for help?",
+     "options": [
+      "He gave the man some water.",
+      "He took the man to his car.",
+      "He kept talking to the man."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did the man do later?",
+     "options": [
+      "He visited Ben with a present.",
+      "He wrote a letter to the newspaper.",
+      "He gave money to Ben's school."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What has changed at Ben's school?",
+     "options": [
+      "Ben teaches first aid every week.",
+      "Some students will now have first aid lessons.",
+      "Students must visit the hospital."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "Why laughing is good for you",
+   "text": "Everybody knows that laughing makes us feel happy, but did you know that it is also good for your {19}? Scientists have found that when we laugh, our bodies produce chemicals that help us feel relaxed and can even reduce pain.\n\nLaughing is also a kind of {20}. When you laugh hard, you use the muscles in your stomach, face and shoulders. Some people say that laughing one hundred times is as good for your heart as ten minutes on an exercise bike!\n\nChildren laugh about three hundred times a day, but adults only laugh about fifteen times. That's why some people go to 'laughter clubs'. In these clubs, people meet in {21} and laugh together, even when nothing is funny. After a few minutes, the laughing becomes real because laughter is very easy to {22}.\n\nSo next time you feel stressed, why not watch a funny film or {23} a joke with a friend? It could be the best medicine you {24} take.",
+   "items": [
+    {
+     "options": [
+      "health",
+      "healthy",
+      "healthily"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "work",
+      "exercise",
+      "practice"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "teams",
+      "crowds",
+      "groups"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "take",
+      "catch",
+      "pass"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "say",
+      "speak",
+      "tell"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "can",
+      "do",
+      "are"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Olivia  To: Kate",
+     "text": "Hi Kate,\nHow are you feeling? I heard you broke your arm playing basketball. That's terrible! Does it hurt a lot? I hope you're not too bored at home. I'm going to bring you some magazines and chocolate tomorrow. When will you {25} back at school? Everyone in our class misses you.\nOlivia"
+    },
+    {
+     "header": "From: Kate  To: Olivia",
+     "text": "Hi Olivia,\nThanks so much for your message! My arm is in plaster and it hurts a bit, but it's not too bad. The doctor says I need to wear the plaster {26} six weeks. I can't write, so my brother is typing this for me! I'm coming back to school {27} Monday, but I can't do PE {28} the summer. I'd love some magazines – I've already read all {29} mine. Can you bring me the maths homework too? I don't want to get behind. See you tomorrow, and thanks {30} being such a good friend!\nKate"
+    }
+   ],
+   "answers": [
+    [
+     "be",
+     "come"
+    ],
+    [
+     "for"
+    ],
+    [
+     "on",
+     "next"
+    ],
+    [
+     "until",
+     "till",
+     "before"
+    ],
+    [
+     "of"
+    ],
+    [
+     "for"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are ill and can't go to your friend's party. Write an email to your English friend, Jo.",
+   "points": [
+    "say sorry you can't go",
+    "explain what is wrong with you",
+    "suggest meeting another day"
+   ],
+   "model": "Hi Jo,\nI'm really sorry, but I can't come to your party on Saturday. I've got a bad cold and a sore throat, so I need to stay in bed. Can we meet next weekend instead?\nMy"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🍦🍔",
+     "caption": "a girl eats a lot of ice cream and burgers at a fair"
+    },
+    {
+     "emoji": "👧🎢🤢",
+     "caption": "she goes on a fast ride and feels sick"
+    },
+    {
+     "emoji": "👧🛋️🍵",
+     "caption": "at home she rests on the sofa with a cup of tea"
+    }
+   ],
+   "model": "Last Saturday, Ha went to the fair with her friends. She ate two burgers and three ice creams. Then they went on a very fast ride. When she got off, Ha felt really sick and her head hurt. Her mum came to take her home. She lay on the sofa and drank some tea. She decided to eat less next time!"
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What's wrong with the boy?",
+     "options": [
+      {
+       "emoji": "🤧",
+       "label": "a cold"
+      },
+      {
+       "emoji": "🤕",
+       "label": "a headache"
+      },
+      {
+       "emoji": "😫",
+       "label": "a stomach ache"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "You don't look well. Have you got a cold?"
+      },
+      {
+       "s": "M",
+       "t": "No, I've got a stomach ache. I think it was the fish I had for lunch."
+      },
+      {
+       "s": "F",
+       "t": "Have you got a headache too?"
+      },
+      {
+       "s": "M",
+       "t": "No, just my stomach."
+      }
+     ]
+    },
+    {
+     "q": "When is the girl's doctor's appointment?",
+     "options": [
+      {
+       "emoji": "📅",
+       "label": "Monday"
+      },
+      {
+       "emoji": "📅",
+       "label": "Tuesday"
+      },
+      {
+       "emoji": "📅",
+       "label": "Thursday"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Is your doctor's appointment on Monday?"
+      },
+      {
+       "s": "F",
+       "t": "It was, but the doctor is away, so they moved it to Tuesday."
+      },
+      {
+       "s": "M",
+       "t": "Not Thursday?"
+      },
+      {
+       "s": "F",
+       "t": "No, I've got a test on Thursday."
+      }
+     ]
+    },
+    {
+     "q": "What exercise does the woman do?",
+     "options": [
+      {
+       "emoji": "🏊‍♀️",
+       "label": "swimming"
+      },
+      {
+       "emoji": "🧘‍♀️",
+       "label": "yoga"
+      },
+      {
+       "emoji": "🚴‍♀️",
+       "label": "cycling"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you still do yoga?"
+      },
+      {
+       "s": "F",
+       "t": "Not any more. I go swimming three times a week now."
+      },
+      {
+       "s": "M",
+       "t": "I thought you liked cycling."
+      },
+      {
+       "s": "F",
+       "t": "I did, but my bike was stolen."
+      }
+     ]
+    },
+    {
+     "q": "What did the doctor tell the boy to do?",
+     "options": [
+      {
+       "emoji": "🛌",
+       "label": "stay in bed"
+      },
+      {
+       "emoji": "💊",
+       "label": "take medicine"
+      },
+      {
+       "emoji": "🥤",
+       "label": "drink lots of water"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "What did the doctor say? Do you have to stay in bed?"
+      },
+      {
+       "s": "M",
+       "t": "No, I can go to school. And I don't need any medicine."
+      },
+      {
+       "s": "F",
+       "t": "So what did she say?"
+      },
+      {
+       "s": "M",
+       "t": "Just drink lots of water and rest at the weekend."
+      }
+     ]
+    },
+    {
+     "q": "Which part of her body did the girl hurt?",
+     "options": [
+      {
+       "emoji": "🦶",
+       "label": "her foot"
+      },
+      {
+       "emoji": "✋",
+       "label": "her hand"
+      },
+      {
+       "emoji": "🦵",
+       "label": "her knee"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Did you hurt your knee in the match?"
+      },
+      {
+       "s": "F",
+       "t": "No, my knee's fine. Someone stood on my foot!"
+      },
+      {
+       "s": "M",
+       "t": "Ouch! Is your hand OK? You fell on it."
+      },
+      {
+       "s": "F",
+       "t": "Yes, it's fine."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a health week at a school.",
+   "title": "School Health Week",
+   "items": [
+    {
+     "label": "Health week starts on:",
+     "answer": [
+      "monday 3rd march",
+      "3rd march",
+      "3 march",
+      "march 3rd",
+      "march 3",
+      "monday the 3rd of march",
+      "the 3rd of march"
+     ]
+    },
+    {
+     "label": "Every morning, students will do:",
+     "answer": [
+      "dance",
+      "dancing"
+     ]
+    },
+    {
+     "label": "Speaker on Wednesday is a:",
+     "answer": [
+      "nurse"
+     ]
+    },
+    {
+     "label": "Students should bring:",
+     "answer": [
+      "fruit",
+      "some fruit"
+     ]
+    },
+    {
+     "label": "Prize for the best:",
+     "answer": [
+      "poster",
+      "posters"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi everyone. Our School Health Week starts on Monday the third of March. Every morning before lessons, all students will do fifteen minutes of dance in the playground. Don't worry if you're not a good dancer – it's just for fun! On Wednesday, a nurse from the hospital is coming to talk about sleep and why it's important for teenagers. Please bring some fruit to school every day that week instead of crisps or sweets. And there's a competition: make a poster about healthy living. The best poster will win a prize – a new bike! Please give your posters to Mrs Jones by Friday."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Amy talking to her friend Jack about a running race.",
+   "items": [
+    {
+     "q": "How long was the race?",
+     "options": [
+      "5 kilometres",
+      "10 kilometres",
+      "21 kilometres"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did Amy enter the race?",
+     "options": [
+      "to raise money",
+      "to beat her brother",
+      "to get fit for football"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Amy prepare for the race?",
+     "options": [
+      "She ran with a club.",
+      "She followed a plan online.",
+      "She trained with her mum."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was difficult during the race?",
+     "options": [
+      "the hills",
+      "the crowds",
+      "the heat"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How did Amy feel at the end?",
+     "options": [
+      "disappointed",
+      "proud",
+      "tired"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Amy. I heard you ran in a race on Sunday!"
+    },
+    {
+     "s": "F",
+     "t": "Yes, Jack! It was ten kilometres. My brother did the half marathon, which is twenty-one kilometres, but that's too far for me."
+    },
+    {
+     "s": "M",
+     "t": "Why did you do it?"
+    },
+    {
+     "s": "F",
+     "t": "I wanted to raise money for the animal hospital. People gave me two hundred pounds! It wasn't to beat my brother – he's much faster than me."
+    },
+    {
+     "s": "M",
+     "t": "Did you train a lot?"
+    },
+    {
+     "s": "F",
+     "t": "Yes, for two months. My mum ran with me three times a week. I looked at some plans online, but they were too difficult."
+    },
+    {
+     "s": "M",
+     "t": "Was the race hard?"
+    },
+    {
+     "s": "F",
+     "t": "The course was flat, so there weren't any hills, and the crowds were great – they cheered for everyone. But it was really hot. I had to drink water at every stop."
+    },
+    {
+     "s": "M",
+     "t": "How did you feel when you finished?"
+    },
+    {
+     "s": "F",
+     "t": "I wasn't even tired! I was just so proud of myself. I'm going to do another one in the autumn."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about her sleep.",
+     "q": "Why does she sleep better now?",
+     "options": [
+      "She goes to bed earlier.",
+      "She doesn't use her phone at night.",
+      "She has a new bed."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "I go to bed at the same time as before, and I've still got my old bed. But I leave my phone in the kitchen now, and I fall asleep much more quickly."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to a pharmacist.",
+     "q": "What does he want?",
+     "options": [
+      "something for a cough",
+      "something for a sore throat",
+      "something for a headache"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Hello. Have you got something for a cough? I've had it for a week and it's keeping me awake. My throat's fine, and I haven't got a headache."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about a gym.",
+     "q": "Why did she stop going to the gym?",
+     "options": [
+      "It closed.",
+      "She moved house.",
+      "It was too expensive."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "I loved my gym, and it was only five minutes from my house. But they put the price up to sixty pounds a month, so I stopped going. Now I run in the park for free."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about lunch.",
+     "q": "What will the girl have for lunch?",
+     "options": [
+      "a salad",
+      "a sandwich",
+      "soup"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you having a salad again?"
+      },
+      {
+       "s": "F",
+       "t": "It's too cold for salad today. I don't want a sandwich either. I'll have the vegetable soup."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking on the radio about health.",
+     "q": "What is his advice?",
+     "options": [
+      "Walk more.",
+      "Eat less sugar.",
+      "Sleep more."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Many people think they need to join a gym to be healthy. But the easiest thing you can do is walk more. Get off the bus one stop early, or take the stairs instead of the lift."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Leo talking to his dad about what his friends do to keep fit. What does each friend do?",
+   "people": [
+    "Ella",
+    "Sam",
+    "Maya",
+    "Ryan",
+    "Zoe"
+   ],
+   "options": [
+    "boxing",
+    "dancing",
+    "football",
+    "martial arts",
+    "running",
+    "skateboarding",
+    "swimming",
+    "tennis"
+   ],
+   "answers": [
+    "B",
+    "G",
+    "E",
+    "D",
+    "H"
+   ],
+   "script": [
+    {
+     "s": "M2",
+     "t": "So, Leo, what do your friends do to keep fit?"
+    },
+    {
+     "s": "M",
+     "t": "Ella goes dancing every Tuesday and Thursday. She's really good at hip hop."
+    },
+    {
+     "s": "M2",
+     "t": "And Sam?"
+    },
+    {
+     "s": "M",
+     "t": "Sam goes swimming before school. He gets up at six! He used to play football, but he hurt his knee."
+    },
+    {
+     "s": "M2",
+     "t": "What about Maya?"
+    },
+    {
+     "s": "M",
+     "t": "Maya goes running with her dad every weekend. They're training for a race."
+    },
+    {
+     "s": "M2",
+     "t": "And Ryan?"
+    },
+    {
+     "s": "M",
+     "t": "Ryan does karate. He's got a black belt! His brother does boxing, but Ryan thinks it's too dangerous."
+    },
+    {
+     "s": "M2",
+     "t": "And Zoe?"
+    },
+    {
+     "s": "M",
+     "t": "Zoe plays tennis at the club near the park. She tried skateboarding last summer, but she fell off too many times!"
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Health",
+     "questions": [
+      "What do you do to stay healthy?",
+      "What time do you usually go to bed?"
+     ],
+     "extended": "Please tell me something about a healthy meal you like."
+    },
+    {
+     "topic": "Exercise",
+     "questions": [
+      "How often do you do exercise?",
+      "Where do you do sport?"
+     ],
+     "extended": "Please tell me something about the exercise you do in a normal week."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to relax. Do you like these different things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🛀",
+     "label": "having a bath"
+    },
+    {
+     "emoji": "🚶",
+     "label": "going for a walk"
+    },
+    {
+     "emoji": "📺",
+     "label": "watching TV"
+    },
+    {
+     "emoji": "🎨",
+     "label": "drawing or painting"
+    },
+    {
+     "emoji": "🧘",
+     "label": "doing yoga"
+    }
+   ],
+   "prompts": [
+    "Do you think having a bath is relaxing?",
+    "Is going for a walk good for you?",
+    "Do you think watching TV helps you relax?",
+    "Is drawing or painting fun?",
+    "Which of these things do you like best?"
+   ],
+   "followup": [
+    "What do you do when you feel stressed?",
+    "Do you think teenagers get enough sleep? Why?",
+    "Is it better to relax alone or with friends? Why?"
+   ],
+   "usefulLanguage": [
+    "When I want to relax, I ...",
+    "I find ... boring because ...",
+    "... is more relaxing than ...",
+    "It helps me to ...",
+    "Do you agree?"
+   ]
+  }
+ }
+}

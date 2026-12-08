@@ -1,0 +1,176 @@
+{
+ "id": "t00-13",
+ "reading": {
+  "1": "Đáp án A. “Free water points near every stage” – lấy nước miễn phí. Không được mang chai thuỷ tinh.",
+  "2": "Đáp án A. “Can you tell Ryan?” – nhờ Josh báo tin cho Ryan.",
+  "3": "Đáp án A. Người đến muộn được vào “during the interval” – lúc giải lao. 7 giờ là giờ mở cửa, không phải giờ bắt đầu.",
+  "4": "Đáp án B. Chỉ dùng cho đàn guitar acoustic.",
+  "5": "Đáp án C. Học sinh có mặt sớm 30 phút trước buổi hoà nhạc.",
+  "6": "Đáp án B. Hôm nay học lúc 4:15 “not 4” – muộn hơn thường lệ. Bố đã để đàn trong xe.",
+  "7": "Đáp án B. Mẹ Lena là giáo viên piano và dạy bạn ấy lúc đầu.",
+  "8": "Đáp án C. Arjun để dành tiền sinh nhật mua vé hoà nhạc.",
+  "9": "Đáp án A. Ban nhạc của Nathan tự viết bài hát.",
+  "10": "Đáp án B. Lena thi một kỳ thi quan trọng vào tháng 3.",
+  "11": "Đáp án A. Tập trong ga-ra khiến hàng xóm không vui.",
+  "12": "Đáp án C. Arjun nghe nhạc khi làm bài tập.",
+  "13": "Đáp án B. Tập mỗi ngày “even when I don't want to”.",
+  "14": "Đáp án A. Bữa tiệc mừng sinh nhật 40 tuổi của Jenny.",
+  "15": "Đáp án B. Khu vườn quá nhỏ.",
+  "16": "Đáp án B. Lễ hội dành cho gia đình, trẻ dưới 12 tuổi miễn phí.",
+  "17": "Đáp án C. Điện từ mặt trời và gió – năng lượng sạch. Không dùng cốc nhựa; khách tự mang cốc thì được đồ uống miễn phí.",
+  "18": "Đáp án A. “It's a lot of work, but… it's worth it.”",
+  "19": "Đáp án B (from). “comes from” = đến từ.",
+  "20": "Đáp án A (with). “hit… with two sticks” = gõ bằng hai que.",
+  "21": "Đáp án C (often). “it is often heard” = thường được nghe thấy. “ever” không dùng trong câu khẳng định như vậy; “never” trái nghĩa với ý cả đoạn.",
+  "22": "Đáp án C (compete). “compete in a competition” = thi đấu.",
+  "23": "Đáp án B (ready). “get ready for” = chuẩn bị sẵn sàng. “readily” là trạng từ, “readiness” là danh từ.",
+  "24": "Đáp án A (fun). “a fun instrument” = nhạc cụ thú vị. “funny” = buồn cười.",
+  "25": "Đáp án: for. “bought tickets for us”.",
+  "26": "Đáp án: It. “It would be so much fun.”",
+  "27": "Đáp án: never. “I've never been to a real concert before.”",
+  "28": "Đáp án: what. “I don't know what people wear to concerts!”",
+  "29": "Đáp án: so (chấp nhận “because”, “when”). “so she can pick me up” = để mẹ đón.",
+  "30": "Đáp án: best. “the best news ever”."
+ },
+ "listening": {
+  "1": "Đáp án C (trống). Bạn nữ không thích kèn trumpet; vĩ cầm là của chị gái.",
+  "2": "Đáp án B (£35). £45 cho ghế đầu; £25 là giá năm ngoái.",
+  "3": "Đáp án A (nhà hàng pizza). Ngoài sân vận động sẽ rất đông.",
+  "4": "Đáp án B (áo phông). Mũ không có cỡ; poster đã hết.",
+  "5": "Đáp án C (8 giờ). 7 giờ mở cửa, 7 rưỡi chiếu phim ngắn.",
+  "6": "Đáp án: 11 to 17.",
+  "7": "Đáp án: 30th April. Chung kết ngày 15/5.",
+  "8": "Đáp án: 3 minutes.",
+  "9": "Đáp án: town hall.",
+  "10": "Đáp án: instrument. Người vào chung kết khác nhận sách nhạc.",
+  "11": "Đáp án B (chị họ). Bố mẹ không thích lễ hội.",
+  "12": "Đáp án C (xe nhà di động – caravan).",
+  "13": "Đáp án A. Ban nhạc The Blue Birds mà Sophie chưa biết. Ca sĩ yêu thích bị ốm không đến.",
+  "14": "Đáp án B. Trời mưa đêm đầu nên mọi thứ rất lầy lội. Không mất gì, không ốm.",
+  "15": "Đáp án C. Năm sau muốn dẫn các bạn ở trường đi.",
+  "16": "Đáp án B. Tham gia đội bóng, không còn thời gian học piano.",
+  "17": "Đáp án A. Lời bài hát rất hay – về bà của ca sĩ.",
+  "18": "Đáp án B. Lễ hội nhạc jazz Riverside.",
+  "19": "Đáp án A. “please turn it down a bit” – vặn nhỏ nhạc.",
+  "20": "Đáp án C. Bạn ấy thổi sáo (flute). Không hát giỏi; quá nhiều người múa.",
+  "21": "Liam – G (trumpet).",
+  "22": "Rosa – H (violin).",
+  "23": "Tom – E (guitar). Muốn chơi trống (C) nhưng bố mẹ không cho.",
+  "24": "Hana – A (cello).",
+  "25": "Owen – F (piano). Đã thử kèn clarinet (B) nhưng không thích."
+ },
+ "vocab": [
+  {
+   "w": "stage",
+   "pos": "n",
+   "ipa": "/steɪdʒ/",
+   "vi": "sân khấu",
+   "ex": "Free water points near every stage."
+  },
+  {
+   "w": "band",
+   "pos": "n",
+   "ipa": "/bænd/",
+   "vi": "ban nhạc",
+   "ex": "Band practice is cancelled tonight."
+  },
+  {
+   "w": "interval",
+   "pos": "n",
+   "ipa": "/ˈɪntəvl/",
+   "vi": "giờ giải lao (buổi diễn)",
+   "ex": "Late arrivals will be let in during the interval."
+  },
+  {
+   "w": "string",
+   "pos": "n",
+   "ipa": "/strɪŋ/",
+   "vi": "dây đàn",
+   "ex": "guitar strings"
+  },
+  {
+   "w": "violin",
+   "pos": "n",
+   "ipa": "/ˌvaɪəˈlɪn/",
+   "vi": "đàn vĩ cầm",
+   "ex": "I've put your violin in the car."
+  },
+  {
+   "w": "classical",
+   "pos": "adj",
+   "ipa": "/ˈklæsɪkl/",
+   "vi": "cổ điển",
+   "ex": "I love classical music."
+  },
+  {
+   "w": "playlist",
+   "pos": "n",
+   "ipa": "/ˈpleɪlɪst/",
+   "vi": "danh sách phát nhạc",
+   "ex": "I make playlists for every mood."
+  },
+  {
+   "w": "mood",
+   "pos": "n",
+   "ipa": "/muːd/",
+   "vi": "tâm trạng",
+   "ex": "playlists for every mood"
+  },
+  {
+   "w": "field",
+   "pos": "n",
+   "ipa": "/fiːld/",
+   "vi": "cánh đồng",
+   "ex": "a farmer's field"
+  },
+  {
+   "w": "circus",
+   "pos": "n",
+   "ipa": "/ˈsɜːkəs/",
+   "vi": "xiếc",
+   "ex": "circus workshops"
+  },
+  {
+   "w": "instrument",
+   "pos": "n",
+   "ipa": "/ˈɪnstrəmənt/",
+   "vi": "nhạc cụ",
+   "ex": "The winner will get a new instrument."
+  },
+  {
+   "w": "compete",
+   "pos": "v",
+   "ipa": "/kəmˈpiːt/",
+   "vi": "thi đấu, cạnh tranh",
+   "ex": "They compete in a big competition."
+  },
+  {
+   "w": "caravan",
+   "pos": "n",
+   "ipa": "/ˈkærəvæn/",
+   "vi": "xe nhà di động",
+   "ex": "We slept in a caravan."
+  },
+  {
+   "w": "muddy",
+   "pos": "adj",
+   "ipa": "/ˈmʌdi/",
+   "vi": "lầy lội",
+   "ex": "Everything was really muddy."
+  },
+  {
+   "w": "orchestra",
+   "pos": "n",
+   "ipa": "/ˈɔːkɪstrə/",
+   "vi": "dàn nhạc",
+   "ex": "the school orchestra"
+  },
+  {
+   "w": "turn down",
+   "pos": "phr v",
+   "ipa": "/tɜːn daʊn/",
+   "vi": "vặn nhỏ",
+   "ex": "Please turn it down a bit."
+  }
+ ]
+}

@@ -1,0 +1,864 @@
+{
+ "id": "t00-15",
+ "topic": "00",
+ "testNo": 15,
+ "title": "Working Life",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "BURGER BAR",
+     "text": "Part-time staff wanted for weekends.\nMust be 16 or over. Ask inside for details.",
+     "options": [
+      "Anyone can apply for this job.",
+      "You can get more information in the restaurant.",
+      "The job is for weekdays only."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Aunt Sue",
+     "text": "Hi Emma! Can you look after the twins on Friday evening from 6 to 10? I'll pay you £20. Let me know by Wednesday.",
+     "options": [
+      "Emma's aunt wants an answer before Friday.",
+      "Emma will be paid £20 an hour.",
+      "Emma has to take the twins to her house."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "OFFICE",
+     "text": "Visitors must sign in at reception and wear a visitor badge at all times.",
+     "options": [
+      "Only people who work here can come in.",
+      "Visitors need to give their name at the front desk.",
+      "Visitors can take off their badge after reception."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Mr Hall  To: Year 10",
+     "text": "Work experience week starts on 2nd June. Please tell me where you will be working by the end of this month.",
+     "options": [
+      "Mr Hall will find work experience places for students.",
+      "Work experience starts at the end of the month.",
+      "Students must give Mr Hall some information soon."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "NAME BADGE",
+     "text": "Tom – Shop Assistant\nHappy to help! Ask me anything.",
+     "options": [
+      "Tom is the manager of the shop.",
+      "Tom can answer customers' questions.",
+      "Tom is a customer in the shop."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Manager",
+     "text": "Jake – the delivery is coming at 8 tomorrow, so please start an hour earlier than usual. Thanks!",
+     "options": [
+      "Jake needs to arrive at work at 8.",
+      "Jake has to bring the delivery at 8.",
+      "Jake should finish work an hour earlier."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their parents' jobs.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Lucy",
+     "text": "My mum is a pilot. She flies planes all over Europe, so she's often away for two or three nights. I miss her, but she always brings back small presents. Last summer she took me to see the cockpit of her plane, which was amazing. She says it's hard work and you have to study a lot, but I'd like to be a pilot too."
+    },
+    {
+     "label": "B",
+     "title": "Omar",
+     "text": "My dad is a farmer. We grow vegetables and keep about fifty sheep. He gets up at five every day, even on Sundays, and works outside in all weather. I help him at weekends and in the school holidays. It's not my dream job – I want to be an engineer – but I love being with the animals."
+    },
+    {
+     "label": "C",
+     "title": "Grace",
+     "text": "My dad works from home as a web designer. He makes websites for small companies. He has an office in our spare bedroom, and he often works late at night. The good thing is that he's always there when I get home from school. He's taught me how to make a simple website, and I made one for my football team."
+    }
+   ],
+   "items": [
+    {
+     "q": "Whose parent is often not at home at night?",
+     "answer": "A"
+    },
+    {
+     "q": "Who has learned a skill from their parent?",
+     "answer": "C"
+    },
+    {
+     "q": "Who wants a different job from their parent?",
+     "answer": "B"
+    },
+    {
+     "q": "Whose parent works in every kind of weather?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has been inside their parent's workplace?",
+     "answer": "A"
+    },
+    {
+     "q": "Whose parent is at home in the afternoons?",
+     "answer": "C"
+    },
+    {
+     "q": "Who wants to do the same job as their parent?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The teenage beekeeper",
+   "text": "Sixteen-year-old Mia Clarke has an unusual weekend job. She is a beekeeper, and she sells honey at markets near her home in the south of England.\n\nMia became interested in bees when she was twelve. 'My neighbour had beehives in his garden,' she says. 'One day he showed me inside one, and I thought it was amazing.' The neighbour taught her everything he knew, and when he moved to Scotland, he gave her two of his hives.\n\nNow Mia has eight hives. She checks them every weekend and collects the honey in late summer. 'Last year I collected about a hundred jars,' she says. 'I sold all of them in three weeks!' She designs the labels herself, and her little brother helps her at the market.\n\nBeekeeping isn't always easy. 'I get stung about once a month,' Mia laughs. 'It hurts, but you get used to it.' The hardest time is winter, when she has to make sure the bees have enough food.\n\nMia uses the money she makes to buy new equipment, and she's saving for university. 'I want to study biology,' she says. 'Bees taught me how important nature is.'",
+   "items": [
+    {
+     "q": "How did Mia become interested in bees?",
+     "options": [
+      "She read a book about them.",
+      "Someone who lived near her showed her some.",
+      "She did a project at school."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Mia get her first beehives?",
+     "options": [
+      "She bought them at a market.",
+      "Her parents gave them to her.",
+      "Her neighbour gave them to her."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Mia's brother do?",
+     "options": [
+      "He helps her sell the honey.",
+      "He designs the labels.",
+      "He checks the hives."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Mia say about getting stung?",
+     "options": [
+      "It doesn't hurt at all.",
+      "She doesn't mind it now.",
+      "It only happens in winter."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Mia do with the money she earns?",
+     "options": [
+      "She gives it to her neighbour.",
+      "She spends it on holidays.",
+      "She uses some for her studies in the future."
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part4": {
+   "title": "Unusual jobs",
+   "text": "Most people work in offices, shops or schools. But some people have very unusual jobs. Here are two of them.\n\nWater slide tester: Some hotels and water parks pay people to {19} their water slides. These testers travel around the world, go down the slides and then write about them. They check that the slides are safe and fun. It sounds like a dream job, but testers have to be good {20} writing, too!\n\nPanda carer: In China, there are centres that look {21} giant pandas. The carers feed the pandas, clean their homes and play with the baby pandas. They also {22} notes about the pandas' health. The job is popular – thousands of people {23} for it every year.\n\nWould you like an unusual job? First, think about what you enjoy doing. Then find out if anybody will pay you {24} it!",
+   "items": [
+    {
+     "options": [
+      "taste",
+      "wear",
+      "try"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "in",
+      "at",
+      "for"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "after",
+      "for",
+      "at"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "make",
+      "write",
+      "do"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "apply",
+      "ask",
+      "request"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "to",
+      "by",
+      "for"
+     ],
+     "answer": 2
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Daniel  To: Chris",
+     "text": "Hi Chris,\nI've got some good news! I've got a summer job at the sports centre. I'm going to help {25} the children's swimming lessons. I start next Monday and I'll work three mornings a week. Do you want to get a job too? They're looking {26} more helpers. You'd be great because you're such a good swimmer!\nDaniel"
+    },
+    {
+     "header": "From: Chris  To: Daniel",
+     "text": "Hi Daniel,\nCongratulations! That's brilliant news. I'd love to work there too. {27} do I need to do? Do I have to fill in a form? I'm free every morning in the summer, so that's no problem. I've never had a job before, so I'm a bit nervous. {28} you tell the manager about me? I could go to the sports centre tomorrow after school {29} talk to her. Thanks for thinking of me! Working together {30} be so much fun.\nChris"
+    }
+   ],
+   "answers": [
+    [
+     "with",
+     "in",
+     "at"
+    ],
+    [
+     "for"
+    ],
+    [
+     "what"
+    ],
+    [
+     "can",
+     "could",
+     "will",
+     "would"
+    ],
+    [
+     "to",
+     "and"
+    ],
+    [
+     "would",
+     "will",
+     "could"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You want to get a summer job. Write an email to your English friend, Pat.",
+   "points": [
+    "say what job you want",
+    "say why you want this job",
+    "ask Pat for advice"
+   ],
+   "model": "Hi Pat,\nI want to get a summer job in a café near my house. I want to earn some money and practise talking to people. Have you ever had a job? What should I say to the manager?\nLinh"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦🛒📦",
+     "caption": "a boy starts his first day working at a supermarket"
+    },
+    {
+     "emoji": "📦💥🥚",
+     "caption": "he drops a box of eggs on the floor"
+    },
+    {
+     "emoji": "👨‍💼👦😊",
+     "caption": "the manager smiles and helps him clean up"
+    }
+   ],
+   "model": "Last summer, Khanh started his first job at a supermarket. On the first morning, he was carrying a big box when he dropped it. It was full of eggs and they all broke on the floor! Khanh was very worried. But the manager just smiled and helped him clean up. 'Everyone makes mistakes on their first day,' she said."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What is the man's job?",
+     "options": [
+      {
+       "emoji": "👨‍🍳",
+       "label": "cook"
+      },
+      {
+       "emoji": "👨‍🚒",
+       "label": "firefighter"
+      },
+      {
+       "emoji": "👮",
+       "label": "police officer"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Is your uncle still a police officer?"
+      },
+      {
+       "s": "M",
+       "t": "No, he left the police last year. He's a firefighter now."
+      },
+      {
+       "s": "F",
+       "t": "Wow! Does he still cook those amazing meals?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, he cooks for everyone at the fire station!"
+      }
+     ]
+    },
+    {
+     "q": "Where does the girl's sister work?",
+     "options": [
+      {
+       "emoji": "🏦",
+       "label": "in a bank"
+      },
+      {
+       "emoji": "🏥",
+       "label": "in a hospital"
+      },
+      {
+       "emoji": "🏨",
+       "label": "in a hotel"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Does your sister work in a bank?"
+      },
+      {
+       "s": "F",
+       "t": "She did, but she didn't like it. Now she works at the reception desk in a big hotel."
+      },
+      {
+       "s": "M",
+       "t": "I thought she wanted to be a nurse."
+      },
+      {
+       "s": "F",
+       "t": "That was my other sister!"
+      }
+     ]
+    },
+    {
+     "q": "What time does the boy start work?",
+     "options": [
+      {
+       "emoji": "🕖",
+       "label": "7.00"
+      },
+      {
+       "emoji": "🕗",
+       "label": "8.00"
+      },
+      {
+       "emoji": "🕘",
+       "label": "9.00"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "What time do you start at the café? Nine?"
+      },
+      {
+       "s": "M",
+       "t": "The café opens at eight, but I have to be there at seven to make the sandwiches."
+      },
+      {
+       "s": "F",
+       "t": "That's early!"
+      },
+      {
+       "s": "M",
+       "t": "I know, but I finish at one."
+      }
+     ]
+    },
+    {
+     "q": "What did the girl do for her work experience?",
+     "options": [
+      {
+       "emoji": "🐶",
+       "label": "worked with animals"
+      },
+      {
+       "emoji": "🏫",
+       "label": "helped in a school"
+      },
+      {
+       "emoji": "📰",
+       "label": "worked at a newspaper"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Where did you do your work experience? At the vet's?"
+      },
+      {
+       "s": "F",
+       "t": "I wanted to, but there were no places. So I helped in a primary school. I loved it!"
+      },
+      {
+       "s": "M",
+       "t": "I worked at the local newspaper."
+      },
+      {
+       "s": "F",
+       "t": "That sounds interesting."
+      }
+     ]
+    },
+    {
+     "q": "How does the woman get to work?",
+     "options": [
+      {
+       "emoji": "🚲",
+       "label": "by bike"
+      },
+      {
+       "emoji": "🚆",
+       "label": "by train"
+      },
+      {
+       "emoji": "🚗",
+       "label": "by car"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you still drive to work?"
+      },
+      {
+       "s": "F",
+       "t": "No, the traffic was terrible. I took the train for a while, but now I cycle. It's faster and it keeps me fit."
+      },
+      {
+       "s": "M",
+       "t": "Even in the rain?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, I've got a good coat!"
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a job fair for students.",
+   "title": "Job Fair",
+   "items": [
+    {
+     "label": "Date:",
+     "answer": [
+      "friday 15th november",
+      "15th november",
+      "15 november",
+      "november 15th",
+      "november 15",
+      "the 15th of november"
+     ]
+    },
+    {
+     "label": "Place: school",
+     "answer": [
+      "hall",
+      "the hall",
+      "main hall"
+     ]
+    },
+    {
+     "label": "Number of companies:",
+     "answer": [
+      "40",
+      "forty"
+     ]
+    },
+    {
+     "label": "Students can practise:",
+     "answer": [
+      "interviews",
+      "job interviews",
+      "interview"
+     ]
+    },
+    {
+     "label": "Bring a copy of your:",
+     "answer": [
+      "cv",
+      "c.v.",
+      "c.v"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hello, Year 11. I'd like to tell you about our job fair. It's on Friday the fifteenth of November, from ten until three, in the school hall. There will be forty companies there, from banks and hospitals to restaurants and computer companies. You can ask them questions about the jobs they do and what you need to study. There's also a room where you can practise job interviews with real managers. This is really useful, so please try it! Don't forget to bring a copy of your CV – that's the document with information about your education and experience. Some companies might offer summer jobs."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Nina talking to her friend Oscar about her new Saturday job.",
+   "items": [
+    {
+     "q": "Where does Nina work?",
+     "options": [
+      "in a bookshop",
+      "in a flower shop",
+      "in a clothes shop"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Nina get the job?",
+     "options": [
+      "She saw an advert online.",
+      "Her aunt told her about it.",
+      "She asked the manager."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Nina like most about the job?",
+     "options": [
+      "the customers",
+      "the money",
+      "the free books"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What is difficult for Nina?",
+     "options": [
+      "using the computer",
+      "standing all day",
+      "getting up early"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What will Nina do with her money?",
+     "options": [
+      "buy a laptop",
+      "go on holiday",
+      "buy presents"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Nina. I heard you've got a job!"
+    },
+    {
+     "s": "F",
+     "t": "Yes, Oscar! I work in the bookshop on Market Street every Saturday. My aunt works in the flower shop next door."
+    },
+    {
+     "s": "M",
+     "t": "Did she help you get the job?"
+    },
+    {
+     "s": "F",
+     "t": "No, I just walked in and asked the manager if they needed anyone. She said yes! I didn't see any adverts."
+    },
+    {
+     "s": "M",
+     "t": "Do you like it?"
+    },
+    {
+     "s": "F",
+     "t": "I love it. The money isn't great, and I don't get free books – only a discount. But the customers are lovely. I help children choose books, and that's my favourite part."
+    },
+    {
+     "s": "M",
+     "t": "Is anything hard?"
+    },
+    {
+     "s": "F",
+     "t": "The computer was easy to learn, and I start at ten, which is fine. But I stand up for seven hours, so my feet really hurt at the end of the day!"
+    },
+    {
+     "s": "M",
+     "t": "What are you going to do with your money?"
+    },
+    {
+     "s": "F",
+     "t": "I'm saving for a holiday with my friends next summer. My dad said he'd help me buy a laptop."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a man talking about his job.",
+     "q": "What does he like about his job?",
+     "options": [
+      "He travels a lot.",
+      "He works outside.",
+      "He meets famous people."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "I'm a gardener in the city park. I don't travel or meet anyone famous, but I'm outside all day in the fresh air. I wouldn't want to work in an office."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her mother.",
+     "q": "Why does she want a job?",
+     "options": [
+      "to buy a phone",
+      "to pay for driving lessons",
+      "to help her family"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Mum, I want to get a job at the café. I'll be seventeen in March, and I want to pay for my own driving lessons. I've already got a phone."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking about his work experience.",
+     "q": "How did he feel at the end of the week?",
+     "options": [
+      "bored",
+      "tired",
+      "happy"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "On the first day I thought it would be boring, and I was really tired after the long days. But by Friday I didn't want to leave. I loved working with the team."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking on the radio.",
+     "q": "What job is she advertising?",
+     "options": [
+      "a cook",
+      "a driver",
+      "a cleaner"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "The Riverside Restaurant needs a new cook to start next month. You need two years' experience. We also have a driver who delivers our food, so you won't need a car."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a job interview.",
+     "q": "What did the boy forget?",
+     "options": [
+      "to wear a tie",
+      "to bring his CV",
+      "the manager's name"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "How was your interview?"
+      },
+      {
+       "s": "M",
+       "t": "OK, I think. I wore a tie and took my CV. But when I said goodbye, I couldn't remember the manager's name! It was so embarrassing."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Ben talking to his teacher about where his classmates did their work experience. Where did each student go?",
+   "people": [
+    "Anna",
+    "Leo",
+    "Maria",
+    "Jack",
+    "Sophie"
+   ],
+   "options": [
+    "a bank",
+    "a café",
+    "a garage",
+    "a hospital",
+    "a newspaper",
+    "a primary school",
+    "a TV studio",
+    "a vet's"
+   ],
+   "answers": [
+    "H",
+    "C",
+    "E",
+    "A",
+    "G"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "So, Ben, where did your classmates go for work experience? Anna went to a vet's, didn't she?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, Mrs Clark. She helped look after the animals. She loved it."
+    },
+    {
+     "s": "F",
+     "t": "And Leo?"
+    },
+    {
+     "s": "M",
+     "t": "Leo went to a garage and helped fix cars. His hands were always dirty!"
+    },
+    {
+     "s": "F",
+     "t": "What about Maria?"
+    },
+    {
+     "s": "M",
+     "t": "Maria worked at the local newspaper. She wrote a short article about our school."
+    },
+    {
+     "s": "F",
+     "t": "And Jack?"
+    },
+    {
+     "s": "M",
+     "t": "Jack went to a bank. He wanted to go to a hospital, but there were no places."
+    },
+    {
+     "s": "F",
+     "t": "And Sophie?"
+    },
+    {
+     "s": "M",
+     "t": "Sophie went to a TV studio. She met a famous presenter! I was in a café, which was quite busy."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Jobs",
+     "questions": [
+      "What job would you like to do?",
+      "What jobs do people in your family do?"
+     ],
+     "extended": "Please tell me something about a job you think is interesting."
+    },
+    {
+     "topic": "Helping at home",
+     "questions": [
+      "Do you help at home?",
+      "What jobs do you do at home?"
+     ],
+     "extended": "Please tell me something about a job you don't like doing at home."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different jobs. Would you like to do these jobs? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "👩‍⚕️",
+     "label": "doctor"
+    },
+    {
+     "emoji": "👨‍🍳",
+     "label": "chef"
+    },
+    {
+     "emoji": "👩‍🏫",
+     "label": "teacher"
+    },
+    {
+     "emoji": "🧑‍🚀",
+     "label": "astronaut"
+    },
+    {
+     "emoji": "🧑‍🌾",
+     "label": "farmer"
+    }
+   ],
+   "prompts": [
+    "Do you think being a doctor is difficult?",
+    "Is being a chef fun?",
+    "Do you think being a teacher is interesting?",
+    "Is being an astronaut exciting?",
+    "Which of these jobs would you like best?"
+   ],
+   "followup": [
+    "Would you like to work in an office or outside? Why?",
+    "Do you think it's good for teenagers to have part-time jobs?",
+    "What's more important in a job – money or enjoying it?"
+   ],
+   "usefulLanguage": [
+    "I'd like to be a ... because ...",
+    "I wouldn't like to be a ... because ...",
+    "... is harder than ...",
+    "I think the most important thing is ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

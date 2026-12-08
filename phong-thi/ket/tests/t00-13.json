@@ -1,0 +1,858 @@
+{
+ "id": "t00-13",
+ "topic": "00",
+ "testNo": 13,
+ "title": "Music and Festivals",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "SUMMER FESTIVAL",
+     "text": "No glass bottles allowed on the festival site.\nFree water points near every stage.",
+     "options": [
+      "You can get water without paying.",
+      "You must bring your own water bottle.",
+      "Drinks are only sold near the stages."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "message",
+     "header": "Ellie",
+     "text": "Hi Josh! Band practice is cancelled tonight – Mr Grant is ill. Can you tell Ryan? I don't have his number.",
+     "options": [
+      "Ellie wants Josh to pass on some news.",
+      "Ryan is going to practise with Josh.",
+      "Mr Grant will call Ryan tonight."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "CONCERT HALL",
+     "text": "Doors open 7.00 p.m.\nLate arrivals will be let in during the interval.",
+     "options": [
+      "If you're late, you'll have to wait for a break.",
+      "The concert starts at 7.00 p.m.",
+      "You can't come in after 7.00 p.m."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "GUITAR STRINGS",
+     "text": "For acoustic guitars only.\nNot suitable for electric guitars.",
+     "options": [
+      "These strings fit any guitar.",
+      "These strings are for one kind of guitar.",
+      "These strings are only for electric guitars."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Music School  To: Parents",
+     "text": "Our end-of-year concert is on 20th June. Students should arrive 30 minutes early and wear black and white.",
+     "options": [
+      "Parents need to wear black and white.",
+      "The concert starts 30 minutes later than usual.",
+      "Students must be there before the concert begins."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Mia – I've put your violin in the car so you don't forget it. Lesson starts at 4.15 today, not 4.",
+     "options": [
+      "Mia's violin lesson is earlier today.",
+      "Mia's lesson starts a bit later than usual.",
+      "Mia needs to put her violin in the car."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about music.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Nathan",
+     "text": "I play the drums in a band with three friends. We practise in my garage every Saturday, which my neighbours aren't very happy about! We write our own songs, mostly about school and friends. Last month we played at a café in town and about forty people came. We didn't get paid, but it was the best night of my life."
+    },
+    {
+     "label": "B",
+     "title": "Lena",
+     "text": "I've played the piano since I was five. My mum is a piano teacher, so she taught me at first, but now I have lessons with someone else. I practise for an hour every day, even when I don't want to. I'm taking an important exam in March. I love classical music, but I like pop music too."
+    },
+    {
+     "label": "C",
+     "title": "Arjun",
+     "text": "I don't play an instrument, but music is a big part of my life. I listen to music on my way to school, when I do homework and before I go to sleep. I make playlists for every mood. My favourite thing is going to concerts – I've seen twelve bands this year. I save all my birthday money for tickets."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who was first taught by a parent?",
+     "answer": "B"
+    },
+    {
+     "q": "Who spends their own money on live music?",
+     "answer": "C"
+    },
+    {
+     "q": "Who creates music?",
+     "answer": "A"
+    },
+    {
+     "q": "Who has a test soon?",
+     "answer": "B"
+    },
+    {
+     "q": "Whose hobby causes problems for other people?",
+     "answer": "A"
+    },
+    {
+     "q": "Who listens to music while studying?",
+     "answer": "C"
+    },
+    {
+     "q": "Who sometimes practises without wanting to?",
+     "answer": "B"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The festival that started in a garden",
+   "text": "Twenty years ago, Paul and Jenny Rose had a party in their garden for Jenny's fortieth birthday. Some friends who played in bands brought their instruments, and about a hundred people came. 'Everyone had so much fun that they asked us to do it again the next year,' says Paul.\n\nThe next year, three hundred people came, and the year after that, a thousand. The garden was too small, so the Roses moved the party to a farmer's field near their village. Today, the Green Field Festival is a three-day event with more than ten thousand visitors.\n\nUnlike many big festivals, Green Field is still a family festival. There are activities for children, like circus workshops and storytelling, and tickets for under-twelves are free. 'We want parents to be able to bring their kids,' says Jenny.\n\nThe festival also tries to protect the environment. All the electricity comes from the sun and the wind, and there are no plastic cups. Visitors who bring their own cup get a free drink.\n\nPaul and Jenny still organise everything themselves, with help from their two daughters. 'It's a lot of work,' says Jenny, 'but when I see everyone dancing, I know it's worth it.'",
+   "items": [
+    {
+     "q": "Why did Paul and Jenny have the first party?",
+     "options": [
+      "to celebrate a birthday",
+      "to raise money for the village",
+      "to help their friends' bands"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why did they move the festival to a field?",
+     "options": [
+      "The farmer asked them to.",
+      "There wasn't enough space in the garden.",
+      "Their neighbours complained."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is special about Green Field Festival?",
+     "options": [
+      "It is only for teenagers.",
+      "It is good for families.",
+      "It is the oldest festival in the country."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How does the festival help the environment?",
+     "options": [
+      "It only sells drinks in glass bottles.",
+      "It gives visitors free cups.",
+      "It uses clean energy."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How does Jenny feel about organising the festival?",
+     "options": [
+      "The hard work is worth it.",
+      "She wants someone else to do it.",
+      "It is easier now than before."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "The music of the steel drum",
+   "text": "The steel drum, or steel pan, is a musical instrument that comes {19} Trinidad and Tobago, a country in the Caribbean. It was invented in the 1930s and 1940s, when people started making music with old metal oil drums.\n\nMusicians hit the top of the drum {20} two sticks. Each part of the drum makes a different note, so you can play whole songs on it. The sound is bright and happy, and it is {21} heard at the famous Trinidad Carnival.\n\nSteel bands can have more than a hundred players. Every year, they {22} in a big competition called Panorama, and the winners become famous. Young people practise for months to get {23} for it.\n\nToday, steel drums are played all over the world. Many schools in the UK and the USA have steel bands, and students say it is a {24} instrument to learn.",
+   "items": [
+    {
+     "options": [
+      "of",
+      "from",
+      "by"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "with",
+      "by",
+      "on"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "ever",
+      "never",
+      "often"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "fight",
+      "race",
+      "compete"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "readily",
+      "ready",
+      "readiness"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "fun",
+      "funny",
+      "fan"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Emily  To: Grace",
+     "text": "Hi Grace,\nI've got some exciting news! My favourite band is playing in our city next month, and my dad has bought tickets {25} us. He's got an extra one. Would you like to come? The concert is on a Saturday night, so we don't have school the next day. Please say yes! {26} would be so much fun.\nEmily"
+    },
+    {
+     "header": "From: Grace  To: Emily",
+     "text": "Hi Emily,\nYes, yes, YES! Thank you so much! I've {27} been to a real concert before, so I'm really excited. I asked my mum and she said I can go. How much was the ticket? I want to pay your dad back. What should I wear? I don't know {28} people wear to concerts! Also, do you know what time it finishes? My mum wants to know {29} she can pick me up. I'm going to listen to all their songs this week so I know the words. This is the {30} news ever!\nGrace"
+    }
+   ],
+   "answers": [
+    [
+     "for"
+    ],
+    [
+     "it"
+    ],
+    [
+     "never"
+    ],
+    [
+     "what"
+    ],
+    [
+     "so",
+     "because",
+     "when"
+    ],
+    [
+     "best"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You went to a concert last weekend. Write an email to your English friend, Sam.",
+   "points": [
+    "say who you saw",
+    "say who you went with",
+    "say what you thought of the concert"
+   ],
+   "model": "Hi Sam,\nLast Saturday I went to see my favourite band at the stadium. I went with my older sister and her friend. It was amazing! The music was really loud and everyone was singing and dancing.\nAnh"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦🎸🏫",
+     "caption": "a boy practises the guitar for a school show"
+    },
+    {
+     "emoji": "🎸💥😨",
+     "caption": "on the night of the show, a guitar string breaks"
+    },
+    {
+     "emoji": "👧🎸👏",
+     "caption": "a girl lends him her guitar and the audience claps"
+    }
+   ],
+   "model": "Duy practised the guitar every day for the school show. On the night of the show, he walked onto the stage, but suddenly one of his guitar strings broke! He didn't know what to do. Then his friend Mai ran to him and gave him her guitar. Duy played his song and everyone clapped loudly."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Which instrument does the girl want to learn?",
+     "options": [
+      {
+       "emoji": "🎻",
+       "label": "violin"
+      },
+      {
+       "emoji": "🎺",
+       "label": "trumpet"
+      },
+      {
+       "emoji": "🥁",
+       "label": "drums"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you going to learn the violin like your sister?"
+      },
+      {
+       "s": "F",
+       "t": "No, I want to learn the drums. They're much more exciting."
+      },
+      {
+       "s": "M",
+       "t": "What about the trumpet? The school band needs a trumpet player."
+      },
+      {
+       "s": "F",
+       "t": "I'm not interested in that."
+      }
+     ]
+    },
+    {
+     "q": "How much was the concert ticket?",
+     "options": [
+      {
+       "emoji": "🎟️",
+       "label": "£25"
+      },
+      {
+       "emoji": "🎟️",
+       "label": "£35"
+      },
+      {
+       "emoji": "🎟️",
+       "label": "£45"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Was your concert ticket expensive? Forty-five pounds?"
+      },
+      {
+       "s": "M",
+       "t": "That was the price for seats at the front. Mine was thirty-five."
+      },
+      {
+       "s": "F",
+       "t": "That's still a lot."
+      },
+      {
+       "s": "M",
+       "t": "Last year it was only twenty-five."
+      }
+     ]
+    },
+    {
+     "q": "Where will they meet before the concert?",
+     "options": [
+      {
+       "emoji": "🍕",
+       "label": "at a pizza restaurant"
+      },
+      {
+       "emoji": "🚏",
+       "label": "at the bus stop"
+      },
+      {
+       "emoji": "🏟️",
+       "label": "outside the stadium"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Shall we meet outside the stadium?"
+      },
+      {
+       "s": "F",
+       "t": "It'll be really busy there. Let's meet at the pizza restaurant and have dinner first."
+      },
+      {
+       "s": "M",
+       "t": "Good idea. Then we can walk to the stadium together."
+      },
+      {
+       "s": "F",
+       "t": "Great."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy buy at the festival?",
+     "options": [
+      {
+       "emoji": "🧢",
+       "label": "a cap"
+      },
+      {
+       "emoji": "👕",
+       "label": "a T-shirt"
+      },
+      {
+       "emoji": "🖼️",
+       "label": "a poster"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Did you buy anything at the festival?"
+      },
+      {
+       "s": "M",
+       "t": "I wanted a cap, but they didn't have my size. So I bought a T-shirt with the band's name on it."
+      },
+      {
+       "s": "F",
+       "t": "Did you get a poster too?"
+      },
+      {
+       "s": "M",
+       "t": "They were sold out."
+      }
+     ]
+    },
+    {
+     "q": "What time does the show start?",
+     "options": [
+      {
+       "emoji": "🕖",
+       "label": "7.00"
+      },
+      {
+       "emoji": "🕢",
+       "label": "7.30"
+      },
+      {
+       "emoji": "🕗",
+       "label": "8.00"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Does the show start at seven?"
+      },
+      {
+       "s": "F",
+       "t": "The doors open at seven, and there's a short film at half past. The real show starts at eight."
+      },
+      {
+       "s": "M",
+       "t": "So we can arrive at half past seven?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, that's fine."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a music competition for young people.",
+   "title": "Young Musician Competition",
+   "items": [
+    {
+     "label": "Age of players:",
+     "answer": [
+      "11 to 17",
+      "11-17",
+      "eleven to seventeen",
+      "11 - 17"
+     ]
+    },
+    {
+     "label": "Send a video before:",
+     "answer": [
+      "30th april",
+      "30 april",
+      "april 30th",
+      "april 30",
+      "the 30th of april",
+      "30th of april"
+     ]
+    },
+    {
+     "label": "Video must be shorter than:",
+     "answer": [
+      "3 minutes",
+      "three minutes",
+      "3 mins"
+     ]
+    },
+    {
+     "label": "Final will be in the:",
+     "answer": [
+      "town hall",
+      "the town hall"
+     ]
+    },
+    {
+     "label": "Winner gets a new:",
+     "answer": [
+      "instrument",
+      "an instrument"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Do you play a musical instrument? Then why not enter our Young Musician Competition? It's open to anyone from eleven to seventeen years old. You can play any instrument, or you can sing. First, send us a video of yourself playing before the thirtieth of April. Your video must be shorter than three minutes, so choose your music carefully. Our judges will choose ten young musicians for the final, which will be in the town hall on the fifteenth of May. The winner will get a new instrument of their choice, and the other finalists will get music books. Good luck!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Sophie talking to her friend Jack about a music festival.",
+   "items": [
+    {
+     "q": "Who did Sophie go to the festival with?",
+     "options": [
+      "her parents",
+      "her cousin",
+      "her music teacher"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Sophie sleep?",
+     "options": [
+      "in a tent",
+      "in a hotel",
+      "in a caravan"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Sophie like best?",
+     "options": [
+      "a band she didn't know",
+      "her favourite singer",
+      "the dance workshops"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What problem did Sophie have?",
+     "options": [
+      "She lost her phone.",
+      "It was very muddy.",
+      "She felt ill."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What does Sophie want to do next year?",
+     "options": [
+      "work at the festival",
+      "go for more days",
+      "take her friends"
+     ],
+     "answer": 2
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Sophie. How was the festival?"
+    },
+    {
+     "s": "F",
+     "t": "Brilliant, Jack! I went with my cousin Anna. My parents don't like festivals, so they stayed at home."
+    },
+    {
+     "s": "M",
+     "t": "Did you sleep in a tent?"
+    },
+    {
+     "s": "F",
+     "t": "No, Anna's got a caravan, so we slept in that. Much more comfortable! Some people stayed in hotels in town, but they're really expensive."
+    },
+    {
+     "s": "M",
+     "t": "Did you see your favourite singer?"
+    },
+    {
+     "s": "F",
+     "t": "She was ill, so she couldn't come. But I saw a band called The Blue Birds – I'd never heard of them before, and they were the best thing at the festival! I also did a dance workshop, which was fun."
+    },
+    {
+     "s": "M",
+     "t": "Did anything go wrong?"
+    },
+    {
+     "s": "F",
+     "t": "It rained on the first night, so everything was really muddy. My new shoes are completely ruined! But I didn't lose anything and I felt fine."
+    },
+    {
+     "s": "M",
+     "t": "Will you go again?"
+    },
+    {
+     "s": "F",
+     "t": "Definitely. Next year I want to take all my friends from school. You can come too!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about his music lessons.",
+     "q": "Why did he stop having piano lessons?",
+     "options": [
+      "They were too expensive.",
+      "He didn't have time.",
+      "He didn't like his teacher."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "I loved my piano teacher and the lessons weren't expensive. But this year I joined the football team, and I have training three evenings a week. There just wasn't time for piano."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her friend about a song.",
+     "q": "What does she like about the song?",
+     "options": [
+      "the words",
+      "the singer's voice",
+      "the music"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Have you heard the new song by Kayla? The music is OK, and her voice isn't special. But the words are beautiful. They're about her grandmother."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking on the radio.",
+     "q": "What is happening this weekend?",
+     "options": [
+      "a street party",
+      "a jazz festival",
+      "a music shop opening"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "This weekend, the Riverside Jazz Festival comes to town for the tenth year. Bands from all over the world will play in the park on Saturday and Sunday."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a mother talking to her son.",
+     "q": "What does she want him to do?",
+     "options": [
+      "turn his music down",
+      "practise his guitar",
+      "go to bed"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Sam, your music is really loud. I'm trying to work. You can still listen to it, but please turn it down a bit."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a school show.",
+     "q": "What will the girl do in the show?",
+     "options": [
+      "sing",
+      "dance",
+      "play the flute"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you singing in the school show?"
+      },
+      {
+       "s": "F",
+       "t": "No, I'm not a good singer. I wanted to dance, but there were too many dancers. So I'm playing the flute."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Max talking to his mum about which instrument each of his friends plays. Which instrument does each friend play?",
+   "people": [
+    "Liam",
+    "Rosa",
+    "Tom",
+    "Hana",
+    "Owen"
+   ],
+   "options": [
+    "cello",
+    "clarinet",
+    "drums",
+    "flute",
+    "guitar",
+    "piano",
+    "trumpet",
+    "violin"
+   ],
+   "answers": [
+    "G",
+    "H",
+    "E",
+    "A",
+    "F"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Max, which of your friends are in the school orchestra?"
+    },
+    {
+     "s": "M",
+     "t": "Lots of them! Liam plays the trumpet. He's really loud!"
+    },
+    {
+     "s": "F",
+     "t": "And Rosa?"
+    },
+    {
+     "s": "M",
+     "t": "Rosa plays the violin. She started when she was four."
+    },
+    {
+     "s": "F",
+     "t": "What about Tom?"
+    },
+    {
+     "s": "M",
+     "t": "Tom plays the guitar. He wanted to play the drums, but his parents said no."
+    },
+    {
+     "s": "F",
+     "t": "I'm not surprised! And Hana?"
+    },
+    {
+     "s": "M",
+     "t": "Hana plays the cello. It's almost as big as she is!"
+    },
+    {
+     "s": "F",
+     "t": "And Owen?"
+    },
+    {
+     "s": "M",
+     "t": "Owen plays the piano. He also tried the clarinet, but he didn't like it."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Music",
+     "questions": [
+      "What kind of music do you like?",
+      "Do you play a musical instrument?"
+     ],
+     "extended": "Please tell me something about your favourite singer or band."
+    },
+    {
+     "topic": "Festivals",
+     "questions": [
+      "What festivals do you have in your country?",
+      "What do you do at festivals?"
+     ],
+     "extended": "Please tell me something about a festival you enjoy."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to enjoy music. Do you like these different things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🎤",
+     "label": "singing karaoke"
+    },
+    {
+     "emoji": "🎸",
+     "label": "playing an instrument"
+    },
+    {
+     "emoji": "🏟️",
+     "label": "going to a concert"
+    },
+    {
+     "emoji": "💃",
+     "label": "dancing"
+    },
+    {
+     "emoji": "🎧",
+     "label": "listening to music at home"
+    }
+   ],
+   "prompts": [
+    "Do you think singing karaoke is fun?",
+    "Is playing an instrument difficult?",
+    "Do you think going to a concert is exciting?",
+    "Is dancing a good way to relax?",
+    "Which of these things do you like best?"
+   ],
+   "followup": [
+    "Do you prefer listening to music alone or with friends? Why?",
+    "Would you like to be in a band? Why or why not?",
+    "Do you think everyone should learn a musical instrument?"
+   ],
+   "usefulLanguage": [
+    "I really enjoy ... because ...",
+    "I'm not very good at ...",
+    "... is more fun than ...",
+    "I'd love to ...",
+    "What about you?"
+   ]
+  }
+ }
+}
