@@ -41,7 +41,19 @@ header.top .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;paddi
 .topic .vi{font-size:13px;color:var(--muted)}
 .topic .num{font-size:11.5px;color:var(--muted)}
 .topic .btns{display:flex;gap:8px;margin-top:auto}
-.mixbtns{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.mixhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mixhead h2{margin:0}
+.mixhead .sp{flex:1}
+.mixnav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--brand)}
+.mixnav:hover{border-color:var(--brand)}
+.mixrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 0 10px;scrollbar-width:thin}
+.mixcard{flex:0 0 calc((100% - 48px)/5);min-width:160px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,transform .15s}
+.mixcard:hover:not(:disabled){border-color:var(--brand);transform:translateY(-2px)}
+.mixcard:disabled{opacity:.55;cursor:not-allowed}
+.mixcard .num{font-size:11.5px;color:var(--muted)}
+.mixcard b{font-size:15px;line-height:1.3;color:var(--ink,#1b1b1b)}
+.mixcard .sc{font-size:12px;color:var(--brand);margin-top:auto}
+@media (max-width:640px){.mixcard{flex-basis:70%}}
 .tbtn{flex:1;border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:10px;padding:7px 6px;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .tbtn:hover{background:var(--brand2)}
 .tbtn .sc{font-weight:400;font-size:11px;color:var(--muted)}
@@ -385,11 +397,12 @@ function lastScore(id){ const r = store.get("res:"+id, null); if(!r) return ""; 
 function mixBox(){
   const ids = Object.keys(cache).filter(id=>id.startsWith("t00-")).sort((x,y)=>cache[x].testNo-cache[y].testNo);
   if(!ids.length) return "";
-  return `<section class="box mixbox"><h2 style="margin-top:0">🧩 Đề tổng hợp <small style="font-weight:400;color:var(--muted);font-size:14px">không theo chủ điểm · đủ 4 kỹ năng · đúng format thi hiện hành</small></h2>
+  return `<section class="box mixbox"><div class="mixhead"><h2>🧩 Đề tổng hợp <small style="font-weight:400;color:var(--muted);font-size:14px">${ids.length} đề · không theo chủ điểm · đủ 4 kỹ năng · đúng format thi hiện hành</small></h2><span class="sp"></span><button class="mixnav" aria-label="Trước" onclick="mixScroll(-1)">‹</button><button class="mixnav" aria-label="Sau" onclick="mixScroll(1)">›</button></div>
     <p style="margin:0 0 10px;color:var(--muted)">Mỗi đề trộn từ vựng và tình huống của nhiều chủ điểm, giống đề thi thật: Reading & Writing 7 part, Listening 5 part, Speaking 2 part.</p>
-    <div class="btns mixbtns">${ids.map(id=>{ const c=cache[id], gr=!!kGrant(id);
-      return `<button class="tbtn" ${gr?"":"disabled"} onclick="go('${id}')">${gr?"":"🔒 "}Đề tổng hợp ${c.testNo}<span class="sc">${!gr ? "chưa được giao" : (lastScore(id)||esc(c.title))}</span></button>`; }).join("")}</div></section>`;
+    <div class="mixrow" id="mixrow">${ids.map(id=>{ const c=cache[id], gr=!!kGrant(id), ls=gr?lastScore(id):"";
+      return `<button class="mixcard" ${gr?"":"disabled"} onclick="go('${id}')"><span style="font-size:26px;line-height:1">🧩</span><span class="num">Đề tổng hợp ${c.testNo}</span><b>${esc(c.title)}</b><span class="sc">${!gr ? "🔒 chưa được giao" : (ls||"Làm bài ›")}</span></button>`; }).join("")}</div></section>`;
 }
+function mixScroll(d){ const r=$("#mixrow"); if(r) r.scrollBy({left:d*r.clientWidth, behavior:"smooth"}); }
 function home(){
   document.title = "KET for Schools – Kho đề luyện tập theo chủ điểm";
   const nTests = Object.keys(cache).length;
@@ -400,9 +413,9 @@ function home(){
     <div class="stats"><span class="chip">📚 ${nTests} đề sẵn sàng</span><span class="chip">📝 R&W 60 phút · 30 câu + 2 bài viết</span><span class="chip">🎧 Listening ~30 phút · 25 câu</span><span class="chip">🗣️ Speaking 2 phần</span><span class="chip">🧩 Luyện từng Part hoặc cả bài</span></div>
   </div><div class="hero-m">${mascot("wave","bob")}<div class="bubble">Xin chào! Mình là bạn Gấu trúc đỏ của IVY 🐾 Chọn một chủ điểm để luyện cùng mình nhé!</div></div></div></div>
   ${grantStrip()}
-  ${mixBox()}
   <div class="search"><input id="q" placeholder="Tìm chủ điểm hoặc từ vựng (ví dụ: weather, hairdryer, thời tiết)…"></div>
   <div class="grid" id="grid"></div>
+  ${mixBox()}
   <section class="box"><h2>Cách làm bài</h2>
     <ul>
       <li><b>Chọn cách làm:</b> làm <b>cả bài</b> hoặc <b>từng Part</b>; mỗi phần có 2 chế độ <b>📘 Luyện tập</b> (không giới hạn giờ, có giải thích, từ vựng) và <b>📝 Test</b> (tính giờ, chống gian lận).</li>
