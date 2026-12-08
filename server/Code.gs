@@ -202,10 +202,18 @@ const ACTIONS = {
     const fmt = (d) => Utilities.formatDate(d, tz, 'yyyy-MM-dd');
     const ymd = (d) => new Date(d + 'T12:00:00Z'), add = (d, n) => ymd(d).getTime() + n * 864e5, iso = (ms) => new Date(ms).toISOString().slice(0, 10);
     const today = fmt(new Date());
-    let ref = /^\d{4}-\d{2}-\d{2}$/.test(String(req.week || '')) ? String(req.week) : iso(add(today, -7));
-    const monD = iso(add(ref, -((ymd(ref).getUTCDay() + 6) % 7)));
-    const days = []; for (let i = 0; i < 7; i++) days.push(iso(add(monD, i)));
-    const from = days[0], to = days[6], inW = (d) => d >= from && d <= to;
+    const isD = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
+    let days = [], custom = false;
+    if (isD(req.from) && isD(req.to)) { // khoảng thời gian thầy cô tự chọn
+      let f = String(req.from), t = String(req.to); if (t < f) { const z = f; f = t; t = z; }
+      for (let d = f; d <= t && days.length < 93; d = iso(add(d, 1))) days.push(d);
+      custom = true;
+    } else { // tuần thứ 2 → chủ nhật
+      const ref = isD(req.week) ? String(req.week) : iso(add(today, -7));
+      const monD = iso(add(ref, -((ymd(ref).getUTCDay() + 6) % 7)));
+      for (let i = 0; i < 7; i++) days.push(iso(add(monD, i)));
+    }
+    const from = days[0], to = days[days.length - 1], inW = (d) => d >= from && d <= to;
     const tm = (v) => (v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd HH:mm') : String(v || ''));
     const ended = today > to;
     const sts = rows_('acc').filter((x) => x.vai_tro === 'hs' && x.lop === c.ma_lop);
@@ -256,8 +264,8 @@ const ACTIONS = {
     });
     const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0) || q.self.n - p.self.n);
     let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = x.nAsg || x.self.n ? rk : null; });
-    return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, today: today, ended: ended, total: list.length,
-      asg: asg.map((x) => ({ id: x.id, title: x.tieu_de || x.link || 'Bài tập', due: str_(x.han) || str_(x.ngay), web: mode_(x.che_do) !== 'nop' && /phong-thi|#\/shadowing|ket|pet/i.test(String(x.link || '')) })), students: ord };
+    return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, custom: custom, today: today, ended: ended, total: list.length,
+      asg: asg.map((x) => ({ id: x.id, title: x.tieu_de || '', link: x.link || '', due: str_(x.han) || str_(x.ngay), web: mode_(x.che_do) !== 'nop' && /phong-thi|#\/shadowing|ket|pet/i.test(String(x.link || '')) })), students: ord };
   },
 
   /** Điểm theo dõi trên lớp theo Unit: Từ vựng, Ngữ pháp, Nghe, Đọc (số câu đúng). Dòng ma = '__max' lưu tổng số câu của từng bài test. */
