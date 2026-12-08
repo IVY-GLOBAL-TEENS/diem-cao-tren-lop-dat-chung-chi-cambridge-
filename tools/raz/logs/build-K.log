@@ -1,0 +1,637 @@
+/home/runner/.local/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  ghép: To the Circus <-> raz_th05_tothecircus.pdf 1.0
+  ghép: The Mind Game <-> raz_lk09_themindgame.pdf 1.0
+  ghép: Summer Olympics Events <-> raz_lk21_summerolympics.pdf 1.0
+  ghép: Strange Plants <-> raz_lk04_strangeplants.pdf 1.0
+  ghép: Slithery and Slimy <-> raz_lk08_slithery.pdf 1.0
+K ghép được 40 / 40 thư mục audio; 43 PDF
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_title_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p3_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p4_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p5_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p6_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p7_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p8_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p9_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p10_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p11_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-tothecircus/raz_tothecircus_th05_p12_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+  bỏ (không đủ đoạn) k-tothecircus 11 clip, 11 tải được
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_title_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p3_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p4_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p5_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p6_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p7_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p8_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p9_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p10_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p11_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p12_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p13_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-themindgame/raz_themindgame_lk09_p14_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+  bỏ (không đủ đoạn) k-themindgame 13 clip, 13 tải được
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_title_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p4_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p4_side.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p5_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p6_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p7_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p8_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p9_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p10_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p11_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p12_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p13_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p14_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p15_text.mp3 open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 113, in <module>
+    try: words = asr(path)
+                 ~~~^^^^^^
+  File "/home/runner/work/diem-cao-tren-lop-dat-chung-chi-cambridge-/diem-cao-tren-lop-dat-chung-chi-cambridge-/tools/raz/build_level.py", line 49, in asr
+    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+  lỗi nhận dạng /tmp/a/k-summerolympics/raz_summerolympics_lk21_p15_side.mp3 open() got an unexpected keyword argument 'metadata_errors'
+  bỏ (không đủ đoạn) k-summerolympics 15 clip, 15 tải được
+K TỔNG 0 sách, 0 đoạn; PDF chưa có audio: 3
