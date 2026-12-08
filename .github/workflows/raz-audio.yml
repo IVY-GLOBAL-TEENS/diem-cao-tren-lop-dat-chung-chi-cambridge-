@@ -1,0 +1,34 @@
+name: "RAZ · Chép audio mẫu lên nhánh raz-audio-<level>"
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/raz/audio-levels.txt']
+permissions:
+  contents: write
+concurrency:
+  group: raz-audio
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools/raz" }
+      - id: p
+        run: echo "m=$(grep -v '^#' tools/raz/audio-levels.txt | tr ' ' '\n' | grep . | jq -R . | jq -sc .)" >> $GITHUB_OUTPUT
+  level:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { L: "${{ fromJson(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools/raz\nphong-thi/shadowing/levels" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python3 tools/raz/audio_level.py ${{ matrix.L }}
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          l="$(echo ${{ matrix.L }} | tr A-Z a-z)"
+          cd out/aud && git init -q && git checkout -q -b "raz-audio-$l" && git add . \
+            && git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -qm "Audio mẫu RAZ level ${{ matrix.L }}" \
+            && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:raz-audio-$l"

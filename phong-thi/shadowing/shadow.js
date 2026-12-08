@@ -15,6 +15,8 @@
   const IS_HS = !!(sess() && sess().role === "hs");
   const core = () => window.IVY_CORE || null;
   const whenCore = () => new Promise((r) => { if (window.IVY_CORE) return r(window.IVY_CORE); window.addEventListener("ivy-core", () => r(window.IVY_CORE), { once: true }); setTimeout(() => r(window.IVY_CORE || null), 8000); });
+  /* audio mẫu các level (trừ B) nằm ở nhánh raz-audio-<level>: phát ngay trên trang, không phải mở Drive */
+  const ghAudio = (id) => (B && B.spr ? `https://raw.githubusercontent.com/IVY-GLOBAL-TEENS/diem-cao-tren-lop-dat-chung-chi-cambridge-/raz-audio-${B.level.toLowerCase()}/${encodeURIComponent(id)}.mp3` : "");
   const audioUrl0 = (id) => `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download`;
   const audioUrl = (id) => `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`;
   const audioUrl2 = (id) => `https://docs.google.com/uc?export=open&id=${encodeURIComponent(id)}`;
@@ -118,9 +120,9 @@
     if (refCancel) refCancel();
     const my = ++playTok;
     return new Promise((resolve, reject) => {
-      const urls = [localAudio(id), audioUrl0(id), audioUrl(id), audioUrl2(id)].filter(Boolean); let k = 0;
+      const urls = [localAudio(id), ghAudio(id), audioUrl0(id), audioUrl(id)].filter(Boolean); let k = 0;
       refCancel = () => { cleanup(); refCancel = null; reject(new Error("")); };
-      const go = (url) => { const at = k; if (refEl.dataset.src !== url) { refEl.src = url; refEl.dataset.src = url; } else if (!seg) refEl.currentTime = 0; refEl.playbackRate = rate || 1; if (seg) {
+      const go = (url) => { if (my !== playTok) return; const at = k; if (refEl.dataset.src !== url) { refEl.src = url; refEl.dataset.src = url; } else if (!seg) refEl.currentTime = 0; refEl.playbackRate = rate || 1; if (seg) {
           /* nhảy tới đoạn cần nghe: chờ tải đủ rồi mới tua (Drive có thể không hỗ trợ tua khi đang tải dở) */
           let tries = 0;
           const start = () => my === playTok && refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); });
@@ -134,7 +136,7 @@
           return;
         }
         refEl.play().catch((e) => { if (e && e.name === "NotAllowedError") return; fail(at); }); };
-      const fail = (at) => { if (typeof at === "number" && at !== k) return; if (++k < urls.length) go(urls[k]); else { cleanup(); reject(new Error("Không mở được audio mẫu.")); } };
+      const fail = (at) => { if (my !== playTok) return; if (typeof at === "number" && at !== k) return; if (++k < urls.length) go(urls[k]); else { cleanup(); reject(new Error("Không mở được audio mẫu.")); } };
       const onErr = () => fail(k);
       const done = () => { cleanup(); try { refEl.pause(); refEl.muted = false; } catch (e) {} resolve(seg ? seg.e - seg.s : refEl.duration || 0); };
       const tick = () => { if (seg && refEl.currentTime >= seg.e) done(); };
@@ -146,7 +148,7 @@
       go(urls[0]);
     });
   }
-  function stopRef() { try { refEl.pause(); } catch (e) {} if (refCancel) refCancel(); }
+  function stopRef() { try { refEl.pause(); } catch (e) {} if (refCancel) refCancel(); playTok++; }
 
   let STREAM = null;
   async function mic() {
@@ -288,7 +290,7 @@
   const optEcho = () => ls.get("ivy-shadow-opt", { mode: "echo", rate: 1 });
   async function openBook(id) {
     try { await loadLevel(levelOf(id)); } catch (e) { app.innerHTML = `<p class="err" style="padding:40px 0">Không tải được sách. Em tải lại trang nhé.</p>`; return; }
-    B = DATA.books.find((b) => b.id === id); if (B && LEVELS.some((x) => x.L === LV)) ls.set("ivy-shadow-lv", LV);
+    B = DATA.books.find((b) => b.id === id); if (B && LEVELS.some((x) => x.L === LV)) ls.set("ivy-shadow-lv", LV); autoNext = true;
     if (!B) { location.hash = ""; return; }
     document.title = `Shadowing · ${B.title}`;
     cur = 0; takes = {}; aiRes = { byN: {}, summary: "", err: "", left: null }; refDurs = {}; summaryShown = false;
@@ -312,6 +314,7 @@
           <div class="opts">
             <label><input type="radio" name="md" value="echo" ${o.mode !== "shadow" ? "checked" : ""}> Nghe xong rồi nhại</label>
             <label><input type="radio" name="md" value="shadow" ${o.mode === "shadow" ? "checked" : ""}> Nhại cùng lúc <small>(đeo tai nghe)</small></label>
+            <label><input type="checkbox" id="auto" ${o.auto !== false ? "checked" : ""}> Tự phát mẫu khi mở đoạn</label>
             <label>Tốc độ mẫu <select id="rate">${[[1, "1×"], [0.85, "0.85×"], [0.7, "0.7×"]].map(([v, l]) => `<option value="${v}" ${+o.rate === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
           </div>
           <div class="status" id="status"></div>
@@ -336,6 +339,8 @@
     $("next").onclick = () => (cur < b.pages.length - 1 ? go(cur + 1) : $("sumbar").scrollIntoView({ behavior: "smooth" }));
     app.querySelectorAll('input[name="md"]').forEach((r) => (r.onchange = () => ls.set("ivy-shadow-opt", Object.assign(optEcho(), { mode: r.value }))));
     $("rate").onchange = (e) => ls.set("ivy-shadow-opt", Object.assign(optEcho(), { rate: +e.target.value }));
+    $("auto").onchange = (e) => ls.set("ivy-shadow-opt", Object.assign(optEcho(), { auto: e.target.checked }));
+    if (autoNext) { autoNext = false; if (o.auto !== false) setTimeout(() => { const L = $("listen"); if (L && !busy && !L.disabled && B === b) L.click(); }, 350); }
     $("listen").onclick = () => listenOnly();
     $("earGo").onclick = () => earQuiz(Object.values(aiRes.byN).flatMap((a) => (a.errors || []).map((e) => e.ph).filter(Boolean)));
     $("go").onclick = () => (busy ? stopFn && stopFn() : takeTurn(true));
@@ -349,7 +354,8 @@
     return `<div class="spr" role="img" aria-label="${esc(p.label)}" style="--ar:${(S.w / h).toFixed(4)};background-image:url('${sprUrl(b)}');background-position:0 ${pos.toFixed(3)}%"></div>`;
   }
   const pageImg = (b, p) => (p.n ? `pages/${encodeURIComponent(b.id)}/${p.n}.jpg` : `img/${encodeURIComponent(b.id)}.jpg`);
-  function go(i) { if (busy) return; stopRef(); cur = Math.max(0, Math.min(B.pages.length - 1, i)); renderBook(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  let autoNext = false;
+  function go(i) { if (busy) return; stopRef(); autoNext = true; cur = Math.max(0, Math.min(B.pages.length - 1, i)); renderBook(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function sentHTML(t, marks) {
     let k = 0;
     return esc(t).split(/(\s+)/).map((tok) => {
@@ -385,7 +391,7 @@
   }
   async function listenOnly() {
     const p = B.pages[cur]; setStatus("🔊 Đang phát mẫu…"); $("listen").disabled = true;
-    try { await playRef(p, +optEcho().rate || 1); setStatus(""); } catch (e) { if (!e.message) { setStatus(""); $("listen").disabled = false; return; } setStatus(`<span class="err">${esc(e.message)} <a href="https://drive.google.com/file/d/${esc(p.a)}/view" target="_blank" rel="noopener">Mở audio trên Drive</a></span>`); }
+    try { await playRef(p, +optEcho().rate || 1); setStatus(""); } catch (e) { if (!e.message) { setStatus(""); $("listen").disabled = false; return; } setStatus(`<span class="err">${esc(e.message)} Em bấm ▶ Nghe mẫu lần nữa nhé.</span>`); }
     $("listen").disabled = false;
   }
   async function takeTurn(withModel) {
