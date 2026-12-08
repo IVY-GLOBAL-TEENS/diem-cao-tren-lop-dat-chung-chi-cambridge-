@@ -30,7 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "tools/raz" }
-      - run: pip install pymupdf pillow faster-whisper
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pymupdf pillow faster-whisper numpy
       - run: MAXB=${{ env.MAXB }} python3 tools/raz/build_level.py ${{ matrix.L }} 2>&1 | tee build-${{ matrix.L }}.log
       - name: Đưa ảnh trang lên Release
         if: always()

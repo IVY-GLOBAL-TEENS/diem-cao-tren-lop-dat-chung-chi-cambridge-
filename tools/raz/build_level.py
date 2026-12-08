@@ -45,8 +45,12 @@ noaudio = [{"file": p["name"], "pdf": p["id"]} for i, p in enumerate(pdfs) if i 
 # ---------- Whisper ----------
 from faster_whisper import WhisperModel
 model = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=4)
+import subprocess, numpy as np
 def asr(path):
-    segs, _ = model.transcribe(path, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.float32)
+    if audio.size < 1600: return []
+    segs, _ = model.transcribe(audio, language="en", beam_size=1, word_timestamps=True, vad_filter=False, condition_on_previous_text=False)
     return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or []) if w.word.strip()]
 # ---------- chữ trang PDF ----------
 JUNK = re.compile(r"(readinga-z|LEVELED BOOK|BENCHMARK|•\s*Level\s|Level\s+\w+\s*$|^\s*\d+\s*$)", re.I)
