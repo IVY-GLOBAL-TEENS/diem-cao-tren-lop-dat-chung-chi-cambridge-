@@ -1,0 +1,176 @@
+{
+ "id": "t00-23",
+ "reading": {
+  "1": "Đáp án A. Thang máy sửa thứ Ba từ 9 đến 12 giờ – không dùng được sáng thứ Ba.",
+  "2": "Đáp án B. Có mì ống trong tủ lạnh – mẹ đã để sẵn đồ ăn, chỉ cần hâm nóng.",
+  "3": "Đáp án C. Đóng cổng để chó không chạy ra ngoài.",
+  "4": "Đáp án B. “no tools needed” – lắp mà không cần dụng cụ.",
+  "5": "Đáp án A. Dọn phòng khách tối thứ Sáu để có chỗ cho sofa.",
+  "6": "Đáp án B. Bà đã chuyển sách vào phòng ngủ, đặt trên giường. Bàn học quá bừa nên bà không đặt lên đó.",
+  "7": "Đáp án B. Khi thang máy hỏng phải đi bộ lên tầng 20.",
+  "8": "Đáp án A. Toby ngắm vịt và thiên nga mỗi sáng.",
+  "9": "Đáp án C. Thị trấn gần nhất cách 15 km.",
+  "10": "Đáp án B. Trồng rau thơm và hoa trên ban công.",
+  "11": "Đáp án A. Nhà thuyền nhỏ nên phải giữ đồ gọn gàng.",
+  "12": "Đáp án A. Bạn bè thích đến chơi vì nhà rất đặc biệt.",
+  "13": "Đáp án C. Nhà hơn 200 năm tuổi.",
+  "14": "Đáp án B. Bố mẹ cười – không coi là chuyện nghiêm túc.",
+  "15": "Đáp án B. Mỗi đồ nội thất có hai công dụng.",
+  "16": "Đáp án C. Ông giúp phần khó như mái nhà.",
+  "17": "Đáp án A. Tiết kiệm từ công việc bán thời gian.",
+  "18": "Đáp án B. Vẫn ăn tối với gia đình mỗi tối.",
+  "19": "Đáp án B (believe). Chủ ngữ số nhiều “Many experts” đi với động từ nguyên mẫu ở hiện tại: “believe”.",
+  "20": "Đáp án C (remind). “remind you when…” = nhắc bạn khi…",
+  "21": "Đáp án A (sweep). “sweep the floor” = quét nhà. “dig” (đào) và “cut” (cắt) sai nghĩa.",
+  "22": "Đáp án B (keep). “keep heat inside” = giữ nhiệt bên trong.",
+  "23": "Đáp án C (cheaper). So sánh hơn: “much cheaper than”.",
+  "24": "Đáp án A (share). “share information” = chia sẻ thông tin. “speak/talk” không đi trực tiếp với “information”.",
+  "25": "Đáp án: than. “much bigger than our old flat”.",
+  "26": "Đáp án: on (chấp nhận “this”, “next”). “on Saturday”.",
+  "27": "Đáp án: from. “far from your old flat”.",
+  "28": "Đáp án: a. “a plant”.",
+  "29": "Đáp án: for. “I'm so excited for you!” = mình mừng cho bạn.",
+  "30": "Đáp án: on. “See you on Saturday.”"
+ },
+ "listening": {
+  "1": "Đáp án B (nhà bếp). Phòng ngủ nhỏ; phòng khách em trai chơi game.",
+  "2": "Đáp án A (rửa bát). Chị gái giặt đồ, bố tưới cây.",
+  "3": "Đáp án A (cạnh cửa sổ). Đối diện TV thì quá to; cạnh cửa có giá sách.",
+  "4": "Đáp án C (tím). Chán màu xanh dương; mẹ khuyên màu tím.",
+  "5": "Đáp án B (3). Nhà bạn nữ có 4 phòng.",
+  "6": "Đáp án: 4.",
+  "7": "Đáp án: pond (ao).",
+  "8": "Đáp án: 10 minutes.",
+  "9": "Đáp án: 1930.",
+  "10": "Đáp án: Saturdays.",
+  "11": "Đáp án A. Bố có việc mới ở Brighton.",
+  "12": "Đáp án C. Tháng sau, ngày 15.",
+  "13": "Đáp án C. Có phòng riêng là điều tuyệt nhất.",
+  "14": "Đáp án B. Lo không quen ai, mong kết bạn nhanh.",
+  "15": "Đáp án B. Gọi video mỗi tuần.",
+  "16": "Đáp án A. Ngắm núi từ phòng khách.",
+  "17": "Đáp án B. Bàn học quá nhỏ.",
+  "18": "Đáp án B. Ngôi nhà hình tròn.",
+  "19": "Đáp án A. Giá nhà quá cao.",
+  "20": "Đáp án A. Khu vườn rộng có cây ăn quả.",
+  "21": "Mia – C (a hammock).",
+  "22": "Tom – H (a telescope).",
+  "23": "Ruby – G (lots of plants). Muốn có bể cá (B).",
+  "24": "Ben – B (a fish tank).",
+  "25": "Sara – D (a piano)."
+ },
+ "vocab": [
+  {
+   "w": "lift",
+   "pos": "n",
+   "ipa": "/lɪft/",
+   "vi": "thang máy",
+   "ex": "The lift will be repaired on Tuesday."
+  },
+  {
+   "w": "heat up",
+   "pos": "phr v",
+   "ipa": "/hiːt ʌp/",
+   "vi": "hâm nóng",
+   "ex": "Just heat it up."
+  },
+  {
+   "w": "gate",
+   "pos": "n",
+   "ipa": "/ɡeɪt/",
+   "vi": "cổng",
+   "ex": "Please close the gate."
+  },
+  {
+   "w": "furniture",
+   "pos": "n",
+   "ipa": "/ˈfɜːnɪtʃə/",
+   "vi": "đồ nội thất",
+   "ex": "Every piece of furniture has two uses."
+  },
+  {
+   "w": "instructions",
+   "pos": "n",
+   "ipa": "/ɪnˈstrʌkʃnz/",
+   "vi": "hướng dẫn",
+   "ex": "Instructions inside."
+  },
+  {
+   "w": "houseboat",
+   "pos": "n",
+   "ipa": "/ˈhaʊsbəʊt/",
+   "vi": "nhà thuyền",
+   "ex": "I live on a houseboat."
+  },
+  {
+   "w": "stove",
+   "pos": "n",
+   "ipa": "/stəʊv/",
+   "vi": "bếp lò",
+   "ex": "a wood stove"
+  },
+  {
+   "w": "balcony",
+   "pos": "n",
+   "ipa": "/ˈbælkəni/",
+   "vi": "ban công",
+   "ex": "I grow herbs on our balcony."
+  },
+  {
+   "w": "herb",
+   "pos": "n",
+   "ipa": "/hɜːb/",
+   "vi": "rau thơm",
+   "ex": "I grow herbs and flowers."
+  },
+  {
+   "w": "drawer",
+   "pos": "n",
+   "ipa": "/drɔː/",
+   "vi": "ngăn kéo",
+   "ex": "My bed has drawers underneath."
+  },
+  {
+   "w": "independent",
+   "pos": "adj",
+   "ipa": "/ˌɪndɪˈpendənt/",
+   "vi": "tự lập",
+   "ex": "I'm independent."
+  },
+  {
+   "w": "remind",
+   "pos": "v",
+   "ipa": "/rɪˈmaɪnd/",
+   "vi": "nhắc nhở",
+   "ex": "Fridges might remind you to buy milk."
+  },
+  {
+   "w": "sweep",
+   "pos": "v",
+   "ipa": "/swiːp/",
+   "vi": "quét",
+   "ex": "Nobody will have to sweep the floor."
+  },
+  {
+   "w": "pond",
+   "pos": "n",
+   "ipa": "/pɒnd/",
+   "vi": "cái ao",
+   "ex": "a large garden with a pond"
+  },
+  {
+   "w": "afford",
+   "pos": "v",
+   "ipa": "/əˈfɔːd/",
+   "vi": "có đủ tiền",
+   "ex": "They can't afford to buy a home."
+  },
+  {
+   "w": "hammock",
+   "pos": "n",
+   "ipa": "/ˈhæmək/",
+   "vi": "cái võng",
+   "ex": "Mia has a hammock instead of a bed."
+  }
+ ]
+}

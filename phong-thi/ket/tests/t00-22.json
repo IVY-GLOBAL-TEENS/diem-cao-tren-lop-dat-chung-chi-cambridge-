@@ -1,0 +1,856 @@
+{
+ "id": "t00-22",
+ "topic": "00",
+ "testNo": 22,
+ "title": "Our Planet",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "sign",
+     "header": "BEACH",
+     "text": "Please take your rubbish home with you.\nThere are no bins on this beach.",
+     "options": [
+      "You can leave rubbish in the bins on the beach.",
+      "You need to carry your rubbish away.",
+      "Picnics are not allowed on the beach."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "notice",
+     "header": "SCHOOL",
+     "text": "Switch off lights and computers when you leave a room. Let's save energy together!",
+     "options": [
+      "The school wants students to use less electricity.",
+      "The computers don't work after school.",
+      "The lights will switch off automatically."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "message",
+     "header": "Josh",
+     "text": "Hi Emma, we're collecting old clothes for the charity shop on Friday. Can you bring some? They must be clean!",
+     "options": [
+      "Emma should buy new clothes for the charity shop.",
+      "Josh wants Emma to give some clothes she doesn't wear.",
+      "The charity shop will wash the clothes."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "label",
+     "header": "WATER BOTTLE",
+     "text": "Made from 100% recycled plastic.\nCan be used again and again.",
+     "options": [
+      "You should throw this bottle away after using it.",
+      "This bottle is made from new plastic.",
+      "You can use this bottle many times."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "email",
+     "header": "From: Green Club  To: All students",
+     "text": "Tree planting day is on Saturday at 10 in the school field. Wear old clothes and bring gloves if you have them.",
+     "options": [
+      "Students should wear clothes that can get dirty.",
+      "Students must buy gloves before Saturday.",
+      "The trees will be planted in the park."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Ben – please put the plastic bottles in the yellow bin, not the green one. The green one is for food waste.",
+     "options": [
+      "Ben should put food in the yellow bin.",
+      "Ben needs to sort the rubbish correctly.",
+      "The green bin is for plastic."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about how they help the environment.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Leila",
+     "text": "I've stopped buying fast fashion – cheap clothes that people only wear a few times. Now I buy second-hand clothes or swap with my friends. I've also learned to repair things, like sewing buttons back on. My mum thought it was just a phase, but I've been doing it for two years now. I feel good about it."
+    },
+    {
+     "label": "B",
+     "title": "Max",
+     "text": "I started a recycling project at my school. Before, everything went in the same bin. Now every classroom has three bins: paper, plastic and other rubbish. The head teacher was worried it would be too complicated, but it works really well. Last month our school recycled more than five hundred kilos of paper!"
+    },
+    {
+     "label": "C",
+     "title": "Sophie",
+     "text": "My family has stopped eating meat on three days a week. It was my idea, because I read that farming animals produces a lot of greenhouse gases. My little brother complained at first, but now he loves my vegetable curry. We also grow some of our own vegetables in the garden. I'd like everyone in my class to try it."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who has changed what their family eats?",
+     "answer": "C"
+    },
+    {
+     "q": "Whose parent didn't think they would continue?",
+     "answer": "A"
+    },
+    {
+     "q": "Who has made a change in a public place?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has learned a practical skill?",
+     "answer": "A"
+    },
+    {
+     "q": "Who wants other students to do the same thing?",
+     "answer": "C"
+    },
+    {
+     "q": "Who had to convince an adult that their idea would work?",
+     "answer": "B"
+    },
+    {
+     "q": "Whose younger sibling didn't like the idea at the start?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The island without plastic",
+   "text": "Five years ago, the beaches of Kemi Island were covered in plastic. Bottles, bags and old fishing nets washed up every day. Then a group of teenagers decided to do something.\n\nIt started with sixteen-year-old Lena Moss, who saw a sea turtle caught in a plastic bag. 'I helped it get free, but I was so angry,' she says. 'I knew we had to stop the plastic.' Lena and her friends started cleaning the beaches every Saturday. At first only five people came, but soon there were more than a hundred.\n\nNext, they talked to shop owners on the island. 'We asked them to stop giving plastic bags and straws,' says Lena. 'Some of them said no at first, but when tourists started asking for paper bags, they changed their minds.' Two years later, the island council made a law: no single-use plastic on the island.\n\nToday, the beaches are clean, and the turtles have come back. Tourists visit because of the clean beaches. 'People said we were just kids and we couldn't change anything,' says Lena. 'But we did.'",
+   "items": [
+    {
+     "q": "What made Lena want to act?",
+     "options": [
+      "She saw an animal in danger.",
+      "She read an article about plastic.",
+      "Her teacher asked her to help."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What happened to the beach cleaning group?",
+     "options": [
+      "It stopped after a few weeks.",
+      "It became much bigger.",
+      "It moved to another island."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Why did some shop owners change their minds?",
+     "options": [
+      "Lena paid them.",
+      "The council told them to.",
+      "Their customers wanted paper bags."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What has the island council done?",
+     "options": [
+      "It has banned single-use plastic.",
+      "It has built a turtle hospital.",
+      "It has closed the beaches."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Lena say about people's opinion of the teenagers?",
+     "options": [
+      "Everyone supported them from the beginning.",
+      "Some people didn't believe they could succeed.",
+      "Tourists didn't like what they did."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "Electric cars",
+   "text": "More and more people are buying electric cars. These cars don't use petrol, so they don't {19} harmful gases into the air. This is good for the environment, especially in big cities where the air is often dirty.\n\nElectric cars are also very quiet, and they are cheap to run. Instead of going to a petrol station, you {20} the car at home or at a special charging point.\n\nHowever, there are some problems. Electric cars are usually more expensive to buy than normal cars. And on long journeys, drivers sometimes worry that the battery will run {21} before they find a charging point. It can also take several hours to charge the battery {22}.\n\nScientists are working {23} better batteries that charge faster and last longer. Some countries have decided that from 2035, people won't be able to buy new petrol cars at all. In the future, most cars on the road will {24} be electric.",
+   "items": [
+    {
+     "options": [
+      "sending",
+      "sent",
+      "send"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "fill",
+      "charge",
+      "full"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "out",
+      "off",
+      "down"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "full",
+      "fill",
+      "fully"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "at",
+      "on",
+      "in"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "probably",
+      "possible",
+      "probable"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Hannah  To: Lucas",
+     "text": "Hi Lucas,\nOur class is organising a beach clean-up next Sunday. Would you like to help? We're meeting {25} the café near the beach at nine o'clock. We'll give everyone gloves and bags. Last year we collected {26} than fifty bags of rubbish! Please bring a bottle of water and some food.\nHannah"
+    },
+    {
+     "header": "From: Lucas  To: Hannah",
+     "text": "Hi Hannah,\nWhat a great idea! I'd love to help. Can I bring my little brother? He's nine, and he loves the sea. He'd really enjoy it. I'll bring {27} reusable bottle, not a plastic one! How long will the clean-up last? My mum wants to know {28} time to pick us up. I've seen lots of rubbish on that beach recently, especially plastic bottles. It's terrible {29} the animals. I'm glad we can do something to help. See you {30} Sunday!\nLucas"
+    }
+   ],
+   "answers": [
+    [
+     "at",
+     "outside",
+     "in",
+     "by"
+    ],
+    [
+     "more"
+    ],
+    [
+     "a",
+     "my"
+    ],
+    [
+     "what"
+    ],
+    [
+     "for"
+    ],
+    [
+     "on"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "Your school is organising an environment day. Write an email to your English friend, Jo.",
+   "points": [
+    "say when the environment day is",
+    "say what you are going to do",
+    "say why it is important"
+   ],
+   "model": "Hi Jo,\nMy school is having an environment day next Friday. We're going to plant trees and pick up rubbish in the park. I think it's important because we need to protect nature for the future.\nQuynh"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦🥤🏞️",
+     "caption": "a boy throws a plastic bottle on the ground in a park"
+    },
+    {
+     "emoji": "👧♻️😠",
+     "caption": "a girl picks it up and tells him to recycle it"
+    },
+    {
+     "emoji": "👦👧🗑️🌳",
+     "caption": "the next week they pick up rubbish in the park together"
+    }
+   ],
+   "model": "One afternoon, Long was in the park drinking juice. When he finished, he threw the plastic bottle on the grass. A girl called Mai picked it up and said, 'Please put this in the recycling bin!' Long felt embarrassed. The next weekend, he joined Mai and her friends, and they picked up rubbish in the park together."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What does the girl recycle?",
+     "options": [
+      {
+       "emoji": "📰",
+       "label": "paper"
+      },
+      {
+       "emoji": "🥫",
+       "label": "cans"
+      },
+      {
+       "emoji": "🍾",
+       "label": "glass"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you recycle paper at home?"
+      },
+      {
+       "s": "F",
+       "t": "My mum takes care of the paper and glass. My job is the cans – I collect them and take them to the recycling centre."
+      },
+      {
+       "s": "M",
+       "t": "Good job!"
+      },
+      {
+       "s": "F",
+       "t": "Thanks."
+      }
+     ]
+    },
+    {
+     "q": "How does the boy get to school now?",
+     "options": [
+      {
+       "emoji": "🚗",
+       "label": "by car"
+      },
+      {
+       "emoji": "🚌",
+       "label": "by bus"
+      },
+      {
+       "emoji": "🚲",
+       "label": "by bike"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Does your dad still drive you to school?"
+      },
+      {
+       "s": "M",
+       "t": "Not any more. We want to use the car less. I took the bus for a month, but now I cycle."
+      },
+      {
+       "s": "F",
+       "t": "That's great for the environment."
+      },
+      {
+       "s": "M",
+       "t": "And I'm getting fitter!"
+      }
+     ]
+    },
+    {
+     "q": "What will they plant?",
+     "options": [
+      {
+       "emoji": "🌻",
+       "label": "sunflowers"
+      },
+      {
+       "emoji": "🌳",
+       "label": "trees"
+      },
+      {
+       "emoji": "🥕",
+       "label": "vegetables"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "What are we going to plant in the school garden? Trees?"
+      },
+      {
+       "s": "F",
+       "t": "The garden's too small for trees. And we planted vegetables last year."
+      },
+      {
+       "s": "M",
+       "t": "So what then?"
+      },
+      {
+       "s": "F",
+       "t": "Sunflowers. The bees love them."
+      }
+     ]
+    },
+    {
+     "q": "What is the man worried about?",
+     "options": [
+      {
+       "emoji": "🔥",
+       "label": "forest fires"
+      },
+      {
+       "emoji": "🌊",
+       "label": "floods"
+      },
+      {
+       "emoji": "🌪️",
+       "label": "storms"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you worried about the storm this weekend?"
+      },
+      {
+       "s": "M",
+       "t": "Not the storm itself. But my house is near the river, so I'm worried about floods."
+      },
+      {
+       "s": "F",
+       "t": "Oh no. Last year there were forest fires near my grandma's house."
+      },
+      {
+       "s": "M",
+       "t": "The weather is getting so extreme."
+      }
+     ]
+    },
+    {
+     "q": "What did the girl buy?",
+     "options": [
+      {
+       "emoji": "👜",
+       "label": "a cloth bag"
+      },
+      {
+       "emoji": "🍶",
+       "label": "a metal bottle"
+      },
+      {
+       "emoji": "🧴",
+       "label": "natural soap"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "What did you buy at the eco shop? A metal water bottle?"
+      },
+      {
+       "s": "F",
+       "t": "I've already got one. I bought a cloth bag for shopping."
+      },
+      {
+       "s": "M",
+       "t": "Did you get any of that natural soap?"
+      },
+      {
+       "s": "F",
+       "t": "No, it was too expensive."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a nature reserve.",
+   "title": "Willow Lake Nature Reserve",
+   "items": [
+    {
+     "label": "Reserve opened in:",
+     "answer": [
+      "1998"
+     ]
+    },
+    {
+     "label": "Visitors can see more than 200 kinds of:",
+     "answer": [
+      "birds",
+      "bird"
+     ]
+    },
+    {
+     "label": "Free guided walks on:",
+     "answer": [
+      "sundays",
+      "sunday"
+     ]
+    },
+    {
+     "label": "Do not bring your:",
+     "answer": [
+      "dog",
+      "dogs"
+     ]
+    },
+    {
+     "label": "Visitor centre has a:",
+     "answer": [
+      "café",
+      "cafe"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Welcome to Willow Lake Nature Reserve. The reserve opened in nineteen ninety-eight, and it's home to lots of animals and plants. You can see more than two hundred kinds of birds here, as well as deer, foxes and many butterflies. Every Sunday, there are free guided walks with one of our experts. They start at eleven o'clock from the visitor centre. Please remember that you can't bring your dog into the reserve, because dogs frighten the birds. The visitor centre has a café, a shop and toilets. We hope you enjoy your visit!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Noah talking to his friend Zara about an environment project.",
+   "items": [
+    {
+     "q": "What is Noah's project about?",
+     "options": [
+      "saving water",
+      "reducing food waste",
+      "using less electricity"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "Where did Noah do his research?",
+     "options": [
+      "at his school",
+      "at a supermarket",
+      "at home"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What surprised Noah?",
+     "options": [
+      "how much fruit was thrown away",
+      "how much bread was thrown away",
+      "how much meat was thrown away"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What idea did Noah suggest?",
+     "options": [
+      "smaller portions",
+      "a school garden",
+      "giving food to a charity"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How does Noah feel about the project now?",
+     "options": [
+      "proud",
+      "bored",
+      "worried"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Noah. What's your science project about?"
+    },
+    {
+     "s": "M",
+     "t": "Food waste, Zara. I wanted to do something about saving water, but my friend Sam chose that."
+    },
+    {
+     "s": "F",
+     "t": "How did you do your research?"
+    },
+    {
+     "s": "M",
+     "t": "I looked at how much food the school canteen threw away every day for two weeks. I wanted to look at a supermarket too, but they said no."
+    },
+    {
+     "s": "F",
+     "t": "What did you find?"
+    },
+    {
+     "s": "M",
+     "t": "We threw away lots of fruit, which I expected. But I was really surprised by the bread – there were three big bags every day!"
+    },
+    {
+     "s": "F",
+     "t": "Did you have any ideas?"
+    },
+    {
+     "s": "M",
+     "t": "Some people said smaller portions, but I suggested giving the bread that's left at the end of the day to a charity that helps homeless people. The head teacher agreed!"
+    },
+    {
+     "s": "F",
+     "t": "That's brilliant."
+    },
+    {
+     "s": "M",
+     "t": "Yes, I'm really proud. It started as homework, but now it's actually helping people."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about a documentary.",
+     "q": "What was the documentary about?",
+     "options": [
+      "the ocean",
+      "the rainforest",
+      "the Arctic"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "I watched a great documentary last night about the Arctic. It showed how polar bears are finding it harder to hunt because the ice is melting."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking to her dad.",
+     "q": "What does she want to change at home?",
+     "options": [
+      "the light bulbs",
+      "the shower",
+      "the heating"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Dad, we should change all our light bulbs to LED ones. They use much less electricity. The shower and heating are fine."
+      },
+      {
+       "s": "M",
+       "t": "Good idea. Let's buy some this weekend."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a teacher talking to students.",
+     "q": "Why is the class going to the park?",
+     "options": [
+      "to plant trees",
+      "to study insects",
+      "to pick up rubbish"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Tomorrow we're going to the park, but not to plant trees or pick up rubbish. We're going to find and count insects for our biology project."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking.",
+     "q": "Why does the boy want to go vegetarian?",
+     "options": [
+      "to be healthier",
+      "to help animals",
+      "to help the environment"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Why do you want to stop eating meat? To be healthier?"
+      },
+      {
+       "s": "M",
+       "t": "Not really. I learned that producing meat uses lots of water and land. I want to help the planet."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking on the radio.",
+     "q": "What is happening on Saturday?",
+     "options": [
+      "a car-free day",
+      "a recycling event",
+      "a tree planting day"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "This Saturday, the city centre will be car-free from nine until six. People can walk and cycle in the streets, and there'll be music and games for children."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Alex talking to his mum about what each of his classmates does to help the environment. What does each person do?",
+   "people": [
+    "Emma",
+    "Jack",
+    "Mia",
+    "Oliver",
+    "Grace"
+   ],
+   "options": [
+    "cycles everywhere",
+    "grows vegetables",
+    "makes compost",
+    "picks up litter",
+    "repairs old things",
+    "saves water",
+    "turns off lights",
+    "uses cloth bags"
+   ],
+   "answers": [
+    "F",
+    "E",
+    "C",
+    "A",
+    "H"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "What do your classmates do for the environment, Alex?"
+    },
+    {
+     "s": "M",
+     "t": "Emma saves water. She has really short showers – only three minutes!"
+    },
+    {
+     "s": "F",
+     "t": "Good for her. And Jack?"
+    },
+    {
+     "s": "M",
+     "t": "Jack repairs old things instead of buying new ones. He fixed his old bike and his grandma's radio."
+    },
+    {
+     "s": "F",
+     "t": "What about Mia?"
+    },
+    {
+     "s": "M",
+     "t": "Mia makes compost from food waste in her garden. Her parents grow vegetables with it."
+    },
+    {
+     "s": "F",
+     "t": "And Oliver?"
+    },
+    {
+     "s": "M",
+     "t": "Oliver cycles everywhere. He doesn't let his parents drive him."
+    },
+    {
+     "s": "F",
+     "t": "And Grace?"
+    },
+    {
+     "s": "M",
+     "t": "Grace always uses cloth bags when she goes shopping. She also picks up litter sometimes, but mostly she's famous for her bags!"
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "The environment",
+     "questions": [
+      "Do you recycle at home?",
+      "How do you travel to school?"
+     ],
+     "extended": "Please tell me something about what you do to help the environment."
+    },
+    {
+     "topic": "Nature",
+     "questions": [
+      "Do you like spending time outdoors?",
+      "Is there a park near your home?"
+     ],
+     "extended": "Please tell me something about a beautiful place in nature you know."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different ways to help the environment. Do you think these are good ideas? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "♻️",
+     "label": "recycling"
+    },
+    {
+     "emoji": "🚲",
+     "label": "cycling instead of driving"
+    },
+    {
+     "emoji": "🌳",
+     "label": "planting trees"
+    },
+    {
+     "emoji": "💡",
+     "label": "turning off lights"
+    },
+    {
+     "emoji": "👜",
+     "label": "using cloth bags"
+    }
+   ],
+   "prompts": [
+    "Do you think recycling is easy?",
+    "Is cycling instead of driving a good idea?",
+    "Do you think planting trees is important?",
+    "Is turning off lights useful?",
+    "Which of these do you think is best?"
+   ],
+   "followup": [
+    "What's the biggest environmental problem in your town?",
+    "Do you think young people care about the environment? Why?",
+    "What could your school do to help the environment?"
+   ],
+   "usefulLanguage": [
+    "I think ... is important because ...",
+    "It's easy to ... but it's harder to ...",
+    "... is better for the planet than ...",
+    "We should ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

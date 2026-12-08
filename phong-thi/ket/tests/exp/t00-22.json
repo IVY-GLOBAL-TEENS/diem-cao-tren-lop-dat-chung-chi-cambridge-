@@ -1,0 +1,176 @@
+{
+ "id": "t00-22",
+ "reading": {
+  "1": "Đáp án B. Không có thùng rác, nên mang rác về nhà.",
+  "2": "Đáp án A. Tắt đèn và máy tính để tiết kiệm năng lượng – dùng ít điện hơn.",
+  "3": "Đáp án B. Mang quần áo cũ (sạch) đến cho cửa hàng từ thiện. Không cần mua mới.",
+  "4": "Đáp án C. “Can be used again and again” – dùng được nhiều lần.",
+  "5": "Đáp án A. Mặc quần áo cũ – có thể bị bẩn. Găng tay mang nếu có, không bắt buộc mua.",
+  "6": "Đáp án B. Phân loại rác đúng: chai nhựa vào thùng vàng, rác thực phẩm vào thùng xanh.",
+  "7": "Đáp án C. Gia đình Sophie không ăn thịt ba ngày một tuần.",
+  "8": "Đáp án A. Mẹ Leila nghĩ đó chỉ là sở thích nhất thời (“just a phase”).",
+  "9": "Đáp án B. Max làm dự án tái chế ở trường.",
+  "10": "Đáp án A. Học cách sửa đồ, khâu cúc áo.",
+  "11": "Đáp án C. Muốn cả lớp thử làm theo.",
+  "12": "Đáp án B. Hiệu trưởng lo là quá phức tạp nhưng hoá ra rất hiệu quả.",
+  "13": "Đáp án C. Em trai phàn nàn lúc đầu.",
+  "14": "Đáp án A. Thấy con rùa biển bị mắc trong túi nilon.",
+  "15": "Đáp án B. Từ 5 người lên hơn 100.",
+  "16": "Đáp án C. Khách du lịch đòi túi giấy.",
+  "17": "Đáp án A. Cấm đồ nhựa dùng một lần.",
+  "18": "Đáp án B. Người ta nói họ chỉ là trẻ con, không thay đổi được gì.",
+  "19": "Đáp án C (send). Sau “don't” dùng động từ nguyên mẫu: “they don't send harmful gases into the air” = không thải khí độc ra không khí.",
+  "20": "Đáp án B (charge). “charge the car” = sạc xe.",
+  "21": "Đáp án A (out). “run out” = cạn, hết.",
+  "22": "Đáp án C (fully). Trạng từ bổ nghĩa cho “charge”: “charge the battery fully” = sạc đầy.",
+  "23": "Đáp án B (on). “working on” = đang nghiên cứu, phát triển.",
+  "24": "Đáp án A (probably). Trạng từ: “will probably be electric” = có lẽ sẽ là xe điện.",
+  "25": "Đáp án: at (chấp nhận “outside”, “in”, “by”). “meeting at the café”.",
+  "26": "Đáp án: more. “more than fifty bags”.",
+  "27": "Đáp án: a (chấp nhận “my”). “bring a reusable bottle”.",
+  "28": "Đáp án: what. “what time to pick us up”.",
+  "29": "Đáp án: for. “terrible for the animals”.",
+  "30": "Đáp án: on. “on Sunday”."
+ },
+ "listening": {
+  "1": "Đáp án B (lon). Mẹ lo giấy và thuỷ tinh.",
+  "2": "Đáp án C (xe đạp). Đi xe buýt một tháng, giờ đạp xe.",
+  "3": "Đáp án A (hoa hướng dương). Vườn quá nhỏ cho cây; rau đã trồng năm ngoái.",
+  "4": "Đáp án B (lũ lụt). Nhà gần sông.",
+  "5": "Đáp án A (túi vải). Đã có bình nước kim loại; xà phòng quá đắt.",
+  "6": "Đáp án: 1998.",
+  "7": "Đáp án: birds.",
+  "8": "Đáp án: Sundays. Bắt đầu lúc 11 giờ.",
+  "9": "Đáp án: dog. Chó làm chim sợ.",
+  "10": "Đáp án: café.",
+  "11": "Đáp án B. Lãng phí thức ăn. Bạn Sam chọn tiết kiệm nước.",
+  "12": "Đáp án A. Ở căng tin trường. Siêu thị từ chối.",
+  "13": "Đáp án B. Lượng bánh mì bị bỏ đi – 3 túi lớn mỗi ngày.",
+  "14": "Đáp án C. Tặng bánh mì còn thừa cho tổ chức từ thiện.",
+  "15": "Đáp án A. “I'm really proud.”",
+  "16": "Đáp án C. Phim tài liệu về Bắc Cực.",
+  "17": "Đáp án A. Thay bóng đèn LED.",
+  "18": "Đáp án B. Đếm côn trùng cho dự án sinh học.",
+  "19": "Đáp án C. Muốn giúp hành tinh – sản xuất thịt tốn nhiều nước và đất.",
+  "20": "Đáp án A. Ngày không ô tô ở trung tâm thành phố.",
+  "21": "Emma – F (saves water).",
+  "22": "Jack – E (repairs old things).",
+  "23": "Mia – C (makes compost). Bố mẹ trồng rau (B).",
+  "24": "Oliver – A (cycles everywhere).",
+  "25": "Grace – H (uses cloth bags). Thỉnh thoảng nhặt rác (D), nhưng nổi tiếng với túi vải."
+ },
+ "vocab": [
+  {
+   "w": "rubbish",
+   "pos": "n",
+   "ipa": "/ˈrʌbɪʃ/",
+   "vi": "rác",
+   "ex": "Take your rubbish home."
+  },
+  {
+   "w": "energy",
+   "pos": "n",
+   "ipa": "/ˈenədʒi/",
+   "vi": "năng lượng",
+   "ex": "Let's save energy together!"
+  },
+  {
+   "w": "recycled",
+   "pos": "adj",
+   "ipa": "/ˌriːˈsaɪkld/",
+   "vi": "được tái chế",
+   "ex": "Made from recycled plastic."
+  },
+  {
+   "w": "waste",
+   "pos": "n",
+   "ipa": "/weɪst/",
+   "vi": "chất thải, sự lãng phí",
+   "ex": "The green bin is for food waste."
+  },
+  {
+   "w": "fast fashion",
+   "pos": "n",
+   "ipa": "/fɑːst ˈfæʃn/",
+   "vi": "thời trang nhanh",
+   "ex": "I've stopped buying fast fashion."
+  },
+  {
+   "w": "complicated",
+   "pos": "adj",
+   "ipa": "/ˈkɒmplɪkeɪtɪd/",
+   "vi": "phức tạp",
+   "ex": "It would be too complicated."
+  },
+  {
+   "w": "greenhouse gas",
+   "pos": "n",
+   "ipa": "/ˈɡriːnhaʊs ɡæs/",
+   "vi": "khí nhà kính",
+   "ex": "Farming produces greenhouse gases."
+  },
+  {
+   "w": "fishing net",
+   "pos": "n",
+   "ipa": "/ˈfɪʃɪŋ net/",
+   "vi": "lưới đánh cá",
+   "ex": "old fishing nets"
+  },
+  {
+   "w": "straw",
+   "pos": "n",
+   "ipa": "/strɔː/",
+   "vi": "ống hút",
+   "ex": "Stop giving plastic straws."
+  },
+  {
+   "w": "single-use",
+   "pos": "adj",
+   "ipa": "/ˌsɪŋɡl ˈjuːs/",
+   "vi": "dùng một lần",
+   "ex": "no single-use plastic"
+  },
+  {
+   "w": "petrol",
+   "pos": "n",
+   "ipa": "/ˈpetrəl/",
+   "vi": "xăng",
+   "ex": "Electric cars don't use petrol."
+  },
+  {
+   "w": "reusable",
+   "pos": "adj",
+   "ipa": "/ˌriːˈjuːzəbl/",
+   "vi": "tái sử dụng được",
+   "ex": "a reusable bottle"
+  },
+  {
+   "w": "flood",
+   "pos": "n",
+   "ipa": "/flʌd/",
+   "vi": "lũ lụt",
+   "ex": "I'm worried about floods."
+  },
+  {
+   "w": "nature reserve",
+   "pos": "n",
+   "ipa": "/ˈneɪtʃə rɪˌzɜːv/",
+   "vi": "khu bảo tồn thiên nhiên",
+   "ex": "Willow Lake Nature Reserve"
+  },
+  {
+   "w": "compost",
+   "pos": "n",
+   "ipa": "/ˈkɒmpɒst/",
+   "vi": "phân hữu cơ",
+   "ex": "Mia makes compost."
+  },
+  {
+   "w": "litter",
+   "pos": "n",
+   "ipa": "/ˈlɪtə/",
+   "vi": "rác vứt bừa bãi",
+   "ex": "She picks up litter."
+  }
+ ]
+}

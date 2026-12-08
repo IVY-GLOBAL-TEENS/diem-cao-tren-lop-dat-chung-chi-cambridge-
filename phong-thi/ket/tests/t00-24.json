@@ -1,0 +1,862 @@
+{
+ "id": "t00-24",
+ "topic": "00",
+ "testNo": 24,
+ "title": "Money Matters",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "SUPERMARKET",
+     "text": "Buy one, get one free on all fruit juices this week.\nSee shelves for details.",
+     "options": [
+      "You can get two juices for the price of one.",
+      "All drinks are half price this week.",
+      "Fruit juice is free this week."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "message",
+     "header": "Sam",
+     "text": "Mum, I need £5 for the school trip tomorrow. I've spent my pocket money already – sorry! I'll pay you back on Saturday.",
+     "options": [
+      "Sam has saved enough money for the trip.",
+      "Sam's mum owes him £5.",
+      "Sam wants to borrow some money."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "sign",
+     "header": "CAFÉ",
+     "text": "Card payments only.\nSorry, we don't accept cash.",
+     "options": [
+      "You can pay with coins and notes here.",
+      "You need a bank card to pay here.",
+      "The café is closed today."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "label",
+     "header": "PRICE TAG",
+     "text": "Was £40\nNow £25\nFinal reduction – no returns on sale items.",
+     "options": [
+      "You can bring this back if you don't like it.",
+      "This item is cheaper than before.",
+      "The price will go down again next week."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Bank  To: Young Savers",
+     "text": "Open a savings account before 31st May and we'll add £10 to your account for free.",
+     "options": [
+      "You must pay £10 to open an account.",
+      "You can only open an account after May.",
+      "The bank will give you money if you open an account soon."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Ella – the money for your music lesson is in the envelope on the fridge. Please give it to Mrs Lane.",
+     "options": [
+      "Ella should take the money to her teacher.",
+      "Mrs Lane has already been paid.",
+      "Ella needs to put money in the fridge."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about pocket money.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Oscar",
+     "text": "I get ten pounds a week from my parents, but I have to earn it. I wash the car, take out the rubbish and walk our dog. If I don't do my jobs, I don't get paid! I'm saving for a new phone, which costs two hundred pounds. I write down everything I spend in a notebook, so I know exactly how much I have."
+    },
+    {
+     "label": "B",
+     "title": "Freya",
+     "text": "I don't get regular pocket money. My parents give me money when I need it, for example for the cinema or a birthday present for a friend. Sometimes I babysit for our neighbours, and they pay me. I'm not very good at saving – I usually spend my money on clothes and make-up as soon as I get it!"
+    },
+    {
+     "label": "C",
+     "title": "Leon",
+     "text": "My grandparents give me money for my birthday and at New Year. I put most of it in a bank account. My dad helped me open it when I was twelve. I've got almost five hundred pounds now! I'd like to buy a car when I'm older. My friends think I'm boring, but I like seeing my money grow."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who has to do housework to get money?",
+     "answer": "A"
+    },
+    {
+     "q": "Who earns money by looking after children?",
+     "answer": "B"
+    },
+    {
+     "q": "Who keeps their money in a bank?",
+     "answer": "C"
+    },
+    {
+     "q": "Who spends money quickly?",
+     "answer": "B"
+    },
+    {
+     "q": "Who keeps a record of their spending?",
+     "answer": "A"
+    },
+    {
+     "q": "Whose friends don't understand their attitude to money?",
+     "answer": "C"
+    },
+    {
+     "q": "Who gets money from older relatives?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The teenage businessman",
+   "text": "When fifteen-year-old Daniel Kim couldn't find a phone case he liked, he decided to design his own. Two years later, he runs a small online business selling phone cases with his own designs.\n\nDaniel started with just fifty pounds, which he had saved from his birthday. He used the money to buy ten plain phone cases and special paint. 'The first ones weren't very good,' he admits. 'Some of the paint came off after a week!' But he kept practising, and soon his designs got better.\n\nHe started selling them to classmates for eight pounds each. Then his older sister helped him take photos and put them on social media. 'That's when things really changed,' says Daniel. 'People from all over the country started ordering.' Now he sells about a hundred cases a month.\n\nRunning a business while going to school isn't easy. Daniel works on his cases in the evenings and at weekends. 'I've learned so much,' he says. 'Not just about art, but about money – how to save, how to spend wisely and how to talk to customers.'\n\nDaniel's advice to other young people? 'Start small, learn from your mistakes, and don't give up.'",
+   "items": [
+    {
+     "q": "Why did Daniel start making phone cases?",
+     "options": [
+      "He wanted to make money.",
+      "He didn't like the ones in the shops.",
+      "His teacher gave him the idea."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What happened to Daniel's first cases?",
+     "options": [
+      "They had problems with the paint.",
+      "His classmates didn't like them.",
+      "They were too expensive."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Daniel's sister help?",
+     "options": [
+      "She lent him money.",
+      "She designed the cases.",
+      "She helped him advertise online."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "When does Daniel work on his business?",
+     "options": [
+      "during lessons",
+      "in his free time",
+      "only in the holidays"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What has Daniel learned from his business?",
+     "options": [
+      "how to manage money",
+      "how to make a website",
+      "how to take photos"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "The history of money",
+   "text": "Today we use coins, notes and cards to pay for things. But thousands of years ago, there was no money at all. Instead, people {19} things – for example, a farmer might give some eggs in exchange for a pair of shoes.\n\nThe problem was that it wasn't always easy. What if the shoemaker didn't {20} eggs? So people started using things that everyone valued, like salt, shells and cows, as a kind of money.\n\nThe first metal coins were made about 2,600 years ago in a country that is now part of Turkey. Paper money first {21} in China more than a thousand years ago. It was much lighter to carry than heavy coins.\n\nToday, many people don't use cash at all. They pay {22} cards or their phones. In some countries, like Sweden, very few shops still accept cash. Some experts think that in the future, coins and notes will {23} completely. Others think people will always want to {24} some cash in their pocket.",
+   "items": [
+    {
+     "options": [
+      "bought",
+      "sold",
+      "swapped"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "want",
+      "wish",
+      "hope"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "arrived",
+      "appeared",
+      "showed"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "by",
+      "in",
+      "with"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "lose",
+      "disappear",
+      "leave"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "have",
+      "has",
+      "having"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Lily  To: Grace",
+     "text": "Hi Grace,\nIt's Mum's birthday next week and I want to buy her something nice. I've got twenty pounds. Do you have any ideas? She likes reading, gardening and cooking. I don't want to spend {25} the money on one thing, because I'd like to get her flowers too. Can you come shopping {26} me on Saturday?\nLily"
+    },
+    {
+     "header": "From: Grace  To: Lily",
+     "text": "Hi Lily,\nOf course I'll come! What about a cookbook? There's a shop in town that sells second-hand books, and they're really cheap. You could get a nice one {27} about five pounds. Then you'd have enough money left {28} buy flowers and maybe a card. Or you could make the card yourself – that's more special! Let's meet at the bus stop at ten o'clock. If we go early, the shops won't be {29} busy. I'm sure your mum {30} love whatever you choose!\nGrace"
+    }
+   ],
+   "answers": [
+    [
+     "all"
+    ],
+    [
+     "with"
+    ],
+    [
+     "for"
+    ],
+    [
+     "to"
+    ],
+    [
+     "so",
+     "too",
+     "very"
+    ],
+    [
+     "will"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You want to save money for something special. Write an email to your English friend, Charlie.",
+   "points": [
+    "say what you want to buy",
+    "say why you want it",
+    "say how you will save the money"
+   ],
+   "model": "Hi Charlie,\nI want to buy a new bike because my old one is too small. I'm going to save my pocket money every week and help my uncle in his shop at weekends to earn more.\nPhong"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦👛🚶",
+     "caption": "a boy finds a wallet on the street"
+    },
+    {
+     "emoji": "👦👮🏢",
+     "caption": "he takes it to the police station"
+    },
+    {
+     "emoji": "👩💐👦",
+     "caption": "the owner of the wallet thanks him with a present"
+    }
+   ],
+   "model": "On his way home from school, Duc found a wallet on the street. There was a lot of money inside and an ID card. Duc didn't keep it. He took it to the police station. The next day, a woman came to his house. It was her wallet! She was very happy and gave Duc a big box of chocolates to say thank you."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "How much does the girl need?",
+     "options": [
+      {
+       "emoji": "💷",
+       "label": "£3"
+      },
+      {
+       "emoji": "💷",
+       "label": "£5"
+      },
+      {
+       "emoji": "💷",
+       "label": "£8"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "How much do you need for the cinema? Five pounds?"
+      },
+      {
+       "s": "F",
+       "t": "The ticket's five, but I want popcorn too. That's three more."
+      },
+      {
+       "s": "M",
+       "t": "So eight pounds?"
+      },
+      {
+       "s": "F",
+       "t": "Yes, please."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy buy with his birthday money?",
+     "options": [
+      {
+       "emoji": "🎧",
+       "label": "headphones"
+      },
+      {
+       "emoji": "👟",
+       "label": "trainers"
+      },
+      {
+       "emoji": "📚",
+       "label": "books"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What did you buy with your birthday money? Headphones?"
+      },
+      {
+       "s": "M",
+       "t": "I wanted some, but I got some new trainers instead. My old ones had holes."
+      },
+      {
+       "s": "F",
+       "t": "Did you buy any books?"
+      },
+      {
+       "s": "M",
+       "t": "My aunt gave me books."
+      }
+     ]
+    },
+    {
+     "q": "Where does the girl keep her money?",
+     "options": [
+      {
+       "emoji": "🐷",
+       "label": "in a money box"
+      },
+      {
+       "emoji": "👛",
+       "label": "in her purse"
+      },
+      {
+       "emoji": "🏦",
+       "label": "in a bank"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Do you keep your money in a bank account?"
+      },
+      {
+       "s": "F",
+       "t": "Not yet. I keep it in a money box shaped like a pig."
+      },
+      {
+       "s": "M",
+       "t": "Don't you carry it in your purse?"
+      },
+      {
+       "s": "F",
+       "t": "Only a little. I'd lose it!"
+      }
+     ]
+    },
+    {
+     "q": "How will the woman pay?",
+     "options": [
+      {
+       "emoji": "💳",
+       "label": "by card"
+      },
+      {
+       "emoji": "💵",
+       "label": "in cash"
+      },
+      {
+       "emoji": "📱",
+       "label": "by phone"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "That's twelve pounds, please. Cash or card?"
+      },
+      {
+       "s": "F",
+       "t": "I've left my card at home and I've only got two pounds in cash. Can I pay with my phone?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, of course."
+      },
+      {
+       "s": "F",
+       "t": "Great."
+      }
+     ]
+    },
+    {
+     "q": "What is the boy saving for?",
+     "options": [
+      {
+       "emoji": "🎸",
+       "label": "a guitar"
+      },
+      {
+       "emoji": "🛹",
+       "label": "a skateboard"
+      },
+      {
+       "emoji": "🎮",
+       "label": "a game"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you saving for a new skateboard?"
+      },
+      {
+       "s": "M",
+       "t": "No, I've already got a good one. I'm saving for a guitar."
+      },
+      {
+       "s": "F",
+       "t": "Not a game?"
+      },
+      {
+       "s": "M",
+       "t": "No, I don't play games much now."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a woman talking about a market.",
+   "title": "Riverside Market",
+   "items": [
+    {
+     "label": "Market is open on:",
+     "answer": [
+      "saturdays and sundays",
+      "saturday and sunday",
+      "weekends",
+      "at weekends"
+     ]
+    },
+    {
+     "label": "Opening time:",
+     "answer": [
+      "8",
+      "8.00",
+      "8:00",
+      "eight",
+      "8 am",
+      "8 a.m."
+     ]
+    },
+    {
+     "label": "Best place to buy:",
+     "answer": [
+      "fresh fish",
+      "fish"
+     ]
+    },
+    {
+     "label": "Car park costs: £",
+     "answer": [
+      "2",
+      "two"
+     ]
+    },
+    {
+     "label": "New this month: a stall selling",
+     "answer": [
+      "toys",
+      "old toys",
+      "second-hand toys"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Riverside Market is open on Saturdays and Sundays. It opens at eight in the morning and closes at four in the afternoon. There are more than fifty stalls selling fruit, vegetables, clothes and lots more. It's the best place in town to buy fresh fish – the fishermen bring it straight from their boats every morning. You can park in the car park next to the market, which costs two pounds for the day. This month there's a new stall selling old toys. You can find some really interesting things there. Come early – the best things sell quickly!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Max talking to his friend Emma about a school fair.",
+   "items": [
+    {
+     "q": "What was Max's stall at the school fair?",
+     "options": [
+      "a cake stall",
+      "a book stall",
+      "a games stall"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How much money did the school fair make?",
+     "options": [
+      "£500",
+      "£1,000",
+      "£1,500"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What will the school spend the money on?",
+     "options": [
+      "new computers",
+      "a school trip",
+      "books for the library"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Max buy at the fair?",
+     "options": [
+      "a plant",
+      "a cake",
+      "a book"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Max want to do next year?",
+     "options": [
+      "organise the whole fair",
+      "have a different stall",
+      "help at the cake stall"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Max. Did you help at the school fair on Saturday?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, Emma! I had a games stall – people paid fifty pence to throw balls at some cans. My sister had the cake stall."
+    },
+    {
+     "s": "F",
+     "t": "Did the fair make much money?"
+    },
+    {
+     "s": "M",
+     "t": "The head teacher said we made a thousand pounds! Last year it was only five hundred."
+    },
+    {
+     "s": "F",
+     "t": "Wow. What will they buy?"
+    },
+    {
+     "s": "M",
+     "t": "Everyone wanted new computers, but they're too expensive. So the money is going to buy books for the library."
+    },
+    {
+     "s": "F",
+     "t": "Did you buy anything?"
+    },
+    {
+     "s": "M",
+     "t": "I wanted a cake, but they sold out really quickly. So I bought a small plant for my bedroom."
+    },
+    {
+     "s": "F",
+     "t": "Will you do it again next year?"
+    },
+    {
+     "s": "M",
+     "t": "Definitely. But next year I'd like to have a book stall – I've got lots of old books."
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a girl talking about shopping.",
+     "q": "Why didn't she buy the jacket?",
+     "options": [
+      "It was too expensive.",
+      "It didn't fit.",
+      "She didn't like the colour."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "The jacket was beautiful and it was my size. I loved the colour too. But it was eighty pounds – much more than I had."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his mum.",
+     "q": "What does he want to do?",
+     "options": [
+      "get a part-time job",
+      "borrow some money",
+      "open a bank account"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "Mum, I've saved a hundred pounds. Can you help me open a bank account? I don't want to keep it all in my room."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking about a shop.",
+     "q": "What does the shop sell?",
+     "options": [
+      "second-hand clothes",
+      "old furniture",
+      "used books"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "My shop sells old furniture – tables, chairs and cupboards. I repair them and paint them so they look like new."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking.",
+     "q": "What will they buy for their friend's birthday?",
+     "options": [
+      "a T-shirt",
+      "a cinema voucher",
+      "a book"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What shall we get Tom for his birthday? A T-shirt?"
+      },
+      {
+       "s": "M",
+       "t": "We don't know his size. Let's get him a cinema voucher – he loves films."
+      },
+      {
+       "s": "F",
+       "t": "Good idea."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman on the radio.",
+     "q": "What is her advice?",
+     "options": [
+      "Save some money every week.",
+      "Don't use credit cards.",
+      "Buy things online."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "My best advice for young people is simple: try to save a little money every week, even if it's only one pound. It soon grows, and you'll be glad you did."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Zoe talking to her dad about how her friends earn money. How does each friend earn money?",
+   "people": [
+    "Ali",
+    "Beth",
+    "Carl",
+    "Dina",
+    "Ed"
+   ],
+   "options": [
+    "babysitting",
+    "cleaning cars",
+    "delivering newspapers",
+    "helping in a café",
+    "selling cakes",
+    "teaching music",
+    "walking dogs",
+    "washing dishes"
+   ],
+   "answers": [
+    "C",
+    "A",
+    "G",
+    "F",
+    "E"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "So, Zoe, how do your friends earn money?"
+    },
+    {
+     "s": "F",
+     "t": "Ali delivers newspapers every morning before school. He gets up at six!"
+    },
+    {
+     "s": "M",
+     "t": "Hard work. And Beth?"
+    },
+    {
+     "s": "F",
+     "t": "Beth does babysitting for her neighbours. She's really good with children."
+    },
+    {
+     "s": "M",
+     "t": "What about Carl?"
+    },
+    {
+     "s": "F",
+     "t": "Carl walks dogs. He has five dogs to walk every Saturday."
+    },
+    {
+     "s": "M",
+     "t": "And Dina?"
+    },
+    {
+     "s": "F",
+     "t": "Dina teaches music – she gives piano lessons to young children."
+    },
+    {
+     "s": "M",
+     "t": "And Ed?"
+    },
+    {
+     "s": "F",
+     "t": "Ed sells cakes that he bakes himself. He used to clean cars, but he didn't like it."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Shopping",
+     "questions": [
+      "Where do you usually go shopping?",
+      "What do you like buying?"
+     ],
+     "extended": "Please tell me something about the last thing you bought."
+    },
+    {
+     "topic": "Money",
+     "questions": [
+      "Do you get pocket money?",
+      "What do you spend your money on?"
+     ],
+     "extended": "Please tell me something about something you are saving for."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things young people spend money on. Do you think these are good things to spend money on? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "👕",
+     "label": "clothes"
+    },
+    {
+     "emoji": "🎮",
+     "label": "video games"
+    },
+    {
+     "emoji": "🍔",
+     "label": "fast food"
+    },
+    {
+     "emoji": "📚",
+     "label": "books"
+    },
+    {
+     "emoji": "🎟️",
+     "label": "concert tickets"
+    }
+   ],
+   "prompts": [
+    "Do you think buying clothes is a good idea?",
+    "Are video games worth the money?",
+    "Do you think fast food is a waste of money?",
+    "Is buying books useful?",
+    "Which of these do you think is the best thing to spend money on?"
+   ],
+   "followup": [
+    "Do you think it's important to save money? Why?",
+    "Should young people get pocket money? Why or why not?",
+    "Would you like to have a part-time job? Why?"
+   ],
+   "usefulLanguage": [
+    "I think it's worth spending money on ... because ...",
+    "I don't think ... is a good idea because ...",
+    "... is better value than ...",
+    "I'd rather save my money for ...",
+    "What do you think?"
+   ]
+  }
+ }
+}

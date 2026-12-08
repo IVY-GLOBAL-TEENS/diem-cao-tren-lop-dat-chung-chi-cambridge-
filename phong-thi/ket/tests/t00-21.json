@@ -1,0 +1,865 @@
+{
+ "id": "t00-21",
+ "topic": "00",
+ "testNo": 21,
+ "title": "Free Time Fun",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "ART CLUB",
+     "text": "New members welcome! Meet Wednesdays 4–5.30 in the art room.\nAll materials provided.",
+     "options": [
+      "You need to bring your own paints.",
+      "Only people who are already members can come.",
+      "The club gives you everything you need."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "message",
+     "header": "Leo",
+     "text": "Hey Max, I've got two tickets for the climbing wall on Sunday. My brother can't come – do you want his ticket?",
+     "options": [
+      "Leo is offering Max a free place.",
+      "Leo's brother wants to go climbing with Max.",
+      "Max needs to buy a ticket for Sunday."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "sign",
+     "header": "PARK",
+     "text": "Ball games allowed only on the grass area beyond the trees.",
+     "options": [
+      "You can't play ball games anywhere in the park.",
+      "There is a special place for playing with balls.",
+      "You must play ball games near the trees."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "label",
+     "header": "JIGSAW PUZZLE",
+     "text": "1,000 pieces.\nNot suitable for children under 3 – small parts.",
+     "options": [
+      "This puzzle is dangerous for very young children.",
+      "This puzzle is only for children under 3.",
+      "This puzzle has only a few pieces."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "email",
+     "header": "From: Chess Club  To: Members",
+     "text": "Our tournament has moved from Saturday to Sunday because the hall is being painted. Same time, same place.",
+     "options": [
+      "The tournament will be in a different hall.",
+      "The tournament will happen a day later.",
+      "The tournament starts at a different time."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "note",
+     "header": "Mum",
+     "text": "Ruby – I've signed you up for the swimming course. It starts next Monday. Don't forget your goggles!",
+     "options": [
+      "Ruby needs to buy goggles on Monday.",
+      "Ruby's mum has booked a course for her.",
+      "Ruby wants to join a swimming course."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about their hobbies.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Ivy",
+     "text": "My hobby is photography. I got my first camera from my uncle, who is a professional photographer. I take photos of birds and flowers in the park near my house. Last year one of my photos won a prize in a newspaper competition. I'd like to have an exhibition of my photos one day. My parents say I spend too much money on equipment!"
+    },
+    {
+     "label": "B",
+     "title": "Ryan",
+     "text": "I collect old coins. My grandfather started the collection, and he gave it to me when I was ten. I now have more than five hundred coins from forty different countries. The oldest is from 1820! I find new coins at markets and online. It's a quiet hobby, but I love learning about history through the coins."
+    },
+    {
+     "label": "C",
+     "title": "Hana",
+     "text": "I love gardening. I have a small vegetable garden behind our house, and I grow tomatoes, beans and strawberries. My mum helps me sometimes, but I do most of the work myself. My friends think it's a strange hobby for a teenager, but I don't care. There's nothing better than eating food that you've grown yourself!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who got something from a family member that started their hobby?",
+     "answer": "B"
+    },
+    {
+     "q": "Who has had success in a competition?",
+     "answer": "A"
+    },
+    {
+     "q": "Whose friends don't understand their hobby?",
+     "answer": "C"
+    },
+    {
+     "q": "Who learns about the past through their hobby?",
+     "answer": "B"
+    },
+    {
+     "q": "Who would like to show their work to the public?",
+     "answer": "A"
+    },
+    {
+     "q": "Who eats the results of their hobby?",
+     "answer": "C"
+    },
+    {
+     "q": "Whose hobby costs a lot, according to their parents?",
+     "answer": "A"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The girl who builds robots",
+   "text": "Thirteen-year-old Priya Nair has an unusual hobby: she builds robots. Her bedroom is full of wires, small motors and tools, and her latest robot can make a cup of tea!\n\nPriya started when she was nine. 'My dad bought me a robot kit for my birthday,' she says. 'It took me three days to build, and when it finally moved, I screamed with happiness.' After that, she watched online videos to learn more, and she saved her pocket money to buy parts.\n\nLast year Priya entered a national robot competition for young people. Her robot, which could find and pick up rubbish, came second. 'I was disappointed not to win,' she says, 'but the judges gave me lots of useful advice.'\n\nNow Priya runs a robot club at her school every Thursday. 'At first only three students came,' she says, 'but now there are twenty-five, and half of them are girls.' She thinks it's important for girls to try technology. 'Some girls think robots are only for boys,' she says. 'That's not true.'\n\nPriya's next project is a robot that can help her grandmother, who has problems walking, to carry things around the house.",
+   "items": [
+    {
+     "q": "How did Priya first get interested in robots?",
+     "options": [
+      "She saw a robot at school.",
+      "She received a present.",
+      "Her dad builds robots."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Priya learn more about robots?",
+     "options": [
+      "by watching videos on the internet",
+      "by going to classes",
+      "by reading books from the library"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Priya feel about the competition result?",
+     "options": [
+      "very happy",
+      "not interested",
+      "a bit unhappy"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Priya say about her school club?",
+     "options": [
+      "It has grown a lot.",
+      "Only boys go to it.",
+      "It meets every day."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Why is Priya building her next robot?",
+     "options": [
+      "to win a competition",
+      "to help a family member",
+      "to make tea"
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "Why do people collect things?",
+   "text": "Many people have collections. Some people collect stamps, coins or postcards. Others collect more unusual things, like keys, rubber ducks or even sugar packets! But why do people {19} collecting?\n\nOne reason is that collecting can be very relaxing. People {20} it is a nice way to forget about stress and focus on something they love. Collecting also teaches us about history, geography and art.\n\nFor many people, the most exciting part is looking for new things. They visit markets, shops and websites, {21} for the one special thing they don't have. When they finally find it, they feel very happy.\n\nCollecting can also be a great way to {22} friends. There are clubs all over the world where collectors meet, talk and swap things. Some collections become very {23}. In 2019, one old stamp was sold for eight million dollars!\n\nSo if you want to start a collection, think about what you are {24} in. It could be the start of a lifelong hobby.",
+   "items": [
+    {
+     "options": [
+      "want",
+      "enjoy",
+      "decide"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "speak",
+      "tell",
+      "say"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "looking",
+      "seeing",
+      "watching"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "have",
+      "get",
+      "make"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "value",
+      "valuable",
+      "values"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "interested",
+      "interesting",
+      "interest"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Ben  To: Jack",
+     "text": "Hi Jack,\nI've started learning to skateboard! My cousin gave me his old board and he's teaching me {25} weekend. I've fallen off lots of times, but I'm getting better. Do you want to come to the skate park with us on Saturday? You don't need a board – you can use {26}.\nBen"
+    },
+    {
+     "header": "From: Jack  To: Ben",
+     "text": "Hi Ben,\nThat sounds great! I've always wanted to try skateboarding, but I'm a bit scared {27} falling. Do I need a helmet? I've got one {28} cycling, so I can bring that. What time are you going? I have a piano lesson {29} eleven o'clock on Saturday, but I'm free after that. If you go in the afternoon, I can come. I'm sure I'll fall off {30} lot!\nJack"
+    }
+   ],
+   "answers": [
+    [
+     "every",
+     "each",
+     "at",
+     "this",
+     "at the"
+    ],
+    [
+     "mine"
+    ],
+    [
+     "of"
+    ],
+    [
+     "for"
+    ],
+    [
+     "at"
+    ],
+    [
+     "a"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You have started a new hobby. Write an email to your English friend, Kit.",
+   "points": [
+    "say what your new hobby is",
+    "say why you started it",
+    "say how often you do it"
+   ],
+   "model": "Hi Kit,\nI've started learning to play chess! My grandfather taught me because he plays every day. Now I play with him every Sunday and online with my friends twice a week.\nTuan"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👦🪁🌬️",
+     "caption": "a boy flies a kite in a field on a windy day"
+    },
+    {
+     "emoji": "🪁🌳😟",
+     "caption": "the kite gets stuck in a tall tree"
+    },
+    {
+     "emoji": "👨‍🚒🪜🪁",
+     "caption": "a firefighter climbs a ladder and gets the kite back"
+    }
+   ],
+   "model": "On a windy Saturday, Bao went to the park to fly his new kite. It flew very high and he was very happy. Suddenly, the wind blew the kite into a tall tree and it got stuck! Bao tried to get it, but the tree was too tall. Then a firefighter who was walking past climbed a ladder and gave the kite back."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "What is the girl's new hobby?",
+     "options": [
+      {
+       "emoji": "🧶",
+       "label": "knitting"
+      },
+      {
+       "emoji": "🎨",
+       "label": "painting"
+      },
+      {
+       "emoji": "📷",
+       "label": "photography"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Are you still doing painting?"
+      },
+      {
+       "s": "F",
+       "t": "Not really. Now I'm knitting! My grandma taught me. I'm making a scarf."
+      },
+      {
+       "s": "M",
+       "t": "Cool. I thought you liked photography."
+      },
+      {
+       "s": "F",
+       "t": "I do, but my camera's broken."
+      }
+     ]
+    },
+    {
+     "q": "Where will they go on Saturday?",
+     "options": [
+      {
+       "emoji": "🎳",
+       "label": "bowling"
+      },
+      {
+       "emoji": "🏊",
+       "label": "swimming pool"
+      },
+      {
+       "emoji": "🎢",
+       "label": "theme park"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Shall we go to the swimming pool on Saturday?"
+      },
+      {
+       "s": "M",
+       "t": "It's closed for cleaning. What about bowling?"
+      },
+      {
+       "s": "F",
+       "t": "We always go bowling. My mum said she'd take us to the theme park!"
+      },
+      {
+       "s": "M",
+       "t": "Brilliant!"
+      }
+     ]
+    },
+    {
+     "q": "What did the boy make?",
+     "options": [
+      {
+       "emoji": "🚢",
+       "label": "a model ship"
+      },
+      {
+       "emoji": "🛩️",
+       "label": "a model plane"
+      },
+      {
+       "emoji": "🏠",
+       "label": "a model house"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "What's that? A model ship?"
+      },
+      {
+       "s": "M",
+       "t": "No, it's a plane. I made it from wood. It took me two weeks."
+      },
+      {
+       "s": "F",
+       "t": "It's amazing. Will you make a house next?"
+      },
+      {
+       "s": "M",
+       "t": "Maybe a ship!"
+      }
+     ]
+    },
+    {
+     "q": "What time does the film start?",
+     "options": [
+      {
+       "emoji": "🕕",
+       "label": "6.00"
+      },
+      {
+       "emoji": "🕡",
+       "label": "6.30"
+      },
+      {
+       "emoji": "🕖",
+       "label": "7.00"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "The film starts at six, doesn't it?"
+      },
+      {
+       "s": "F",
+       "t": "No, half past six. Let's meet at six to get some snacks."
+      },
+      {
+       "s": "M",
+       "t": "And it finishes at nine?"
+      },
+      {
+       "s": "F",
+       "t": "About half past eight."
+      }
+     ]
+    },
+    {
+     "q": "Which game does the boy want to play?",
+     "options": [
+      {
+       "emoji": "♟️",
+       "label": "chess"
+      },
+      {
+       "emoji": "🎲",
+       "label": "a board game"
+      },
+      {
+       "emoji": "🃏",
+       "label": "cards"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Do you want to play chess?"
+      },
+      {
+       "s": "M",
+       "t": "I always lose at chess! Let's play cards."
+      },
+      {
+       "s": "F",
+       "t": "OK. Or a board game?"
+      },
+      {
+       "s": "M",
+       "t": "No, cards are quicker."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a summer activity camp.",
+   "title": "Summer Activity Camp",
+   "items": [
+    {
+     "label": "Camp is for ages:",
+     "answer": [
+      "10 to 15",
+      "10-15",
+      "ten to fifteen",
+      "10 - 15"
+     ]
+    },
+    {
+     "label": "Camp starts at:",
+     "answer": [
+      "9.30",
+      "9:30",
+      "half past nine"
+     ]
+    },
+    {
+     "label": "Most popular activity:",
+     "answer": [
+      "archery"
+     ]
+    },
+    {
+     "label": "Cost per day: £",
+     "answer": [
+      "25",
+      "twenty-five",
+      "twenty five"
+     ]
+    },
+    {
+     "label": "Bring:",
+     "answer": [
+      "a packed lunch",
+      "packed lunch",
+      "lunch"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Looking for something to do this summer? Come to our Summer Activity Camp at Oakwood Park! It's for young people aged ten to fifteen. Every day starts at half past nine and finishes at four. There are lots of activities, like art, drama, football and swimming. But our most popular activity is archery – you can learn to shoot arrows at a target. It's really exciting! The camp costs twenty-five pounds a day, or one hundred pounds for the whole week. Please bring a packed lunch every day, because we don't provide food. We give everyone free water and fruit."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Mia talking to her friend Tom about a craft fair.",
+   "items": [
+    {
+     "q": "What did Mia sell at the craft fair?",
+     "options": [
+      "jewellery",
+      "cards",
+      "candles"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "Who helped Mia at the fair?",
+     "options": [
+      "her mum",
+      "her sister",
+      "her friend"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How much money did Mia make?",
+     "options": [
+      "£40",
+      "£60",
+      "£80"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What did Mia find difficult?",
+     "options": [
+      "talking to customers",
+      "giving change",
+      "setting up the table"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What will Mia do with the money?",
+     "options": [
+      "buy more materials",
+      "give it to charity",
+      "save it"
+     ],
+     "answer": 0
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Mia. How was the craft fair?"
+    },
+    {
+     "s": "F",
+     "t": "It was great, Tom! I sold the necklaces and earrings I made. Some people sold cards and candles, but I was the only one with jewellery."
+    },
+    {
+     "s": "M",
+     "t": "Did your mum help you?"
+    },
+    {
+     "s": "F",
+     "t": "She drove me there, but my sister stayed with me all day. She's good at maths, so she gave people their change."
+    },
+    {
+     "s": "M",
+     "t": "Did you sell much?"
+    },
+    {
+     "s": "F",
+     "t": "I made eighty pounds! I only expected forty."
+    },
+    {
+     "s": "M",
+     "t": "Wow. Was anything difficult?"
+    },
+    {
+     "s": "F",
+     "t": "Setting up was easy. But I'm quite shy, so talking to customers was hard at first. It got easier, though."
+    },
+    {
+     "s": "M",
+     "t": "What will you do with the money?"
+    },
+    {
+     "s": "F",
+     "t": "I'm going to buy more beads and wire so I can make more things. I'm going to another fair in December!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a boy talking about his weekend.",
+     "q": "What did he do on Saturday?",
+     "options": [
+      "played football",
+      "went fishing",
+      "watched TV"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "My football match was cancelled because of the rain. I didn't want to stay at home watching TV, so I went fishing with my uncle. We caught three fish!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking about a dance class.",
+     "q": "Why does she like the class?",
+     "options": [
+      "The teacher is famous.",
+      "It's good exercise.",
+      "She has made friends there."
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "The teacher isn't famous, and I do other sports for exercise. But I've met some really nice people in the class, and now we're good friends."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking.",
+     "q": "What are they going to do this evening?",
+     "options": [
+      "play a video game",
+      "watch a film",
+      "go to a café"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Shall we play that new video game this evening?"
+      },
+      {
+       "s": "F",
+       "t": "I'm tired of games. There's a great film on TV at eight. Let's watch that."
+      },
+      {
+       "s": "M",
+       "t": "OK."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about a hobby.",
+     "q": "What is her hobby?",
+     "options": [
+      "bird watching",
+      "walking",
+      "painting"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "I walk to the lake every weekend, but not for exercise. I take my binoculars and a notebook, and I look for unusual birds. Last week I saw a kingfisher!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his dad.",
+     "q": "What does he want to buy?",
+     "options": [
+      "a skateboard",
+      "a book",
+      "a game"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Dad, can I use my birthday money to buy a skateboard? I've got enough. I don't want any more books or games."
+      },
+      {
+       "s": "M2",
+       "t": "OK, but you need a helmet too."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Ella talking to her mum about what her friends do in their free time. What does each friend do?",
+   "people": [
+    "Kate",
+    "Leo",
+    "Ruby",
+    "Sam",
+    "Zoe"
+   ],
+   "options": [
+    "baking",
+    "drawing comics",
+    "gardening",
+    "making videos",
+    "playing chess",
+    "playing the guitar",
+    "reading",
+    "rock climbing"
+   ],
+   "answers": [
+    "D",
+    "E",
+    "A",
+    "H",
+    "B"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "What do your friends do in their free time, Ella?"
+    },
+    {
+     "s": "F2",
+     "t": "Kate makes videos about animals and puts them online. She's got lots of followers!"
+    },
+    {
+     "s": "F",
+     "t": "And Leo?"
+    },
+    {
+     "s": "F2",
+     "t": "Leo plays chess. He's in a club and he won a competition last month."
+    },
+    {
+     "s": "F",
+     "t": "What about Ruby?"
+    },
+    {
+     "s": "F2",
+     "t": "Ruby loves baking. She always brings cakes to school. She also likes reading."
+    },
+    {
+     "s": "F",
+     "t": "And Sam?"
+    },
+    {
+     "s": "F2",
+     "t": "Sam goes rock climbing with his dad. He wants to climb a real mountain one day."
+    },
+    {
+     "s": "F",
+     "t": "And Zoe?"
+    },
+    {
+     "s": "F2",
+     "t": "Zoe draws comics. Her stories are really funny. She used to play the guitar, but she stopped."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Hobbies",
+     "questions": [
+      "What do you do in your free time?",
+      "Who do you spend your free time with?"
+     ],
+     "extended": "Please tell me something about your favourite hobby."
+    },
+    {
+     "topic": "Weekends",
+     "questions": [
+      "What did you do last weekend?",
+      "What do you like doing on Sundays?"
+     ],
+     "extended": "Please tell me something about a hobby you would like to try."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different hobbies. Do you like these hobbies? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "📷",
+     "label": "taking photos"
+    },
+    {
+     "emoji": "🎨",
+     "label": "painting"
+    },
+    {
+     "emoji": "🌱",
+     "label": "gardening"
+    },
+    {
+     "emoji": "♟️",
+     "label": "playing chess"
+    },
+    {
+     "emoji": "🧁",
+     "label": "baking"
+    }
+   ],
+   "prompts": [
+    "Do you think taking photos is interesting?",
+    "Is painting relaxing?",
+    "Do you think gardening is boring?",
+    "Is playing chess difficult?",
+    "Which of these hobbies do you like best?"
+   ],
+   "followup": [
+    "Do you prefer hobbies you do alone or with other people? Why?",
+    "How much time do you spend on hobbies each week?",
+    "Do you think hobbies are important? Why?"
+   ],
+   "usefulLanguage": [
+    "I'd like to try ... because ...",
+    "I'm not very interested in ...",
+    "... is more creative than ...",
+    "In my free time, I ...",
+    "How about you?"
+   ]
+  }
+ }
+}

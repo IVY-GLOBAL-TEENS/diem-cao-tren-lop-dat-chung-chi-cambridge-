@@ -1,0 +1,858 @@
+{
+ "id": "t00-25",
+ "topic": "00",
+ "testNo": 25,
+ "title": "Around the World",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "HOTEL POOL",
+     "text": "Pool open 7 a.m. – 9 p.m.\nChildren under 12 must be with an adult.\nNo lifeguard on duty.",
+     "options": [
+      "There is someone to help swimmers in trouble.",
+      "Young children can't swim without an adult.",
+      "The pool is open all night."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "message",
+     "header": "Lucy",
+     "text": "Hi Mum! We've landed in Rome. The flight was fine but our bags haven't arrived yet. I'll call you from the hotel later.",
+     "options": [
+      "Lucy's flight was cancelled.",
+      "Lucy is waiting for her luggage.",
+      "Lucy is already at the hotel."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sign",
+     "header": "MUSEUM",
+     "text": "Audio guides available in 10 languages.\nAsk at the information desk.",
+     "options": [
+      "You can get information about the museum in different languages.",
+      "The museum is only for people who speak 10 languages.",
+      "You must buy an audio guide to enter."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "label",
+     "header": "TRAVEL ADAPTOR",
+     "text": "Works in more than 150 countries.\nNot for use with hairdryers.",
+     "options": [
+      "You can use this adaptor with any electrical item.",
+      "This adaptor only works in one country.",
+      "Don't use a hairdryer with this adaptor."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "email",
+     "header": "From: Travel Company  To: Mr Silva",
+     "text": "Your passport must be valid for at least six months after your holiday. Please check it before you travel.",
+     "options": [
+      "Mr Silva needs to check the date on his passport.",
+      "Mr Silva must get a new passport.",
+      "Mr Silva's holiday lasts six months."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Dad",
+     "text": "Kids – we're meeting the tour guide at 9 in the hotel lobby. Bring sun cream and a hat – it'll be hot!",
+     "options": [
+      "The tour guide will come to their room.",
+      "The children need to protect themselves from the sun.",
+      "The tour starts in the afternoon."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about holidays abroad.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Hugo",
+     "text": "Last summer my family went to Japan. Everything was so different from home – the food, the writing, even the toilets! I loved trying sushi and noodles, but I didn't like the raw fish at first. We stayed in a traditional Japanese hotel, where we slept on the floor. I learned some Japanese words before we went, and people were really happy when I used them."
+    },
+    {
+     "label": "B",
+     "title": "Chloe",
+     "text": "We went to Kenya for my mum's fortieth birthday. We went on a safari and saw lions, elephants and giraffes in the wild. I had to get up at five every morning, because the animals are most active early. It was the most amazing holiday of my life. I took more than a thousand photos! I'd love to work with animals in the future."
+    },
+    {
+     "label": "C",
+     "title": "Ravi",
+     "text": "Every summer we visit my grandparents in India. The flight is long – about ten hours – but it's worth it. I love playing with my cousins and eating my grandmother's cooking. It's very hot, so we stay inside in the afternoon. This year I'm going to stay for six weeks, and I'm going to help my grandfather in his shop."
+    }
+   ],
+   "items": [
+    {
+     "q": "Who went on holiday for a family celebration?",
+     "answer": "B"
+    },
+    {
+     "q": "Who goes to the same place every year?",
+     "answer": "C"
+    },
+    {
+     "q": "Who prepared for their holiday by learning something?",
+     "answer": "A"
+    },
+    {
+     "q": "Who had to wake up very early?",
+     "answer": "B"
+    },
+    {
+     "q": "Who didn't enjoy some food at the beginning?",
+     "answer": "A"
+    },
+    {
+     "q": "Who will do some work during their holiday?",
+     "answer": "C"
+    },
+    {
+     "q": "Whose holiday has given them an idea for a future job?",
+     "answer": "B"
+    }
+   ]
+  },
+  "part3": {
+   "title": "A year in another country",
+   "text": "When she was fifteen, Emma Johnson from Canada spent a whole school year living with a family in Brazil. 'I wanted an adventure,' she says, 'and I wanted to learn Portuguese.'\n\nThe first few weeks were very hard. 'I didn't understand anything at school,' Emma remembers. 'And I really missed my family and my friends at home.' Her host family helped her a lot. 'My host sister, Ana, was the same age as me. She took me everywhere and introduced me to all her friends.'\n\nAfter three months, Emma could understand most conversations, and by the end of the year she was speaking Portuguese almost perfectly. She also learned to dance samba and cook Brazilian food. 'My favourite dish is feijoada – it's made with beans and meat. I still cook it for my family in Canada.'\n\nThe hardest moment was saying goodbye. 'Everyone cried at the airport,' says Emma. 'My host family had become my second family.' Emma and Ana still talk every week, and next summer Ana is coming to stay with Emma in Canada.\n\n'Living abroad changed me,' says Emma. 'I'm more confident now, and I understand that there are many different ways to live.'",
+   "items": [
+    {
+     "q": "Why did Emma go to Brazil?",
+     "options": [
+      "Her parents worked there.",
+      "She wanted to learn a language.",
+      "She won a competition."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Emma feel at the beginning?",
+     "options": [
+      "homesick",
+      "excited",
+      "bored"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "How did Ana help Emma?",
+     "options": [
+      "She taught her Portuguese.",
+      "She helped her with homework.",
+      "She helped her make friends."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What does Emma still do in Canada?",
+     "options": [
+      "She dances samba.",
+      "She makes a Brazilian dish.",
+      "She speaks Portuguese at school."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How has Emma changed?",
+     "options": [
+      "She feels surer of herself.",
+      "She wants to live in Brazil.",
+      "She has become a teacher."
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part4": {
+   "title": "Learning a language on holiday",
+   "text": "Many people want to learn a foreign language, but find it difficult at home. One {19} way to learn is to go on a language holiday. Every year, thousands of teenagers travel abroad to study a language and {20} about a new culture at the same time.\n\nUsually, students have lessons in the morning and do activities in the afternoon, like sports, sightseeing or cooking classes. Many students stay {21} a local family. This is a great way to practise, because you have to speak the language at breakfast and dinner!\n\nStudents say the best thing is making friends from other countries. 'In my class there were students from Italy, Japan and Brazil,' says sixteen-year-old Lukas from Germany. 'We could only {22} to each other in English, so we improved really quickly.'\n\nOf course, language holidays can be expensive. But many students say it is worth it. 'I learned more in two weeks than in a whole year at school,' says Lukas. 'And I had so much {23}!' If you're interested, ask your teacher for {24} – some schools organise trips for their students.",
+   "items": [
+    {
+     "options": [
+      "famous",
+      "popular",
+      "favourite"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "study",
+      "teach",
+      "learn"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "with",
+      "at",
+      "by"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "say",
+      "tell",
+      "talk"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "funny",
+      "fun",
+      "funnier"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "information",
+      "informations",
+      "inform"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Mia  To: Josh",
+     "text": "Hi Josh,\nGuess what? My family is going to Australia in December! It's summer there then, so we'll be able to swim {25} Christmas Day. We're flying to Sydney and then driving along the coast. I'm so excited! Have you ever been {26} Australia? Do you have any tips?\nMia"
+    },
+    {
+     "header": "From: Josh  To: Mia",
+     "text": "Hi Mia,\nLucky you! Yes, I went to Australia two years ago. It's an amazing country. You must visit the Opera House in Sydney – it's {27} beautiful at night. And don't forget to go to a beach and learn to surf! Be careful in the sun, though. It's much stronger {28} here, so always wear sun cream and a hat. If you go to the countryside, you might see kangaroos. I saw lots of them! Take lots of photos and send me some. Have a great time and tell me all {29} it when you get back. I'm a bit jealous! See you {30} the new year.\nJosh"
+    }
+   ],
+   "answers": [
+    [
+     "on"
+    ],
+    [
+     "to"
+    ],
+    [
+     "so",
+     "really",
+     "very"
+    ],
+    [
+     "than"
+    ],
+    [
+     "about"
+    ],
+    [
+     "in",
+     "after"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You are going on holiday to another country. Write an email to your English friend, Sam.",
+   "points": [
+    "say where you are going",
+    "say how long you will stay",
+    "say what you want to do there"
+   ],
+   "model": "Hi Sam,\nNext month I'm going to Thailand with my family. We're going to stay there for ten days. I want to visit the temples in Bangkok, swim in the sea and try lots of Thai food.\nAnh"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👨‍👩‍👧✈️🧳",
+     "caption": "a family arrives at an airport in another country"
+    },
+    {
+     "emoji": "👧🗣️❓",
+     "caption": "the girl tries to ask for directions but nobody understands"
+    },
+    {
+     "emoji": "👧📱😊",
+     "caption": "she uses a translation app and a kind woman shows them the way"
+    }
+   ],
+   "model": "Last summer, Hoa and her parents flew to Spain for a holiday. When they arrived, they wanted to find their hotel, but they didn't know the way. Hoa asked some people in English, but nobody understood her. Then she had an idea. She used a translation app on her phone. A kind woman read it, smiled and walked with them to the hotel."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Where is the family going on holiday?",
+     "options": [
+      {
+       "emoji": "🇫🇷",
+       "label": "France"
+      },
+      {
+       "emoji": "🇮🇹",
+       "label": "Italy"
+      },
+      {
+       "emoji": "🇪🇸",
+       "label": "Spain"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are you going to France again this summer?"
+      },
+      {
+       "s": "M",
+       "t": "No, we've been there three times. This year we're going to Italy."
+      },
+      {
+       "s": "F",
+       "t": "Lovely. We're going to Spain."
+      },
+      {
+       "s": "M",
+       "t": "Great! Send me a postcard."
+      }
+     ]
+    },
+    {
+     "q": "What did the boy forget to pack?",
+     "options": [
+      {
+       "emoji": "🩳",
+       "label": "shorts"
+      },
+      {
+       "emoji": "🪥",
+       "label": "toothbrush"
+      },
+      {
+       "emoji": "🔌",
+       "label": "phone charger"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Have you got everything? Your toothbrush?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, and my shorts. Oh no – I forgot my phone charger!"
+      },
+      {
+       "s": "F",
+       "t": "Don't worry, you can buy one at the airport."
+      },
+      {
+       "s": "M",
+       "t": "OK."
+      }
+     ]
+    },
+    {
+     "q": "How long is the flight?",
+     "options": [
+      {
+       "emoji": "⏱️",
+       "label": "6 hours"
+      },
+      {
+       "emoji": "⏱️",
+       "label": "9 hours"
+      },
+      {
+       "emoji": "⏱️",
+       "label": "12 hours"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "How long is the flight to Tokyo? Six hours?"
+      },
+      {
+       "s": "F",
+       "t": "No, much longer. It's twelve hours."
+      },
+      {
+       "s": "M",
+       "t": "Twelve! That's a long time."
+      },
+      {
+       "s": "F",
+       "t": "Last time it was nine, but we went from a different airport."
+      }
+     ]
+    },
+    {
+     "q": "What does the girl want to see in London?",
+     "options": [
+      {
+       "emoji": "🎡",
+       "label": "the big wheel"
+      },
+      {
+       "emoji": "🏰",
+       "label": "the castle"
+      },
+      {
+       "emoji": "🕰️",
+       "label": "the famous clock"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "What do you want to see in London? The famous clock?"
+      },
+      {
+       "s": "F",
+       "t": "I saw it last time. I really want to go on the big wheel – you can see the whole city."
+      },
+      {
+       "s": "M",
+       "t": "And the castle?"
+      },
+      {
+       "s": "F",
+       "t": "Maybe, if we have time."
+      }
+     ]
+    },
+    {
+     "q": "Where will they stay?",
+     "options": [
+      {
+       "emoji": "🏨",
+       "label": "in a hotel"
+      },
+      {
+       "emoji": "⛺",
+       "label": "in a tent"
+      },
+      {
+       "emoji": "🏡",
+       "label": "in a holiday house"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "Are we staying in a hotel again?"
+      },
+      {
+       "s": "M",
+       "t": "Not this time. Dad has rented a holiday house with a garden."
+      },
+      {
+       "s": "F",
+       "t": "Great. I didn't want to sleep in a tent!"
+      },
+      {
+       "s": "M",
+       "t": "No, it'll be really comfortable."
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a tour guide talking to a group of tourists.",
+   "title": "Island Boat Trip",
+   "items": [
+    {
+     "label": "Boat leaves at:",
+     "answer": [
+      "9.15",
+      "9:15",
+      "quarter past nine",
+      "a quarter past nine"
+     ]
+    },
+    {
+     "label": "First stop: the",
+     "answer": [
+      "lighthouse",
+      "the lighthouse"
+     ]
+    },
+    {
+     "label": "Lunch on:",
+     "answer": [
+      "the beach",
+      "beach"
+     ]
+    },
+    {
+     "label": "Visitors can see:",
+     "answer": [
+      "dolphins",
+      "dolphin"
+     ]
+    },
+    {
+     "label": "Back at the harbour by:",
+     "answer": [
+      "5",
+      "5.00",
+      "5:00",
+      "five",
+      "5 pm",
+      "5 p.m."
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Good morning, everyone, and welcome to our island boat trip! The boat leaves the harbour at a quarter past nine, so please be on board by nine. Our first stop will be the old lighthouse, which you can climb for a great view. Then we'll sail to Green Island, where we'll have lunch on the beach. There's time for swimming after lunch. On the way back, keep your eyes open – there are often dolphins in this part of the sea! We'll be back at the harbour by five o'clock. Remember to bring sun cream and a hat. Enjoy the trip!"
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Ella talking to her friend Sam about her holiday in Mexico.",
+   "items": [
+    {
+     "q": "Who did Ella go to Mexico with?",
+     "options": [
+      "her school",
+      "her friends",
+      "her family"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What was Ella's favourite place?",
+     "options": [
+      "the beach",
+      "the old pyramids",
+      "the market"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What did Ella think of the food?",
+     "options": [
+      "It was delicious.",
+      "It was too spicy.",
+      "It was expensive."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What problem did Ella have?",
+     "options": [
+      "She got sunburnt.",
+      "She lost her bag.",
+      "She missed her flight."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What did Ella bring back for Sam?",
+     "options": [
+      "some sweets",
+      "a postcard",
+      "a hat"
+     ],
+     "answer": 2
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "Hi Ella. How was Mexico?"
+    },
+    {
+     "s": "F",
+     "t": "Fantastic, Sam! I went with my parents and my brother. My school organises trips too, but not to Mexico."
+    },
+    {
+     "s": "M",
+     "t": "What did you do?"
+    },
+    {
+     "s": "F",
+     "t": "We spent some days on the beach, which was lovely, and we went to a market. But my favourite place was the old pyramids. They're more than a thousand years old!"
+    },
+    {
+     "s": "M",
+     "t": "Was the food spicy?"
+    },
+    {
+     "s": "F",
+     "t": "Some of it, but not too spicy for me. Everything was delicious – especially the tacos. And it wasn't expensive."
+    },
+    {
+     "s": "M",
+     "t": "Did anything go wrong?"
+    },
+    {
+     "s": "F",
+     "t": "On the second day I fell asleep on the beach and got really sunburnt. My back was red for days! But nothing else went wrong."
+    },
+    {
+     "s": "M",
+     "t": "Did you get me anything?"
+    },
+    {
+     "s": "F",
+     "t": "Of course! I got you a Mexican hat. I wanted to get you some sweets, but I ate them on the plane!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a man at an airport.",
+     "q": "What is the problem?",
+     "options": [
+      "The flight is delayed.",
+      "The gate has changed.",
+      "The flight is full."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "This is an announcement for passengers on flight BA 205 to Madrid. The flight is on time, but it will now leave from gate 14, not gate 9. Please go to gate 14 now."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking about her holiday.",
+     "q": "What did she enjoy most?",
+     "options": [
+      "visiting museums",
+      "going shopping",
+      "swimming in the sea"
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "F",
+       "t": "We visited lots of museums, which were interesting, and the shopping was OK. But I loved swimming in the sea every day – the water was so clear and warm."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his mum.",
+     "q": "Why is he worried about the trip?",
+     "options": [
+      "He doesn't like flying.",
+      "He doesn't speak the language.",
+      "He will miss his friends."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Mum, I don't mind flying, and I'll message my friends every day. But I can't speak any German. What if nobody understands me?"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a hotel.",
+     "q": "What was wrong with the hotel?",
+     "options": [
+      "It was noisy.",
+      "It was dirty.",
+      "It was far from the beach."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "How was the hotel?"
+      },
+      {
+       "s": "M",
+       "t": "It was clean and right next to the beach. But there was a club next door, and the music didn't stop until three in the morning!"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a woman talking about travelling.",
+     "q": "What is her advice?",
+     "options": [
+      "Travel light.",
+      "Book early.",
+      "Learn the language."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "My best advice for travelling is: don't take too much! You don't need ten T-shirts for a week. A small bag is much easier to carry."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Max talking to his mum about where his classmates went on holiday. Which country did each person visit?",
+   "people": [
+    "Amy",
+    "Ben",
+    "Chloe",
+    "Dan",
+    "Emma"
+   ],
+   "options": [
+    "Canada",
+    "Egypt",
+    "Greece",
+    "Iceland",
+    "Mexico",
+    "Morocco",
+    "Norway",
+    "Thailand"
+   ],
+   "answers": [
+    "H",
+    "B",
+    "D",
+    "A",
+    "F"
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "So, Max, where did your classmates go in the summer?"
+    },
+    {
+     "s": "M",
+     "t": "Amy went to Thailand. She rode an elephant!"
+    },
+    {
+     "s": "F",
+     "t": "Wow. And Ben?"
+    },
+    {
+     "s": "M",
+     "t": "Ben went to Egypt and saw the pyramids. He wanted to go to Mexico, but it was too far."
+    },
+    {
+     "s": "F",
+     "t": "What about Chloe?"
+    },
+    {
+     "s": "M",
+     "t": "Chloe went to Iceland. She saw volcanoes and swam in hot pools."
+    },
+    {
+     "s": "F",
+     "t": "And Dan?"
+    },
+    {
+     "s": "M",
+     "t": "Dan went to Canada to visit his uncle. They went canoeing on a lake."
+    },
+    {
+     "s": "F",
+     "t": "And Emma?"
+    },
+    {
+     "s": "M",
+     "t": "Emma went to Morocco. She loved the markets. Next year she wants to go to Greece."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Holidays",
+     "questions": [
+      "Where did you go on your last holiday?",
+      "Do you prefer holidays at the beach or in the city?"
+     ],
+     "extended": "Please tell me something about a holiday you enjoyed."
+    },
+    {
+     "topic": "Other countries",
+     "questions": [
+      "Which country would you like to visit?",
+      "Have you ever been abroad?"
+     ],
+     "extended": "Please tell me something about a country you would like to visit."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different things to do on holiday. Do you like these things? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏖️",
+     "label": "relaxing on the beach"
+    },
+    {
+     "emoji": "🏛️",
+     "label": "visiting old buildings"
+    },
+    {
+     "emoji": "🥾",
+     "label": "hiking in the mountains"
+    },
+    {
+     "emoji": "🍜",
+     "label": "trying local food"
+    },
+    {
+     "emoji": "🛍️",
+     "label": "buying souvenirs"
+    }
+   ],
+   "prompts": [
+    "Do you think relaxing on the beach is boring?",
+    "Is visiting old buildings interesting?",
+    "Do you think hiking is fun?",
+    "Is trying local food exciting?",
+    "Which of these do you like doing best on holiday?"
+   ],
+   "followup": [
+    "Do you prefer holidays in your own country or abroad? Why?",
+    "Would you like to learn a new language on holiday? Why?",
+    "What's the best way to travel on holiday?"
+   ],
+   "usefulLanguage": [
+    "On holiday, I love ... because ...",
+    "I'm not keen on ... because ...",
+    "... is more relaxing than ...",
+    "I'd really like to visit ...",
+    "How about you?"
+   ]
+  }
+ }
+}

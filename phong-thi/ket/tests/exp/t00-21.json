@@ -1,0 +1,176 @@
+{
+ "id": "t00-21",
+ "reading": {
+  "1": "Đáp án C. “All materials provided” – câu lạc bộ cung cấp mọi thứ. Chào đón thành viên mới.",
+  "2": "Đáp án A. Leo mời Max đi thay anh trai, dùng vé có sẵn.",
+  "3": "Đáp án B. Chỉ được chơi bóng trên bãi cỏ phía sau hàng cây – có khu riêng.",
+  "4": "Đáp án A. Có chi tiết nhỏ, không phù hợp trẻ dưới 3 tuổi – nguy hiểm.",
+  "5": "Đáp án B. Dời từ thứ Bảy sang Chủ nhật – muộn hơn một ngày; cùng giờ, cùng nơi.",
+  "6": "Đáp án B. Mẹ đã đăng ký khoá bơi cho Ruby.",
+  "7": "Đáp án B. Ông đưa bộ sưu tập tiền xu cho Ryan.",
+  "8": "Đáp án A. Ảnh của Ivy đoạt giải trong cuộc thi của tờ báo.",
+  "9": "Đáp án C. Bạn bè nghĩ làm vườn là sở thích kỳ lạ.",
+  "10": "Đáp án B. Ryan học lịch sử qua những đồng xu.",
+  "11": "Đáp án A. Muốn có triển lãm ảnh.",
+  "12": "Đáp án C. Ăn rau quả tự trồng.",
+  "13": "Đáp án A. Bố mẹ nói Ivy tốn nhiều tiền mua thiết bị.",
+  "14": "Đáp án B. Bố tặng bộ lắp robot làm quà sinh nhật. Bố không chế tạo robot.",
+  "15": "Đáp án A. Xem video trên mạng.",
+  "16": "Đáp án C. “I was disappointed not to win” – hơi buồn.",
+  "17": "Đáp án A. Từ 3 lên 25 học sinh.",
+  "18": "Đáp án B. Robot giúp bà mang đồ.",
+  "19": "Đáp án B (enjoy). “enjoy + V-ing”: “Why do people enjoy collecting?” “want” và “decide” phải đi với “to + V”, không đi với V-ing.",
+  "20": "Đáp án C (say). “People say it is…” = người ta nói rằng.",
+  "21": "Đáp án A (looking). “looking for” = tìm kiếm.",
+  "22": "Đáp án C (make). “make friends” = kết bạn.",
+  "23": "Đáp án B (valuable). Sau “become very” cần tính từ: “very valuable” = rất có giá trị (một con tem bán được 8 triệu đô).",
+  "24": "Đáp án A (interested). “interested in” = quan tâm đến.",
+  "25": "Đáp án: every (chấp nhận “each”, “at”, “this”). “every weekend”.",
+  "26": "Đáp án: mine. “you can use mine” = dùng của mình.",
+  "27": "Đáp án: of. “scared of falling” = sợ ngã.",
+  "28": "Đáp án: for. “a helmet for cycling” = mũ dùng khi đạp xe.",
+  "29": "Đáp án: at. “at eleven o'clock”.",
+  "30": "Đáp án: a. “fall off a lot” = ngã nhiều."
+ },
+ "listening": {
+  "1": "Đáp án A (đan len). Bà dạy, đang đan khăn. Máy ảnh bị hỏng.",
+  "2": "Đáp án C (công viên giải trí). Bể bơi đóng cửa; bowling thì đi suốt.",
+  "3": "Đáp án B (mô hình máy bay). Có thể làm tàu tiếp theo.",
+  "4": "Đáp án B (6.30). Hẹn gặp lúc 6 giờ để mua đồ ăn vặt.",
+  "5": "Đáp án C (bài). Cờ vua thì luôn thua; bài nhanh hơn trò chơi bàn cờ.",
+  "6": "Đáp án: 10 to 15.",
+  "7": "Đáp án: 9.30.",
+  "8": "Đáp án: archery (bắn cung).",
+  "9": "Đáp án: 25. £100 cho cả tuần.",
+  "10": "Đáp án: a packed lunch.",
+  "11": "Đáp án A. Vòng cổ và hoa tai – trang sức.",
+  "12": "Đáp án B. Chị gái ở cùng cả ngày. Mẹ chỉ chở đi.",
+  "13": "Đáp án C. £80; chỉ mong £40.",
+  "14": "Đáp án A. Ngại nói chuyện với khách lúc đầu.",
+  "15": "Đáp án A. Mua thêm hạt và dây để làm thêm.",
+  "16": "Đáp án B. Trận bóng bị huỷ nên đi câu cá với chú.",
+  "17": "Đáp án C. Có bạn bè trong lớp.",
+  "18": "Đáp án B. Xem phim trên TV lúc 8 giờ.",
+  "19": "Đáp án A. Ngắm chim (dùng ống nhòm).",
+  "20": "Đáp án A. Mua ván trượt bằng tiền sinh nhật.",
+  "21": "Kate – D (making videos).",
+  "22": "Leo – E (playing chess).",
+  "23": "Ruby – A (baking). Cũng thích đọc (G) nhưng sở thích chính là làm bánh.",
+  "24": "Sam – H (rock climbing).",
+  "25": "Zoe – B (drawing comics). Đã thôi chơi guitar (F)."
+ },
+ "vocab": [
+  {
+   "w": "materials",
+   "pos": "n",
+   "ipa": "/məˈtɪəriəlz/",
+   "vi": "vật liệu, đồ dùng",
+   "ex": "All materials provided."
+  },
+  {
+   "w": "jigsaw puzzle",
+   "pos": "n",
+   "ipa": "/ˈdʒɪɡsɔː ˌpʌzl/",
+   "vi": "tranh ghép hình",
+   "ex": "a 1,000-piece jigsaw puzzle"
+  },
+  {
+   "w": "goggles",
+   "pos": "n",
+   "ipa": "/ˈɡɒɡlz/",
+   "vi": "kính bơi",
+   "ex": "Don't forget your goggles!"
+  },
+  {
+   "w": "professional",
+   "pos": "adj",
+   "ipa": "/prəˈfeʃənl/",
+   "vi": "chuyên nghiệp",
+   "ex": "a professional photographer"
+  },
+  {
+   "w": "collect",
+   "pos": "v",
+   "ipa": "/kəˈlekt/",
+   "vi": "sưu tầm",
+   "ex": "I collect old coins."
+  },
+  {
+   "w": "coin",
+   "pos": "n",
+   "ipa": "/kɔɪn/",
+   "vi": "đồng xu",
+   "ex": "more than five hundred coins"
+  },
+  {
+   "w": "wire",
+   "pos": "n",
+   "ipa": "/ˈwaɪə/",
+   "vi": "dây điện, dây kim loại",
+   "ex": "Her bedroom is full of wires."
+  },
+  {
+   "w": "kit",
+   "pos": "n",
+   "ipa": "/kɪt/",
+   "vi": "bộ dụng cụ lắp ráp",
+   "ex": "a robot kit"
+  },
+  {
+   "w": "disappointed",
+   "pos": "adj",
+   "ipa": "/ˌdɪsəˈpɔɪntɪd/",
+   "vi": "thất vọng",
+   "ex": "I was disappointed not to win."
+  },
+  {
+   "w": "stamp",
+   "pos": "n",
+   "ipa": "/stæmp/",
+   "vi": "con tem",
+   "ex": "Some people collect stamps."
+  },
+  {
+   "w": "valuable",
+   "pos": "adj",
+   "ipa": "/ˈvæljuəbl/",
+   "vi": "có giá trị",
+   "ex": "Some collections become very valuable."
+  },
+  {
+   "w": "kite",
+   "pos": "n",
+   "ipa": "/kaɪt/",
+   "vi": "con diều",
+   "ex": "He flew his new kite."
+  },
+  {
+   "w": "knit",
+   "pos": "v",
+   "ipa": "/nɪt/",
+   "vi": "đan (len)",
+   "ex": "I'm knitting a scarf."
+  },
+  {
+   "w": "archery",
+   "pos": "n",
+   "ipa": "/ˈɑːtʃəri/",
+   "vi": "bắn cung",
+   "ex": "Our most popular activity is archery."
+  },
+  {
+   "w": "jewellery",
+   "pos": "n",
+   "ipa": "/ˈdʒuːəlri/",
+   "vi": "đồ trang sức",
+   "ex": "I was the only one with jewellery."
+  },
+  {
+   "w": "binoculars",
+   "pos": "n",
+   "ipa": "/bɪˈnɒkjələz/",
+   "vi": "ống nhòm",
+   "ex": "I take my binoculars."
+  }
+ ]
+}

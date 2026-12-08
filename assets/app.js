@@ -105,7 +105,7 @@
       <div class="panel"><div class="panel-h"><span class="pi">🔔</span><div><b>Mới cập nhật</b><small>Trên website IVY Teen</small></div></div>
         <ul class="news">
           <li><b>Bridge-up</b> có lộ trình 94 buổi và 89 trạm luyện theo Gold Experience A1.</li>
-          <li><b>Kho đề KET</b>: 5 đề tổng hợp + 50 đề A2 Key for Schools theo 25 chủ điểm.</li>
+          <li><b>Kho đề KET</b>: 25 đề tổng hợp + 50 đề A2 Key for Schools theo 25 chủ điểm.</li>
           <li><b>Phòng thi ảo</b>: thi thật mô phỏng giao diện thi trên máy.</li>
         </ul></div>
     </aside>`;

@@ -1,0 +1,851 @@
+{
+ "id": "t00-23",
+ "topic": "00",
+ "testNo": 23,
+ "title": "Home Sweet Home",
+ "reading": {
+  "part1": {
+   "items": [
+    {
+     "kind": "notice",
+     "header": "BLOCK OF FLATS",
+     "text": "The lift will be repaired on Tuesday from 9 to 12. Please use the stairs during this time.",
+     "options": [
+      "The lift won't work on Tuesday morning.",
+      "The stairs are closed on Tuesday.",
+      "The lift is broken all week."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "message",
+     "header": "Mum",
+     "text": "Ollie, I'm working late tonight. There's pasta in the fridge – just heat it up. Please feed the cat too!",
+     "options": [
+      "Ollie needs to cook pasta for his mum.",
+      "Ollie's mum has left food for him.",
+      "The cat has already eaten."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "sign",
+     "header": "GARDEN",
+     "text": "Please close the gate behind you – the dog may run out.",
+     "options": [
+      "Dogs are not allowed in the garden.",
+      "The gate must stay open.",
+      "Shut the gate so the dog stays inside."
+     ],
+     "answer": 2
+    },
+    {
+     "kind": "label",
+     "header": "FURNITURE",
+     "text": "Easy to put together – no tools needed.\nInstructions inside.",
+     "options": [
+      "You need special tools to build this.",
+      "You can build this without using tools.",
+      "This furniture comes ready to use."
+     ],
+     "answer": 1
+    },
+    {
+     "kind": "email",
+     "header": "From: Dad  To: Kids",
+     "text": "The new sofa is arriving on Saturday morning. Please tidy the living room on Friday evening so there's space for it.",
+     "options": [
+      "The children need to make room before the sofa comes.",
+      "The sofa will arrive on Friday evening.",
+      "The children must carry the sofa into the house."
+     ],
+     "answer": 0
+    },
+    {
+     "kind": "note",
+     "header": "Grandma",
+     "text": "Lily – I've moved your books from the kitchen table to your bedroom. Your desk was too untidy, so I put them on the bed.",
+     "options": [
+      "Grandma put Lily's books on her desk.",
+      "Lily's books are now in her bedroom.",
+      "Grandma tidied Lily's desk."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part2": {
+   "intro": "Three teenagers talk about where they live.",
+   "question": "For each question, choose the correct answer.",
+   "texts": [
+    {
+     "label": "A",
+     "title": "Toby",
+     "text": "I live on a houseboat on a river in London. It's small, so I have to keep my things tidy. In winter it can get cold, but we have a wood stove that keeps us warm. My friends love visiting because it's so unusual. The best thing is watching the ducks and swans from my bedroom window every morning."
+    },
+    {
+     "label": "B",
+     "title": "Lina",
+     "text": "My family lives on the twentieth floor of a tall building in the city centre. The view is amazing – I can see the whole city, and at night the lights are beautiful. But when the lift breaks, it takes ages to walk up! We don't have a garden, so I grow herbs and flowers on our balcony."
+    },
+    {
+     "label": "C",
+     "title": "Josh",
+     "text": "I live on a farm in the countryside. Our house is very old – more than two hundred years! It's big, so I have my own bedroom and there's a games room. The nearest town is fifteen kilometres away, so I can't easily meet my friends. My parents drive me everywhere, which is annoying for them!"
+    }
+   ],
+   "items": [
+    {
+     "q": "Who sometimes has to climb a lot of stairs?",
+     "answer": "B"
+    },
+    {
+     "q": "Who sees animals from their home?",
+     "answer": "A"
+    },
+    {
+     "q": "Who lives far from other people?",
+     "answer": "C"
+    },
+    {
+     "q": "Who grows plants in a small outdoor area?",
+     "answer": "B"
+    },
+    {
+     "q": "Who needs to be organised because of space?",
+     "answer": "A"
+    },
+    {
+     "q": "Whose home is popular with their friends?",
+     "answer": "A"
+    },
+    {
+     "q": "Who lives in a very old building?",
+     "answer": "C"
+    }
+   ]
+  },
+  "part3": {
+   "title": "The tiny house",
+   "text": "When sixteen-year-old Sam Turner told his parents he wanted to build his own house, they laughed. But two years later, Sam lives in a tiny wooden house in his family's garden.\n\nThe house is only twelve square metres – about the size of a small bedroom. But it has everything Sam needs: a bed, a desk, a small kitchen and even a shower. 'I designed everything myself,' says Sam. 'Every piece of furniture has two uses. My bed has drawers underneath, and my table folds into the wall.'\n\nSam learned how to build from online videos and from his grandfather, who was a builder. 'Grandad helped with the difficult parts, like the roof,' he says. 'But I did most of the work myself at weekends and in the holidays.' The house cost about three thousand pounds, which Sam saved from his part-time job.\n\nThe house uses solar panels for electricity, and rainwater is collected for the shower. 'I wanted it to be good for the environment,' says Sam.\n\nSam still eats dinner with his family every evening. 'I'm independent,' he laughs, 'but my mum's cooking is better than mine!'",
+   "items": [
+    {
+     "q": "How did Sam's parents first react to his idea?",
+     "options": [
+      "They were angry.",
+      "They didn't take it seriously.",
+      "They offered to help."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "What is special about Sam's furniture?",
+     "options": [
+      "He bought it all second-hand.",
+      "Each piece can be used in two ways.",
+      "It is all made of metal."
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How did Sam's grandfather help?",
+     "options": [
+      "He paid for the house.",
+      "He built the whole house.",
+      "He helped with some hard jobs."
+     ],
+     "answer": 2
+    },
+    {
+     "q": "How did Sam get the money for the house?",
+     "options": [
+      "from working",
+      "from his parents",
+      "from a competition"
+     ],
+     "answer": 0
+    },
+    {
+     "q": "What does Sam say about meals?",
+     "options": [
+      "He cooks all his own meals.",
+      "He still eats with his family.",
+      "He eats at a café every day."
+     ],
+     "answer": 1
+    }
+   ]
+  },
+  "part4": {
+   "title": "Homes of the future",
+   "text": "What will our homes be like in fifty years? Many experts {19} that homes will be much 'smarter'. Already, some people can control their lights, heating and music with their voice or their phone.\n\nIn the future, fridges might {20} you when you need to buy more milk, or even order food from the supermarket for you. Robots could do the cleaning, so nobody will have to {21} the floor again!\n\nHomes will probably be better for the environment too. More houses will have solar panels on the roof, and some will collect rainwater for washing. Walls and windows will {22} heat inside, so we will use less energy in winter.\n\nSome designers are even making houses that can be printed by giant 3D printers. These houses can be built in just a few days, and they are much {23} than normal houses.\n\nBut not everyone wants a smart home. Some people worry that technology could stop working, or that it might {24} information about our lives.",
+   "items": [
+    {
+     "options": [
+      "believes",
+      "believe",
+      "believing"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "remember",
+      "forget",
+      "remind"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "sweep",
+      "dig",
+      "cut"
+     ],
+     "answer": 0
+    },
+    {
+     "options": [
+      "hold",
+      "keep",
+      "save"
+     ],
+     "answer": 1
+    },
+    {
+     "options": [
+      "cheap",
+      "cheapest",
+      "cheaper"
+     ],
+     "answer": 2
+    },
+    {
+     "options": [
+      "share",
+      "speak",
+      "talk"
+     ],
+     "answer": 0
+    }
+   ]
+  },
+  "part5": {
+   "texts": [
+    {
+     "header": "From: Kate  To: Amy",
+     "text": "Hi Amy,\nWe've moved house! Our new house is much bigger {25} our old flat. I've got my own bedroom now – no more sharing with my sister! It's painted yellow, and I've got a big window that looks over the garden. Would you like to come and see it {26} Saturday?\nKate"
+    },
+    {
+     "header": "From: Amy  To: Kate",
+     "text": "Hi Kate,\nCongratulations! I'd love to come and see your new house. Is it far {27} your old flat? I hope you're still close to school. Yellow is a great colour for a bedroom – it's so happy and bright! Have you put up all your posters yet? I can help you if you want. I'll bring {28} plant for your new room as a present. What's the address? I'll ask my dad to drive me there. I'm so excited {29} you! See you {30} Saturday.\nAmy"
+    }
+   ],
+   "answers": [
+    [
+     "than"
+    ],
+    [
+     "on",
+     "this",
+     "next"
+    ],
+    [
+     "from"
+    ],
+    [
+     "a"
+    ],
+    [
+     "for"
+    ],
+    [
+     "on"
+    ]
+   ]
+  }
+ },
+ "writing": {
+  "part6": {
+   "situation": "You have moved to a new house. Write an email to your English friend, Max.",
+   "points": [
+    "say where your new house is",
+    "describe your new bedroom",
+    "invite Max to visit"
+   ],
+   "model": "Hi Max,\nWe've moved to a new house near the river. My bedroom is bigger than before and it has a balcony. Would you like to visit me next weekend? We can play football in the garden.\nNhan"
+  },
+  "part7": {
+   "instruction": "Look at the three pictures. Write the story shown in the pictures. Write 35 words or more.",
+   "pictures": [
+    {
+     "emoji": "👧🏠🔑",
+     "caption": "a girl comes home from school and can't find her key"
+    },
+    {
+     "emoji": "👧🌧️🚪",
+     "caption": "it starts to rain and she waits outside the door"
+    },
+    {
+     "emoji": "👵☂️🍪",
+     "caption": "her neighbour invites her inside for tea and biscuits until her mum comes home"
+    }
+   ],
+   "model": "Last Monday, Thu came home from school, but she couldn't find her key. Her parents were at work. Then it started to rain heavily, and she sat outside the door feeling cold and sad. Suddenly, her old neighbour, Mrs Hoa, opened her window. She invited Thu inside and gave her tea and biscuits until Thu's mum came home."
+  }
+ },
+ "listening": {
+  "part1": {
+   "items": [
+    {
+     "q": "Which room is the girl's favourite?",
+     "options": [
+      {
+       "emoji": "🛋️",
+       "label": "the living room"
+      },
+      {
+       "emoji": "🍳",
+       "label": "the kitchen"
+      },
+      {
+       "emoji": "🛏️",
+       "label": "her bedroom"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Which room in your house do you like best? Your bedroom?"
+      },
+      {
+       "s": "F",
+       "t": "My bedroom's quite small. I love the kitchen – it's warm and we all eat and talk there."
+      },
+      {
+       "s": "M",
+       "t": "Not the living room?"
+      },
+      {
+       "s": "F",
+       "t": "No, my brother's always playing games there."
+      }
+     ]
+    },
+    {
+     "q": "What does the boy have to do at home?",
+     "options": [
+      {
+       "emoji": "🍽️",
+       "label": "wash the dishes"
+      },
+      {
+       "emoji": "🧺",
+       "label": "do the washing"
+      },
+      {
+       "emoji": "🌱",
+       "label": "water the plants"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Do you have to help at home?"
+      },
+      {
+       "s": "M",
+       "t": "Yes, I wash the dishes every evening. My sister does the washing."
+      },
+      {
+       "s": "F",
+       "t": "What about the plants?"
+      },
+      {
+       "s": "M",
+       "t": "My dad does that."
+      }
+     ]
+    },
+    {
+     "q": "Where is the new sofa?",
+     "options": [
+      {
+       "emoji": "🪟",
+       "label": "by the window"
+      },
+      {
+       "emoji": "📺",
+       "label": "opposite the TV"
+      },
+      {
+       "emoji": "🚪",
+       "label": "next to the door"
+      }
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "Where did you put the new sofa? Opposite the TV?"
+      },
+      {
+       "s": "M",
+       "t": "We tried that, but it was too big. Now it's by the window."
+      },
+      {
+       "s": "F",
+       "t": "Not next to the door?"
+      },
+      {
+       "s": "M",
+       "t": "No, there's a bookshelf there."
+      }
+     ]
+    },
+    {
+     "q": "What colour will the bedroom be?",
+     "options": [
+      {
+       "emoji": "💙",
+       "label": "blue"
+      },
+      {
+       "emoji": "💚",
+       "label": "green"
+      },
+      {
+       "emoji": "💜",
+       "label": "purple"
+      }
+     ],
+     "answer": 2,
+     "script": [
+      {
+       "s": "M",
+       "t": "What colour are you going to paint your bedroom? Blue again?"
+      },
+      {
+       "s": "F",
+       "t": "I'm bored of blue. I thought about green, but my mum said purple would look nicer."
+      },
+      {
+       "s": "M",
+       "t": "So purple?"
+      },
+      {
+       "s": "F",
+       "t": "Yes!"
+      }
+     ]
+    },
+    {
+     "q": "How many bedrooms does the new flat have?",
+     "options": [
+      {
+       "emoji": "🛏️",
+       "label": "2"
+      },
+      {
+       "emoji": "🛏️",
+       "label": "3"
+      },
+      {
+       "emoji": "🛏️",
+       "label": "4"
+      }
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Does your new flat have two bedrooms?"
+      },
+      {
+       "s": "M",
+       "t": "Three! So I've got my own room now."
+      },
+      {
+       "s": "F",
+       "t": "Lucky you. We've got four in our house, but I still share with my sister."
+      },
+      {
+       "s": "M",
+       "t": "Why?"
+      }
+     ]
+    }
+   ]
+  },
+  "part2": {
+   "intro": "You will hear a man talking about a house for sale.",
+   "title": "House for Sale",
+   "items": [
+    {
+     "label": "Number of bedrooms:",
+     "answer": [
+      "4",
+      "four"
+     ]
+    },
+    {
+     "label": "Large garden with a:",
+     "answer": [
+      "pond",
+      "a pond"
+     ]
+    },
+    {
+     "label": "Distance to station:",
+     "answer": [
+      "10 minutes",
+      "ten minutes",
+      "10 mins"
+     ]
+    },
+    {
+     "label": "House was built in:",
+     "answer": [
+      "1930"
+     ]
+    },
+    {
+     "label": "Visits on:",
+     "answer": [
+      "saturdays",
+      "saturday"
+     ]
+    }
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "This lovely family house is now for sale. It has four bedrooms, two bathrooms and a big kitchen. At the back, there's a large garden with a pond and lots of fruit trees. The house is in a quiet street, but it's only ten minutes' walk to the station, and there are shops and a school nearby. It was built in nineteen thirty, so it has lots of old features, like a wooden staircase and fireplaces. If you'd like to see the house, you can visit on Saturdays between ten and four. Please call us to book a time."
+    }
+   ]
+  },
+  "part3": {
+   "intro": "You will hear Jack talking to his friend Ella about moving house.",
+   "items": [
+    {
+     "q": "Why is Jack's family moving?",
+     "options": [
+      "His dad has a new job.",
+      "They need a bigger house.",
+      "They want to live near the sea."
+     ],
+     "answer": 0
+    },
+    {
+     "q": "When are they moving?",
+     "options": [
+      "next week",
+      "in the summer",
+      "next month"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is Jack looking forward to most?",
+     "options": [
+      "having a garden",
+      "being near the beach",
+      "having his own room"
+     ],
+     "answer": 2
+    },
+    {
+     "q": "What is Jack worried about?",
+     "options": [
+      "starting a new school",
+      "making new friends",
+      "leaving his dog"
+     ],
+     "answer": 1
+    },
+    {
+     "q": "How will Jack and Ella keep in touch?",
+     "options": [
+      "by writing letters",
+      "by video calling",
+      "by visiting each month"
+     ],
+     "answer": 1
+    }
+   ],
+   "script": [
+    {
+     "s": "F",
+     "t": "Hi Jack. I heard you're moving. Is it true?"
+    },
+    {
+     "s": "M",
+     "t": "Yes, Ella. My dad got a new job in Brighton, so we have to move there. Our house here is big enough, but it's too far from his new office."
+    },
+    {
+     "s": "F",
+     "t": "When are you going?"
+    },
+    {
+     "s": "M",
+     "t": "Next month, on the fifteenth. Mum wanted to wait until the summer, but Dad starts his job in three weeks."
+    },
+    {
+     "s": "F",
+     "t": "Are you excited?"
+    },
+    {
+     "s": "M",
+     "t": "Brighton's by the sea, which is great, and there's a small garden. But the best thing is I'll have my own room – no more sharing with my brother!"
+    },
+    {
+     "s": "F",
+     "t": "Are you worried about anything?"
+    },
+    {
+     "s": "M",
+     "t": "The school looks nice, and our dog is coming with us. But I don't know anyone there. I hope I make friends quickly."
+    },
+    {
+     "s": "F",
+     "t": "We'll miss you! Let's video call every week."
+    },
+    {
+     "s": "M",
+     "t": "Definitely. And you can visit in the holidays!"
+    }
+   ]
+  },
+  "part4": {
+   "items": [
+    {
+     "intro": "You will hear a woman talking about her new flat.",
+     "q": "What does she like most about it?",
+     "options": [
+      "the view",
+      "the size",
+      "the location"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "My new flat isn't very big, and it's quite far from the city centre. But from the living room I can see the mountains. I never get tired of that view."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a boy talking to his mum.",
+     "q": "What does he want to change in his room?",
+     "options": [
+      "the bed",
+      "the desk",
+      "the curtains"
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "M",
+       "t": "Mum, my bed and curtains are fine, but my desk is too small. I can't fit my laptop and my books on it. Can I have a bigger one?"
+      }
+     ]
+    },
+    {
+     "intro": "You will hear two friends talking about a house.",
+     "q": "What is unusual about the house?",
+     "options": [
+      "It's very old.",
+      "It's round.",
+      "It's under the ground."
+     ],
+     "answer": 1,
+     "script": [
+      {
+       "s": "F",
+       "t": "Have you seen the new house on Park Road?"
+      },
+      {
+       "s": "M",
+       "t": "Yes! It's completely round, with no corners. I've never seen anything like it."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a man talking on the radio.",
+     "q": "What is the problem in the town?",
+     "options": [
+      "Houses are too expensive.",
+      "There are no parks.",
+      "The roads are dangerous."
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "M",
+       "t": "Many young people want to stay in our town, but house prices have gone up so much that they can't afford to buy a home here."
+      }
+     ]
+    },
+    {
+     "intro": "You will hear a girl talking about her grandparents' house.",
+     "q": "What does she love about it?",
+     "options": [
+      "the big garden",
+      "the old furniture",
+      "the swimming pool"
+     ],
+     "answer": 0,
+     "script": [
+      {
+       "s": "F",
+       "t": "My grandparents' house is quite old, and the furniture isn't very comfortable. But they've got an enormous garden with fruit trees. I could play there all day."
+      }
+     ]
+    }
+   ]
+  },
+  "part5": {
+   "intro": "You will hear Lucy talking to her dad about what her friends have in their bedrooms. What does each friend have?",
+   "people": [
+    "Mia",
+    "Tom",
+    "Ruby",
+    "Ben",
+    "Sara"
+   ],
+   "options": [
+    "a bunk bed",
+    "a fish tank",
+    "a hammock",
+    "a piano",
+    "a TV",
+    "bean bags",
+    "lots of plants",
+    "a telescope"
+   ],
+   "answers": [
+    "C",
+    "H",
+    "G",
+    "B",
+    "D"
+   ],
+   "script": [
+    {
+     "s": "M",
+     "t": "So, Lucy, what are your friends' bedrooms like?"
+    },
+    {
+     "s": "F",
+     "t": "Mia has a hammock instead of a bed! She says it's really comfortable."
+    },
+    {
+     "s": "M",
+     "t": "A hammock! And Tom?"
+    },
+    {
+     "s": "F",
+     "t": "Tom has a telescope by his window. He looks at the stars every night."
+    },
+    {
+     "s": "M",
+     "t": "What about Ruby?"
+    },
+    {
+     "s": "F",
+     "t": "Ruby has lots of plants – it looks like a jungle! She wants a fish tank too."
+    },
+    {
+     "s": "M",
+     "t": "And Ben?"
+    },
+    {
+     "s": "F",
+     "t": "Ben has a fish tank. He's got about twenty fish!"
+    },
+    {
+     "s": "M",
+     "t": "And Sara?"
+    },
+    {
+     "s": "F",
+     "t": "Sara has a piano in her bedroom. Her parents didn't have space for it in the living room."
+    }
+   ]
+  }
+ },
+ "speaking": {
+  "part1": {
+   "phase1": [
+    "What's your name?",
+    "How old are you?",
+    "Where do you live?",
+    "Who do you live with?"
+   ],
+   "phase2": [
+    {
+     "topic": "Home",
+     "questions": [
+      "Do you live in a house or a flat?",
+      "What's your favourite room?"
+     ],
+     "extended": "Please tell me something about your bedroom."
+    },
+    {
+     "topic": "Neighbourhood",
+     "questions": [
+      "What's near your home?",
+      "Do you know your neighbours?"
+     ],
+     "extended": "Please tell me something about the area where you live."
+    }
+   ]
+  },
+  "part2": {
+   "task": "Here are some pictures that show different kinds of homes. Would you like to live in these homes? Say why or why not.",
+   "pictures": [
+    {
+     "emoji": "🏢",
+     "label": "a flat in a tall building"
+    },
+    {
+     "emoji": "🏡",
+     "label": "a house with a garden"
+    },
+    {
+     "emoji": "⛵",
+     "label": "a houseboat"
+    },
+    {
+     "emoji": "🛖",
+     "label": "a small house in the forest"
+    },
+    {
+     "emoji": "🏰",
+     "label": "a castle"
+    }
+   ],
+   "prompts": [
+    "Do you think living in a tall building is exciting?",
+    "Is a house with a garden better?",
+    "Do you think living on a houseboat is fun?",
+    "Is a small house in the forest too quiet?",
+    "Which of these homes would you like best?"
+   ],
+   "followup": [
+    "Would you like to live in the city or the countryside when you're older? Why?",
+    "What would your dream home be like?",
+    "Do you think it's important to have your own bedroom? Why?"
+   ],
+   "usefulLanguage": [
+    "I'd love to live in ... because ...",
+    "I wouldn't like to live in ... because ...",
+    "... is quieter than ...",
+    "My dream home would have ...",
+    "What about you?"
+   ]
+  }
+ }
+}
