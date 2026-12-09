@@ -151,15 +151,22 @@
   function stopRef() { try { refEl.pause(); } catch (e) {} if (refCancel) refCancel(); playTok++; }
 
   let STREAM = null;
+  const UA = navigator.userAgent || "";
+  const IOS = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const INAPP = /Zalo|FBAN|FBAV|FB_IAB|FBIOS|Instagram|Line\/|Messenger|TikTok|musical_ly|MicroMessenger|KAKAOTALK/i.test(UA);
+  /* micro còn dùng được: iPhone hay "khoá" micro sau khi nhận dạng giọng nói chạy → phải xin lại micro mới */
+  const live = (st) => st && st.active && st.getAudioTracks().some((t) => t.readyState === "live" && !t.muted && t.enabled);
+  function releaseMic() { try { STREAM && STREAM.getTracks().forEach((t) => t.stop()); } catch (e) {} STREAM = null; }
   async function mic() {
-    if (STREAM && STREAM.active) return STREAM;
+    if (live(STREAM)) return STREAM;
+    releaseMic();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Trình duyệt này không ghi âm được. Em dùng Chrome / Safari bản mới nhé.");
     try { STREAM = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
-    catch (e) { throw new Error("Em chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ web → cho phép Micro, rồi thử lại."); }
+    catch (e) { throw new Error(INAPP ? "Zalo/Facebook đang chặn micro. Em bấm ⋯ ở góc trên → “Mở bằng trình duyệt” (Safari/Chrome) rồi ghi âm lại nhé." : IOS ? "Em chưa cho phép dùng micro. Vào Cài đặt → Safari → Micrô → Cho phép, rồi tải lại trang và thử lại." : "Em chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ web → cho phép Micro, rồi thử lại."); }
     return STREAM;
   }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let srBroken = false;
+  let srBroken = (() => { try { return localStorage.getItem("sh-nosr") === "1"; } catch (e) { return false; } })();
 
   /* Ghi âm 1 lượt: MediaRecorder + nhận dạng giọng nói song song; tự dừng khi em im lặng sau khi đã nói. */
   function recordTake(opts) {
@@ -422,8 +429,14 @@
       if (!r.spoke && !r.blob.size) throw new Error("Máy chưa nghe thấy tiếng em. Em nói to hơn và gần micro hơn nhé.");
       setStatus("⏳ Đang chấm…");
       let w = null; try { w = await toWav(r.blob); } catch (e) {}
-      if (w && w.peak < 0.01) { if (r.asr) { srBroken = true; throw new Error("Máy này không vừa ghi âm vừa nhận dạng được. Em bấm ghi âm lại nhé – điểm sẽ do AI chấm."); } throw new Error("Bản ghi gần như không có tiếng. Em kiểm tra micro rồi thử lại nhé."); }
-      const quick = r.asr ? quickScore(p.t, r.alts, r.conf, w ? w.dur : 0, durOf(p) / 1) : null;
+      if (IOS) releaseMic(); // iPhone: lần sau xin micro mới, tránh micro bị khoá
+      if (w && w.peak < 0.01) {
+        releaseMic();
+        if (r.asr) { srBroken = true; try { localStorage.setItem("sh-nosr", "1"); } catch (e) {} throw new Error("Máy này không ghi âm được khi đang nhận dạng giọng nói. Web đã chuyển sang chế độ ghi âm riêng – em bấm 🎙️ ghi âm lại câu này nhé."); }
+        throw new Error(INAPP ? "Bản ghi không có tiếng. Em bấm ⋯ ở góc trên → “Mở bằng trình duyệt” (Safari/Chrome) rồi ghi âm lại nhé." : "Bản ghi gần như không có tiếng. Em kiểm tra micro (không bị tắt tiếng, không có app khác đang dùng micro) rồi thử lại nhé.");
+      }
+      // có tiếng nhưng máy không nhận ra chữ nào (hay gặp trên iPhone) → không chấm 0, để AI / thầy cô chấm
+      const quick = r.asr && r.alts.some((x) => x && x.trim()) ? quickScore(p.t, r.alts, r.conf, w ? w.dur : 0, durOf(p) / 1) : null;
       const t = { blob: r.blob, url: URL.createObjectURL(r.blob), wav: w ? w.wav : null, dur: w ? w.dur : 0, quick, at: Date.now() };
       if (takes[idx] && takes[idx].url) URL.revokeObjectURL(takes[idx].url);
       takes[idx] = t; if (aiRes && aiRes.byN[p.k]) delete aiRes.byN[p.k]; summaryShown = false;
@@ -562,7 +575,8 @@
     const pct = Math.round(sc.reduce((s, v) => s + (v || 0), 0) / n);
     const ok = sc.filter((v) => v != null && v >= PASS).length;
     const allAI = B.pages.every((p, i) => !takes[i] || aiRes.byN[p.k]);
-    return { n, sc, pct, ok, allAI };
+    const recN = B.pages.filter((p, i) => takes[i]).length, waitN = B.pages.filter((p, i) => takes[i] && sc[i] == null).length;
+    return { n, sc, pct, ok, allAI, recN, waitN };
   }
   function openSummary() {
     const T = totals(), asg = assignedFor(B.id), canSend = asg.length && IS_HS;
@@ -572,14 +586,15 @@
     const cnt = {}; Object.values(aiRes.byN).forEach((a) => (a.errors || []).forEach((e) => { const k = String(e.word || "").toLowerCase(); if (k) cnt[k] = (cnt[k] || 0) + 1; }));
     const top = Object.entries(cnt).sort((x, y) => y[1] - x[1]).slice(0, 5).map((x) => x[0]);
     const weak = B.pages.map((p, i) => ({ p, i, v: T.sc[i] })).filter((x) => x.v == null || x.v < PASS);
-    const msg = T.pct >= 90 ? "Xuất sắc! Em nhại rất giống người bản ngữ 🌟" : T.pct >= PASS ? "Giỏi lắm! Em đã đạt bài này 🎉" : T.pct >= 60 ? "Gần đạt rồi – luyện thêm các đoạn bên dưới nhé 💪" : "Em nghe mẫu thật kỹ rồi nhại lại từng đoạn nhé 🎧";
+    const noneScored = T.recN > 0 && T.waitN === T.recN;
+    const msg = noneScored ? "Em đã ghi âm xong 🎉 Bấm “Nộp cho thầy cô” để thầy cô nghe và chấm nhé." : T.pct >= 90 ? "Xuất sắc! Em nhại rất giống người bản ngữ 🌟" : T.pct >= PASS ? "Giỏi lắm! Em đã đạt bài này 🎉" : T.pct >= 60 ? "Gần đạt rồi – luyện thêm các đoạn bên dưới nhé 💪" : "Em nghe mẫu thật kỹ rồi nhại lại từng đoạn nhé 🎧";
     const ov = document.createElement("div"); ov.className = "modal"; ov.id = "sumModal";
     ov.innerHTML = `<div class="mbox"><button class="mx" aria-label="Đóng">✕</button>
       <div class="plabel">Tổng điểm · ${esc(B.title)}</div>
-      <div class="mtop">${ring(T.pct)}<div><b style="font-size:20px">${T.pct}/100</b><div>${esc(msg)}</div><div class="muted" style="font-size:14px">Đạt <b>${T.ok}/${T.n}</b> đoạn (từ ${PASS} điểm)${T.allAI ? " · AI chấm phát âm" : " · có đoạn tính điểm máy"}</div></div></div>
+      <div class="mtop">${noneScored ? `<span class="ring" style="--p:100;--c:#13a35a"><b>✓</b></span>` : ring(T.pct)}<div><b style="font-size:20px">${noneScored ? "Đã ghi âm" : T.pct + "/100"}</b><div>${esc(msg)}</div><div class="muted" style="font-size:14px">Đã ghi âm <b>${T.recN}/${T.n}</b> đoạn · đạt <b>${T.ok}/${T.n}</b> đoạn (từ ${PASS} điểm)${T.waitN ? ` · <b>${T.waitN}</b> đoạn chờ thầy cô chấm` : T.allAI ? " · AI chấm phát âm" : " · có đoạn tính điểm máy"}</div></div></div>
       ${aiRes.summary ? `<div class="cmt">🧑‍🏫 ${esc(aiRes.summary)}</div>` : top.length ? `<div class="cmt">🔎 Từ em hay đọc chưa chuẩn: <b>${top.map(esc).join(", ")}</b>. Bấm vào từng đoạn để xem cách sửa.</div>` : ""}
       ${aiRes.err ? `<p class="err" style="font-size:13.5px">⚠️ ${esc(aiRes.err)}</p>` : ""}
-      ${weak.length ? `<p style="margin:12px 0 6px"><b>Đoạn cần luyện lại:</b></p><div class="wk">${weak.map((w) => `<button class="small" data-g="${w.i}">${esc(w.p.label)} · ${w.v == null ? "chưa ghi" : w.v}</button>`).join("")}</div>` : ""}
+      ${weak.length ? `<p style="margin:12px 0 6px"><b>Đoạn cần luyện lại:</b></p><div class="wk">${weak.map((w) => `<button class="small" data-g="${w.i}">${esc(w.p.label)} · ${w.v == null ? (takes[w.i] ? "đã ghi – chờ chấm" : "chưa ghi") : w.v}</button>`).join("")}</div>` : ""}
       <div class="mact">${canSend ? `<button class="big b-go" id="mSend">${aiRes.sent ? "📤 Nộp lại cho thầy cô" : "📤 Nộp cho thầy cô"}</button>` : ""}
         <button class="big b-listen" id="mEar">🎧 Luyện tai các âm em hay sai</button>
         <button class="small" id="mSee">📋 Xem chi tiết từng đoạn</button></div>
@@ -691,6 +706,13 @@
     else if (h) await openBook(h);
     else { try { await loadLevel(ls.get("ivy-shadow-lv", "B")); } catch (e) { await loadLevel("B"); } B = null; library(); }
     window.scrollTo(0, 0);
+  }
+  /* mở trong Zalo / Facebook / Messenger: micro thường bị chặn → nhắc mở bằng trình duyệt */
+  if (INAPP) {
+    const bar = document.createElement("div"); bar.className = "inapp";
+    bar.innerHTML = `⚠️ Em đang mở trong ${/Zalo/i.test(UA) ? "Zalo" : /Messenger|FBAN|FBAV|FB_IAB|FBIOS/i.test(UA) ? "Facebook/Messenger" : "ứng dụng"} – ghi âm có thể không chạy. Bấm <b>⋯</b> ở góc trên → <b>“Mở bằng trình duyệt”</b> (${IOS ? "Safari" : "Chrome"}). <button type="button">📋 Chép link</button>`;
+    bar.querySelector("button").onclick = async (ev) => { try { await navigator.clipboard.writeText(location.href); ev.target.textContent = "✓ Đã chép – dán vào " + (IOS ? "Safari" : "Chrome"); } catch (e) { prompt("Chép link này rồi dán vào trình duyệt:", location.href); } };
+    document.body.prepend(bar);
   }
   window.addEventListener("beforeunload", (e) => { if (B && Object.keys(takes).length && !(aiRes && aiRes.sent) && assignedFor(B.id).length) { e.preventDefault(); e.returnValue = ""; } });
   fetch(`levels/index.json?v=${VER}`).then((r) => (r.ok ? r.json() : { levels: [] })).catch(() => ({ levels: [] })).then(async (ix) => {

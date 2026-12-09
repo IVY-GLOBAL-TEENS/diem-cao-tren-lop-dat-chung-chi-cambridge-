@@ -153,3 +153,5 @@ header.top .wrap{display:flex;align-items:center;gap:10px;padding-top:12px;paddi
 .eqopts{display:flex;gap:12px;margin:16px 0 6px;flex-wrap:wrap}.eqo{background:#fff;border:2px solid var(--line)!important;color:var(--ink);min-width:120px;justify-content:center}
 .eq-ok{background:var(--okbg)!important;border-color:#9fdcb8!important;color:var(--ok)!important}.eq-bad{background:var(--badbg)!important;border-color:#f3b3b5!important;color:var(--bad)!important}
 .asgl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.asgl a{background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-weight:600;text-decoration:none;color:inherit}
+.inapp{position:sticky;top:0;z-index:50;background:#fff4d6;color:#7a4b00;border-bottom:2px solid #f5c04a;padding:10px 14px;font-size:15px;line-height:1.45}
+.inapp button{margin-left:6px;border:0;border-radius:999px;background:#f5b400;color:#3b2500;font-weight:800;padding:5px 12px;cursor:pointer}
