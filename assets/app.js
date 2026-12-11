@@ -356,10 +356,10 @@
 
   /* ---------- giao diện theo vai trò ---------- */
   const NAV = {
-    hs: (a) => [["#/", "home", "🏠", "Trang chủ"], [a.cls ? `#/hoc-sinh/${a.cls.course}` : "#/", "hoc-sinh", "🎒", "Bài tập"], [a.cls && C[a.cls.course] ? examLink(C[a.cls.course]) : "phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["#/huong-dan", "huong-dan", "❓", "Hướng dẫn"]],
-    gv: () => [["#/", "home", "🏠", "Lớp của tôi"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/giao-vien/game", "game", "🎲", "Game"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"], ["on-chuyen/", "", "🏆", "Ôn chuyên"]],
+    hs: (a) => [["#/", "home", "🏠", "Trang chủ"], [a.cls ? `#/hoc-sinh/${a.cls.course}` : "#/", "hoc-sinh", "🎒", "Bài tập"], [a.cls && C[a.cls.course] ? examLink(C[a.cls.course]) : "phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["bai-tap/luyen-nghe/", "", "🎧", "Luyện nghe"], ["#/huong-dan", "huong-dan", "❓", "Hướng dẫn"]],
+    gv: () => [["#/", "home", "🏠", "Lớp của tôi"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/giao-vien/game", "game", "🎲", "Game"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["bai-tap/luyen-nghe/", "", "🎧", "Luyện nghe"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"], ["on-chuyen/", "", "🏆", "Ôn chuyên"]],
     cv: () => [["#/", "home", "🏠", "Các lớp"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["on-chuyen/", "", "🏆", "Ôn chuyên"]],
-    ql: () => [["#/", "home", "🏠", "Các lớp"], ["#/quan-ly", "quan-ly", "🗝️", "Giáo viên"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/hoc-sinh", "hoc-sinh", "🎒", "Xem như HS"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"], ["on-chuyen/", "", "🏆", "Ôn chuyên"]],
+    ql: () => [["#/", "home", "🏠", "Các lớp"], ["#/quan-ly", "quan-ly", "🗝️", "Giáo viên"], ["#/giao-vien", "giao-vien", "📚", "Giáo án"], ["#/hoc-sinh", "hoc-sinh", "🎒", "Xem như HS"], ["#/shadowing", "shadowing", "🎙️", "Shadowing"], ["bai-tap/luyen-nghe/", "", "🎧", "Luyện nghe"], ["phong-thi/", "", "🎯", "Phòng thi & đề KET"], ["tai-lieu/", "", "📁", "Tài liệu"], ["on-chuyen/", "", "🏆", "Ôn chuyên"]],
   };
   const ALLOW = {
     hs: ["", "hoc-sinh", "cua-em", "shadowing", "tai-khoan", "huong-dan", "dang-nhap"],
