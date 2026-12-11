@@ -22,7 +22,7 @@ const SHEETS = {
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd', 'gio']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc', 'tra_lai', 'tra_luc', 'nop_dau']],
   unit: ['DiemUnit', ['id', 'lop', 'unit', 'ma', 'ho_ten', 'tv', 'np', 'nghe', 'doc', 'nguoi_nhap', 'luc']],
-  web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet', 'luc_dau']],
+  web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet', 'luc_dau', 'ai_luc']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
 const COURSES = { fd: 'FD', bu: 'BU', ko: 'KO', bo: 'BO', pi: 'PI' };
@@ -102,7 +102,7 @@ function doPost(e) {
   const fn = ACTIONS[req.action];
   if (!fn) return json_({ ok: false, error: 'Không rõ thao tác: ' + req.action });
   const lock = LockService.getScriptLock();
-  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1 };
+  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1, regradeShadow: 1, aiTick: 1 };
   try {
     if (!NOLOCK[req.action]) lock.waitLock(20000);
     const out = fn(req) || {};
@@ -581,38 +581,27 @@ const ACTIONS = {
     const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
     if (!x) fail_('Không tìm thấy bài tập.');
     ownClass_(a, x.lop);
-    const rows = rows_('web').filter((r) => r.bai === x.id);
-    const pend = []; // [row, index trong log]
-    rows.forEach((r) => { let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) {} r._log = log; log.forEach((q, i) => { if (q && q.au && !q.t && q.k) pend.push([r, i]); }); });
-    if (!pend.length) return { done: 0, left: 0 };
-    const batch = pend.slice(0, 6), items = [], map = [];
-    batch.forEach(([r, i], j) => {
-      const q = r._log[i];
-      try { const b = DriveApp.getFileById(q.au).getBlob(); items.push({ n: j + 1, text: String(q.k).slice(0, 400), ref: '', data: Utilities.base64Encode(b.getBytes()) }); map.push([r, i]); }
-      catch (e) { q.t = '–'; q.x = 'Không mở được file ghi âm.'; r._dirty = true; }
-    });
-    if (items.length) {
-      const out = scoreShadow_(items);
-      out.pages.forEach((pg, j) => {
-        const [r, i] = map[j], q = r._log[i]; if (!q) return;
-        q.t = pg.score + '/100'; q.ok = pg.score >= 80 ? 1 : 0; q.a = pg.heard || q.a;
-        q.x = 'AI chấm · Đúng từ ' + pg.accuracy + ' · Phát âm ' + pg.pronunciation + ' · Trôi chảy ' + pg.fluency + ' · Giống mẫu ' + pg.prosody + (pg.errors && pg.errors.length ? ' · Lỗi: ' + pg.errors.map((e) => e.word + (e.issue ? ' (' + e.issue + ')' : '')).join('; ') : '');
-        r._dirty = true;
-      });
-    }
-    rows.filter((r) => r._dirty).forEach((r) => {
-      const sc = r._log.map((q) => { const m = String((q && q.t) || '').match(/^(\d+)\/100$/); return m ? +m[1] : null; });
-      const n = r._log.length || 1, pct = Math.round(sc.reduce((t, v) => t + (v || 0), 0) / n);
-      r.diem = pct; r.dung = sc.filter((v) => v != null && v >= 80).length; r.tong = r._log.length; r.cao_nhat = Math.max(pct, +r.cao_nhat || 0);
-      if (!r._log.some((q) => q && q.au && !q.t) && !/AI chấm/.test(String(r.tieu_de))) r.tieu_de = clean_(String(r.tieu_de || 'Shadowing') + ' · AI chấm', 120);
-      r.chi_tiet = JSON.stringify(r._log); delete r._log; delete r._dirty;
-      writeRow_('web', r);
-    });
-    return { done: batch.length, left: pend.length - batch.length };
+    const r = aiQueue_((w) => w.bai === x.id, 6);
+    if (r.cool) fail_('AI đang quá tải (gói miễn phí giới hạn lượt mỗi phút). Cô đợi khoảng 1 phút rồi bấm lại nhé.');
+    return r;
+  },
+  /** Hàng chờ chấm AI: mọi trang đang mở (học sinh / thầy cô) thỉnh thoảng gọi để chấm dần các bản ghi đã nộp.
+   *  Không giữ khoá chung khi đang chờ AI, nên không làm chậm người khác. */
+  aiTick(req) {
+    auth_(req);
+    const cache = CacheService.getScriptCache();
+    if (cache.get('aiNone') || cache.get('aiBusy')) return { done: 0, left: 0 };
+    cache.put('aiBusy', '1', 60);
+    try {
+      const r = aiQueue_(() => true, 4);
+      if (!r.left && !r.cool) cache.put('aiNone', '1', 900);
+      return r;
+    } catch (e) { return { done: 0, left: -1, err: String((e && (e.msg || e.message)) || e).slice(0, 160) }; }
+    finally { cache.remove('aiBusy'); }
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 16 }; },
+  ping() { return { version: 17 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -878,6 +867,7 @@ const ACTIONS = {
       lan: (+(old && old.lan) || 0) + 1, cao_nhat: Math.max(pct, +(old && old.cao_nhat) || 0), luc: now_(), luc_dau: old ? (old.luc_dau || old.luc) : now_(), chi_tiet: det,
     });
     writeRow_('web', o);
+    if (log.some((q) => q.au && !q.t)) CacheService.getScriptCache().remove('aiNone'); // có bản ghi chờ AI chấm
     const mine = rows_('web').filter((r) => r.bai === x.id && r.ma === a.ma).map(webOut_);
     const sub = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
     return { web: mine, submitted: !!sub, assignment: asgOut_(x) };
@@ -1054,7 +1044,7 @@ function scorePct_(v) {
   return null;
 }
 function webOut_(x) {
-  return { id: x.id, aid: x.bai, code: x.ma, key: x.phan, title: x.tieu_de || '', pct: +x.diem || 0, ok: +x.dung || 0, n: +x.tong || 0, of: +x.so_phan || 1, tries: +x.lan || 1, best: +x.cao_nhat || 0, at: str_(x.luc), wait: (() => { try { return JSON.parse(x.chi_tiet || '[]').filter((q) => q && q.au && !q.t).length; } catch (e) { return 0; } })() };
+  return { id: x.id, aid: x.bai, code: x.ma, key: x.phan, title: x.tieu_de || '', pct: +x.diem || 0, ok: +x.dung || 0, n: +x.tong || 0, of: +x.so_phan || 1, tries: +x.lan || 1, best: +x.cao_nhat || 0, at: str_(x.luc), aiAt: String(x.ai_luc || ''), wait: (() => { try { return JSON.parse(x.chi_tiet || '[]').filter((q) => q && q.au && !q.t).length; } catch (e) { return 0; } })() };
 }
 function subOut_(x) {
   let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
@@ -1431,4 +1421,52 @@ function scoreShadow_(items) {
       };
     });
     return { pages: pages, summary: clean_(res.summary, 600), model: res.model };
+}
+
+/** Chấm AI tối đa `limit` đoạn ghi âm Shadowing đang chờ (đã nộp, chưa có điểm) trong các dòng KetQuaWeb thoả filter.
+ *  Gặp giới hạn lượt của gói miễn phí → nghỉ 90 giây (cool). Ghi kết quả trong khoá ngắn để không đè dữ liệu mới. */
+function aiQueue_(filter, limit) {
+  const cache = CacheService.getScriptCache();
+  if (cache.get('aiCool')) return { done: 0, left: 1, cool: true };
+  const P = PropertiesService.getScriptProperties();
+  if (!P.getProperty('AZURE_SPEECH_KEY') && !P.getProperty('GEMINI_API_KEY')) fail_('Máy chủ chưa có khoá chấm phát âm (Azure hoặc Gemini). Vào trang Quản lý → Khoá chấm phát âm để thêm khoá.');
+  const pend = [];
+  rows_('web').filter(filter).forEach((r) => { let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) {} log.forEach((q) => { if (q && q.au && !q.t && q.k) pend.push({ id: r.id, au: q.au, k: String(q.k) }); }); });
+  if (!pend.length) return { done: 0, left: 0 };
+  const batch = pend.slice(0, limit), items = [], res = {};
+  batch.forEach((b) => {
+    try { items.push({ n: items.length + 1, text: b.k.slice(0, 400), ref: '', data: Utilities.base64Encode(DriveApp.getFileById(b.au).getBlob().getBytes()), b: b }); }
+    catch (e) { res[b.au] = { t: '–', x: 'Không mở được file ghi âm.' }; }
+  });
+  if (items.length) {
+    let out;
+    try { out = scoreShadow_(items.map((it) => ({ n: it.n, text: it.text, ref: '', data: it.data }))); }
+    catch (e) {
+      const m = String((e && (e.msg || e.message)) || e);
+      if (/429|quota|RESOURCE_EXHAUSTED|rate|hết lượt|quá tải/i.test(m)) { cache.put('aiCool', '1', 90); return { done: 0, left: pend.length, cool: true }; }
+      throw e;
+    }
+    out.pages.forEach((pg, j) => {
+      const it = items[j]; if (!it) return;
+      res[it.b.au] = { t: pg.score + '/100', ok: pg.score >= 80 ? 1 : 0, a: pg.heard,
+        x: 'AI chấm · Đúng từ ' + pg.accuracy + ' · Phát âm ' + pg.pronunciation + ' · Trôi chảy ' + pg.fluency + ' · Giống mẫu ' + pg.prosody + (pg.errors && pg.errors.length ? ' · Lỗi: ' + pg.errors.map((e) => e.word + (e.issue ? ' (' + e.issue + ')' : '')).join('; ') : '') };
+    });
+  }
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ids = {}; batch.forEach((b) => (ids[b.id] = 1));
+    rows_('web').filter((r) => ids[r.id]).forEach((r) => {
+      let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) { return; }
+      let ch = false;
+      log.forEach((q) => { const v = q && q.au && !q.t && res[q.au]; if (v) { q.t = v.t; if (v.ok != null) q.ok = v.ok; if (v.a) q.a = v.a; q.x = v.x; ch = true; } });
+      if (!ch) return;
+      const sc = log.map((q) => { const m = String((q && q.t) || '').match(/^(\d+)\/100$/); return m ? +m[1] : null; });
+      const pct = Math.round(sc.reduce((t, v) => t + (v || 0), 0) / (log.length || 1));
+      r.diem = pct; r.dung = sc.filter((v) => v != null && v >= 80).length; r.tong = log.length; r.cao_nhat = Math.max(pct, +r.cao_nhat || 0);
+      if (!log.some((q) => q && q.au && !q.t)) { r.ai_luc = now_(); if (!/AI chấm/.test(String(r.tieu_de))) r.tieu_de = clean_(String(r.tieu_de || 'Shadowing') + ' · AI chấm', 120); }
+      r.chi_tiet = JSON.stringify(log);
+      writeRow_('web', r);
+    });
+  } finally { lock.releaseLock(); }
+  return { done: batch.length, left: pend.length - batch.length };
 }

@@ -465,12 +465,21 @@
     const lim = K().isoDay(new Date(Date.now() - 14 * 864e5)), now = nowS();
     const fresh = (j.assignments || []).filter((a) => a.rel && a.rel <= now && a.rel.slice(0, 10) >= lim).map((a) => ({ t: "n", at: a.rel, a, sub: (j.submissions || []).find((x) => x.aid === a.id) || null }));
     const returned = (j.submissions || []).filter((x) => x.ret && x.retAt && A[x.aid]).map((x) => ({ t: "r", at: x.retAt, sub: x, a: A[x.aid] }));
-    const items = graded.filter((g) => !g.sub.ret).concat(fresh, returned).sort((p, q) => (q.at > p.at ? 1 : q.at < p.at ? -1 : 0));
+    const ai = (j.web || []).filter((w) => w.aiAt && A[w.aid]).map((w) => ({ t: "ai", at: w.aiAt, a: A[w.aid], w, sub: (j.submissions || []).find((x) => x.aid === w.aid) || null }));
+    const items = graded.filter((g) => !g.sub.ret).concat(fresh, returned, ai).sort((p, q) => (q.at > p.at ? 1 : q.at < p.at ? -1 : 0));
     notiCache = { items, web: j.web || [] }; notiAt = Date.now(); return notiCache;
   }
   const notiSeen = () => { let v = K().ls.get("dj-noti-seen", "") || ""; if (!v) { v = K().isoDay(new Date(Date.now() - 3 * 864e5)) + " 00:00"; K().ls.set("dj-noti-seen", v); } return v; };
   const notiUnread = (d) => d.items.filter((x) => x.at > notiSeen()).length;
   setInterval(() => { notiAt = 0; bell(); }, 120000);
+  /* hàng chờ AI chấm Shadowing: trang nào đang mở cũng góp sức chấm dần (tối đa 1 lần / 90 giây mỗi máy) */
+  async function aiTick() {
+    const s = K().session && K().session(); if (!s || !K().API) return;
+    const last = +(K().ls.get("ai-tick", 0) || 0); if (Date.now() - last < 90000) return;
+    K().ls.set("ai-tick", Date.now());
+    try { const r = await K().api("aiTick"); if (r && r.done) { notiAt = 0; bell(); } } catch (e) {}
+  }
+  setTimeout(aiTick, 4000); setInterval(aiTick, 100000);
   async function bell() {
     const b = document.getElementById("bellBtn"), n = document.getElementById("bellN"); if (!b) return;
     const s = K().session && K().session();
@@ -484,6 +493,8 @@
     const seen = notiSeen();
     const card = (x, i) => {
       const nw = x.at > seen, a = x.a, ttl = esc(a.title || a.link || "Bài tập");
+      if (x.t === "ai") return `<div class="card nt-card ${nw ? "new" : ""}"><div class="nt-ic">🤖</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>AI đã chấm bài: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
+          <div class="nt-score">Điểm: <b>${x.w.pct}%</b> · đạt ${x.w.ok}/${x.w.n} đoạn</div><button class="btn sm" data-nt="${i}">Xem lại bài em nộp</button></div></div>`;
       if (x.t === "n") return `<div class="card nt-card nt-asg ${nw ? "new" : ""}"><div class="nt-ic">📋</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô giao bài mới: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
           <div>⏳ Hạn nộp: <b>${esc(dayLbl(a.due))}</b> (trước 23:59)</div>${a.note ? `<div class="nt-cmt">📌 ${esc(a.note)}</div>` : ""}
           ${x.sub ? `<span class="muted">✅ Em đã nộp bài này</span>` : `<button class="btn sm primary" data-nt="${i}">Làm bài ngay</button>`}</div></div>`;
