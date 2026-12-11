@@ -253,7 +253,7 @@
     if (w.kind === "ket") return t.set ? t.set.some((i) => i.id === w.id && i.paper === w.part && (!i.pn || !w.pn || i.pn === w.pn)) : t.id === w.id && (!t.part || t.part === w.part);
     if (w.kind === "pet") return t.topic === w.topic && (!t.skill || t.skill === w.skill);
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
-    if (w.kind === "shadow") return t.book === w.book;
+    if (w.kind === "shadow") return t.book === w.book || (!!w.whole && t.book === w.whole); // bài giao cả quyển → nhận từng phần
     if (w.kind === "wb") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.sec || t.sec === w.sec);
     return false;
   }
@@ -262,6 +262,7 @@
     if (w.kind === "ket") return t.set ? t.set.length : t.part ? 1 : 2;
     if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
     if (w.kind === "wb") return t.sec ? 1 : w.ofAll || 1;
+    if (w.kind === "shadow") return t.book === w.book ? 1 : w.parts || 1;
     return 1;
   }
   /* Tổng kết các phần đã làm của 1 học sinh trong 1 bài: {done, of, pct (điểm TB các phần đã làm), prog (% lượng bài đã làm), ok, n} */

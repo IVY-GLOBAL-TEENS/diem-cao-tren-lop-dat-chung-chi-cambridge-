@@ -38,8 +38,26 @@
       else b.nPages = b.pages.length - 1;
       b.cover = b.cover || (b.spr ? "local" : "");
     });
+    d.books = (d.books || []).flatMap(splitBook);
     return d;
   }
+  /* Sách dài (từ 13 trang) chia thành các phần khoảng 7–10 trang để học sinh không phải làm một lúc quá nhiều.
+     Phần i có id "<id sách>~i"; ảnh / âm thanh vẫn lấy theo id sách gốc (b.src). */
+  const PART_MIN = 13, PART_MAX = 10;
+  function splitBook(b) {
+    const nums = [...new Set(b.pages.map((p) => +p.n).filter((n) => n > 0))].sort((x, y) => x - y);
+    if (nums.length < PART_MIN) return [b];
+    const k = Math.ceil(nums.length / PART_MAX), parts = [];
+    for (let i = 0, at = 0; i < k; i++) {
+      const size = Math.ceil((nums.length - at) / (k - i)), set = new Set(nums.slice(at, at + size)); at += size;
+      const pages = b.pages.filter((p) => set.has(+p.n) || (i === 0 && !+p.n));
+      const lo = Math.min(...set), hi = Math.max(...set);
+      parts.push(Object.assign({}, b, { id: `${b.id}~${i + 1}`, src: b.id, whole: b.id, title: `${b.title} · Phần ${i + 1}/${k}`, baseTitle: b.title,
+        part: { i: i + 1, k, lo, hi }, pages, nPages: set.size, words: pages.reduce((t, p) => t + String(p.t || "").split(/\s+/).filter(Boolean).length, 0) }));
+    }
+    return parts;
+  }
+  const srcId = (b) => (b && (b.src || b.id)) || "";
   const levelOf = (id) => { const m = /^([a-z]{1,2})-/.exec(id || ""); const L = m && m[1].toUpperCase(); return L && LEVELS.some((x) => x.L === L) ? L : "B"; };
   async function loadLevel(L) {
     if (!LVC[L]) LVC[L] = fetch(L === "B" ? "books.json?v=202612042130" : `levels/${L}.json?v=${VER}`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((d) => (LVD[L] = prep(d, L))).catch((e) => { delete LVC[L]; throw e; });
@@ -69,7 +87,7 @@
       ASG = (j.assignments || []).filter((a) => a.date <= today).map((a) => ({ a, t: C.parseWork(a.link) })).filter((x) => x.t && x.t.kind === "shadow");
     } catch (e) { ASG = []; }
   }
-  const assignedFor = (id) => ASG.filter((x) => x.t.book === id).map((x) => x.a);
+  const assignedFor = (id) => { const w = (id.match(/^(.*)~\d+$/) || [])[1]; return ASG.filter((x) => x.t.book === id || (w && x.t.book === w)).map((x) => x.a); };
 
   /* ---------------- chữ & so khớp ---------------- */
   const NUM = { 0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve" };
@@ -114,7 +132,7 @@
   const segKey = (id, seg) => `${id}@${seg.s}`;
   const durOf = (p) => refDurs[p.s != null ? segKey(p.a, p) : p.a] || 0;
   let refCancel = null, playTok = 0;
-  const localAudio = (id) => { for (const b of (DATA ? DATA.books : [])) { if (b.spr) continue; const p = b.pages.find((x) => x.a === id); if (p) return `audio/${b.id}/${p.n}.mp3`; } return ""; };
+  const localAudio = (id) => { for (const b of (DATA ? DATA.books : [])) { if (b.spr) continue; const p = b.pages.find((x) => x.a === id); if (p) return `audio/${srcId(b)}/${p.n}.mp3`; } return ""; };
   function playRef(id, rate, seg) {
     if (id && typeof id === "object") { seg = id.s != null ? id : null; id = id.a; }
     if (refCancel) refCancel();
@@ -264,7 +282,7 @@
         <div class="step"><b>4</b><span>Đạt từ <b>${PASS}</b> điểm mỗi trang mới tính là qua. Làm lại bao nhiêu lần cũng được!</span></div></div>
       ${ASG.length ? `<div class="note">📋 Thầy cô đã giao <b>${asgIds.size}</b> quyển. Bản ghi âm của em sẽ gửi cho thầy cô nghe.<div class="asgl">${[...asgIds].map((id) => { const L = levelOf(id), bk = LVD[L] && LVD[L].books.find((x) => x.id === id); return bk ? `<a href="#${esc(id)}">Level ${esc(L)} · ${esc(bk.title)}</a>` : ""; }).join("")}</div></div>` : ""}
       ${LEVELS.length > 1 ? `<div class="lvpick">${CEFR_ORDER.map((c) => { const ls_ = LEVELS.filter((x) => x.cefr === c); return ls_.length ? `<div class="lvg"><span class="cefr">${c}</span>${ls_.map((x) => `<a href="#lv/${x.L}" class="lv ${x.L === LV ? "on" : ""}" title="Level ${x.L} · ${x.n} sách · ${esc(x.lexile || "")}">${x.L}</a>`).join("")}</div>` : ""; }).join("")}</div>
-      <p class="lvnow"><b>Level ${esc(LV)}</b>${lvInfo.cefr ? ` · mức gợi ý <b>${esc(lvInfo.cefr)}</b>` : ""} · ${books.length} sách. <span class="muted">Mẹo: luyện nhại nên chọn thấp hơn trình độ đọc của em 1–2 level để tập trung vào phát âm và ngữ điệu.</span></p>` : ""}
+      <p class="lvnow"><b>Level ${esc(LV)}</b>${lvInfo.cefr ? ` · mức gợi ý <b>${esc(lvInfo.cefr)}</b>` : ""} · ${new Set(books.map((b) => b.whole || b.id)).size} sách${books.some((b) => b.part) ? ` (sách dài chia thành phần 7–10 trang → ${books.length} bài)` : ""}. <span class="muted">Mẹo: luyện nhại nên chọn thấp hơn trình độ đọc của em 1–2 level để tập trung vào phát âm và ngữ điệu.</span></p>` : ""}
       <div class="tools"><input id="q" placeholder="Tìm sách hoặc từ trong sách ở level này… (vd: apple, bus, rain)" value="${esc(q)}">
         <div class="seg">${[["all", "Tất cả"], ["asg", "Được giao"], ["todo", "Chưa đạt"], ["done", "Đã đạt"]].map(([k, l]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${l}</button>`).join("")}</div></div>
       <div class="grid" id="grid"></div>
@@ -282,9 +300,9 @@
       $("grid").innerHTML = list.map((b) => {
         const best = bookBest(b);
         return `<a class="bk" href="#${esc(b.id)}">${asgIds.has(b.id) ? `<span class="badge">📋 Được giao</span>` : ""}
-          <div class="cv">${b.cover ? `<img src="img/${esc(b.id)}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${b.spr ? "" : thumb(b.cover, 400)}'}else this.remove()">` : "📗"}</div>
+          <div class="cv">${b.cover ? `<img src="img/${esc(srcId(b))}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${b.spr ? "" : thumb(b.cover, 400)}'}else this.remove()">` : "📗"}</div>
           <div class="bd"><h3>${esc(b.title)}</h3><span class="s1">“${esc((b.pages[1] || b.pages[0]).t)}”</span>
-          <span class="mt">${b.nPages} trang · ${b.words} từ${best != null ? `<span class="best sc-${cls(best)}">${best}</span>` : ""}</span></div></a>`;
+          <span class="mt">${b.part ? `Trang ${b.part.lo}–${b.part.hi} · ` : ""}${b.nPages} trang · ${b.words} từ${best != null ? `<span class="best sc-${cls(best)}">${best}</span>` : ""}</span></div></a>`;
       }).join("") || `<p class="muted">Không có sách nào khớp.</p>`;
     };
     $("q").oninput = (e) => { q = e.target.value; draw(); };
@@ -297,7 +315,9 @@
   const optEcho = () => ls.get("ivy-shadow-opt", { mode: "echo", rate: 1 });
   async function openBook(id) {
     try { await loadLevel(levelOf(id)); } catch (e) { app.innerHTML = `<p class="err" style="padding:40px 0">Không tải được sách. Em tải lại trang nhé.</p>`; return; }
-    B = DATA.books.find((b) => b.id === id); if (B && LEVELS.some((x) => x.L === LV)) ls.set("ivy-shadow-lv", LV); autoNext = true;
+    B = DATA.books.find((b) => b.id === id);
+    if (!B) { const p1 = DATA.books.find((b) => b.whole === id); if (p1) { location.replace("#" + p1.id); return; } } // sách đã chia phần
+    if (B && LEVELS.some((x) => x.L === LV)) ls.set("ivy-shadow-lv", LV); autoNext = true;
     if (!B) { location.hash = ""; return; }
     document.title = `Shadowing · ${B.title}`;
     cur = 0; takes = {}; aiRes = { byN: {}, summary: "", err: "", left: null }; refDurs = {}; summaryShown = false;
@@ -354,13 +374,13 @@
     $("rec").onclick = () => (busy ? stopFn && stopFn() : takeTurn(false));
   }
   const REPO = "IVY-GLOBAL-TEENS/diem-cao-tren-lop-dat-chung-chi-cambridge-";
-  const sprUrl = (b) => `https://raw.githubusercontent.com/${REPO}/raz-media-${b.level.toLowerCase()}/${encodeURIComponent(b.id)}.jpg`;
+  const sprUrl = (b) => `https://raw.githubusercontent.com/${REPO}/raz-media-${b.level.toLowerCase()}/${encodeURIComponent(srcId(b))}.jpg`;
   function sprHTML(b, p) {
     const S = b.spr, r = S.p[String(p.n || 1)] || S.p["1"]; if (!r) return "";
     const [y, h] = r, pos = S.h > h ? (y / (S.h - h)) * 100 : 0;
     return `<div class="spr" role="img" aria-label="${esc(p.label)}" style="--ar:${(S.w / h).toFixed(4)};background-image:url('${sprUrl(b)}');background-position:0 ${pos.toFixed(3)}%"></div>`;
   }
-  const pageImg = (b, p) => (p.n ? `pages/${encodeURIComponent(b.id)}/${p.n}.jpg` : `img/${encodeURIComponent(b.id)}.jpg`);
+  const pageImg = (b, p) => (p.n ? `pages/${encodeURIComponent(srcId(b))}/${p.n}.jpg` : `img/${encodeURIComponent(srcId(b))}.jpg`);
   let autoNext = false;
   function go(i) { if (busy) return; stopRef(); autoNext = true; cur = Math.max(0, Math.min(B.pages.length - 1, i)); renderBook(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function sentHTML(t, marks) {
@@ -620,7 +640,7 @@
         return { q: `${p.label}: ${p.t}`, k: p.t, a: !t ? "(chưa ghi âm)" : a ? a.heard : q ? q.said || "(máy chưa nghe rõ)" : "(đã ghi âm – chưa có điểm)", ok: v == null ? null : v >= PASS, t: v == null ? "" : `${v}/100`, au: fileIds[i] || undefined,
           x: a ? `Đúng từ ${a.accuracy} · Phát âm ${a.pronunciation} · Trôi chảy ${a.fluency} · Giống mẫu ${a.prosody}${a.errors && a.errors.length ? " · Lỗi: " + a.errors.map((e) => e.word + (e.issue ? " (" + e.issue + ")" : "")).join("; ") : ""}` : q ? `Điểm máy: đúng từ ${q.acc}%, tốc độ ${q.flu}%` : "" };
       });
-      await C.reportWork({ kind: "shadow", book: B.id }, { key: "book", title: `Shadowing · ${B.title}${T.allAI ? " · AI chấm" : ""}`, pct: T.pct, ok: T.ok, n: T.n, log });
+      await C.reportWork({ kind: "shadow", book: B.id, whole: B.whole, parts: B.part ? B.part.k : 1 }, { key: B.part ? "book~" + B.part.i : "book", title: `Shadowing · ${B.title}${T.allAI ? " · AI chấm" : ""}`, pct: T.pct, ok: T.ok, n: T.n, log });
       aiRes.sent = true; say(T.waitN ? `✓ Đã nộp ghi âm cho thầy cô. AI sẽ chấm ${T.waitN} đoạn còn lại và báo điểm cho em ở mục 🔔 Thông báo. Em bấm “Nộp bài” ở khung bài tập để hoàn tất nhé.` : "✓ Đã gửi điểm và ghi âm cho thầy cô. Em bấm “Nộp bài” ở khung bài tập để hoàn tất nhé.");
       if (T.waitN) C.api("aiTick").catch(() => {}); // bắt đầu chấm hàng chờ ngay btn.textContent = "✓ Đã gửi"; drawAI();
     } catch (e) { say("⚠️ " + (e.message || "Gửi chưa được, em thử lại nhé.")); btn.disabled = false; }
@@ -669,7 +689,7 @@
           return { q: `${p.label}: ${p.t}`, k: p.t, a: !t ? "(chưa ghi âm)" : a ? a.heard : q ? q.said || "(máy chưa nghe rõ)" : "(đã ghi âm – chưa có điểm)", ok: v == null ? null : v >= PASS, t: v == null ? "" : `${v}/100`, au: fileIds[i] || undefined,
             x: a ? `Đúng từ ${a.accuracy} · Phát âm ${a.pronunciation} · Trôi chảy ${a.fluency} · Giống mẫu ${a.prosody}${a.errors && a.errors.length ? " · Lỗi: " + a.errors.map((e) => e.word + (e.issue ? " (" + e.issue + ")" : "")).join("; ") : ""}` : q ? `Điểm máy: đúng từ ${q.acc}%, tốc độ ${q.flu}%` : "" };
         });
-        await C.reportWork({ kind: "shadow", book: B.id }, { key: "book", title: `Shadowing · ${B.title}${ai ? " · AI chấm" : ""}`, pct, ok: scored.filter((v) => v != null && v >= PASS).length, n, log });
+        await C.reportWork({ kind: "shadow", book: B.id, whole: B.whole, parts: B.part ? B.part.k : 1 }, { key: B.part ? "book~" + B.part.i : "book", title: `Shadowing · ${B.title}${ai ? " · AI chấm" : ""}`, pct, ok: scored.filter((v) => v != null && v >= PASS).length, n, log });
         aiRes.sent = true;
       }
       drawAI(); drawDots(); if (takes[cur]) showResult(takes[cur]);
