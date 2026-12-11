@@ -1161,15 +1161,17 @@
         const LU = window.LN_UNITS || [];
         if (!LU.length) { body.innerHTML = `<p class="muted">Chưa tải được bài Luyện nghe.</p>`; return; }
         const LA = [["mcq", "Nghe hiểu", "❓"], ["gap", "Điền từ", "✏️"], ["dict", "Chép chính tả", "🎧"], ["ord", "Xếp câu", "🧩"], ["qk", "Nghe nhanh", "⚡"]];
-        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài nghe hội thoại A1 có giọng đọc: mỗi Unit 5 dạng bài, máy chấm ngay, kết quả từng câu tự gửi cho thầy cô. Giao cả Unit hoặc từng dạng bài.</p>` + (LU.map((u) => {
-          if (!hit(`${u.n} ${u.t} ${u.vn} ${LA.map((a) => a[1]).join(" ")}`)) return "";
-          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.n)} · ${esc(u.t)}</b><small>${esc(u.vn)} · 5 dạng bài</small></summary>
-            <button class="pk-item whole" data-lu="${u.id}"><span>🗂️</span><b>Cả ${esc(u.n)}</b><small>Em làm lần lượt 5 dạng: ${LA.map((a) => a[1]).join(" · ")}</small></button>
-            ${LA.map(([k, n, ic]) => `<button class="pk-item" data-lu="${u.id}" data-la="${k}"><span>${ic}</span><b>${n}</b><small>${esc(u.n)} · ${esc(u.t)}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`);
+        const LAof = (u) => (u.goc ? u.acts.map((a) => [a.k, a.n, a.t === "rep" ? "🗣️" : "🎧"]) : LA);
+        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài nghe A1 có giọng đọc (Unit "audio sách" dùng audio gốc Headway phát từ Drive): máy chấm ngay, kết quả từng câu tự gửi cho thầy cô. Giao cả Unit hoặc từng dạng bài.</p>` + (LU.map((u) => {
+          const A = LAof(u);
+          if (!hit(`${u.n} ${u.t} ${u.vn} ${A.map((a) => a[1]).join(" ")}`)) return "";
+          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.n)} · ${esc(u.t)}</b><small>${esc(u.vn)} · ${A.length} dạng bài</small></summary>
+            <button class="pk-item whole" data-lu="${u.id}"><span>🗂️</span><b>Cả ${esc(u.n)}</b><small>Em làm lần lượt ${A.length} dạng: ${esc(A.map((a) => a[1]).join(" · "))}</small></button>
+            ${A.map(([k, n, ic]) => `<button class="pk-item" data-lu="${u.id}" data-la="${k}"><span>${ic}</span><b>${esc(n)}</b><small>${esc(u.n)} · ${esc(u.t)}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`);
         body.querySelectorAll("[data-lu]").forEach((b) => (b.onclick = () => {
-          const u = LU.find((x) => x.id === b.dataset.lu), a = LA.find((x) => x[0] === b.dataset.la);
+          const u = LU.find((x) => x.id === b.dataset.lu), A = LAof(u), a = A.find((x) => x[0] === b.dataset.la);
           pick({ title: `Luyện nghe ${u.n} · ${a ? a[1] : u.t}`, link: `${base}bai-tap/luyen-nghe/?u=${u.id}${a ? "&act=" + a[0] : ""}`,
-            note: a ? `Mở bài Luyện nghe ${u.n} "${u.t}", nghe cả bài ít nhất 2 lần rồi làm dạng ${a[1]} – kết quả tự gửi cho thầy cô.` : `Làm đủ 5 dạng bài Luyện nghe ${u.n} "${u.t}" (${LA.map((x) => x[1]).join(", ")}) – mỗi dạng xong sẽ tự gửi kết quả cho thầy cô.` });
+            note: a ? `Mở bài Luyện nghe ${u.n} "${u.t}", nghe audio rồi làm dạng ${a[1]} – kết quả tự gửi cho thầy cô.` : `Làm đủ ${A.length} dạng bài Luyện nghe ${u.n} "${u.t}" (${A.map((x) => x[1]).join(", ")}) – mỗi dạng xong sẽ tự gửi kết quả cho thầy cô.` });
         }));
       } else if (tab === "buoi") {
         const today = K().isoDay(new Date());

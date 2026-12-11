@@ -47,3 +47,31 @@ window.LN_UNITS=[
  dict:[0,2,6,9],ord:[1,7],
  qk:{h:'Nghe câu và chọn từ em nghe được.',it:[{s:'I love pizza.',o:['love','like','hate'],a:0},{s:"She doesn't like coffee.",o:['likes',"doesn't like",'loves'],a:1},{s:'My brother hates cats.',o:['likes','loves','hates'],a:2},{s:'Look at those birds.',o:['this','that','these','those'],a:3},{s:'Is this your bag?',o:['this','that','these','those'],a:0},{s:'These shoes are fantastic!',o:['this','that','these','those'],a:2}]}}
 ];
+
+/* Unit "Hello!" dùng AUDIO GỐC sách Headway Beginner Unit 1 (12 track) – audio để trên Drive của trung tâm,
+ * KHÔNG đưa file vào repo công khai. Trang phát bằng trình phát Drive (drive.google.com/file/d/<id>/preview).
+ * Chỉ dùng các track có đáp án là cụm từ ngắn thông dụng; track hội thoại để nghe & nhắc lại.
+ * acts: t = loại (pick: chọn · write: nghe viết · order: xếp từ · rep: nghe & nhắc lại, tính hoàn thành). */
+window.LN_UNITS.unshift({
+  id: "hello", goc: true, n: "Unit 1", t: "Hello! (audio sách)", vn: "Audio gốc Headway Beginner Unit 1: chào hỏi, a/an, số 1–10, số nhiều -s",
+  drive: { 1: "12bI8FDxBy-rl3iHtjIusNZm230WXe2nl", 2: "1PvgCJdhzhDxyQmN8mEUgEcV408M4opE5", 3: "1EInO61A-i4L96etLUHVasn3HCpPI8OoA", 4: "1OqULuwEtcYAw32PYizn6cm5IKhm_uKs_",
+    5: "1TIKXjgdD5X4Ekv7cx6_5VcY51xZtE7Da", 6: "1TT3gEfvp1F_XiJK7YmkZZ2RLAbqxTtTE", 7: "1Q4lskKGFK501L4fIsHqmFTbwqxsumi7k", 8: "19KmTEPqtNy5HLFY1YpHTtqOnxldH8NtD",
+    9: "1-HnWfYNirJV9w4pcle1sVt34WexM0GnJ", 10: "1RlmyqXvTXjhmTFgnFrAE_fiQtXZiSU2B", 11: "1I4-pJms_VsbJJnosLqgeftX0NMCWbiL1", 12: "1MeJr7n1h4dU_82Lnd9DOFOHx5LJv7NJn" },
+  acts: [
+    { k: "t6", n: "Chào theo buổi", t: "pick", tr: [6], h: "Nghe 4 đoạn hội thoại ngắn. Mỗi đoạn, người nói chào thế nào?",
+      it: [["Đoạn 1", ["Good morning!", "Good afternoon!", "Goodbye!", "Goodnight!"], 0], ["Đoạn 2", ["Good morning!", "Good afternoon!", "Goodbye!", "Goodnight!"], 1],
+           ["Đoạn 3", ["Good morning!", "Good afternoon!", "Goodbye!", "Goodnight!"], 2], ["Đoạn 4", ["Good morning!", "Good afternoon!", "Goodbye!", "Goodnight!"], 3]] },
+    { k: "t7", n: "Xếp cụm từ", t: "order", tr: [7], h: "Nghe rồi bấm các thẻ từ theo đúng thứ tự để thành câu em nghe được.",
+      it: ["How are you today?", "A coffee, please.", "Have a nice day.", "See you later.", "Sleep well.", "And you."] },
+    { k: "t8", n: "a hay an?", t: "write", tr: [8], h: "Nghe và viết 12 cụm từ (a/an + đồ vật) theo đúng thứ tự em nghe.",
+      it: ["a book", "a phone", "a photo", "a bike", "a sandwich", "a house", "a laptop", "a bag", "a watch", "a bus", "an apple", "an umbrella"] },
+    { k: "t11", n: "Số nhiều", t: "write", tr: [11], h: "Nghe và viết 9 cụm từ số nhiều (viết số bằng chữ hoặc bằng số đều được).",
+      it: ["five books", "three bikes", "eight houses", "six umbrellas", "nine photos", "four laptops", "seven watches", "ten apples", "two sandwiches"] },
+    { k: "t12", n: "Đuôi -s đọc thế nào?", t: "pick", tr: [12], h: "Nghe cách đọc đuôi số nhiều, rồi chọn: /s/, /z/ hay /ɪz/.",
+      it: [["books", ["/s/", "/z/", "/ɪz/"], 0], ["bags", ["/s/", "/z/", "/ɪz/"], 1], ["buses", ["/s/", "/z/", "/ɪz/"], 2], ["phones", ["/s/", "/z/", "/ɪz/"], 1],
+           ["laptops", ["/s/", "/z/", "/ɪz/"], 0], ["watches", ["/s/", "/z/", "/ɪz/"], 2], ["apples", ["/s/", "/z/", "/ɪz/"], 1], ["houses", ["/s/", "/z/", "/ɪz/"], 2],
+           ["bikes", ["/s/", "/z/", "/ɪz/"], 0], ["photos", ["/s/", "/z/", "/ɪz/"], 1], ["sandwiches", ["/s/", "/z/", "/ɪz/"], 2], ["umbrellas", ["/s/", "/z/", "/ɪz/"], 1]] },
+    { k: "rep", n: "Nghe & nhắc lại", t: "rep", tr: [1, 2, 3, 4, 5, 9, 10], h: "Nghe từng track, dừng lại sau mỗi câu và nói theo thật to. Xong track nào thì tick track đó.",
+      it: ["Track 1: Giới thiệu tên", "Track 2: Hỏi và nói tên", "Track 3: Giới thiệu bạn (This is…)", "Track 4: Nice to meet you", "Track 5: How are you?", "Track 9: What's this in English?", "Track 10: Số 1–10"] }
+  ]
+});

@@ -8,7 +8,7 @@ const U = window.LN_UNITS;
 function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(36); }
 const out = new Map(), bad = [];
 const add = (voice, text) => { const id = voice + "_" + hash(voice + "|" + text); out.set(id, { id, voice, text }); };
-U.forEach((u) => {
+U.filter((u) => !u.goc).forEach((u) => {
   u.L.forEach((l, i) => { const sp = u.sp[l[0]]; if (!sp) bad.push(`${u.id} câu ${i}: không có người nói ${l[0]}`); else add(sp[1], l[2] || l[1]); });
   u.qk.it.forEach((it) => add(u.qv, it.s));
   [...u.gap.map((g) => g[0]), ...u.dict, ...u.ord].forEach((i) => { if (!u.L[i]) bad.push(`${u.id}: chỉ số câu ${i} không tồn tại`); });
