@@ -309,7 +309,7 @@ function panelGoc(){
  <p style="margin:0">Mỗi dạng bài có trình phát audio của track tương ứng. Bấm ▶ trong trình phát, nghe hết track rồi làm bài; nghe lại bao nhiêu lần cũng được. Nếu trình phát báo cần đăng nhập, em đăng nhập tài khoản Google rồi tải lại trang.</p>
  <div class="tabs" role="tablist" id="tb"></div><div id="ab"></div>`;
  tabs();body();}
-const drv=(tr,lab)=>`<div class="item"><b>${lab||'Track '+tr}</b><iframe src="https://drive.google.com/file/d/${esc(cur.drive[tr])}/preview" allow="autoplay" loading="lazy" title="Audio track ${tr}" style="width:100%;max-width:520px;height:64px;border:0;border-radius:12px;background:var(--soft)"></iframe></div>`;
+const drv=(tr,lab)=>`<div class="item"><b>${lab||'Track '+tr}</b><iframe src="https://drive.google.com/file/d/${esc(cur.drive[tr])}/preview" allow="autoplay" loading="lazy" title="Audio track ${tr}" style="width:100%;max-width:520px;height:110px;border:0;border-radius:12px;background:var(--soft)"></iframe></div>`;
 function rGoc(ab){
  const a=cur.acts.find(x=>x.k===act);if(!a)return;
  const fin=(pct,ok,n,log)=>setScore(a.k,pct,ok,n,log);
