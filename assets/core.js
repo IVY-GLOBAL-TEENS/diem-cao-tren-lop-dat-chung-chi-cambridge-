@@ -236,6 +236,7 @@
    * Phòng thi ảo / Kho đề KET / Kho đề PET gọi reportWork(w, res) khi học sinh làm xong một phần:
    *   w   = {kind:"unit", lv, u, act, sec, ofSec, ofAll} | {kind:"ket", id, part} | {kind:"pet", topic, skill, ofSkill, ofAll} | {kind:"room", ex, sk} | {kind:"shadow", book}
    *         | {kind:"wb", lv, u, sec, ofAll}  (Workbook online bai-tap/workbook/?lv=a1&u=3&sec=G)
+   *         | {kind:"nghe", u, act, ofAll}  (Luyện nghe Bridge-up bai-tap/luyen-nghe/?u=u1&act=dict)
    *   res = {key, title, pct, ok, n, log:[{q, a, k, ok}]}  (log: từng câu – câu hỏi, em trả lời, đáp án, đúng/sai)
    * Kết quả lưu vào mọi bài được giao có link khớp; giáo viên xem điểm từng phần và từng câu. */
   const BASE = ((document.currentScript && document.currentScript.src) || "").replace(/assets\/core\.js.*$/, "");
@@ -245,6 +246,7 @@
     if (/\/phong-thi\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u")) return { kind: "unit", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), act: u.searchParams.get("act") || "", sec: u.searchParams.get("sec") || "" };
     if (/\/phong-thi\/shadowing\/(index\.html)?$/.test(u.pathname) && u.hash.length > 1) return { kind: "shadow", book: decodeURIComponent(u.hash.slice(1)).split(/[/?]/)[0] };
     if (/\/bai-tap\/workbook\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u") != null) return { kind: "wb", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), sec: u.searchParams.get("sec") || "" };
+    if (/\/bai-tap\/luyen-nghe\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("u")) return { kind: "nghe", u: u.searchParams.get("u"), act: u.searchParams.get("act") || "" };
     return null;
   }
   function workMatch(t, w) {
@@ -255,6 +257,7 @@
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
     if (w.kind === "shadow") return t.book === w.book || (!!w.whole && t.book === w.whole); // bài giao cả quyển → nhận từng phần
     if (w.kind === "wb") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.sec || t.sec === w.sec);
+    if (w.kind === "nghe") return t.u === w.u && (!t.act || t.act === w.act);
     return false;
   }
   function partsOf(t, w) {
@@ -262,6 +265,7 @@
     if (w.kind === "ket") return t.set ? t.set.length : t.part ? 1 : 2;
     if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
     if (w.kind === "wb") return t.sec ? 1 : w.ofAll || 1;
+    if (w.kind === "nghe") return t.act ? 1 : w.ofAll || 1;
     if (w.kind === "shadow") return t.book === w.book ? 1 : w.parts || 1;
     return 1;
   }
