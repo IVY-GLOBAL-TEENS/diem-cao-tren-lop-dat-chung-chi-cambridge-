@@ -56,7 +56,7 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16
   <div>
    <span class="tag">Lớp Bridge-up · A1</span>
    <h1>Listening Lab: nghe, chép, hiểu</h1>
-   <p>6 unit luyện nghe. Mỗi unit có 1 bài nghe và 5 dạng bài: trắc nghiệm, điền từ, chép chính tả, xếp câu, nghe nhanh. Làm lại bao nhiêu lần cũng được, máy chấm điểm ngay. Bài thầy cô giao sẽ tự gửi kết quả khi em làm xong mỗi dạng bài.</p>
+   <p>7 lesson luyện nghe. Mỗi lesson có bài nghe và các dạng bài: trắc nghiệm, điền từ, chép chính tả, xếp câu, nghe nhanh. Làm lại bao nhiêu lần cũng được, máy chấm điểm ngay. Bài thầy cô giao sẽ tự gửi kết quả khi em làm xong mỗi dạng bài.</p>
    <div class="ctrl">
     <span style="font-size:15px">Tốc độ đọc:</span>
     <div class="seg" id="speed">
@@ -91,7 +91,7 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16
 </style>
 <section class="band" style="padding-bottom:8px">
  <div class="wrap">
-  <h2 style="font-size:28px;margin-bottom:14px">Chọn unit</h2>
+  <h2 style="font-size:28px;margin-bottom:14px">Chọn lesson</h2>
   <div class="units" id="units"></div>
  </div>
 </section>
@@ -208,7 +208,7 @@ $('#units').addEventListener('click',e=>{const b=e.target.closest('.u');if(!b)re
 function panel(){
  if(cur.goc)return panelGoc();
  const names=[...new Set(cur.L.map(l=>cur.sp[l[0]][0]))].join(' & ');
- $('#panel').innerHTML=`<div class="head"><h2>${cur.n}: ${esc(cur.t)}</h2><span class="score" id="us">Điểm unit: ${unitPct(cur)}%</span></div>
+ $('#panel').innerHTML=`<div class="head"><h2>${cur.n}: ${esc(cur.t)}</h2><span class="score" id="us">Điểm lesson: ${unitPct(cur)}%</span></div>
  <p class="hint" style="margin-top:8px">${esc(cur.vn)}. Nhân vật: ${esc(names)}.</p>
  <p style="margin:0">Bước 1: nghe cả bài ít nhất 2 lần, <b>chưa nhìn lời</b>. Bước 2: làm 5 dạng bài bên dưới. Bước 3: mở lời bài để nghe lại và đọc theo.</p>
  <div class="player"><button class="pri" id="pa">▶ Nghe cả bài</button><button class="sec" id="ps">■ Dừng</button><button class="ghost" id="pt">Hiện lời bài</button></div>
@@ -221,7 +221,7 @@ function panel(){
 function tabs(){const t=$('#tb');if(!t)return;const s=SC[cur.id]||{};
  t.innerHTML=actsOf(cur).map(([k,n],i)=>`<button role="tab" data-a="${k}" aria-selected="${k===act}">${i+1}. ${n}<em>${s[k]!=null?s[k]+'%':''}</em></button>`).join('');
  t.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;stop();act=b.dataset.a;tabs();body()};
- const us=$('#us');if(us)us.textContent='Điểm unit: '+unitPct(cur)+'%';}
+ const us=$('#us');if(us)us.textContent='Điểm lesson: '+unitPct(cur)+'%';}
 const pbtn=(i,lab)=>`<button class="mini" data-p="${i}" aria-label="Nghe">▶</button>${lab?`<span class="fb">${lab}</span>`:''}`;
 const finish=(pct,msg)=>`<div class="done"><span>${msg||'Kết quả'}: ${pct}%</span><button class="sec" data-redo>Làm lại</button></div>`;
 function body(){const ab=$('#ab');ab.onclick=null;ab.oninput=null;
@@ -304,7 +304,7 @@ const qkPct=()=>Math.round(cur.qk.it.filter((_,i)=>S.qk[i].ok).length/cur.qk.it.
 
 /* ---------- unit dùng audio gốc (phát từ Drive) ---------- */
 function panelGoc(){
- $('#panel').innerHTML=`<div class="head"><h2>${cur.n}: ${esc(cur.t)}</h2><span class="score" id="us">Điểm unit: ${unitPct(cur)}%</span></div>
+ $('#panel').innerHTML=`<div class="head"><h2>${cur.n}: ${esc(cur.t)}</h2><span class="score" id="us">Điểm lesson: ${unitPct(cur)}%</span></div>
  <p class="hint" style="margin-top:8px">${esc(cur.vn)}.</p>
  <p style="margin:0">Mỗi dạng bài có trình phát audio của track tương ứng. Bấm ▶ trong trình phát, nghe hết track rồi làm bài; nghe lại bao nhiêu lần cũng được. Nếu trình phát báo cần đăng nhập, em đăng nhập tài khoản Google rồi tải lại trang.</p>
  <div class="tabs" role="tablist" id="tb"></div><div id="ab"></div>`;
@@ -314,11 +314,44 @@ function rGoc(ab){
  const a=cur.acts.find(x=>x.k===act);if(!a)return;
  const fin=(pct,ok,n,log)=>setScore(a.k,pct,ok,n,log);
  let st=S[a.k];
- if(a.t==='rep'){st=S[a.k]=st||{};
-  ab.innerHTML=`<p class="hint">${esc(a.h)}</p>`+a.tr.map((tr,i)=>`${drv(tr,a.it[i])}<label class="row" style="margin:-4px 0 6px"><input type="checkbox" data-rp="${i}" ${st[i]?'checked':''} style="width:22px;height:22px"> Em đã nghe và nhắc lại track này</label>`).join('')+
-   (a.tr.every((_,i)=>st[i])?finish(100,a.n):'');
-  ab.onclick=e=>{const c=e.target.closest('[data-rp]');if(!c)return;st[+c.dataset.rp]=c.checked;const n=a.tr.filter((_,i)=>st[i]).length;
-   if(n===a.tr.length)fin(100,n,n,a.it.map(x=>({q:x,a:'đã nghe',k:'',ok:true})));rGoc(ab)};return}
+ if(a.t==='rep'){st=S[a.k]=st||{rec:{}};
+  const recd=i=>!!st.rec[i],all=()=>a.tr.every((_,i)=>recd(i));
+  ab.innerHTML=`<p class="hint">${esc(a.h)}</p><ol class="hint" style="margin:-6px 0 14px;padding-left:20px"><li>Bấm ▶ nghe track, dừng sau mỗi câu và nói theo thật to.</li><li>Nghe lại thêm 1 lần rồi bấm <b>● Thu âm</b>, tự nói lại cả track (có thể vừa nghe vừa nói theo).</li><li>Nghe lại bài thu của em. Chưa ưng thì thu lại. Thu xong hết thì bấm <b>Gửi bài thu âm cho thầy cô</b>. Phần này không chấm điểm.</li></ol>`+
+   a.tr.map((tr,i)=>`${drv(tr,a.it[i])}<div class="row" style="margin:-4px 0 10px"><button class="${st.on===i?'pri':'sec'}" data-rc="${i}">${st.on===i?'■ Dừng thu':recd(i)?'● Thu lại':'● Thu âm'}</button>${recd(i)?`<audio controls src="${st.rec[i].url}" style="height:40px;max-width:100%"></audio><span class="fb g">Đã thu</span>`:st.on===i?'<span class="fb r">Đang thu… nói to và rõ nhé</span>':'<span class="fb">Chưa thu</span>'}</div>`).join('')+
+   `<div class="done"><span>Đã thu ${a.tr.filter((_,i)=>recd(i)).length}/${a.tr.length} track</span><button class="pri" id="rsend" ${a.tr.some((_,i)=>recd(i))?'':'disabled'}>Gửi bài thu âm cho thầy cô</button></div><p class="fb" id="rmsg">${st.msg||''}</p>`;
+  ab.onclick=async e=>{
+   const c=e.target.closest('[data-rc]');
+   if(c){const i=+c.dataset.rc;
+    if(st.on===i){try{st.r.stop()}catch(x){}return}
+    if(st.on!=null)return;
+    if(!navigator.mediaDevices||!window.MediaRecorder){st.msg='Máy này chưa thu âm được trên trình duyệt. Em dùng Chrome hoặc Safari bản mới nhé.';return rGoc(ab)}
+    let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){st.msg='Không bật được micro. Em cho phép trình duyệt dùng micro rồi thử lại nhé.';return rGoc(ab)}
+    const t=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus","audio/webm"].find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||'';
+    const r=new MediaRecorder(stream,t?{mimeType:t}:undefined),ch=[];
+    r.ondataavailable=ev=>ev.data&&ev.data.size&&ch.push(ev.data);
+    r.onstop=()=>{stream.getTracks().forEach(x=>x.stop());const m=(r.mimeType||t||'audio/webm').split(';')[0],ext=m.includes('mp4')?'m4a':m.includes('ogg')?'ogg':'webm';
+     const f=new File(ch,`luyen-nghe-${cur.id}-track${a.tr[i]}.${ext}`,{type:m});if(st.rec[i])URL.revokeObjectURL(st.rec[i].url);st.rec[i]={f,url:URL.createObjectURL(f),sent:false};st.on=null;st.r=null;st.msg='';
+     if(all())fin(100,a.tr.length,a.tr.length,a.it.map(x=>({q:x,a:'đã thu âm',k:'',ok:true})));rGoc(ab)};
+    r.start(1000);st.r=r;st.on=i;st.msg='';rGoc(ab);return}
+   if(e.target.id==='rsend'){const b=e.target;b.disabled=true;
+    const say=t=>{st.msg=t;const m=$('#rmsg');if(m)m.textContent=t};
+    try{const K=IC(),ss=K&&K.session&&K.session();
+     if(!K||!K.API||!ss||ss.role!=='hs'){say('Em cần đăng nhập tài khoản học sinh thì mới gửi được bài thu âm. Em vẫn nghe lại được bài thu của mình.');b.disabled=false;return}
+     const j=await K.myAsg(true),today=K.isoDay(new Date());
+     const hits=(j.assignments||[]).filter(x=>x.date<=today&&K.workMatch(K.parseWork(x.link),{kind:'nghe',u:cur.id,act:'rep'}));
+     if(!hits.length){say('Thầy cô chưa giao bài này cho lớp em nên chưa gửi được. Em cứ luyện và nghe lại bài thu nhé.');b.disabled=false;return}
+     const toB64=bl=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(bl)});
+     const idx=a.tr.map((_,i)=>i).filter(recd);
+     for(const asg of hits){const up=[];
+      for(let n=0;n<idx.length;n++){const f=st.rec[idx[n]].f;say(`Đang tải lên ${n+1}/${idx.length}…`);
+       const mime=(f.type||'').split(';')[0]||'audio/webm',s0=await K.api('upStart',{aid:asg.id,name:f.name,mime,size:f.size}),CH=s0.chunk||2621440;let got=null;
+       for(let off=0;off<f.size;off+=CH){const r=await K.api('upChunk',{uid:s0.uid,start:off,data:await toB64(f.slice(off,Math.min(f.size,off+CH)))});if(r.done){got=r.file;break}}
+       if(!got)throw new Error('Tải lên chưa xong, em thử lại nhé.');up.push(got)}
+      const old=(j.submissions||[]).find(x=>x.aid===asg.id),keep=((old&&old.files)||[]).filter(x=>!/^luyen-nghe-/.test(x.name||''));
+      await K.api('submit',{aid:asg.id,files:keep.concat(up).slice(-15),text:old?old.text||'':'',note:`Ghi âm Nghe & nhắc lại ${cur.n}: ${idx.length}/${a.tr.length} track`,keepImg:!!(old&&old.img)})}
+     idx.forEach(i=>st.rec[i].sent=true);say(`Đã gửi ${idx.length} bài thu âm cho thầy cô. Thầy cô sẽ nghe và nhận xét trong mục Bài tập của em.`)}
+    catch(x){say('Chưa gửi được: '+(x.message||x)+'. Em thử lại nhé.')}
+    b.disabled=false}};return}
  const head=`<p class="hint">${esc(a.h)}</p>`+a.tr.map(tr=>drv(tr)).join('');
  if(a.t==='pick'){st=S[a.k]=st||{};const done=()=>a.it.every((_,i)=>st[i]&&st[i].done);
   ab.innerHTML=head+a.it.map((q,i)=>`<div class="item"><b>${i+1}. ${esc(q[0])}</b><div class="row">${q[1].map((o,j)=>{const c=st[i]&&st[i].tried.includes(j)?(j===q[2]?'ok':'no'):'';return`<button class="opt ${c}" data-q="${i}" data-o="${j}">${esc(o)}</button>`}).join('')}</div></div>`).join('')+

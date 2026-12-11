@@ -1162,7 +1162,7 @@
         if (!LU.length) { body.innerHTML = `<p class="muted">Chưa tải được bài Luyện nghe.</p>`; return; }
         const LA = [["mcq", "Nghe hiểu", "❓"], ["gap", "Điền từ", "✏️"], ["dict", "Chép chính tả", "🎧"], ["ord", "Xếp câu", "🧩"], ["qk", "Nghe nhanh", "⚡"]];
         const LAof = (u) => (u.goc ? u.acts.map((a) => [a.k, a.n, a.t === "rep" ? "🗣️" : "🎧"]) : LA);
-        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài nghe A1 có giọng đọc (Unit "audio sách" dùng audio gốc Headway phát từ Drive): máy chấm ngay, kết quả từng câu tự gửi cho thầy cô. Giao cả Unit hoặc từng dạng bài.</p>` + (LU.map((u) => {
+        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài nghe A1 có giọng đọc (Lesson "audio sách" dùng audio gốc Headway phát từ Drive): máy chấm ngay, kết quả từng câu tự gửi cho thầy cô. Giao cả lesson hoặc từng dạng bài; dạng "Nhắc lại & thu âm" học sinh gửi bài thu cho thầy cô nghe, không chấm điểm.</p>` + (LU.map((u) => {
           const A = LAof(u);
           if (!hit(`${u.n} ${u.t} ${u.vn} ${A.map((a) => a[1]).join(" ")}`)) return "";
           return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.n)} · ${esc(u.t)}</b><small>${esc(u.vn)} · ${A.length} dạng bài</small></summary>
