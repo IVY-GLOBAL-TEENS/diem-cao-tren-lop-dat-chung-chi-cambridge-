@@ -866,8 +866,8 @@ const ACTIONS = {
       dung: Math.max(0, Math.floor(+req.ok || 0)), tong: Math.max(0, Math.floor(+req.n || 0)), so_phan: Math.max(1, Math.min(200, Math.floor(+req.of || 1))),
       lan: (+(old && old.lan) || 0) + 1, cao_nhat: Math.max(pct, +(old && old.cao_nhat) || 0), luc: now_(), luc_dau: old ? (old.luc_dau || old.luc) : now_(), chi_tiet: det,
     });
+    shadowVolume_(o); // Shadowing chấm khối lượng: đoạn nào có ghi âm là tính đã đọc
     writeRow_('web', o);
-    if (log.some((q) => q.au && !q.t)) CacheService.getScriptCache().remove('aiNone'); // có bản ghi chờ AI chấm
     const mine = rows_('web').filter((r) => r.bai === x.id && r.ma === a.ma).map(webOut_);
     const sub = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
     return { web: mine, submitted: !!sub, assignment: asgOut_(x) };
@@ -1336,7 +1336,10 @@ function azureScore_(key, region, items) {
     });
     const ref = words.filter((w) => w.e !== 'Insertion');
     const acc = cl(top.CompletenessScore != null ? top.CompletenessScore : 100) , pron = cl(top.AccuracyScore), flu = cl(top.FluencyScore);
-    const pros = top.ProsodyScore != null ? cl(top.ProsodyScore) : flu;
+    // câu ngắn (≤ 4 từ, như sách level thấp): Azure chấm ngữ điệu/trôi chảy thiếu tin cậy, hay cho thấp dù em đọc đúng → lấy điểm cao nhất trong ngữ điệu, trôi chảy, phát âm
+    const shortS = ref.length <= 4;
+    let pros = top.ProsodyScore != null ? cl(top.ProsodyScore) : flu;
+    if (shortS) pros = Math.max(pros, flu, pron);
     let score = Math.round(0.2 * acc + 0.45 * pron + 0.15 * flu + 0.2 * pros);
     if (acc < 60) score = Math.min(score, acc);
     if (pron < 50) score = Math.min(score, pron + 10);
@@ -1423,50 +1426,34 @@ function scoreShadow_(items) {
     return { pages: pages, summary: clean_(res.summary, 600), model: res.model };
 }
 
-/** Chấm AI tối đa `limit` đoạn ghi âm Shadowing đang chờ (đã nộp, chưa có điểm) trong các dòng KetQuaWeb thoả filter.
- *  Gặp giới hạn lượt của gói miễn phí → nghỉ 90 giây (cool). Ghi kết quả trong khoá ngắn để không đè dữ liệu mới. */
-function aiQueue_(filter, limit) {
-  const cache = CacheService.getScriptCache();
-  if (cache.get('aiCool')) return { done: 0, left: 1, cool: true };
-  const P = PropertiesService.getScriptProperties();
-  if (!P.getProperty('AZURE_SPEECH_KEY') && !P.getProperty('GEMINI_API_KEY')) fail_('Máy chủ chưa có khoá chấm phát âm (Azure hoặc Gemini). Vào trang Quản lý → Khoá chấm phát âm để thêm khoá.');
-  const pend = [];
-  rows_('web').filter(filter).forEach((r) => { let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) {} log.forEach((q) => { if (q && q.au && !q.t && q.k) pend.push({ id: r.id, au: q.au, k: String(q.k) }); }); });
-  if (!pend.length) return { done: 0, left: 0 };
-  const batch = pend.slice(0, limit), items = [], res = {};
-  batch.forEach((b) => {
-    try { items.push({ n: items.length + 1, text: b.k.slice(0, 400), ref: '', data: Utilities.base64Encode(DriveApp.getFileById(b.au).getBlob().getBytes()), b: b }); }
-    catch (e) { res[b.au] = { t: '–', x: 'Không mở được file ghi âm.' }; }
+/** Shadowing CHẤM KHỐI LƯỢNG: đoạn nào học sinh có ghi âm (hoặc đã có điểm cũ) là tính "Đã đọc".
+ *  Điểm bài = % số đoạn đã đọc. Sửa trực tiếp dòng KetQuaWeb r (chưa ghi). Trả về true nếu có thay đổi. */
+function shadowVolume_(r) {
+  if (!/^Shadowing/.test(String(r.tieu_de || ''))) return false;
+  let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) { return false; }
+  if (!log.length) return false;
+  const before = r.chi_tiet + '|' + r.diem + '|' + r.tieu_de;
+  let read = 0;
+  log.forEach((q) => {
+    if (!q) return;
+    const did = !!q.au || /^\d+\/100$|Đã đọc/.test(String(q.t || ''));
+    if (did) { read++; q.t = 'Đã đọc'; q.ok = 1; q.x = ''; if (!q.a || /chưa có điểm|chưa nghe rõ|AI/.test(String(q.a))) q.a = '(đã đọc – nghe ghi âm)'; }
+    else { q.ok = 0; q.t = undefined; }
   });
-  if (items.length) {
-    let out;
-    try { out = scoreShadow_(items.map((it) => ({ n: it.n, text: it.text, ref: '', data: it.data }))); }
-    catch (e) {
-      const m = String((e && (e.msg || e.message)) || e);
-      if (/429|quota|RESOURCE_EXHAUSTED|rate|hết lượt|quá tải/i.test(m)) { cache.put('aiCool', '1', 90); return { done: 0, left: pend.length, cool: true }; }
-      throw e;
-    }
-    out.pages.forEach((pg, j) => {
-      const it = items[j]; if (!it) return;
-      res[it.b.au] = { t: pg.score + '/100', ok: pg.score >= 80 ? 1 : 0, a: pg.heard,
-        x: 'AI chấm · Đúng từ ' + pg.accuracy + ' · Phát âm ' + pg.pronunciation + ' · Trôi chảy ' + pg.fluency + ' · Giống mẫu ' + pg.prosody + (pg.errors && pg.errors.length ? ' · Lỗi: ' + pg.errors.map((e) => e.word + (e.issue ? ' (' + e.issue + ')' : '')).join('; ') : '') };
-    });
-  }
+  const pct = Math.round((read / log.length) * 100);
+  r.diem = pct; r.dung = read; r.tong = log.length; r.cao_nhat = Math.max(pct, +r.cao_nhat || 0);
+  r.tieu_de = clean_(String(r.tieu_de || 'Shadowing').replace(/ · AI chấm/g, '').replace(/ · chấm khối lượng/g, '') + ' · chấm khối lượng', 120);
+  r.chi_tiet = JSON.stringify(log);
+  return before !== r.chi_tiet + '|' + r.diem + '|' + r.tieu_de;
+}
+
+/** Trước đây: hàng chờ AI chấm phát âm. Nay Shadowing chấm khối lượng → chỉ chuyển các bài đã nộp (kể cả bài cũ
+ *  đang "chưa có điểm" / 0%) sang tính theo số đoạn đã đọc. Không cần khoá AI. */
+function aiQueue_(filter, limit) {
   const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let done = 0;
   try {
-    const ids = {}; batch.forEach((b) => (ids[b.id] = 1));
-    rows_('web').filter((r) => ids[r.id]).forEach((r) => {
-      let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) { return; }
-      let ch = false;
-      log.forEach((q) => { const v = q && q.au && !q.t && res[q.au]; if (v) { q.t = v.t; if (v.ok != null) q.ok = v.ok; if (v.a) q.a = v.a; q.x = v.x; ch = true; } });
-      if (!ch) return;
-      const sc = log.map((q) => { const m = String((q && q.t) || '').match(/^(\d+)\/100$/); return m ? +m[1] : null; });
-      const pct = Math.round(sc.reduce((t, v) => t + (v || 0), 0) / (log.length || 1));
-      r.diem = pct; r.dung = sc.filter((v) => v != null && v >= 80).length; r.tong = log.length; r.cao_nhat = Math.max(pct, +r.cao_nhat || 0);
-      if (!log.some((q) => q && q.au && !q.t)) { r.ai_luc = now_(); if (!/AI chấm/.test(String(r.tieu_de))) r.tieu_de = clean_(String(r.tieu_de || 'Shadowing') + ' · AI chấm', 120); }
-      r.chi_tiet = JSON.stringify(log);
-      writeRow_('web', r);
-    });
+    rows_('web').filter(filter).forEach((r) => { if (shadowVolume_(r)) { writeRow_('web', r); done++; } });
   } finally { lock.releaseLock(); }
-  return { done: batch.length, left: pend.length - batch.length };
+  return { done: done, left: 0 };
 }

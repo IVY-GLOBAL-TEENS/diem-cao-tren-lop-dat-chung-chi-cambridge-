@@ -567,14 +567,14 @@
   const driveView = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
   /* Ảnh hướng dẫn thầy cô đính kèm bài tập – bấm để xem to */
   const guideView = (a, small) => (a && (a.guide || []).length ? `<div class="gd-imgs ${small ? "sm" : ""}">${small ? "" : `<b class="gd-h">🖼️ Ảnh hướng dẫn của thầy cô <small class="muted">· bấm để xem to</small></b>`}${a.guide.map((f) => `<img src="${driveThumb(f.id, small ? 200 : 800)}" data-big="${driveThumb(f.id, 2000)}" alt="Ảnh hướng dẫn" loading="lazy">`).join("")}</div>` : "");
-  /* giáo viên: AI chấm các đoạn ghi âm Shadowing học sinh đã nộp mà chưa có điểm */
+  /* giáo viên: tính điểm khối lượng cho các bài Shadowing đã nộp mà chưa có điểm (bài nộp từ bản cũ) */
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("#aiRegrade"); if (!b || b.disabled) return;
     const msg = document.getElementById("aiRgMsg"); b.disabled = true; let done = 0;
     try {
       for (let k = 0; k < 60; k++) {
         const r = await K().api("regradeShadow", { aid: b.dataset.aid });
-        done += r.done; if (msg) msg.textContent = ` Đã chấm ${done} đoạn${r.left ? `, còn ${r.left}…` : " ✓"}`;
+        done += r.done; if (msg) msg.textContent = ` Đã tính lại ${done} bài${r.left ? `, còn ${r.left}…` : " ✓"}`;
         if (!r.left || !r.done) break;
       }
       if (msg) msg.textContent += " – đang tải lại…"; setTimeout(() => { document.querySelectorAll(".dj-modal, .modal").forEach((m) => m.remove()); window.dispatchEvent(new HashChangeEvent("hashchange")); }, 1200);
@@ -954,7 +954,7 @@
       let legacy = "";
       const m = modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(aa ? aa.title || aa.link : "")} · nộp ${esc(ago(x.at))}</span></div></div>
         <div id="mvBox">${mediaView(x, "")}</div>
-        ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div>${(() => { const w = wrows(x.aid, x.code).reduce((t, r) => t + (r.wait || 0), 0); return w ? `<div class="ai-wait">🎙️ Có <b>${w}</b> đoạn ghi âm Shadowing chưa được chấm. <button class="btn sm primary" id="aiRegrade" data-aid="${esc(x.aid)}">🤖 AI chấm ngay</button><span class="muted" id="aiRgMsg"></span></div>` : ""; })()}<div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
+        ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div>${(() => { const w = wrows(x.aid, x.code).reduce((t, r) => t + (r.wait || 0), 0); return w ? `<div class="ai-wait">🎙️ Có <b>${w}</b> đoạn ghi âm Shadowing chưa được tính điểm. <button class="btn sm primary" id="aiRegrade" data-aid="${esc(x.aid)}">✓ Tính điểm theo khối lượng</button><span class="muted" id="aiRgMsg"></span></div>` : ""; })()}<div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
         <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm <small class="muted">(thang 10 · để trống nếu chỉ nhận xét)</small><span class="g10"><input id="gScore" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="${esc(ten(x.score))}" placeholder="VD: 8.5"><b>/ 10</b><em id="gPct"></em></span>${x.score && ten(x.score) === "" ? `<small class="muted">Điểm cũ: ${esc(x.score)}</small>` : ""}</label></div><label class="field">Nhận xét<textarea id="gCmt" class="g-cmt" rows="6" maxlength="2000" placeholder="VD: Phát âm rõ, cần nói to hơn. Em chú ý âm cuối /s/ ở các từ số nhiều…">${esc(x.comment)}</textarea></label>
         <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>
         <div class="card sm-retf" id="rBox"></div>`, "wide");
