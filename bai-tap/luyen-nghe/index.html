@@ -56,7 +56,7 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16
   <div>
    <span class="tag">Lớp Bridge-up · A1</span>
    <h1>Listening Lab: nghe, chép, hiểu</h1>
-   <p>7 lesson luyện nghe. Mỗi lesson có bài nghe và các dạng bài: trắc nghiệm, điền từ, chép chính tả, xếp câu, nghe nhanh. Làm lại bao nhiêu lần cũng được, máy chấm điểm ngay. Bài thầy cô giao sẽ tự gửi kết quả khi em làm xong mỗi dạng bài.</p>
+   <p>Các lesson luyện nghe thầy cô giao cho em. Mỗi lesson có bài nghe và các dạng bài: trắc nghiệm, điền từ, chép chính tả, xếp câu, nghe nhanh. Làm lại bao nhiêu lần cũng được, máy chấm điểm ngay. Bài thầy cô giao sẽ tự gửi kết quả khi em làm xong mỗi dạng bài.</p>
    <div class="ctrl">
     <span style="font-size:15px">Tốc độ đọc:</span>
     <div class="seg" id="speed">
@@ -203,7 +203,8 @@ const setScore=(k,v,ok,n,log)=>{(SC[cur.id]=SC[cur.id]||{})[k]=Math.max(v,(SC[cu
 const unitPct=u=>{const s=SC[u.id]||{},A=actsOf(u);return Math.round(A.reduce((t,[k])=>t+(s[k]||0),0)/A.length)};
 
 /* ---------- render ---------- */
-function units(){$('#units').innerHTML=U.map(u=>`<button class="u" data-u="${u.id}" aria-pressed="${u===cur}"><small>${u.n}</small><b>${esc(u.t)}</b><small>${esc(u.vn)}</small><span class="bar"><i style="width:${unitPct(u)}%"></i></span></button>`).join('')}
+let VIS=U;
+function units(){$('#units').innerHTML=VIS.map(u=>`<button class="u" data-u="${u.id}" aria-pressed="${u===cur}"><small>${u.n}</small><b>${esc(u.t)}</b><small>${esc(u.vn)}</small><span class="bar"><i style="width:${unitPct(u)}%"></i></span></button>`).join('')}
 $('#units').addEventListener('click',e=>{const b=e.target.closest('.u');if(!b)return;stop();cur=U.find(u=>u.id===b.dataset.u);act=actsOf(cur)[0][0];S={};units();panel();$('#panel').scrollIntoView({behavior:'smooth',block:'start'})});
 function panel(){
  if(cur.goc)return panelGoc();
@@ -378,7 +379,20 @@ function rGoc(ab){
    const s=st[+b.dataset.o];if(s.res===true)return;s.res=null;if(b.dataset.back!=null)s.got.splice(+b.dataset.back,1);else s.got.push(+b.dataset.k);rGoc(ab)}}
 }
 
-units();panel();
+/* Học sinh chỉ thấy các lesson thầy cô đã giao (đã tới ngày giao); giáo viên, quản lý thấy tất cả */
+(async()=>{
+ const K=IC(),ss=K&&K.session&&K.session();
+ if(K&&K.API&&ss&&ss.role==='hs'){
+  $('#units').innerHTML='<p class="hint">Đang tải bài thầy cô giao…</p>';$('#panel').innerHTML='';
+  let err=false;
+  try{const j=await K.myAsg(true),today=K.isoDay(new Date());
+   const ids=new Set((j.assignments||[]).filter(a=>a.date<=today).map(a=>K.parseWork(a.link)).filter(t=>t&&t.kind==='nghe').map(t=>t.u));
+   VIS=U.filter(u=>ids.has(u.id))}catch(e){VIS=[];err=true}
+  if(!VIS.length){$('#units').innerHTML=`<p class="hint" style="font-size:17px">${err?'Chưa tải được danh sách bài. Em kiểm tra mạng rồi tải lại trang nhé.':'Thầy cô chưa giao bài luyện nghe nào cho lớp em. Khi có bài, lesson sẽ hiện ở đây.'}</p>`;$('#panel').style.display='none';return}
+  if(!VIS.includes(cur)){cur=VIS[0];act=actsOf(cur)[0][0]}
+ }
+ units();panel();
+})();
 }
 </script>
 </body>
