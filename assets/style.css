@@ -1004,3 +1004,4 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .wk-mx th.wk-ah{text-transform:none;letter-spacing:0}
 .wk-c .wk-q{font-size:14px;font-weight:800}
 .wk-mx thead th{color:#fff}
+.ai-wait{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#eef3ff;border:2px dashed #9db0ff;font-size:14.5px}

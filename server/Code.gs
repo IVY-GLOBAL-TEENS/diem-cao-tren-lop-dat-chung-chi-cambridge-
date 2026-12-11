@@ -569,60 +569,50 @@ const ACTIONS = {
     const used = +(cache.get(ck) || 0), LIM = a.vai_tro === 'hs' ? 400 : 2000; // tính theo số câu (đoạn) được chấm
     if (used + items.length > LIM) fail_('Hôm nay em đã dùng hết ' + LIM + ' lượt chấm AI. Mai em chấm tiếp nhé – điểm nhận dạng trên máy vẫn dùng được.');
     cache.put(ck, String(used + items.length), 21600);
-    if (az) {
-      const out = azureScore_(az, P.getProperty('AZURE_SPEECH_REGION') || 'southeastasia', items);
-      if (out) return { pages: out, summary: '', model: 'azure-pronunciation', left: LIM - used - items.length };
-      if (!key) fail_('Chưa chấm được phát âm (Azure không trả lời). Em thử lại sau ít phút nhé.');
-    }
+    const out = scoreShadow_(items);
+    out.left = LIM - used - items.length;
+    return out;
+  },
 
-    const parts = [{ text: SHADOW_PROMPT_ }];
-    items.forEach((it) => {
-      parts.push({ text: '### PAGE ' + it.n + '\nTARGET TEXT: "' + it.text + '"' });
-      const ref = it.ref ? refAudio_(it.ref) : '';
-      if (ref) { parts.push({ text: 'MODEL RECORDING (native reference) for page ' + it.n + ':' }); parts.push({ inline_data: { mime_type: 'audio/mpeg', data: ref } }); }
-      parts.push({ text: 'STUDENT RECORDING for page ' + it.n + ':' });
-      parts.push({ inline_data: { mime_type: 'audio/wav', data: it.data } });
+  /** Giáo viên: AI chấm các bản ghi Shadowing học sinh đã nộp nhưng chưa có điểm (lấy file ghi âm trên Drive).
+   *  Mỗi lần gọi chấm tối đa 6 đoạn; trả về số đoạn còn lại để trang web gọi tiếp. */
+  regradeShadow(req) {
+    const a = auth_(req, ['gv', 'ql', 'cv']);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x) fail_('Không tìm thấy bài tập.');
+    ownClass_(a, x.lop);
+    const rows = rows_('web').filter((r) => r.bai === x.id);
+    const pend = []; // [row, index trong log]
+    rows.forEach((r) => { let log = []; try { log = JSON.parse(r.chi_tiet || '[]'); } catch (e) {} r._log = log; log.forEach((q, i) => { if (q && q.au && !q.t && q.k) pend.push([r, i]); }); });
+    if (!pend.length) return { done: 0, left: 0 };
+    const batch = pend.slice(0, 6), items = [], map = [];
+    batch.forEach(([r, i], j) => {
+      const q = r._log[i];
+      try { const b = DriveApp.getFileById(q.au).getBlob(); items.push({ n: j + 1, text: String(q.k).slice(0, 400), ref: '', data: Utilities.base64Encode(b.getBytes()) }); map.push([r, i]); }
+      catch (e) { q.t = '–'; q.x = 'Không mở được file ghi âm.'; r._dirty = true; }
     });
-    const body = {
-      contents: [{ role: 'user', parts: parts }],
-      generationConfig: { temperature: 0.1, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: SHADOW_SCHEMA_ },
-    };
-    let res = null, lastErr = '';
-    for (const m of geminiModels_(key)) {
-      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
-        method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body),
+    if (items.length) {
+      const out = scoreShadow_(items);
+      out.pages.forEach((pg, j) => {
+        const [r, i] = map[j], q = r._log[i]; if (!q) return;
+        q.t = pg.score + '/100'; q.ok = pg.score >= 80 ? 1 : 0; q.a = pg.heard || q.a;
+        q.x = 'AI chấm · Đúng từ ' + pg.accuracy + ' · Phát âm ' + pg.pronunciation + ' · Trôi chảy ' + pg.fluency + ' · Giống mẫu ' + pg.prosody + (pg.errors && pg.errors.length ? ' · Lỗi: ' + pg.errors.map((e) => e.word + (e.issue ? ' (' + e.issue + ')' : '')).join('; ') : '');
+        r._dirty = true;
       });
-      const code = r.getResponseCode();
-      if (code === 200) {
-        try {
-          const j = JSON.parse(r.getContentText());
-          const txt = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || '').join('');
-          res = JSON.parse(txt); res.model = m; break;
-        } catch (e) { lastErr = 'AI trả lời không đúng dạng'; continue; }
-      }
-      lastErr = 'Gemini ' + code + ': ' + r.getContentText().slice(0, 160);
-      if (code === 400 && !/not found|not supported/i.test(r.getContentText())) break;
     }
-    if (!res) fail_('Chưa chấm AI được (' + lastErr + '). Em thử lại sau ít phút nhé.');
-    const cl = (v) => Math.max(0, Math.min(100, Math.round(+v || 0)));
-    const byN = {}; (res.pages || []).forEach((p) => (byN[Math.floor(+p.n || 0)] = p));
-    const pages = items.map((it) => {
-      const p = byN[it.n] || {};
-      const acc = cl(p.accuracy), pron = cl(p.pronunciation), flu = cl(p.fluency), pros = cl(p.prosody);
-      let score = Math.round(0.2 * acc + 0.45 * pron + 0.15 * flu + 0.2 * pros);
-      if (acc < 60) score = Math.min(score, acc);
-      if (pron < 50) score = Math.min(score, pron + 10);
-      return {
-        n: it.n, score: score, accuracy: acc, pronunciation: pron, fluency: flu, prosody: pros, heard: clean_(p.heard, 400),
-        errors: (Array.isArray(p.errors) ? p.errors : []).slice(0, 2).map((e) => ({ word: clean_(e.word, 40), issue: clean_(e.issue, 160), ipa: clean_(e.ipa, 60), tip: clean_(e.tip, 220) })),
-        comment: clean_(p.comment, 400),
-      };
+    rows.filter((r) => r._dirty).forEach((r) => {
+      const sc = r._log.map((q) => { const m = String((q && q.t) || '').match(/^(\d+)\/100$/); return m ? +m[1] : null; });
+      const n = r._log.length || 1, pct = Math.round(sc.reduce((t, v) => t + (v || 0), 0) / n);
+      r.diem = pct; r.dung = sc.filter((v) => v != null && v >= 80).length; r.tong = r._log.length; r.cao_nhat = Math.max(pct, +r.cao_nhat || 0);
+      if (!r._log.some((q) => q && q.au && !q.t) && !/AI chấm/.test(String(r.tieu_de))) r.tieu_de = clean_(String(r.tieu_de || 'Shadowing') + ' · AI chấm', 120);
+      r.chi_tiet = JSON.stringify(r._log); delete r._log; delete r._dirty;
+      writeRow_('web', r);
     });
-    return { pages: pages, summary: clean_(res.summary, 600), model: res.model, left: LIM - used - items.length };
+    return { done: batch.length, left: pend.length - batch.length };
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 15 }; },
+  ping() { return { version: 16 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -1064,7 +1054,7 @@ function scorePct_(v) {
   return null;
 }
 function webOut_(x) {
-  return { id: x.id, aid: x.bai, code: x.ma, key: x.phan, title: x.tieu_de || '', pct: +x.diem || 0, ok: +x.dung || 0, n: +x.tong || 0, of: +x.so_phan || 1, tries: +x.lan || 1, best: +x.cao_nhat || 0, at: str_(x.luc) };
+  return { id: x.id, aid: x.bai, code: x.ma, key: x.phan, title: x.tieu_de || '', pct: +x.diem || 0, ok: +x.dung || 0, n: +x.tong || 0, of: +x.so_phan || 1, tries: +x.lan || 1, best: +x.cao_nhat || 0, at: str_(x.luc), wait: (() => { try { return JSON.parse(x.chi_tiet || '[]').filter((q) => q && q.au && !q.t).length; } catch (e) { return 0; } })() };
 }
 function subOut_(x) {
   let files = []; try { files = x.tep ? JSON.parse(x.tep) : []; } catch (e) {}
@@ -1384,4 +1374,61 @@ function azureScore_(key, region, items) {
       comment: clean_(comment, 400), words: ref.map((w) => ({ w: w.w, s: w.s, e: w.e })),
     };
   });
+}
+
+/** Chấm phát âm các đoạn ghi âm: Azure Speech (nếu có khoá), không thì Gemini. items: [{n, text, ref, data(base64 wav)}] */
+function scoreShadow_(items) {
+    const P = PropertiesService.getScriptProperties();
+    const az = P.getProperty('AZURE_SPEECH_KEY'), key = P.getProperty('GEMINI_API_KEY');
+    if (!az && !key) fail_('Máy chủ chưa có khoá chấm phát âm (Azure hoặc Gemini). Vào trang Quản lý → Khoá chấm phát âm để thêm khoá.');
+    if (az) {
+      const out = azureScore_(az, P.getProperty('AZURE_SPEECH_REGION') || 'southeastasia', items);
+      if (out) return { pages: out, summary: '', model: 'azure-pronunciation' };
+      if (!key) fail_('Chưa chấm được phát âm (Azure không trả lời). Em thử lại sau ít phút nhé.');
+    }
+
+    const parts = [{ text: SHADOW_PROMPT_ }];
+    items.forEach((it) => {
+      parts.push({ text: '### PAGE ' + it.n + '\nTARGET TEXT: "' + it.text + '"' });
+      const ref = it.ref ? refAudio_(it.ref) : '';
+      if (ref) { parts.push({ text: 'MODEL RECORDING (native reference) for page ' + it.n + ':' }); parts.push({ inline_data: { mime_type: 'audio/mpeg', data: ref } }); }
+      parts.push({ text: 'STUDENT RECORDING for page ' + it.n + ':' });
+      parts.push({ inline_data: { mime_type: 'audio/wav', data: it.data } });
+    });
+    const body = {
+      contents: [{ role: 'user', parts: parts }],
+      generationConfig: { temperature: 0.1, maxOutputTokens: 8192, responseMimeType: 'application/json', responseSchema: SHADOW_SCHEMA_ },
+    };
+    let res = null, lastErr = '';
+    for (const m of geminiModels_(key)) {
+      const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { 'x-goog-api-key': key }, payload: JSON.stringify(body),
+      });
+      const code = r.getResponseCode();
+      if (code === 200) {
+        try {
+          const j = JSON.parse(r.getContentText());
+          const txt = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map((p) => p.text || '').join('');
+          res = JSON.parse(txt); res.model = m; break;
+        } catch (e) { lastErr = 'AI trả lời không đúng dạng'; continue; }
+      }
+      lastErr = 'Gemini ' + code + ': ' + r.getContentText().slice(0, 160);
+      if (code === 400 && !/not found|not supported/i.test(r.getContentText())) break;
+    }
+    if (!res) fail_('Chưa chấm AI được (' + lastErr + '). Em thử lại sau ít phút nhé.');
+    const cl = (v) => Math.max(0, Math.min(100, Math.round(+v || 0)));
+    const byN = {}; (res.pages || []).forEach((p) => (byN[Math.floor(+p.n || 0)] = p));
+    const pages = items.map((it) => {
+      const p = byN[it.n] || {};
+      const acc = cl(p.accuracy), pron = cl(p.pronunciation), flu = cl(p.fluency), pros = cl(p.prosody);
+      let score = Math.round(0.2 * acc + 0.45 * pron + 0.15 * flu + 0.2 * pros);
+      if (acc < 60) score = Math.min(score, acc);
+      if (pron < 50) score = Math.min(score, pron + 10);
+      return {
+        n: it.n, score: score, accuracy: acc, pronunciation: pron, fluency: flu, prosody: pros, heard: clean_(p.heard, 400),
+        errors: (Array.isArray(p.errors) ? p.errors : []).slice(0, 2).map((e) => ({ word: clean_(e.word, 40), issue: clean_(e.issue, 160), ipa: clean_(e.ipa, 60), tip: clean_(e.tip, 220) })),
+        comment: clean_(p.comment, 400),
+      };
+    });
+    return { pages: pages, summary: clean_(res.summary, 600), model: res.model };
 }

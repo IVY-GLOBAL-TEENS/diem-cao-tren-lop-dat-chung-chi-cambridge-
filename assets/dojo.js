@@ -556,6 +556,19 @@
   const driveView = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
   /* Ảnh hướng dẫn thầy cô đính kèm bài tập – bấm để xem to */
   const guideView = (a, small) => (a && (a.guide || []).length ? `<div class="gd-imgs ${small ? "sm" : ""}">${small ? "" : `<b class="gd-h">🖼️ Ảnh hướng dẫn của thầy cô <small class="muted">· bấm để xem to</small></b>`}${a.guide.map((f) => `<img src="${driveThumb(f.id, small ? 200 : 800)}" data-big="${driveThumb(f.id, 2000)}" alt="Ảnh hướng dẫn" loading="lazy">`).join("")}</div>` : "");
+  /* giáo viên: AI chấm các đoạn ghi âm Shadowing học sinh đã nộp mà chưa có điểm */
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("#aiRegrade"); if (!b || b.disabled) return;
+    const msg = document.getElementById("aiRgMsg"); b.disabled = true; let done = 0;
+    try {
+      for (let k = 0; k < 60; k++) {
+        const r = await K().api("regradeShadow", { aid: b.dataset.aid });
+        done += r.done; if (msg) msg.textContent = ` Đã chấm ${done} đoạn${r.left ? `, còn ${r.left}…` : " ✓"}`;
+        if (!r.left || !r.done) break;
+      }
+      if (msg) msg.textContent += " – đang tải lại…"; setTimeout(() => { document.querySelectorAll(".dj-modal, .modal").forEach((m) => m.remove()); window.dispatchEvent(new HashChangeEvent("hashchange")); }, 1200);
+    } catch (err) { if (msg) msg.textContent = " " + srvMsg(err); b.disabled = false; }
+  });
   document.addEventListener("click", (e) => { const im = e.target.closest(".gd-imgs img[data-big]"); if (im) { e.preventDefault(); e.stopPropagation(); lightbox(im.dataset.big); } }, true);
   const drivePrev = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
   const ago = (at) => { const m = String(at || "").match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/); if (!m) return fmtAt(at); const d = new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]); const s = (Date.now() - d) / 1000; if (s < 60) return "vừa xong"; if (s < 3600) return Math.floor(s / 60) + " phút trước"; if (s < 86400) return Math.floor(s / 3600) + " giờ trước"; if (s < 7 * 86400) return Math.floor(s / 86400) + " ngày trước"; return fmtAt(at); };
@@ -888,7 +901,7 @@
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
       const a = asg.find((x) => x.id === cur);
       const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
-      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)}${a.time ? " " + a.time : ""} · hạn ${dayLbl(a.due)}</span>${relLater(a) ? `<span class="pf-sched">⏰ Hẹn giờ: học sinh sẽ thấy bài và nhận thông báo lúc ${a.time} ${dayLbl(a.date)}</span>` : ""}<h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}${guideView(a, true)}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}${K().parseTarget(a.link) ? `<span style="--kc:${a.lock ? "#e5484d" : "#13a35a"}">${a.lock ? "🔒 Đang khoá quyền làm" : "🔓 Đang mở quyền làm"} · ${MODE_LBL[a.mode || ""]}</span>` : ""}</div></div>${RO ? "" : `<div class="pf-hb">${K().parseTarget(a.link) ? `<button class="btn sm" id="pfLock">${a.lock ? "🔓 Mở quyền làm" : "🔒 Khoá quyền làm"}</button>` : ""}<button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
+      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)}${a.time ? " " + a.time : ""} · hạn ${dayLbl(a.due)}</span>${relLater(a) ? `<span class="pf-sched">⏰ Hẹn giờ: học sinh sẽ thấy bài và nhận thông báo lúc ${a.time} ${dayLbl(a.date)}</span>` : ""}<h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}${guideView(a, true)}${(() => { const w = web.filter((r) => r.aid === a.id).reduce((t, r) => t + (r.wait || 0), 0); return w ? `<div class="ai-wait">🎙️ Có <b>${w}</b> đoạn ghi âm Shadowing chưa được chấm. <button class="btn sm primary" id="aiRegrade" data-aid="${esc(a.id)}">🤖 AI chấm ngay</button><span class="muted" id="aiRgMsg"></span></div>` : ""; })()}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}${K().parseTarget(a.link) ? `<span style="--kc:${a.lock ? "#e5484d" : "#13a35a"}">${a.lock ? "🔒 Đang khoá quyền làm" : "🔓 Đang mở quyền làm"} · ${MODE_LBL[a.mode || ""]}</span>` : ""}</div></div>${RO ? "" : `<div class="pf-hb">${K().parseTarget(a.link) ? `<button class="btn sm" id="pfLock">${a.lock ? "🔓 Mở quyền làm" : "🔒 Khoá quyền làm"}</button>` : ""}<button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
         : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
       const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code && !y.ret)) : [];
       const retOf = (code) => a && subs.some((y) => y.aid === a.id && y.code === code && y.ret);
@@ -930,7 +943,7 @@
       let legacy = "";
       const m = modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(aa ? aa.title || aa.link : "")} · nộp ${esc(ago(x.at))}</span></div></div>
         <div id="mvBox">${mediaView(x, "")}</div>
-        ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div><div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
+        ${(() => { const sm = wsOf(x.aid, x.code); return sm ? `<div class="wr-box">${ring(sm.pct, 64)}<div style="flex:1">${wsumLine(sm, "Em đã làm")}<small class="muted">Bài làm trên web – xem từng câu bên dưới để biết em sai ở đâu.</small></div></div>${(() => { const w = wrows(x.aid, x.code).reduce((t, r) => t + (r.wait || 0), 0); return w ? `<div class="ai-wait">🎙️ Có <b>${w}</b> đoạn ghi âm Shadowing chưa được chấm. <button class="btn sm primary" id="aiRegrade" data-aid="${esc(x.aid)}">🤖 AI chấm ngay</button><span class="muted" id="aiRgMsg"></span></div>` : ""; })()}<div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>` : ""; })()}
         <form class="card sm-gradef" id="gForm"><h3>🏅 Chấm bài</h3><div class="grid g2"><label class="field">Điểm <small class="muted">(thang 10 · để trống nếu chỉ nhận xét)</small><span class="g10"><input id="gScore" type="number" inputmode="decimal" min="0" max="10" step="0.25" value="${esc(ten(x.score))}" placeholder="VD: 8.5"><b>/ 10</b><em id="gPct"></em></span>${x.score && ten(x.score) === "" ? `<small class="muted">Điểm cũ: ${esc(x.score)}</small>` : ""}</label></div><label class="field">Nhận xét<textarea id="gCmt" class="g-cmt" rows="6" maxlength="2000" placeholder="VD: Phát âm rõ, cần nói to hơn. Em chú ý âm cuối /s/ ở các từ số nhiều…">${esc(x.comment)}</textarea></label>
         <div class="btn-row"><button class="btn primary" id="gGo">Lưu & gửi cho học sinh</button></div><div class="auth-msg" id="gMsg2"></div></form>
         <div class="card sm-retf" id="rBox"></div>`, "wide");
