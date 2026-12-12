@@ -93,6 +93,66 @@
       <path d="M84 20 h30 a6 6 0 0 1 6 6 v16 a6 6 0 0 1 -6 6 h-18 l-8 8 v-8 h-4 a6 6 0 0 1 -6 -6 v-16 a6 6 0 0 1 6 -6z" fill="#fff" ${st}/>
       <text x="99" y="40" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="15" fill="#e0403a">Hi!</text>`
   };
+
+  /* ---- Các bạn nhỏ (người) – tự thiết kế ---- */
+  function kid(o) {
+    const sk = o.skin, hr = o.hair, X = 60;
+    const hairBack = {
+      pony: `<path d="M82 44 q18 6 14 30 q-4 -10 -12 -14" fill="${hr}" ${st}/>`,
+      braids: `<path d="M38 56 q-6 22 -2 40 M82 56 q6 22 2 40" stroke="${hr}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M38 56 q-6 22 -2 40 M82 56 q6 22 2 40" stroke="${INK}" stroke-width="1.3" stroke-dasharray="3 4" fill="none" opacity=".5"/><circle cx="36" cy="97" r="4" fill="#ffc83d" ${st}/><circle cx="84" cy="97" r="4" fill="#ffc83d" ${st}/>`,
+      bob: `<path d="M34 50 q0 -30 26 -30 q26 0 26 30 v18 q-6 4 -10 0 v-14 h-32 v14 q-4 4 -10 0 z" fill="${hr}" ${st}/>`,
+      curly: "", short: ""
+    }[o.hs] || "";
+    const hairTop = {
+      pony: `<path d="M35 50 q2 -28 27 -28 q24 0 24 26 q-14 -12 -30 -10 q-10 2 -21 12 z" fill="${hr}" ${st}/>`,
+      braids: `<path d="M35 52 q0 -30 25 -30 q25 0 25 30 q-8 -14 -25 -14 q-17 0 -25 14 z" fill="${hr}" ${st}/><path d="M60 22 v14" stroke="${INK}" stroke-width="1.6"/>`,
+      bob: `<path d="M35 50 q2 -26 25 -26 q23 0 25 26 q-10 -8 -18 -8 l-4 6 l-4 -6 q-14 0 -24 8 z" fill="${hr}" ${st}/>`,
+      curly: [[38, 40], [46, 30], [57, 26], [68, 28], [78, 34], [84, 44], [36, 50], [84, 54]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${hr}" ${st}/>`).join("") + `<path d="M40 44 q20 -16 42 0" fill="${hr}"/>`,
+      short: `<path d="M35 48 l4 -14 l6 6 l4 -14 l7 8 l5 -12 l6 10 l7 -8 l3 12 l6 -4 l-1 14 q-12 -8 -24 -8 q-14 0 -23 10 z" fill="${hr}" ${st}/>`
+    }[o.hs] || "";
+    const acc = {
+      phones: `<path d="M33 54 Q33 22 60 22 Q87 22 87 54" stroke="#1f9e8f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="27" y="46" width="11" height="18" rx="5" fill="#1f9e8f" ${st}/><rect x="82" y="46" width="11" height="18" rx="5" fill="#1f9e8f" ${st}/>`,
+      glasses: `<circle cx="51" cy="54" r="7" fill="none" ${st}/><circle cx="69" cy="54" r="7" fill="none" ${st}/><path d="M58 54h4" ${st}/>`,
+      beanie: `<g transform="translate(0 -7)"><path d="M34 46 q0 -26 26 -26 q26 0 26 26 z" fill="${o.beanie}" ${st}/><rect x="32" y="40" width="56" height="10" rx="5" fill="${o.beanie}" ${st}/><path d="M38 41v8M44 41v8M50 41v8M56 41v8M62 41v8M68 41v8M74 41v8M80 41v8" stroke="${INK}" stroke-width="1.2" opacity=".4"/><circle cx="60" cy="18" r="6" fill="#fff" ${st}/></g>`,
+      cap: `<path d="M35 44 q0 -22 25 -22 q25 0 25 22 z" fill="${o.cap}" ${st}/><path d="M60 44 h34 q2 4 -4 6 h-30 z" fill="${o.cap}" ${st}/>`
+    }[o.acc] || "";
+    const wave = o.pose === "wave";
+    const armL = `<path d="M40 88 Q26 104 30 120" stroke="${o.top}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M40 88 Q26 104 30 120" stroke="${INK}" stroke-width="1.4" fill="none" opacity=".35"/><circle cx="30" cy="123" r="6" fill="${sk}" ${st}/>`;
+    const armR = wave
+      ? `<path d="M80 88 Q96 80 98 62" stroke="${o.top}" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="98" cy="58" r="6.5" fill="${sk}" ${st}/>`
+      : `<path d="M80 88 Q94 100 90 112" stroke="${o.top}" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="90" cy="114" r="6" fill="${sk}" ${st}/>`;
+    const prop = {
+      mic: `<rect x="92" y="96" width="5" height="18" rx="2.5" fill="#444" ${st} transform="rotate(20 94 105)"/><circle cx="98" cy="92" r="7.5" fill="#9a9a9a" ${st}/>`,
+      book: `<rect x="80" y="100" width="22" height="26" rx="3" fill="#e0403a" ${st} transform="rotate(10 91 113)"/><path d="M85 108h12M85 114h9" stroke="#fff" stroke-width="2" transform="rotate(10 91 113)"/>`,
+      clock: `<circle cx="96" cy="104" r="11" fill="#fff" stroke="#e8742a" stroke-width="4"/><circle cx="96" cy="104" r="11" fill="none" ${st}/><path d="M96 104v-6M96 104l5 3" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+      hi: `<path d="M84 8 h28 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-16 l-8 7 v-7 h-4 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#fff" ${st}/><text x="98" y="26" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="13" fill="#e0403a">Hi!</text>`,
+      flag: `<path d="M98 60 v-34" stroke="${INK}" stroke-width="2.4"/><path d="M98 27 h20 v13 h-20 z" fill="#da251d" ${st}/><path d="M108 30 l1.2 3 3 .2 -2.4 1.9 .9 3 -2.7 -1.7 -2.7 1.7 .9 -3 -2.4 -1.9 3 -.2z" fill="#ff0"/>`
+    }[o.prop] || "";
+    return `<ellipse cx="60" cy="162" rx="36" ry="6" fill="#cfc4a8" opacity=".85"/>
+      ${hairBack}
+      <rect x="47" y="120" width="11" height="34" rx="4" fill="${o.pants}" ${st}/><rect x="62" y="120" width="11" height="34" rx="4" fill="${o.pants}" ${st}/>
+      <path d="M42 152 h17 v6 q-9 3 -19 0 z M61 152 h17 q2 3 2 6 q-10 3 -19 0 z" fill="${o.shoes}" ${st}/>
+      ${armL}
+      <path d="M40 86 Q60 76 80 86 L86 126 Q60 132 34 126 Z" fill="${o.top}" ${st}/>${o.zip ? `<path d="M60 84 v44" stroke="${INK}" stroke-width="1.6" opacity=".55"/>` : ""}
+      <path d="M50 84 q10 8 20 0" fill="${o.collar || "#fff"}" ${st}/>
+      ${armR}${prop}
+      <circle cx="35" cy="56" r="5" fill="${sk}" ${st}/><circle cx="85" cy="56" r="5" fill="${sk}" ${st}/>
+      <circle cx="60" cy="54" r="25" fill="${sk}" ${st}/>
+      ${hairTop}${acc}
+      <ellipse cx="51" cy="56" rx="5" ry="6" fill="#fff" ${st}/><ellipse cx="69" cy="56" rx="5" ry="6" fill="#fff" ${st}/>${eye(52, 57, 3.2)}${eye(70, 57, 3.2)}
+      <path d="M46 47 q5 -3 9 -1 M65 46 q5 -2 9 1" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M51 66 q9 9 18 0 q-9 4 -18 0z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="44" cy="64" r="4" fill="#f27a8f" opacity=".45"/><circle cx="76" cy="64" r="4" fill="#f27a8f" opacity=".45"/>`;
+  }
+  Object.assign(C, {
+    mai: () => kid({ skin: "#f1c9a5", hair: "#1d1a17", hs: "pony", top: "#e0403a", pants: "#4a6fd6", shoes: "#fff", acc: "phones", pose: "wave", zip: 1 }),
+    kofi: () => kid({ skin: "#8d5a3b", hair: "#1d1a17", hs: "curly", top: "#3aa66b", pants: "#f2a35e", shoes: "#7a4a21", prop: "mic", zip: 1 }),
+    zara: () => kid({ skin: "#c68b5e", hair: "#3b210c", hs: "braids", top: "#f2c230", pants: "#8b6fd6", shoes: "#e0403a", prop: "book", collar: "#f2c230" }),
+    leo: () => kid({ skin: "#f6d6c0", hair: "#d9822b", hs: "short", top: "#2246d8", pants: "#8a8f9c", shoes: "#1d1a17", acc: "glasses", prop: "clock" }),
+    linh: () => kid({ skin: "#eec39a", hair: "#1d1a17", hs: "bob", top: "#9b6bd6", pants: "#1f9e8f", shoes: "#f6d6c0", acc: "beanie", beanie: "#f49ac1", prop: "hi", zip: 1 }),
+    nam: () => kid({ skin: "#e8b48a", hair: "#1d1a17", hs: "short", top: "#e8742a", pants: "#2a2a33", shoes: "#fff", acc: "cap", cap: "#2246d8", prop: "flag", pose: "wave" })
+  });
+  window.LN_KIDS = ["mai", "kofi", "zara", "leo", "linh", "nam"];
   window.LN_CAST = ["owl", "turtle", "hedgehog", "cat", "penguin"];
-  window.LN_CHAR = (k, w, label) => `<svg class="chr" viewBox="0 0 ${k === "penguin" ? 126 : 120} 160" width="${w || 120}" role="img" aria-label="${label || k}" xmlns="http://www.w3.org/2000/svg">${(C[k] || C.owl)()}</svg>`;
+  window.LN_CHAR = (k, w, label) => `<svg class="chr" viewBox="0 0 ${k === "penguin" || window.LN_KIDS.includes(k) ? 126 : 120} ${window.LN_KIDS.includes(k) ? 170 : 160}" width="${w || 120}" role="img" aria-label="${label || k}" xmlns="http://www.w3.org/2000/svg">${(C[k] || C.owl)()}</svg>`;
 })();
