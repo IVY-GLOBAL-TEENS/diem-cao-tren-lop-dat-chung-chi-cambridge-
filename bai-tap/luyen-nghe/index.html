@@ -133,6 +133,8 @@ input.t.ok{border-color:var(--ok)}input.t.no{border-color:var(--bad)}
 .built .tile{background:var(--card);border-color:var(--blue)}
 .done{margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--soft);font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.ck{display:grid;gap:6px;align-content:start}.ck .clk{width:120px;height:auto}.ck svg[viewBox='0 0 180 90']{width:170px}.ck input{width:100%}
 </style>
 <main class="band" style="padding-top:16px">
  <div class="wrap panel" id="panel"></div>
@@ -301,6 +303,12 @@ function rQk(ab){const q=cur.qk,st=S.qk=S.qk||{};
   if(q.it.every((_,k)=>st[k]&&st[k].ok!=null))setScore('qk',qkPct(),q.it.filter((_,k)=>st[k].ok).length,q.it.length,q.it.map((it,k)=>({q:'Số '+(k+1),a:it.o?it.o[st[k].pick]:st[k].v,k:it.o?it.o[it.a]:it.w,ok:st[k].ok})));rQk(ab)};}
 const qkPct=()=>Math.round(cur.qk.it.filter((_,i)=>S.qk[i].ok).length/cur.qk.it.length*100);
 
+
+/* Đồng hồ vẽ bằng SVG: "a|9:30" = đồng hồ kim, "d|2:45" = đồng hồ số */
+function clock(spec){const [k,t]=String(spec).split('|'),[h,m]=t.split(':').map(Number);
+ if(k==='d')return`<svg class="clk" viewBox="0 0 180 90" role="img" aria-label="Đồng hồ số ${t}"><rect x="6" y="14" width="168" height="66" rx="16" fill="#1c1f24"/><rect x="6" y="10" width="168" height="62" rx="16" fill="#2b2f36"/><rect x="26" y="22" width="128" height="38" rx="6" fill="#06343a"/><text x="90" y="52" text-anchor="middle" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#38e1f0">${h}:${String(m).padStart(2,'0')}</text></svg>`;
+ const ma=m*6,ha=(h%12)*30+m*.5,tk=[...Array(12)].map((_,i)=>{const r=i*30*Math.PI/180,x=Math.sin(r),y=-Math.cos(r);return`<text x="${(50+x*35).toFixed(1)}" y="${(50+y*35+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#1c1f24">${i||12}</text>`}).join('');
+ return`<svg class="clk" viewBox="0 0 100 100" role="img" aria-label="Đồng hồ kim ${t}"><circle cx="50" cy="50" r="47" fill="#1c1f24"/><circle cx="50" cy="50" r="42" fill="#fdfdfb"/>${tk}<line x1="50" y1="50" x2="50" y2="27" stroke="#1c1f24" stroke-width="4.5" stroke-linecap="round" transform="rotate(${ha} 50 50)"/><line x1="50" y1="50" x2="50" y2="15" stroke="#1c1f24" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 50 50)"/><circle cx="50" cy="50" r="3" fill="#e0403a"/></svg>`}
 /* ---------- unit dùng audio gốc (phát từ Drive) ---------- */
 function panelGoc(){
  $('#panel').innerHTML=`<div class="head"><h2>${cur.n}: ${esc(cur.t)}</h2><span class="score" id="us">Điểm lesson: ${unitPct(cur)}%</span></div>
@@ -359,15 +367,17 @@ function rGoc(ab){
    s.tried.push(j);if(s.first===null)s.first=j===q[2];if(j===q[2])s.done=true;
    if(done()){const ok=a.it.filter((_,k)=>st[k].first).length;fin(Math.round(ok/a.it.length*100),ok,a.it.length,a.it.map((q,k)=>({q:q[0],a:q[1][st[k].tried[0]],k:q[1][q[2]],ok:st[k].first})))}rGoc(ab)};return}
  if(a.t==='write'){st=S[a.k]=st||{v:{}};
-  ab.innerHTML=head+`<div class="item">${a.it.map((w,i)=>`<label class="row"><b style="min-width:2em">${i+1}.</b><input class="t" data-wi="${i}" value="${esc(st.v[i]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cụm từ ${i+1}"><span class="fb" id="wf${i}"></span></label>`).join('')}</div>
+  const isO=w=>w&&typeof w==='object'&&!Array.isArray(w),AW=w=>Array.isArray(w)?w[1]:isO(w)?w.w:w,ok1=(v,w)=>String(w).split('|').some(x=>same(v,x));
+  const lab=w=>Array.isArray(w)?`<span>${esc(w[0])}</span>`:isO(w)?`${w.clk?clock(w.clk):''}<span>${esc(w.p||'')}</span>`:'';
+  ab.innerHTML=head+`<div class="item ${a.grid?'ckgrid':''}">${a.it.map((w,i)=>`<label class="${a.grid?'ck':'row'}"><b style="min-width:2em">${i+1}.</b>${lab(w)}<input class="t" data-wi="${i}" placeholder="${esc(a.ph||'')}" value="${esc(st.v[i]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cụm từ ${i+1}"><span class="fb" id="wf${i}"></span></label>`).join('')}</div>
    <div class="row" style="margin-top:12px"><button class="pri" id="wc">Kiểm tra</button><span class="fb" id="wsum"></span></div>`;
   ab.oninput=e=>{const x=e.target.closest('[data-wi]');if(x)st.v[x.dataset.wi]=x.value};
-  $('#wc').onclick=()=>{let ok=0;const log=a.it.map((w,i)=>{const v=st.v[i]||'',g=same(v,w),x=ab.querySelector(`[data-wi="${i}"]`);x.classList.toggle('ok',g);x.classList.toggle('no',!g);if(g)ok++;
-    $('#wf'+i).innerHTML=g?'':(st.tries?`<span class="r">${esc(w)}</span>`:'');return{q:'Cụm '+(i+1),a:v,k:w,ok:g}});
+  $('#wc').onclick=()=>{let ok=0;const log=a.it.map((w0,i)=>{const w=AW(w0),v=st.v[i]||'',g=ok1(v,w),x=ab.querySelector(`[data-wi="${i}"]`);x.classList.toggle('ok',g);x.classList.toggle('no',!g);if(g)ok++;
+    $('#wf'+i).innerHTML=g?'':(st.tries?`<span class="r">${esc(String(w).split('|').join(' / '))}</span>`:'');return{q:Array.isArray(w0)?w0[0]:isO(w0)?(w0.clk||'').split('|')[1]||('Câu '+(i+1)):'Câu '+(i+1),a:v,k:String(w).split('|')[0],ok:g}});
    st.tries=(st.tries||0)+1;fin(Math.round(ok/a.it.length*100),ok,a.it.length,log);
    $('#wsum').innerHTML=`Đúng <span class="g">${ok}/${a.it.length}</span>. `+(ok<a.it.length?(st.tries>1?'Đáp án hiện bên cạnh ô đỏ.':'Nghe lại và sửa ô đỏ, bấm Kiểm tra lần nữa để xem đáp án.'):'Tuyệt vời!')};return}
- if(a.t==='order'){st=S[a.k]=st||a.it.map(t=>{const w=t.split(' ');return{w,pool:shuffle(w.map((_,i)=>i)),got:[],res:null,first:null}});
-  ab.innerHTML=head+st.map((s,i)=>`<div class="item"><b>Câu ${i+1}</b><div class="built">${s.got.map((k,j)=>`<button class="tile" data-o="${i}" data-back="${j}">${esc(s.w[k])}</button>`).join('')}</div>
+ if(a.t==='order'){st=S[a.k]=st||a.it.map(t=>{const w=Array.isArray(t)?t.slice():t.split(' ');return{w,pool:shuffle(w.map((_,i)=>i)),got:[],res:null,first:null}});
+  ab.innerHTML=head+st.map((s,i)=>`<div class="item"><b>${esc(a.lab||'Câu '+(i+1))}</b><div class="built">${s.got.map((k,j)=>`<button class="tile" data-o="${i}" data-back="${j}">${esc(s.w[k])}</button>`).join('')}</div>
    <div class="row">${s.pool.filter(k=>!s.got.includes(k)).map(k=>`<button class="tile" data-o="${i}" data-k="${k}">${esc(s.w[k])}</button>`).join('')}</div>
    <div class="row"><button class="sec" data-oc="${i}">Kiểm tra</button><span class="fb">${s.res===true?'<span class="g">Đúng rồi!</span>':s.res===false?'<span class="r">Chưa đúng, nghe lại và thử nữa nhé.</span>':''}</span></div></div>`).join('')+
    (st.every(s=>s.res===true)?finish(Math.round(st.filter(s=>s.first).length/st.length*100),a.n):'');
