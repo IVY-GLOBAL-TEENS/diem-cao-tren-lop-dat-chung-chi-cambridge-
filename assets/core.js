@@ -216,9 +216,11 @@
       const today = isoDay(new Date());
       try {
         const j = await api("assignments");
-        const list = (j.assignments || []).filter((a) => !a.lock && a.date <= today && today <= (a.due || a.date))
-          .flatMap((a) => { const t = parseTarget(a.link); return t ? expandTarget(t).map((x) => Object.assign(x, { aid: a.id, title: a.title || "Bài thầy cô giao", due: a.due || a.date, mode: a.mode || "", link: a.link })) : []; });
-        G = { list, at: Date.now() };
+        // Quá hạn vẫn làm được (nộp muộn – tính 85% trong báo cáo); chỉ khoá khi thầy cô bấm "tạm khoá" hoặc chưa đến ngày giao.
+        const exp = (a) => { const t = parseTarget(a.link); return t ? expandTarget(t).map((x) => Object.assign(x, { aid: a.id, title: a.title || "Bài thầy cô giao", due: a.due || a.date, date: a.date, lock: !!a.lock, mode: a.mode || "", link: a.link, late: today > (a.due || a.date) })) : []; };
+        const all = (j.assignments || []).flatMap(exp);
+        const list = all.filter((g) => !g.lock && g.date <= today);
+        G = { list, all, at: Date.now() };
       } catch (e) { G = { list: [], error: e.message || "Không kiểm tra được bài được giao." }; }
       GP = null; window.dispatchEvent(new Event("ivy-grants")); return G;
     })();
@@ -229,6 +231,15 @@
     if (isStaff()) return { staff: true, mode: "" };
     if (!G) return null;
     return G.list.find((g) => g.kind === q.kind && Object.keys(q).every((k) => k === "kind" || !q[k] || !g[k] || g[k] === q[k]) && (!mode || !g.mode || g.mode === mode)) || null;
+  }
+  /* Lý do đề đang khoá (để báo rõ cho học sinh) */
+  function lockWhy(q) {
+    if (!G || !G.all) return "";
+    const g = G.all.find((g) => g.kind === q.kind && Object.keys(q).every((k) => k === "kind" || !q[k] || !g[k] || g[k] === q[k]));
+    if (!g) return "";
+    if (g.lock) return `Thầy cô đã giao bài “${g.title}” nhưng đang tạm khoá. Em đợi thầy cô bấm “Mở quyền làm” rồi tải lại trang nhé.`;
+    if (g.date > isoDay(new Date())) return `Bài “${g.title}” sẽ mở từ ngày ${g.date.split("-").reverse().join("/")}.`;
+    return "";
   }
   const LOCK_MSG = "Bài này chưa được thầy cô giao hoặc chưa mở quyền làm. Khi thầy cô giao bài, bài sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
 
@@ -337,6 +348,6 @@
     }));
   }
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork };
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, lockWhy, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork };
   window.dispatchEvent(new Event("ivy-core"));
 })();

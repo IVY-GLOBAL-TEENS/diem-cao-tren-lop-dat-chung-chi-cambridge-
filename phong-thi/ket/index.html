@@ -340,10 +340,10 @@ function setPage(code){
         <div class="books">${papers.map(pp=>`<a class="book" style="text-decoration:none" href="#${id}/${pp}"><b>${PAPER_LBL[pp]}</b><span>${L.filter(i=>i.paper===pp).map(i=>`${pp!=="s"&&partDone(id,pp,i.pn)?"✅ ":""}${esc(i.pn?"Part "+i.pn+" – "+sub(i):lbl(i))}`).join("<br>")}</span></a>`).join("")}</div></section>`; }).join("")}`;
 }
 const LOCK_TXT = "Đề này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, đề sẽ hiện trong mục Cần làm và em mới bắt đầu làm được.";
-function lockBox(t){ return `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2 style="margin:6px 0">Chưa được giao</h2><p style="max-width:520px;margin:0 auto">${t||LOCK_TXT}</p>${GRANTS && GRANTS.error ? `<p class="muted">${esc(GRANTS.error)}</p>` : ""}<p style="margin-top:14px"><a class="primary" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; }
+function lockBox(t, q){ if(!t && q && window.IVY_CORE && IVY_CORE.lockWhy) t = IVY_CORE.lockWhy(q); return `<div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2 style="margin:6px 0">Chưa được giao</h2><p style="max-width:520px;margin:0 auto">${t||LOCK_TXT}</p>${GRANTS && GRANTS.error ? `<p class="muted">${esc(GRANTS.error)}</p>` : ""}<p style="margin-top:14px"><a class="primary" style="display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; }
 function lockPage(id){
   const c = cache[id], topic = (TOPICS.find(t=>t.id===c.topic)||{});
-  $("#app").innerHTML = `<div class="testhead"><button class="back" onclick="go('')">← Chủ điểm</button><div><div class="sub">${tSub(c, topic)}</div><h1>${esc(c.title)}</h1></div></div>${lockBox()}`;
+  $("#app").innerHTML = `<div class="testhead"><button class="back" onclick="go('')">← Chủ điểm</button><div><div class="sub">${tSub(c, topic)}</div><h1>${esc(c.title)}</h1></div></div>${lockBox("", {kind:"ket", id})}`;
 }
 function grantStrip(){
   if(!IS_HS) return "";
@@ -776,6 +776,6 @@ boot();
 </script>
 <script src="player.js?v=202612081100"></script>
 <script src="../../assets/config.js"></script>
-<script src="../../assets/core.js?v=202612081300"></script>
+<script src="../../assets/core.js?v=202612121410"></script>
 </body>
 </html>
