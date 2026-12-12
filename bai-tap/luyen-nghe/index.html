@@ -126,6 +126,7 @@ input.t.ok{border-color:var(--ok)}input.t.no{border-color:var(--bad)}
 .built .tile{background:var(--card);border-color:var(--blue)}
 .done{margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--soft);font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
+.fw{display:inline-flex;align-items:center;gap:8px}.flag{border-radius:3px;flex:none}
 .hc{display:flex;align-items:center;gap:12px}.hc svg{height:72px;width:auto;flex:none}.dn{display:flex;align-items:center;gap:10px}.dn svg{height:58px;width:auto}
 .tabs button:nth-child(5n+1){--tc:#f6c64a}.tabs button:nth-child(5n+2){--tc:#f49ac1}.tabs button:nth-child(5n+3){--tc:#9cc27a}.tabs button:nth-child(5n+4){--tc:#f2a35e}.tabs button:nth-child(5n){--tc:#8fc9e8}
 .tabs button{border:2px solid #1d1a17;background:color-mix(in srgb,var(--tc) 35%,var(--card))}.tabs button[aria-selected=true]{background:var(--tc);color:#1d1a17;box-shadow:0 3px 0 #1d1a17}
@@ -304,6 +305,24 @@ function rQk(ab){const q=cur.qk,st=S.qk=S.qk||{};
 const qkPct=()=>Math.round(cur.qk.it.filter((_,i)=>S.qk[i].ok).length/cur.qk.it.length*100);
 
 
+
+/* Lá cờ vẽ bằng SVG (đơn giản hoá) – dùng cho đáp án là tên quốc gia */
+const FL=(()=>{const v3=(a,b,c)=>`<rect width="10" height="20" fill="${a}"/><rect x="10" width="10" height="20" fill="${b}"/><rect x="20" width="10" height="20" fill="${c}"/>`,
+ h3=(a,b,c,m)=>`<rect width="30" height="${m?5:6.7}" fill="${a}"/><rect y="${m?5:6.7}" width="30" height="${m?10:6.7}" fill="${b}"/><rect y="${m?15:13.3}" width="30" height="${m?5:6.7}" fill="${c}"/>`,
+ st=(x,y,r,f)=>`<polygon points="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;return(x+Math.cos(a)*q).toFixed(1)+','+(y+Math.sin(a)*q).toFixed(1)}).join(' ')}" fill="${f}"/>`,
+ F={Italy:v3('#009246','#fff','#ce2b37'),France:v3('#0055a4','#fff','#ef4135'),Russia:h3('#fff','#0039a6','#d52b1e'),
+ Egypt:h3('#ce1126','#fff','#000')+'<circle cx="15" cy="10" r="1.8" fill="#c09300"/>',Argentina:h3('#74acdf','#fff','#74acdf')+'<circle cx="15" cy="10" r="2.2" fill="#f6b40e"/>',
+ Spain:h3('#c60b1e','#ffc400','#c60b1e',1),Japan:'<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="5.5" fill="#bc002d"/>',
+ China:'<rect width="30" height="20" fill="#de2910"/>'+st(6,6,3.6,'#ffde00')+st(11,3,1.1,'#ffde00')+st(12.5,6,1.1,'#ffde00')+st(12.5,9.5,1.1,'#ffde00')+st(11,12,1.1,'#ffde00'),
+ Turkey:'<rect width="30" height="20" fill="#e30a17"/><circle cx="12" cy="10" r="5.5" fill="#fff"/><circle cx="13.4" cy="10" r="4.4" fill="#e30a17"/>'+st(18.5,10,2.4,'#fff'),
+ Canada:'<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path d="M15 4 l1.4 3 2.4-.8-.8 3.6 2-.6-2.8 3.6h-1.6v3h-1.2v-3h-1.6l-2.8-3.6 2 .6-.8-3.6 2.4.8z" fill="#d52b1e"/>',
+ Brazil:'<rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.5 27,10 15,17.5 3,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.2q4.4-1.6 8.8.8" stroke="#fff" stroke-width=".8" fill="none"/>',
+ Australia:'<rect width="30" height="20" fill="#012169"/><path d="M0 0L15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M7.5 0v10M0 5h15" stroke="#fff" stroke-width="3"/><path d="M7.5 0v10M0 5h15" stroke="#c8102e" stroke-width="1.6"/>'+st(7.5,15,2,'#fff')+st(23,4,1.2,'#fff')+st(20,10,1.2,'#fff')+st(26,9,1.2,'#fff')+st(23,16,1.2,'#fff'),
+ England:'<rect width="30" height="20" fill="#fff"/><path d="M15 0v20M0 10h30" stroke="#ce1124" stroke-width="4"/>',
+ 'the US':[...Array(7)].map((_,i)=>`<rect y="${(i*20/7).toFixed(2)}" width="30" height="${(20/7+.05).toFixed(2)}" fill="${i%2?'#fff':'#b22234'}"/>`).join('')+'<rect width="13" height="11.4" fill="#3c3b6e"/>'+[...Array(9)].map((_,i)=>`<circle cx="${2+(i%3)*4.5}" cy="${2.2+Math.floor(i/3)*3.5}" r=".8" fill="#fff"/>`).join('')};
+ F.US=F['the US'];F.Vietnam='<rect width="30" height="20" fill="#da251d"/>'+st(15,10,5,'#ff0');
+ return k=>F[k]?`<svg class="flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true">${F[k]}<rect width="30" height="20" fill="none" stroke="#1d1a17" stroke-width="1.2"/></svg>`:''})();
+const optH=o=>{const f=FL(o);return f?`<span class="fw">${f}<span>${esc(o)}</span></span>`:esc(o)};
 /* Đồng hồ vẽ bằng SVG: "a|9:30" = đồng hồ kim, "d|2:45" = đồng hồ số */
 function clock(spec){const [k,t]=String(spec).split('|'),[h,m]=t.split(':').map(Number);
  if(k==='d')return`<svg class="clk" viewBox="0 0 180 90" role="img" aria-label="Đồng hồ số ${t}"><rect x="6" y="14" width="168" height="66" rx="16" fill="#1c1f24"/><rect x="6" y="10" width="168" height="62" rx="16" fill="#2b2f36"/><rect x="26" y="22" width="128" height="38" rx="6" fill="#06343a"/><text x="90" y="52" text-anchor="middle" font-family="'Courier New',monospace" font-size="30" font-weight="700" fill="#38e1f0">${h}:${String(m).padStart(2,'0')}</text></svg>`;
@@ -361,7 +380,7 @@ function rGoc(ab){
     b.disabled=false}};return}
  const head=`<p class="hint">${esc(a.h)}</p>`+a.tr.map(tr=>drv(tr)).join('');
  if(a.t==='pick'){st=S[a.k]=st||{};const done=()=>a.it.every((_,i)=>st[i]&&st[i].done);
-  ab.innerHTML=head+a.it.map((q,i)=>`<div class="item"><b>${i+1}. ${esc(q[0])}</b><div class="row">${q[1].map((o,j)=>{const c=st[i]&&st[i].tried.includes(j)?(j===q[2]?'ok':'no'):'';return`<button class="opt ${c}" data-q="${i}" data-o="${j}">${esc(o)}</button>`}).join('')}</div></div>`).join('')+
+  ab.innerHTML=head+a.it.map((q,i)=>`<div class="item"><b>${i+1}. ${esc(q[0])}</b><div class="row">${q[1].map((o,j)=>{const c=st[i]&&st[i].tried.includes(j)?(j===q[2]?'ok':'no'):'';return`<button class="opt ${c}" data-q="${i}" data-o="${j}">${optH(o)}</button>`}).join('')}</div></div>`).join('')+
    (done()?finish(Math.round(a.it.filter((_,i)=>st[i].first).length/a.it.length*100),a.n):'');
   ab.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,q=a.it[i],s=st[i]=st[i]||{tried:[],first:null,done:false};if(s.done)return;
    s.tried.push(j);if(s.first===null)s.first=j===q[2];if(j===q[2])s.done=true;
@@ -377,8 +396,8 @@ function rGoc(ab){
    st.tries=(st.tries||0)+1;fin(Math.round(ok/a.it.length*100),ok,a.it.length,log);
    $('#wsum').innerHTML=`Đúng <span class="g">${ok}/${a.it.length}</span>. `+(ok<a.it.length?(st.tries>1?'Đáp án hiện bên cạnh ô đỏ.':'Nghe lại và sửa ô đỏ, bấm Kiểm tra lần nữa để xem đáp án.'):'Tuyệt vời!')};return}
  if(a.t==='order'){st=S[a.k]=st||a.it.map(t=>{const w=Array.isArray(t)?t.slice():t.split(' ');return{w,pool:shuffle(w.map((_,i)=>i)),got:[],res:null,first:null}});
-  ab.innerHTML=head+st.map((s,i)=>`<div class="item"><b>${esc(a.lab||'Câu '+(i+1))}</b><div class="built">${s.got.map((k,j)=>`<button class="tile" data-o="${i}" data-back="${j}">${esc(s.w[k])}</button>`).join('')}</div>
-   <div class="row">${s.pool.filter(k=>!s.got.includes(k)).map(k=>`<button class="tile" data-o="${i}" data-k="${k}">${esc(s.w[k])}</button>`).join('')}</div>
+  ab.innerHTML=head+st.map((s,i)=>`<div class="item"><b>${esc(a.lab||'Câu '+(i+1))}</b><div class="built">${s.got.map((k,j)=>`<button class="tile" data-o="${i}" data-back="${j}">${optH(s.w[k])}</button>`).join('')}</div>
+   <div class="row">${s.pool.filter(k=>!s.got.includes(k)).map(k=>`<button class="tile" data-o="${i}" data-k="${k}">${optH(s.w[k])}</button>`).join('')}</div>
    <div class="row"><button class="sec" data-oc="${i}">Kiểm tra</button><span class="fb">${s.res===true?'<span class="g">Đúng rồi!</span>':s.res===false?'<span class="r">Chưa đúng, nghe lại và thử nữa nhé.</span>':''}</span></div></div>`).join('')+
    (st.every(s=>s.res===true)?finish(Math.round(st.filter(s=>s.first).length/st.length*100),a.n):'');
   ab.onclick=e=>{const b=e.target.closest('[data-o],[data-oc]');if(!b)return;

@@ -124,3 +124,51 @@ window.LN_UNITS.splice(1, 0, {
       it: ["Track 2: Hỏi giờ", "Track 4: What time do you…?", "Track 15: Do you…? (bảng câu hỏi thói quen)"] }
   ]
 });
+
+/* Lesson 2 "Your world" – AUDIO GỐC Headway Beginner Unit 2 (track 01–15), audio trên Drive. Đáp án là tên nước thì trang tự vẽ lá cờ. */
+window.LN_UNITS.splice(1, 0, {
+  id: "yourworld", goc: true, n: "Lesson 2", t: "Your world (audio sách)", vn: "Audio gốc Headway Beginner Unit 2: quốc gia & thành phố, his/her, Where are you from?, số 11–30, tuổi",
+  drive: { 1: "1jy7EEoAvhEg1jCTCe-UE6zolxQpwHI5s", 2: "1mqKfq0VFr4TrYeimp9nA-dReL9dn79oB", 3: "1xxitpsFxJcHEweiYTCpMBLvLPR41mFCZ", 4: "1GfgRv9viHhfqrcRYM-gbr9rkGYdV0M_-",
+    5: "1JM_E_BEMK-eJ47Q6I-UleorZfrkT70p_", 6: "1Ryyxk-8nuPMeotQkJUbxwKLATEqUaJlc", 7: "14RWFvC6zNfE1BvP7lul7dkvem8VSVX6Z", 8: "1F33E5Czs6JfX3FWTrMtyaRBo8tURSBE6",
+    9: "1TAKF3vbYls1Rd_1S_cmAiVKBnsj5FIND", 10: "1LsBvAAW_f6FfpxACqKy7VecXep5105Qs", 11: "1Fh6UsOzPerbkOfAtASbKeVLMzt0Wky3-", 12: "1G7apHT5UqGvSJU1y2GW-N90gt6ikgdJ9",
+    13: "1SJ9GWvtUa5nf_X8fVbwcEwPt_ApXB2Hs", 14: "1RkP57l7pCSC5XXsLigqsjcQYzrD5Z4EJ", 15: "1DebNLLTo8c8SQVu0EWeJtLygf_iKizIL" },
+  acts: [
+    { k: "t1", n: "Vòng quanh thế giới", t: "order", tr: [1], lab: "Bấm lá cờ theo thứ tự em nghe", h: "Nghe và nhắc lại tên 14 nước. Vừa nghe vừa bấm lá cờ theo đúng thứ tự em nghe được.",
+      it: [["Argentina", "Australia", "Brazil", "Canada", "China", "England", "Egypt", "France", "Italy", "Japan", "Spain", "Russia", "Turkey", "the US"]] },
+    { k: "t4", n: "Hộ chiếu", t: "pick", tr: [4], h: "Nghe về 7 người. Với mỗi người, chọn His hay Her, rồi chọn nước của người đó. (Ví dụ: Her name's Julie. She's from England.)",
+      it: [["Nadia: ___ name's Nadia.", ["His", "Her"], 1], ["Nadia is from…", ["Spain", "Italy", "Turkey", "Brazil"], 1],
+           ["Anton: ___ name's Anton.", ["His", "Her"], 0], ["Anton is from…", ["Russia", "Canada", "France", "Egypt"], 0],
+           ["Geoff: ___ name's Geoff.", ["His", "Her"], 0], ["Geoff is from…", ["England", "Australia", "Canada", "the US"], 2],
+           ["Paula: ___ name's Paula.", ["His", "Her"], 1], ["Paula is from…", ["Argentina", "Brazil", "Spain", "Italy"], 1],
+           ["Amun: ___ name's Amun.", ["His", "Her"], 0], ["Amun is from…", ["Turkey", "Japan", "Egypt", "China"], 2],
+           ["Lan: ___ name's Lan.", ["His", "Her"], 1], ["Lan is from…", ["China", "Japan", "Vietnam", "Australia"], 0],
+           ["Oliver: ___ name's Oliver.", ["His", "Her"], 0], ["Oliver is from…", ["England", "Australia", "the US", "Canada"], 1]] },
+    { k: "t6", n: "Thành phố ở đâu?", t: "pick", tr: [6], h: "Nghe và chọn đất nước của mỗi thành phố.",
+      it: [["Venice", ["France", "Italy", "Spain"], 1], ["New York", ["the US", "Canada", "England"], 0], ["Moscow", ["Turkey", "China", "Russia"], 2],
+           ["Paris", ["France", "Italy", "Brazil"], 0], ["Beijing", ["Japan", "China", "Russia"], 1], ["Sydney", ["the US", "England", "Australia"], 2],
+           ["Rio de Janeiro", ["Brazil", "Argentina", "Spain"], 0], ["Istanbul", ["Egypt", "Turkey", "Italy"], 1]] },
+    { k: "t7", n: "Blanca & Rafael", t: "write", tr: [7], h: "Nghe hội thoại giữa Blanca và Rafael rồi điền từ còn thiếu.",
+      it: [["What's ___ name?", "your"], ["___ name's Rafael.", "My"], ["Where are you ___?", "from"], ["___ from Spain.", "I'm|I am"], ["___ ___ Barcelona.", "I'm from|I am from"]] },
+    { k: "t8", n: "Họ đến từ đâu?", t: "pick", tr: [8], h: "Nghe các bạn nói chuyện. Chọn nước của mỗi người. (Ví dụ: Mateo – Argentina.)",
+      it: [["Akemi", ["China", "Japan", "Argentina"], 1], ["Loretta and Jason", ["Australia", "England", "the US"], 0],
+           ["Charles", ["the US", "Canada", "England"], 2], ["Bud", ["the US", "Australia", "England"], 0]] },
+    { k: "t9", n: "Ghép hỏi – đáp", t: "pick", tr: [9], h: "Ghép mỗi câu hỏi với câu trả lời đúng, rồi nghe để kiểm tra.",
+      it: [["Where are you from?", ["I'm from China.", "It's in England.", "He's from France."], 0], ["What's her name?", ["His name's Edvin.", "Her name's Sophie.", "My name's Rachna."], 1],
+           ["What's his name?", ["Her name's Sophie.", "My name's Rachna.", "His name's Edvin."], 2], ["Where's he from?", ["He's from France.", "I'm from China.", "It's in England."], 0],
+           ["What's this in English?", ["Fine, thanks. And you?", "It's a laptop.", "It's in England."], 1], ["How are you?", ["It's a laptop.", "My name's Rachna.", "Fine, thanks. And you?"], 2],
+           ["Where's Liverpool?", ["It's in England.", "He's from France.", "I'm from China."], 0], ["What's your name?", ["His name's Edvin.", "My name's Rachna.", "Her name's Sophie."], 1]] },
+    { k: "t10", n: "Claude & Holly", t: "write", tr: [10], h: "Nghe bài đọc về vợ chồng Claude và Holly Duval rồi hoàn thành các câu. (Ví dụ: Holly is from Montreal.)",
+      it: [["Holly is from Montreal. She's an ___.", "architect"], ["Her ___ is in the centre of Montreal.", "office"], ["Claude is from ___.", "France|Montreal"],
+           ["He's a ___.", "doctor"], ["His hospital is in the ___ of Montreal.", "centre|center"], ["They are on ___ in New York.", "holiday|vacation"], ["They ___ married.", "are"]] },
+    { k: "t11", n: "Ở New York", t: "pick", tr: [11], h: "Nghe Claude và Holly đi chơi ở New York. Chọn từ đúng cho mỗi chỗ trống.",
+      it: [["Oh no! Look at the weather! Ugh! It's ___.", ["really good", "awful", "beautiful"], 1], ["Look at my ___!", ["building", "weather", "hamburger"], 2],
+           ["My pizza is ___, too!", ["really good", "awful", "amazing"], 0], ["This building is fantastic! It's ___.", ["awful", "amazing", "really good"], 1],
+           ["___ at the view!", ["Look", "Listen", "Hello"], 0], ["It's ___.", ["awful", "beautiful", "hamburger"], 1]] },
+    { k: "t14", n: "Săn số 11–30", t: "pick", tr: [14], h: "Nghe 5 số. Mỗi dòng, bấm đúng số em nghe được. Cẩn thận: 13 hay 30? 17 hay 27?",
+      it: [["Số 1", ["22", "12", "10", "20"], 1], ["Số 2", ["17", "15", "16", "14"], 2], ["Số 3", ["21", "29", "19", "9"], 3], ["Số 4", ["11", "7", "17", "27"], 2], ["Số 5", ["23", "3", "13", "30"], 0]] },
+    { k: "t15", n: "Bao nhiêu tuổi?", t: "pick", tr: [15], h: "Mọi người bao nhiêu tuổi? Đoán trước, rồi nghe và chọn đúng tuổi.",
+      it: [["Người 1: He's…", ["18", "28", "38"], 1], ["Molly", ["9", "19", "5"], 0], ["Nathan (15 tomorrow)", ["14", "15", "50"], 1], ["Hua", ["12", "2", "20"], 1], ["Clare (nearly 30)", ["29", "39", "19"], 0]] },
+    { k: "rep", n: "Nhắc lại & thu âm", t: "rep", tr: [2, 3, 5, 12, 13], h: "Nghe, nhắc lại theo từng câu rồi thu âm lại cả track để gửi thầy cô (không chấm điểm).",
+      it: ["Track 2: Antonio & Nuwa – Where are you from?", "Track 3: His name's… / Her name's…", "Track 5: What's his name? Where's she from?", "Track 12: Số 11–20", "Track 13: Số 21–30"] }
+  ]
+});
