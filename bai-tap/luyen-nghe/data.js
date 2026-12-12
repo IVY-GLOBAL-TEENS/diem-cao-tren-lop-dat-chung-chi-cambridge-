@@ -155,3 +155,53 @@ window.LN_UNITS.splice(1, 0, {
       it: ["Track 2: Antonio & Nuwa – Where are you from?", "Track 3: His name's… / Her name's…", "Track 5: What's his name? Where's she from?", "Track 12: Số 11–20", "Track 13: Số 21–30"] }
   ]
 });
+
+/* Lesson 3 "All about you" – AUDIO & ẢNH GỐC Headway Beginner Unit 3 (track 01–07, 09–12), để trên Drive (không đưa vào repo).
+ * Ảnh hiển thị bằng drive.google.com/thumbnail?id=… → thư mục Drive cần chia sẻ "Bất kỳ ai có đường liên kết". */
+window.LN_UNITS.splice(2, 0, {
+  id: "allaboutyou", goc: true, n: "Lesson 3", t: "All about you (audio sách)", vn: "Audio gốc Headway Beginner Unit 3: nghề nghiệp, thông tin cá nhân, câu hỏi Yes/No với be, câu giao tiếp hằng ngày",
+  drive: { 1: "1ATOAEmi2NYG8ZHzldhfsuQWAfv-Om5p9", 2: "1ra8ZAEJaEHC7TMW8ZlQ87du5-xUtm_jH", 3: "19DZbGewYkC7CuZkaPovSjPBf5vR72X9v", 4: "1CN1R6_FS1X13FLRwolTai93ENuf9uCkh",
+    5: "1LKumkO_krOR-wbFEAN44CVyZET1vqamE", 6: "1ApAHOih0q8vuJWOtQ2n-O7xN4S-K9LH4", 7: "1MksDS6ZW91FqcMs5btz82oDumyNngyid", 9: "13DBSdVjQUQRWFxqpOLf8-cQJUltxnAnj",
+    10: "1uVLHc8hlbCmu9PLL9llN6l0w1dlYPlvK", 11: "1fuELsYbIvmHaaOSo20e6-cprkd8clTL1", 12: "127ghuN32H4GP65XiJs2UxLtfZFN7Ns2T" },
+  acts: [
+    { k: "t2", n: "Nghề gì đây?", t: "match", tr: [2], h: "Nhìn ảnh, nối mỗi người với nghề của họ, rồi nghe và nhắc lại tên nghề.",
+      it: [[["img:1EklU33nN50W-452GA9oafVcQ-B8R3ZIU", "a businessman"], ["img:18uL_6Jp6tzLZZ7S7JTlYNrMdHeDPPO7N", "a police officer"], ["img:1LUuT93g8m-gs3B0e3UVlqGqYdBR8c7ZK", "a nurse"],
+            ["img:1H6Lv6t1C2MqzuaWIAJSxYf_gGxNw7NWP", "a teacher"], ["img:1mzst1LHYE7hsBq4_fvFZucr6p_DXwdwP", "a receptionist"], ["img:1zU7S93DBOeDNztKkMGVpy6EfC1RlVEYx", "a taxi driver"],
+            ["img:10xEeDlusKhuAx93H2eayeQNc-nDP5bua", "an architect"], ["img:1QzmI-gBWyNLbsqVhMCiRpyTxhIjD0IGn", "a builder"]]] },
+    { k: "t4", n: "Sunil & Dana", t: "pick", tr: [3, 4], h: "Nghe câu hỏi What's his/her job? rồi nhìn ảnh Sunil và Dana. Họ làm nghề gì?",
+      it: [["Sunil – Teacher? Student?", ["He's a teacher.", "He isn't a teacher. He's a student."], 1, "1XUHcAeqbM51MuaJwPSE5H1jSpYJfXdou"],
+           ["Dana – Nurse? Doctor?", ["She isn't a nurse. She's a doctor.", "She's a nurse."], 0, "1Tjbvvp13Stm6VBVnRqB_NXxcyBjtbtQH"]] },
+    { k: "t5", n: "Hồ sơ Adam Clarke", t: "write", tr: [5], h: "Nghe và hoàn thành câu hỏi – câu trả lời về Adam. (Ví dụ: What's his surname? – Clarke.)",
+      it: [["What's his ___? – Adam.", "first name"], ["Where's he ___? – England.", "from"], ["What's his ___? – (một địa chỉ ở Manchester)", "address"],
+           ["What's his ___ number? – 07700 955031.", "phone"], ["How old is he? – He's ___.", "27|twenty-seven"], ["What's his ___? – He's a police officer.", "job"], ["Is he ___? – No, he isn't.", "married"]] },
+    { k: "t6", n: "Đúng hay sai?", t: "sort", tr: [6], bins: ["✓ Yes, he is.", "✗ No, he isn't."], h: "Nghe về Adam. Câu nào đúng (Yes), câu nào sai (No)? Thả vào đúng giỏ.",
+      it: [["Is Adam from Australia?", 1], ["Is he from Canada?", 1], ["Is he from England?", 0], ["Is he 27?", 0], ["Is he a police officer?", 0], ["Is he married?", 1]] },
+    { k: "t7", n: "Phỏng vấn đội bóng", t: "order", tr: [7], pic: "18Hl5LYf8TMFyk78M4VB_K3D0wEf1x1D5", lab: "Thứ tự 9 chỗ trống", h: "Phóng viên phỏng vấn đội bóng Scottish Rovers. Nghe và bấm các từ còn thiếu theo đúng thứ tự (chỗ 1: Is this…?).",
+      it: [["Is this", "are you", "are you", "is", "am", "are", "Are you", "Are they", "are you"]] },
+    { k: "t8", n: "Đội Scottish Rovers", t: "pick", tr: [7], pic: "18Hl5LYf8TMFyk78M4VB_K3D0wEf1x1D5", h: "Trả lời câu hỏi về đội bóng, rồi nghe lại để kiểm tra.",
+      it: [["What's the team's name?", ["Scottish Rovers", "Scotland Stars", "Paris Girls"], 0], ["Are Shona and Gillian sisters?", ["Yes, they are.", "No, they aren't."], 0],
+           ["Are they from England?", ["Yes, they are.", "No, they aren't."], 1], ["Are all the girls teachers?", ["Yes, they are.", "No, they aren't."], 1],
+           ["Is Shona the best football player?", ["Yes, she is.", "No, she isn't."], 1], ["Are they all really good footballers?", ["Yes, they are.", "No, they aren't."], 0]] },
+    { k: "t9", n: "Hồ sơ Diego & Isabella", t: "write", tr: [9], grid: 1, h: "Nghe hai cuộc hội thoại và điền thẻ thông tin của Diego và Isabella.",
+      it: [{ p: "Diego · surname", w: "Hernandez" }, { p: "Diego · country", w: "Mexico" }, { p: "Diego · city", w: "Mexico City" }, { p: "Diego · phone", w: "5546-247312" },
+           { p: "Diego · age", w: "42" }, { p: "Diego · job", w: "taxi driver|a taxi driver" }, { p: "Diego · married?", w: "no" },
+           { p: "Isabella · surname", w: "Blanco" }, { p: "Isabella · country", w: "United States|the United States|the US|USA|US" }, { p: "Isabella · city", w: "New York" },
+           { p: "Isabella · phone", w: "08842 666455" }, { p: "Isabella · age", w: "33" }, { p: "Isabella · job", w: "waitress|a waitress" }, { p: "Isabella · married?", w: "yes" }] },
+    { k: "t10", n: "Sửa câu sai", t: "pick", tr: [10], h: "Các câu trong sách đều SAI. Nghe rồi chọn thông tin đúng.",
+      it: [["Scottish Rovers are in…", ["Italy", "France", "Spain"], 1], ["Shona is from…", ["England", "Scotland", "the US"], 1], ["The captain is…", ["Gillian", "Kate", "Shona"], 2],
+           ["The final is…", ["today", "tomorrow", "on Sunday"], 1], ["Now they're in…", ["a hotel in Paris", "a café", "a stadium"], 1]] },
+    { k: "t11", n: "Ở Paris", t: "pick", tr: [11], pic: "18Hl5LYf8TMFyk78M4VB_K3D0wEf1x1D5", h: "Nghe phỏng vấn các cô gái ở Paris và chọn câu trả lời đúng.",
+      it: [["Is it the team's first time in Paris?", ["Yes, it is.", "No, it isn't."], 0], ["How old are Kate, Fiona and Emma?", ["23", "25", "33"], 0], ["How old are the twins?", ["23", "25", "32"], 1],
+           ["Are the twins both married?", ["Yes, they are.", "No. Shona is married, Gillian isn't.", "No. Gillian is married, Shona isn't."], 1],
+           ["Who is Tom?", ["Shona's husband – a bus driver", "Gillian's husband – a taxi driver", "the team's coach"], 0]] },
+    { k: "t12", n: "Câu giao tiếp hằng ngày", t: "gapbank", tr: [12], lab: "Hội thoại", h: "Nghe 6 đoạn hội thoại ngắn. Bấm các từ trong khung để điền vào chỗ trống theo thứ tự.",
+      it: [{ t: "A: I'm so ___. / B: That's ___. No ___.", bank: ["OK", "sorry", "problem"], a: ["sorry", "OK", "problem"] },
+           { t: "A: A black coffee, ___. / B: ___ very much.", bank: ["Thanks", "please"], a: ["please", "Thanks"] },
+           { t: "A: ___ me! Where's the station? / B: I'm sorry. I ___.", bank: ["Excuse", "don't know"], a: ["Excuse", "don't know"] },
+           { t: "A: Thank you ___. That's very ___. / B: You're ___.", bank: ["kind", "welcome", "very much"], a: ["very much", "kind", "welcome"] },
+           { t: "A: ¿Qué hora es? / B: I'm ___. I ___.", bank: ["don't understand", "sorry"], a: ["sorry", "don't understand"] },
+           { t: "A: ___ me! Where are the toilets? / B: They're ___. / A: ___.", bank: ["over there", "Thanks a lot", "Excuse"], a: ["Excuse", "over there", "Thanks a lot"] }] },
+    { k: "rep", n: "Nhắc lại & thu âm", t: "rep", tr: [1, 3, 4, 6], h: "Nghe, nhắc lại theo từng câu rồi thu âm lại cả track để gửi thầy cô (không chấm điểm).",
+      it: ["Track 1: What's your name? Where are you from? What's your job?", "Track 3: What's his/her job?", "Track 4: Sunil & Dana", "Track 6: Is Adam from…?"] }
+  ]
+});
