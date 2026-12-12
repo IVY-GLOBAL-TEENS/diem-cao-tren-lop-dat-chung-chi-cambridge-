@@ -211,14 +211,12 @@ function panel(){
  const names=[...new Set(cur.L.map(l=>cur.sp[l[0]][0]))].join(' & ');
  $('#panel').innerHTML=`<div class="head"><h2>${cur.n}: ${esc(cur.t)}</h2><span class="score" id="us">Điểm lesson: ${unitPct(cur)}%</span></div>
  <p class="hint" style="margin-top:8px">${esc(cur.vn)}. Nhân vật: ${esc(names)}.</p>
- <p style="margin:0">Bước 1: nghe cả bài ít nhất 2 lần, <b>chưa nhìn lời</b>. Bước 2: làm 5 dạng bài bên dưới. Bước 3: mở lời bài để nghe lại và đọc theo.</p>
- <div class="player"><button class="pri" id="pa">▶ Nghe cả bài</button><button class="sec" id="ps">■ Dừng</button><button class="ghost" id="pt">Hiện lời bài</button></div>
- <ol class="script" id="sc">${cur.L.map((l,i)=>`<li><button class="mini" data-l="${i}" aria-label="Nghe câu ${i+1}">▶</button><span class="who">${esc(cur.sp[l[0]][0])}</span><span>${esc(l[1])}</span></li>`).join('')}</ol>
+ <p style="margin:0">Bước 1: nghe cả bài ít nhất 2 lần. Bước 2: làm 5 dạng bài bên dưới, nghe lại bao nhiêu lần cũng được.</p>
+ <div class="player"><button class="pri" id="pa">▶ Nghe cả bài</button><button class="sec" id="ps">■ Dừng</button></div>
+ <ol class="script" id="sc"></ol>
  <div class="tabs" role="tablist" id="tb"></div><div id="ab"></div>`;
  $('#pa').onclick=playAll;$('#ps').onclick=stop;
- $('#pt').onclick=()=>{const o=$('#sc').classList.toggle('on');$('#pt').textContent=o?'Ẩn lời bài':'Hiện lời bài'};
- $('#sc').onclick=e=>{const b=e.target.closest('[data-l]');if(b)line(+b.dataset.l)};
- tabs();body();}
+   tabs();body();}
 function tabs(){const t=$('#tb');if(!t)return;const s=SC[cur.id]||{};
  t.innerHTML=actsOf(cur).map(([k,n],i)=>`<button role="tab" data-a="${k}" aria-selected="${k===act}">${i+1}. ${n}<em>${s[k]!=null?s[k]+'%':''}</em></button>`).join('');
  t.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;stop();act=b.dataset.a;tabs();body()};
