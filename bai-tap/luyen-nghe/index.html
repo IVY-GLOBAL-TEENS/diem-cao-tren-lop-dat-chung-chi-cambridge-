@@ -145,6 +145,7 @@ input.t.ok{border-color:var(--ok)}input.t.no{border-color:var(--bad)}
 @media(max-width:520px){.coach .chr{width:64px}.bubble{font-size:15px}}
 .mt.im{grid-template-columns:1fr}.mt.im .mc:first-child{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.mt.im .mc:last-child{display:flex;flex-wrap:wrap;position:sticky;bottom:8px;background:var(--card);padding:10px;border:2px solid #1d1a17;border-radius:14px;z-index:2}
 .mt.im .mb{position:relative;padding:6px;display:grid;gap:6px}.mt.im .mb .pic{max-height:none;aspect-ratio:4/3;object-fit:cover}.pn{position:absolute;top:10px;left:10px;background:#1d1a17;color:#fff;border-radius:8px;padding:0 8px;font-weight:700;z-index:1}.pw{font-weight:600;text-align:center;min-height:24px}
+.picerr{display:grid;place-items:center;aspect-ratio:4/3;padding:10px;font-size:13px;text-align:center;background:#f4eedb;border-radius:10px;color:#7a4a21}
 .pic{display:block;width:100%;height:auto;border-radius:10px;background:#e9dfc2;min-height:60px}.mb .pic{max-height:130px;object-fit:cover}
 .bigpic{max-width:560px;border:2.5px solid #1d1a17;border-radius:16px;overflow:hidden;box-shadow:0 4px 0 #1d1a17}.bigpic .pic{border-radius:0}
 .qpic{max-width:380px;border:2px solid #1d1a17;border-radius:14px;overflow:hidden}.qpic .pic{border-radius:0}
@@ -350,7 +351,7 @@ const FL=(()=>{const v3=(a,b,c)=>`<rect width="10" height="20" fill="${a}"/><rec
  'the US':[...Array(7)].map((_,i)=>`<rect y="${(i*20/7).toFixed(2)}" width="30" height="${(20/7+.05).toFixed(2)}" fill="${i%2?'#fff':'#b22234'}"/>`).join('')+'<rect width="13" height="11.4" fill="#3c3b6e"/>'+[...Array(9)].map((_,i)=>`<circle cx="${2+(i%3)*4.5}" cy="${2.2+Math.floor(i/3)*3.5}" r=".8" fill="#fff"/>`).join('')};
  F.US=F['the US'];F.Vietnam='<rect width="30" height="20" fill="#da251d"/>'+st(15,10,5,'#ff0');
  return k=>F[k]?`<svg class="flag" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true">${F[k]}<rect width="30" height="20" fill="none" stroke="#1d1a17" stroke-width="1.2"/></svg>`:''})();
-const PIC=id=>`<img class="pic" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+const PIC=id=>`<img class="pic" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w800" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;picerr&quot;>Ảnh chưa hiện được. Thầy cô cần mở chia sẻ thư mục ảnh trên Drive (Bất kỳ ai có đường liên kết).</span>'">`;
 const optH=o=>{if(String(o).startsWith('img:'))return PIC(String(o).slice(4));const f=FL(o);if(f)return`<span class="fw">${f}<span>${esc(o)}</span></span>`;const tm=/^(\d{1,2})[.:](\d{2})$/.exec(String(o));if(tm)return`<span class="fw ti">${clock('a|'+tm[1]+':'+tm[2])}<span>${esc(o)}</span></span>`;return esc(o)};
 /* Đồng hồ vẽ bằng SVG: "a|9:30" = đồng hồ kim, "d|2:45" = đồng hồ số */
 function clock(spec){const [k,t]=String(spec).split('|'),[h,m]=t.split(':').map(Number);
