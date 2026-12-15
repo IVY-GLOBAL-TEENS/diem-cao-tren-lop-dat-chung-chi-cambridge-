@@ -1048,7 +1048,7 @@
     const tabs = [["unit", "🎯 Phòng thi ảo theo Unit"]];
     const WBLV = { bu: "a1", ko: "a2" }[cl.course];
     if (WBLV) tabs.push(["wb", "📒 Workbook"]);
-    if (cl.course === "bu") tabs.push(["nghe", "🎧 Luyện nghe"]);
+    if (cl.course === "bu") tabs.push(["nghe", "🎧 Luyện nghe"], ["doc", "📖 Luyện đọc"]);
     if (c && c.sessions) tabs.push(["buoi", "📘 Bài về nhà theo buổi"]);
     if (["bu", "ko"].includes(cl.course)) tabs.push(["ket", "📝 Kho đề KET"]);
     if (cl.course === "bo") tabs.push(["pet", "📗 Kho đề PET"]);
@@ -1172,6 +1172,20 @@
           const u = LU.find((x) => x.id === b.dataset.lu), A = LAof(u), a = A.find((x) => x[0] === b.dataset.la);
           pick({ title: `Luyện nghe ${u.n} · ${a ? a[1] : u.t}`, link: `${base}bai-tap/luyen-nghe/?u=${u.id}${a ? "&act=" + a[0] : ""}`,
             note: a ? `Mở bài Luyện nghe ${u.n} "${u.t}", nghe audio rồi làm dạng ${a[1]} – kết quả tự gửi cho thầy cô.` : `Làm đủ ${A.length} dạng bài Luyện nghe ${u.n} "${u.t}" (${A.map((x) => x[1]).join(", ")}) – mỗi dạng xong sẽ tự gửi kết quả cho thầy cô.` });
+        }));
+      } else if (tab === "doc") {
+        if (!window.LD_UNITS) await new Promise((res) => { const sc = document.createElement("script"); sc.src = "bai-tap/luyen-doc/data.js?v=202612160030"; sc.onload = sc.onerror = res; document.head.appendChild(sc); });
+        const DU = window.LD_UNITS || [];
+        if (!DU.length) { body.innerHTML = `<p class="muted">Chưa tải được bài Luyện đọc.</p>`; return; }
+        body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài đọc A1 kèm trò chơi: máy chấm theo lần trả lời đầu, kết quả từng câu tự gửi cho thầy cô. Phần viết email gửi nguyên văn để thầy cô chấm.</p>` + (DU.map((u) => {
+          if (!hit(`${u.n} ${u.t} ${u.vn} ${u.acts.map((a) => a.n).join(" ")}`)) return "";
+          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.n)} · ${esc(u.t)}</b><small>${esc(u.vn)} · ${u.acts.length} dạng bài</small></summary>
+            <button class="pk-item whole" data-du="${u.id}"><span>🗂️</span><b>Cả ${esc(u.n)}</b><small>Em làm lần lượt ${u.acts.length} dạng: ${esc(u.acts.map((a) => a.n).join(" · "))}</small></button>
+            ${u.acts.map((a) => `<button class="pk-item" data-du="${u.id}" data-da="${a.k}"><span>${a.ic}</span><b>${esc(a.n)}</b><small>${esc(u.n)} · ${esc(u.t)}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`);
+        body.querySelectorAll("[data-du]").forEach((b) => (b.onclick = () => {
+          const u = DU.find((x) => x.id === b.dataset.du), a = u.acts.find((x) => x.k === b.dataset.da);
+          pick({ title: `Luyện đọc ${u.n} · ${a ? a.n : u.t}`, link: `${base}bai-tap/luyen-doc/?u=${u.id}${a ? "&act=" + a.k : ""}`,
+            note: a ? `Mở bài Luyện đọc ${u.n} "${u.t}", đọc thư rồi làm dạng ${a.n} – kết quả tự gửi cho thầy cô.` : `Đọc thư rồi làm đủ ${u.acts.length} dạng bài Luyện đọc ${u.n} "${u.t}" (${u.acts.map((x) => x.n).join(", ")}) – mỗi dạng xong sẽ tự gửi kết quả cho thầy cô.` });
         }));
       } else if (tab === "buoi") {
         const today = K().isoDay(new Date());
