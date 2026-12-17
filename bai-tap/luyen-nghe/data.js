@@ -205,3 +205,57 @@ window.LN_UNITS.splice(2, 0, {
       it: ["Track 1: What's your name? Where are you from? What's your job?", "Track 3: What's his/her job?", "Track 4: Sunil & Dana", "Track 6: Is Adam from…?"] }
   ]
 });
+
+/* Lesson 4 "Family and friends" – AUDIO GỐC Headway Beginner Unit 4 (track 01–14, 16), audio trên Drive.
+ * Cây gia đình do trang tự vẽ (không dùng ảnh sách). */
+window.LN_UNITS.splice(3, 0, {
+  id: "family", goc: true, n: "Lesson 4", t: "Family and friends (audio sách)", vn: "Audio gốc Headway Beginner Unit 4: gia đình, sở hữu 's, my/your/his/her/our/their, has/have, bảng chữ cái & đánh vần",
+  drive: { 1: "1QZiWOZ49wNQ2j_rwTfs0P_t2w7I_cs_O", 2: "1spsS3X5UBCwOsDASQ1GXDPAOH0jThO4Y", 3: "1kGcYsVsfY97D7iMT9BnoMzvmqCamG2Cf", 4: "18lPvnaMJ14ipd6LeTMTcVk7RtQmKKaJt",
+    5: "1fSf40lnWvfdNCzvb0QxOkoFTLe3GL9TG", 6: "1FowTYOkIwswhWfRr64q3qZbfnS3lWtoc", 7: "1pghzKcgrq0xXd-9hNbdydsBFnMJ4p_Oi", 8: "1AkI3GU3Bu-QD-CXnXIQUHn_fKyL5naHI",
+    9: "1MFS7DnS7UUkjipbJPUH30vbqU-5VAFCK", 10: "1hGGYJNhDbqEE18dHVKNbH_Gom0BUUwgB", 11: "1AIeJnCfhZ7vq6e0Bko7ndhxJ6WEbfEkJ", 12: "1078e53WVWZ9U90Oa6uduAj1xiHyR9Tjd",
+    13: "1011ZLNQPooDXHks9_h4TkPpA6XgBkwN6", 14: "1pjXQa_nXc_7EIOQDHIo9nPlTQeYkev65", 16: "1Zf0qiVSf9l6jjMgW5H81CtBpbcfOVkFu" },
+  acts: [
+    { k: "t1", n: "Gia đình Nina", t: "match", tr: [1], tree: { t: "Nina's family", p: [["Pablo", "?", "nam"], ["Gina", "?", "zara"]], c: [["Bruno", "?", "kofi"], ["Nina", "?", "linh"]] },
+      h: "Nhìn cây gia đình và nghe Nina kể. Nối mỗi người với vai trò và nghề của họ.",
+      it: [[["Pablo", "Nina's father – a builder"], ["Gina", "Nina's mother – a doctor"], ["Bruno", "Nina's brother – a student"], ["Nina", "a student, Bruno's sister"]]] },
+    { k: "t3", n: "Gia đình McCaul", t: "pick", tr: [2, 3], tree: { t: "The McCaul family – Belfast", p: [["Ian", "?", "leo"], ["Jenny", "?", "mai"]], c: [["Michael", "?", "nam"], ["Becky", "?", "linh"]] },
+      h: "Nghe bài đọc về gia đình McCaul (track 2), trả lời câu hỏi rồi nghe track 3 để kiểm tra.",
+      it: [["Is Ian married?", ["Yes, he is.", "No, he isn't."], 0], ["Where is their house?", ["In London", "In Belfast", "In Dublin"], 1],
+           ["What is Ian's job?", ["a teacher", "a head teacher", "a doctor"], 1], ["Where is his school?", ["In the centre of Belfast", "Near their house", "In England"], 0],
+           ["What is Jenny's job?", ["a doctor", "a teacher", "a nurse"], 2], ["Are both children at school?", ["Yes, they are.", "No. Becky is at school, Michael is at university."], 1]] },
+    { k: "t5", n: "Ai là gì của ai?", t: "match", tr: [5], tree: { t: "The McCaul family", p: [["Ian", "", "leo"], ["Jenny", "", "mai"]], c: [["Michael", "", "nam"], ["Becky", "", "linh"]] },
+      h: "Nhìn cây gia đình McCaul. Nối mỗi câu với từ chỉ quan hệ đúng, rồi nghe để kiểm tra.",
+      it: [[["Jenny is Ian's…", "wife"], ["Ian is Jenny's…", "husband"], ["Becky is their…", "daughter"], ["Michael is their…", "son"], ["Ian is Becky's…", "father"]],
+           [["Jenny is Michael's…", "mother"], ["Becky is Michael's…", "sister"], ["Michael is Becky's…", "brother"], ["Jenny and Ian are the children's…", "parents"], ["Michael and Becky are their…", "children"]]] },
+    { k: "t6", n: "Ai đang nói?", t: "pick", tr: [6], tree: { t: "The McCaul family", p: [["Ian", "", "leo"], ["Jenny", "", "mai"]], c: [["Michael", "", "nam"], ["Becky", "", "linh"]] },
+      h: "Nghe 5 đoạn ngắn. Ai trong gia đình McCaul đang nói?",
+      it: [["Đoạn 1", ["Ian", "Jenny", "Michael", "Becky"], 1], ["Đoạn 2", ["Ian", "Jenny", "Michael", "Becky"], 3], ["Đoạn 3", ["Ian", "Jenny", "Michael", "Becky"], 1],
+           ["Đoạn 4", ["Ian", "Jenny", "Michael", "Becky"], 0], ["Đoạn 5", ["Ian", "Jenny", "Michael", "Becky"], 2]] },
+    { k: "t7", n: "Gia đình Darren", t: "write", tr: [7], grid: 1, h: "Darren Marinos ở Sydney kể về gia đình. Nghe và điền tên, tuổi, nghề.",
+      it: [{ p: "Sister · age", w: "12|twelve" }, { p: "Sister · job", w: "schoolgirl|a schoolgirl|student" }, { p: "Mother · name", w: "Elizabeth" }, { p: "Mother · age", w: "42" },
+           { p: "Mother · job", w: "teacher|a teacher" }, { p: "Father · name", w: "Manos" }, { p: "Father · age", w: "44" }, { p: "Father · job", w: "chef|a chef" }] },
+    { k: "t8", n: "my / your / his…", t: "gapbank", tr: [8], lab: "Câu", h: "Bấm từ đúng (my, your, his, her, our, their) để điền vào chỗ trống, rồi nghe để kiểm tra. (Ví dụ: This is my wife.)",
+      it: [{ t: "What are ___ names?", bank: ["my", "your", "his", "her", "our", "their"], a: ["your"] }, { t: "___ school is in Paris.", bank: ["My", "Your", "His", "Her", "Our", "Their"], a: ["Their"] },
+           { t: "What's ___ husband's name?", bank: ["my", "your", "his", "her", "our", "their"], a: ["her"] }, { t: "What's ___ job?", bank: ["my", "your", "his", "her", "our", "their"], a: ["his"] },
+           { t: "We're in ___ English class.", bank: ["my", "your", "his", "her", "our", "their"], a: ["our"] }, { t: "What's the name of ___ hotel?", bank: ["my", "your", "his", "her", "our", "their"], a: ["their"] }] },
+    { k: "t9", n: "Nhà Beckham: đúng hay sai?", t: "sort", tr: [9], bins: ["✓ Đúng", "✗ Sai"], h: "Nghe về gia đình Beckham. Thả mỗi câu vào giỏ Đúng hoặc Sai.",
+      it: [["Their children are all boys.", 1], ["David is a footballer and works for UNICEF.", 0], ["Victoria is a fashion model.", 1], ["Their daughter is a model for Burberry.", 1],
+           ["Brooklyn sometimes works in a shop.", 0], ["Louise is David's sister.", 1], ["They have houses in England and America.", 1], ["They like family time at home.", 0]] },
+    { k: "t10", n: "Beckham nói gì?", t: "order", tr: [10], lab: "Thứ tự 6 chỗ trống", h: "Nghe gia đình Beckham nói. Bấm các cụm từ còn thiếu theo đúng thứ tự em nghe được.",
+      it: [["have", "Our children all love", "My sister has", "Our son works", "love our", "Our parents work"]] },
+    { k: "t11", n: "Động từ thêm -s", t: "order", tr: [11], lab: "Thứ tự 6 động từ", h: "Nghe 6 câu về các thành viên gia đình, con chó và khu vườn. Bấm động từ theo đúng thứ tự em nghe.",
+      it: [["loves", "works", "has", "likes", "love", "loves"]] },
+    { k: "t12", n: "Lisa & gia đình", t: "sort", tr: [12], bins: ["✓ Đúng", "✗ Sai"], h: "Nghe Melisa (Lisa) kể về gia đình. Thông tin nào đúng, thông tin nào sai? Thả vào giỏ.",
+      it: [["Lisa is a receptionist.", 0], ["Lisa is a nurse.", 1], ["Lisa is funny.", 0], ["Lisa is 22.", 0], ["Lisa is married.", 1],
+           ["Lisa has two brothers.", 0], ["Lisa has two sisters.", 1], ["Lisa has a boyfriend.", 0], ["Mehmet is Lisa's boyfriend.", 0], ["Mehmet is a waiter.", 0], ["Mehmet is Lisa's brother.", 1],
+           ["Arif is Lisa's brother.", 0], ["Arif is a tennis fan.", 0], ["Lisa's parents have a house.", 0], ["Lisa's parents have an apartment.", 1], ["Lisa likes tennis and Turkish dancing.", 0], ["Lisa likes ballet.", 1]] },
+    { k: "t13", n: "Ai đang nói? (2)", t: "pick", tr: [13], h: "Nghe 8 người nói. Mỗi người là ai?",
+      it: [["Người 1", ["Lisa", "Mehmet", "Arif", "Lisa's mum"], 0], ["Người 2", ["Arif", "Mehmet", "Lisa's dad", "Lisa"], 1], ["Người 3", ["Lisa's mum", "Lisa", "Lisa's dad", "Arif"], 0],
+           ["Người 4", ["Mehmet", "Lisa's mum", "Lisa's dad", "Arif"], 2], ["Người 5", ["Lisa", "Arif", "Mehmet", "Lisa's dad"], 1], ["Người 6", ["Lisa and Arif", "Lisa and Mehmet", "Lisa's parents"], 0],
+           ["Người 7", ["Lisa", "Lisa's dad", "Lisa's mum", "Mehmet"], 2], ["Người 8", ["Mehmet", "Lisa", "Arif", "Lisa's mum"], 1]] },
+    { k: "t16", n: "Đánh vần tên", t: "write", tr: [16], h: "Nghe 5 người đánh vần tên và họ. Viết lại họ tên đầy đủ (VD: Becky McCaul).",
+      it: [["Người 1", "Becky McCaul"], ["Người 2", "Donald Robertson"], ["Người 3", "Mehmet Bagci"], ["Người 4", "Maria Martinez"], ["Người 5", "Karl Meier"]] },
+    { k: "rep", n: "Nhắc lại & thu âm", t: "rep", tr: [2, 4, 14], h: "Nghe, nhắc lại theo từng câu rồi thu âm lại cả track để gửi thầy cô (không chấm điểm).",
+      it: ["Track 2: Gia đình McCaul", "Track 4: Từ chỉ người trong gia đình", "Track 14: Bảng chữ cái"] }
+  ]
+});
