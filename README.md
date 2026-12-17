@@ -10,6 +10,7 @@ Website tĩnh (HTML/CSS/JS thuần) chạy trên GitHub Pages, màu chủ đạo
 | Góc giáo viên | `#/giao-vien/<khoá>` | Tổng quan · Lộ trình · Giáo án từng buổi · Ngữ pháp · Bản đồ KET |
 | Game theo lứa tuổi | `#/giao-vien/game` | Giáo viên |
 | Phòng thi ảo | `phong-thi/` (`?lv=a1` mở thẳng cấp độ) | Học sinh |
+| Tranh bài Nói | `phong-thi/speak-art.js` | Tranh SVG tự vẽ cho mọi bài Nói và Vòng quay câu hỏi trong Phòng thi ảo; thêm cảnh trong `A{}`, gán cho bài ở `MAP` (bài nói) / `WHEEL` (vòng quay). Bài tả tranh giấu lời mô tả sau nút "Gợi ý bằng chữ" |
 | Kho đề KET | `phong-thi/ket/` | Học sinh |
 | Kho đề PET | `phong-thi/pet/` | Học sinh: 8 chủ đề B1 – phiếu trả lời đề gốc (đề + audio mở từ Drive) và bài tập tương tự tự chấm |
 | Kho Shadowing | `phong-thi/shadowing/` (`#<mã sách>` mở thẳng 1 quyển) | Học sinh: sách Reading A–Z chia theo level (AA → Z, kèm mức CEFR gợi ý), nghe mẫu – nhại – ghi âm; máy chấm từng từ, AI (Gemini) chấm chặt phát âm; khi được giao, ghi âm từng trang + điểm tự gửi thầy cô. Dữ liệu: level B `phong-thi/shadowing/books.json`; các level khác `phong-thi/shadowing/levels/<L>.json` (dựng bằng `tools/raz/build_level.py`; audio mẫu phát từ Drive, ảnh trang ở nhánh `raz-media-<level>`). Cài khoá AI: `server/HUONG-DAN.md` |

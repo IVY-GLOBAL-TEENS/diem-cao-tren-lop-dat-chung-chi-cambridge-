@@ -298,6 +298,16 @@ textarea{width:100%;min-height:220px;padding:14px;border-radius:16px;border:3px 
 .sides>div{background:var(--white);border-radius:12px;padding:10px 12px;border:3px solid var(--line)}
 .sides h4{margin-bottom:4px}
 .sides ul{margin:0;padding-left:18px;font-size:.9rem}
+.spk-pics{display:grid;gap:10px;margin:8px 0 12px;grid-template-columns:repeat(2,1fr)}
+.spk-pics.n1{grid-template-columns:1fr}.spk-pics.n3{grid-template-columns:repeat(3,1fr)}.spk-pics.n5{grid-template-columns:repeat(6,1fr)}.spk-pics.n5 .spk-f{grid-column:span 2}.spk-pics.n5 .spk-f:nth-child(n+4){grid-column:span 3}
+.spk-pics.wh{max-width:440px;margin:8px auto 12px}
+.spk-f{margin:0;cursor:zoom-in;border:3px solid #1d2340;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.spk-f svg{display:block;width:100%;aspect-ratio:400/250;height:auto}
+.spk-f figcaption{padding:5px 8px;text-align:center;font-weight:800;font-size:1rem;line-height:1.25;color:#1d2340;border-top:3px solid #1d2340;flex:1}
+.spk-f.zoom{position:fixed;inset:0;z-index:9999;margin:auto;width:min(96vw,140vh);height:fit-content;cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(5,10,60,.8)}
+.spk-f.zoom figcaption{font-size:1.8rem}
+.spk-hint{margin:8px 0}.spk-hint summary{cursor:pointer;font-weight:800;color:var(--red)}
+@media(max-width:560px){.spk-pics,.spk-pics.n3{grid-template-columns:1fr}.spk-pics.n4,.spk-pics.n5{grid-template-columns:1fr 1fr}.spk-pics.n5 .spk-f,.spk-pics.n5 .spk-f:nth-child(n+4){grid-column:auto}.spk-f figcaption{font-size:.9rem}}
 .photo{border:10px solid var(--white);box-shadow:0 3px 10px rgba(0,0,0,.18);background:#f4efe6;padding:12px 14px;font-size:.95rem;transform:rotate(-1deg);margin:6px 0}
 .photo b{font-family:var(--display);display:block;margin-bottom:2px}
 .dubstage{position:relative;border-radius:18px;border:5px solid var(--white);background:linear-gradient(180deg,#fff5e8 0 70%,#e8d6c7 70%);padding:16px;display:flex;justify-content:space-around;align-items:flex-end;min-height:190px;box-shadow:0 6px 0 rgba(5,10,60,.28);overflow:hidden}
@@ -1800,11 +1810,11 @@ ACT.talk=()=>{const T=TALKS[V.T];const crit=T.debate?DEB_CRIT:TALK_CRIT;
     <div class="row"><button class="b3 lime" data-act="tside" data-arg="pro">Tôi ủng hộ</button><button class="b3" data-act="tside" data-arg="con">Tôi phản đối</button></div>${phr}</div>`}
   const turns=talkTurns();
   if(V.phase==='rate')return actHead(T.kind)+spHTML('tdone');
-  const t=turns[V.ti];const R=2*Math.PI*64;const total=V.phase==='prep'?t.prep:t.talk;const frac=['prep','talk'].includes(V.phase)?V.left/total:1;
+  const t=turns[V.ti];const pic=window.SPK_PIC?SPK_PIC(V.T,V.ti):null;const R=2*Math.PI*64;const total=V.phase==='prep'?t.prep:t.talk;const frac=['prep','talk'].includes(V.phase)?V.left/total:1;
   return actHead(T.kind)+`<div class="steps">${turns.map((x,i)=>`<span class="${i===V.ti?'on':i<V.ti?'done':''}">${x.label||('Câu '+(i+1))}</span>`).join('')}</div>
-   <div class="cols"><div><div class="task">${T.debate?`<div class="motion" style="margin-bottom:10px">${esc(T.debate.motion)}</div>`:''}<h3>${esc(T.title)}</h3>
+   <div class="cols"><div><div class="task">${T.debate?`<div class="motion" style="margin-bottom:10px">${esc(T.debate.motion)}</div>`:''}<h3>${esc(T.title)}</h3>${pic?pic.html:''}
      ${t.say?`<div class="quote" style="margin:8px 0"><b>${T.debate?'Đối thủ':'Câu hỏi'}:</b> ${V.showQ||!hasTTS||T.debate?esc(t.say):'<span class="muted">(bấm Bắt đầu để nghe câu hỏi · <button class="b3 ghost sm" data-act="tshowq">Hiện chữ</button>)</span>'}</div>`:''}
-     ${t.card||''}<p class="hint">${t.prep?'Chuẩn bị '+t.prep+' giây · ':''}Nói ${t.talk} giây</p></div>${phr}</div>
+     ${pic&&pic.hide?pic.task+`<details class="spk-hint"><summary>Gợi ý bằng chữ</summary>${t.card||''}</details>`:t.card||''}<p class="hint">${t.prep?'Chuẩn bị '+t.prep+' giây · ':''}Nói ${t.talk} giây</p></div>${phr}</div>
     <div class="panel" style="text-align:center">
      <div class="ring-timer"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="#f6e4e5" stroke-width="12" fill="none"/><circle id="ringc" cx="75" cy="75" r="64" stroke="${V.phase==='talk'?'#0b16b0':'#2f9ae0'}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${R}" stroke-dashoffset="${R*(1-frac)}"/></svg>
       <div id="ringt">${['prep','talk'].includes(V.phase)?V.left:'–'}<small>${({idle:'sẵn sàng',listen:'đang nghe',prep:'chuẩn bị',talk:'bạn nói'})[V.phase]}</small></div></div>
@@ -1899,7 +1909,7 @@ ACT.wheel=()=>{if(V.done)return actHead()+actResult(V.pct);
   const q=V.cur!=null?V.qs[V.cur]:null;const frac=V.phase==='talk'?V.left/(V.jam?60:30):1;
   return actHead(V.jam?'Nói liên tục 1 phút, không ngập ngừng lâu':'')+`<div class="cols"><div class="panel" style="text-align:center"><div class="wheelbox"><span class="pointer"></span>${wheel}</div>
     <button class="b3" data-act="wspin" ${V.phase==='spin'&&V.used.length<n?'':'disabled'}>Quay!</button><p class="hint">Đã trả lời ${V.used.length}/${n} · cần ít nhất ${need} câu để chấm</p></div>
-   <div class="panel">${q?`<div class="muted" style="font-weight:800">${V.jam?'Chủ đề':'Câu hỏi'} số ${V.cur+1}</div><div class="bigq">${esc(q)}</div>`:'<div class="bigq muted">Quay vòng để nhận câu hỏi!</div>'}
+   <div class="panel">${q?`<div class="muted" style="font-weight:800">${V.jam?'Chủ đề':'Câu hỏi'} số ${V.cur+1}</div>${window.SPK_WHEEL?SPK_WHEEL(V.actId||'',V.cur):''}<div class="bigq">${esc(q)}</div>`:'<div class="bigq muted">Quay vòng để nhận câu hỏi!</div>'}
     ${V.phase==='talk'?`<div class="ring-timer" style="width:120px;height:120px"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" stroke="#f6e4e5" stroke-width="12" fill="none"/><circle id="ringc" cx="75" cy="75" r="64" stroke="#0b16b0" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${R}" stroke-dashoffset="${R*(1-frac)}"/></svg><div id="ringt" style="font-size:1.8rem">${V.left}<small>bạn nói</small></div></div>${recBadge()}
      <div class="row" style="justify-content:center"><button class="b3 ghost sm" data-act="say" data-arg="${esc(q)}">${ICON.sound}Nghe lại</button><button class="b3 lime sm" data-act="wnext">Xong</button></div>`:''}
     ${V.phase==='listen'?`<p style="font-weight:800">Nghe câu hỏi… rồi trả lời ngay khi đồng hồ chạy.</p>`:''}${V.phase==='saving'?`<p class="muted">Đang lưu bản ghi…</p>`:''}${V.phase==='spin'&&V.used.length>=need?`<button class="b3 lime" data-act="wrate">Kết thúc & chấm</button>`:''}
@@ -2575,6 +2585,7 @@ render();
 </script>
 
 <a href="../" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;background:#fff;color:#0f766e;font:700 13px/1 system-ui,sans-serif;padding:9px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.2);text-decoration:none">← IVY Teen</a>
+<script src="speak-art.js?v=202612171145"></script>
 <script src="../assets/config.js"></script>
 <script src="../assets/core.js?v=202612121410"></script>
 </body></html>
