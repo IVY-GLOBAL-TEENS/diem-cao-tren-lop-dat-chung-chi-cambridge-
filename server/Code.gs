@@ -702,7 +702,7 @@ const ACTIONS = {
     if (!day) fail_('Chọn ngày.');
     const due = date_(req.due) || day;
     const guide = guide_(req.guide, c.ma_lop);
-    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode), anh_hd: guide.length ? JSON.stringify(guide) : '', gio: gioIn_(req.time) };
+    const o = { id: 'A' + Date.now().toString(36).toUpperCase() + rand_(3), lop: c.ma_lop, tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: cleanML_(req.note, 500), nguoi_giao: a.ma, luc: now_(), kieu: kinds_(req.types), khoa: req.lock ? '1' : '', che_do: mode_(req.mode), anh_hd: guide.length ? JSON.stringify(guide) : '', gio: gioIn_(req.time) };
     writeRow_('asg', o);
     return { assignment: asgOut_(o) };
   },
@@ -720,7 +720,7 @@ const ACTIONS = {
     const day = date_(req.date);
     if (!day) fail_('Chọn ngày giao.');
     const due = date_(req.due) || day;
-    Object.assign(x, { tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: clean_(req.note, 500), kieu: kinds_(req.types) });
+    Object.assign(x, { tieu_de: title, link: link, ngay: day, han: due < day ? day : due, ghi_chu: cleanML_(req.note, 500), kieu: kinds_(req.types) });
     if (req.time != null) x.gio = gioIn_(req.time);
     if (req.guide != null) { const g = guide_(req.guide, x.lop), keep = {}; g.forEach((f) => (keep[f.id] = 1)); trashFiles_(x.anh_hd, keep); x.anh_hd = g.length ? JSON.stringify(g) : ''; }
     if (req.mode != null) x.che_do = mode_(req.mode);

@@ -496,7 +496,7 @@
       if (x.t === "ai") return `<div class="card nt-card ${nw ? "new" : ""}"><div class="nt-ic">🤖</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>AI đã chấm bài: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
           <div class="nt-score">Điểm: <b>${x.w.pct}%</b> · đạt ${x.w.ok}/${x.w.n} đoạn</div><button class="btn sm" data-nt="${i}">Xem lại bài em nộp</button></div></div>`;
       if (x.t === "n") return `<div class="card nt-card nt-asg ${nw ? "new" : ""}"><div class="nt-ic">📋</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô giao bài mới: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
-          <div>⏳ Hạn nộp: <b>${esc(dayLbl(a.due))}</b> (trước 23:59)</div>${a.note ? `<div class="nt-cmt">📌 ${esc(a.note)}</div>` : ""}
+          <div>⏳ Hạn nộp: <b>${esc(dayLbl(a.due))}</b> (trước 23:59)</div>${a.note ? `<div class="nt-cmt as-guide">📌 ${noteHtml(a.note)}</div>` : ""}
           ${x.sub ? `<span class="muted">✅ Em đã nộp bài này</span>` : `<button class="btn sm primary" data-nt="${i}">Làm bài ngay</button>`}</div></div>`;
       if (x.t === "r") return `<div class="card nt-card nt-ret ${nw ? "new" : ""}"><div class="nt-ic">↩️</div><div class="nt-main"><div class="nt-top">${nw ? `<span class="nt-new">Mới</span>` : ""}<b>Thầy cô trả bài: ${ttl}</b><small class="muted">${esc(ago(x.at))}</small></div>
           <div class="nt-cmt">💬 ${esc(x.sub.ret)}</div>
@@ -519,6 +519,8 @@
   const dayLbl = (iso) => { const d = dOf(iso); return `${WD[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}${d.getFullYear() !== new Date().getFullYear() ? "." + d.getFullYear() : ""}`; };
   const addDays = (iso, n) => { const d = dOf(iso); d.setDate(d.getDate() + n); return K().isoDay(d); };
   const linkOk = (u) => /^https?:\/\//.test(u || "");
+  // Hướng dẫn của thầy cô: giữ xuống dòng, link bấm được
+  const noteHtml = (t) => esc(t).replace(/(https?:\/\/[^\s<]+?)([).,;!?]*)(?=\s|$|<)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>$2').replace(/\n/g, "<br>");
 
   /* Bài về nhà theo lộ trình (tick trên máy, tự đồng bộ). */
   function curriculumItems(cls) {
@@ -769,7 +771,7 @@
       return `<div class="td-card ${x.done ? "done" : ""} ${late ? "late" : ""}">${shot}
         <div class="td-main"><h3>${dayLbl(x.date)}</h3>
           ${x.kind === "asg" && linkOk(x.link) ? `<a class="td-link" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title || x.link)}</a>` : `<b class="td-title">${esc(x.title)}</b>`}
-          ${x.text ? `<p>${esc(x.text)}</p>` : ""}
+          ${x.text ? (x.kind === "asg" ? `<div class="as-guide">📌 ${noteHtml(x.text)}</div>` : `<p>${esc(x.text)}</p>`) : ""}
           ${x.kind === "asg" ? guideView(x.a, true) : ""}
           ${x.kind === "asg" ? `<div class="td-kinds">${ks.map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}</div>` : ""}
           ${x.kind === "asg" ? wsumLine(wsum(web[x.key]), x.done ? "Em làm" : "Đã làm") : ""}
@@ -793,7 +795,7 @@
     const add = []; // tệp mới: {file, type, url}
     const LIM = { image: 10, video: 2, audio: 3 };
     const m = modal(`<div class="sm-head"><div><h2>${sub ? "Bài em đã nộp" : "Nộp bài"}</h2><p class="muted">${esc(a.title || "Bài tập")} · Hạn ${dayLbl(a.due || a.date)}</p></div>${linkOk(a.link) ? (a.lock ? `<span class="td-go" style="opacity:.65;cursor:not-allowed" title="Thầy cô đang khoá quyền làm bài này">🔒 Đang khoá</span>` : `<a class="td-go" href="${esc(a.link)}" target="_blank" rel="noopener">Bắt đầu ↗</a>`) : ""}</div>
-      ${a.note ? `<p class="sm-note">📌 ${esc(a.note)}</p>` : ""}
+      ${a.note ? `<div class="sm-note as-guide">📌 ${noteHtml(a.note)}</div>` : ""}
       ${guideView(a)}
       ${sub && sub.ret ? `<div class="td-ret big">↩️ <b>Thầy cô trả bài, em làm lại nhé:</b> ${esc(sub.ret)}</div>` : ""}
       ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
@@ -912,7 +914,7 @@
       box.querySelector(".pf-all").classList.toggle("on", cur === "all");
       const a = asg.find((x) => x.id === cur);
       const shown = subs.filter((x) => (!a || x.aid === a.id) && byStu[x.code]).sort((p, q) => (q.at > p.at ? 1 : -1));
-      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)}${a.time ? " " + a.time : ""} · hạn ${dayLbl(a.due)}</span>${relLater(a) ? `<span class="pf-sched">⏰ Hẹn giờ: học sinh sẽ thấy bài và nhận thông báo lúc ${a.time} ${dayLbl(a.date)}</span>` : ""}<h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<p class="muted">${esc(a.note)}</p>` : ""}${guideView(a, true)}${(() => { const w = web.filter((r) => r.aid === a.id).reduce((t, r) => t + (r.wait || 0), 0); return w ? `<div class="ai-wait">🎙️ Có <b>${w}</b> đoạn ghi âm Shadowing chưa được chấm. <button class="btn sm primary" id="aiRegrade" data-aid="${esc(a.id)}">🤖 AI chấm ngay</button><span class="muted" id="aiRgMsg"></span></div>` : ""; })()}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}${K().parseTarget(a.link) ? `<span style="--kc:${a.lock ? "#e5484d" : "#13a35a"}">${a.lock ? "🔒 Đang khoá quyền làm" : "🔓 Đang mở quyền làm"} · ${MODE_LBL[a.mode || ""]}</span>` : ""}</div></div>${RO ? "" : `<div class="pf-hb">${K().parseTarget(a.link) ? `<button class="btn sm" id="pfLock">${a.lock ? "🔓 Mở quyền làm" : "🔒 Khoá quyền làm"}</button>` : ""}<button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
+      const head = a ? `<div class="pf-h"><div><span class="eyebrow">${dayLbl(a.date)}${a.time ? " " + a.time : ""} · hạn ${dayLbl(a.due)}</span>${relLater(a) ? `<span class="pf-sched">⏰ Hẹn giờ: học sinh sẽ thấy bài và nhận thông báo lúc ${a.time} ${dayLbl(a.date)}</span>` : ""}<h2>${linkOk(a.link) ? `<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title || a.link)} ↗</a>` : esc(a.title)}</h2>${a.note ? `<div class="as-guide">📌 ${noteHtml(a.note)}</div>` : ""}${guideView(a, true)}${(() => { const w = web.filter((r) => r.aid === a.id).reduce((t, r) => t + (r.wait || 0), 0); return w ? `<div class="ai-wait">🎙️ Có <b>${w}</b> đoạn ghi âm Shadowing chưa được chấm. <button class="btn sm primary" id="aiRegrade" data-aid="${esc(a.id)}">🤖 AI chấm ngay</button><span class="muted" id="aiRgMsg"></span></div>` : ""; })()}<div class="td-kinds">${kindsOf(a).map((k) => `<span style="--kc:${KIND[k].c}">${art(k)}${KIND[k].l}</span>`).join("")}${K().parseTarget(a.link) ? `<span style="--kc:${a.lock ? "#e5484d" : "#13a35a"}">${a.lock ? "🔒 Đang khoá quyền làm" : "🔓 Đang mở quyền làm"} · ${MODE_LBL[a.mode || ""]}</span>` : ""}</div></div>${RO ? "" : `<div class="pf-hb">${K().parseTarget(a.link) ? `<button class="btn sm" id="pfLock">${a.lock ? "🔓 Mở quyền làm" : "🔒 Khoá quyền làm"}</button>` : ""}<button class="btn sm" id="pfEdit">✏️ Sửa bài</button><button class="btn sm danger" id="pfDel">Xoá bài</button></div>`}</div>`
         : `<div class="pf-h"><div><h2>Tất cả bài nộp</h2><p class="muted">${shown.length} bài nộp · bấm vào bài để xem và chấm</p></div></div>`;
       const not = a ? sts.filter((x) => !subs.some((y) => y.aid === a.id && y.code === x.code && !y.ret)) : [];
       const retOf = (code) => a && subs.some((y) => y.aid === a.id && y.code === code && y.ret);
@@ -994,6 +996,7 @@
       const m = modal(`<div class="as-fh"><h2 style="margin:0">${ed ? "✏️ Sửa bài tập" : "Giao bài mới"}</h2><span class="sp"></span><button type="button" class="btn" id="aPick">📚 ${ed ? "Thay bằng bài" : "Chọn"} từ kho bài tập ${esc(course ? course.name : "")}</button></div>
         ${ed ? `<p class="muted" style="margin:6px 0 0;font-size:13.5px">Bài nộp của học sinh vẫn giữ nguyên. Học sinh thấy nội dung và hạn mới ngay.</p>` : ""}
         <div class="grid g2" style="margin-top:12px"><label class="field">Tên bài<input id="aTitle" maxlength="120" placeholder="VD: Nói về gia đình em (Unit 2)"></label><label class="field">Link bài tập (không bắt buộc)<input id="aLink" type="url" placeholder="https://…"></label></div>
+        <label class="field as-note" style="margin-top:12px">📌 Hướng dẫn cho học sinh <small class="muted">(dán link vào đây – học sinh bấm được)</small><textarea id="aNote" maxlength="500" rows="4" placeholder="VD: Workbook Unit 5 Speaking (page 49) – xem hướng dẫn tại https://…"></textarea></label>
         <p class="sm-ask" style="margin-top:14px">Học sinh nộp bài bằng: <small class="muted">(chọn một hoặc nhiều)</small></p>
         <div class="kpick">${KIND_ORDER.map((k) => `<button type="button" class="kp ${sel.has(k) ? "on" : ""}" data-k="${k}" style="--kc:${KIND[k].c}">${art(k)}<b>${KIND[k].l}</b><small>${KIND[k].s}</small><i>✓</i></button>`).join("")}</div>
         <div class="as-exam" id="aExamBox" hidden><label class="field">Chế độ làm bài trong Phòng thi<select id="aModeSel"><option value="">Luyện tập và Kiểm tra</option><option value="test">Chỉ Kiểm tra</option><option value="luyen">Chỉ Luyện tập</option></select></label>
@@ -1001,7 +1004,7 @@
           <p class="muted" style="font-size:13px;margin:6px 0 0">Học sinh chỉ mở được đề này từ ngày giao đến hết hạn nộp. Ngoài khoảng đó, hoặc khi cô khoá, đề bị khoá.</p></div>
         <div class="gd-up"><b>🖼️ Ảnh hướng dẫn cho học sinh</b> <small class="muted">(không bắt buộc · tối đa 10 ảnh · VD: ảnh trang sách, ảnh mẫu bài làm)</small>
           <div class="gd-list" id="gdList"></div><label class="btn sm">＋ Thêm ảnh<input type="file" accept="image/*" multiple hidden id="gdIn"></label></div>
-        <div class="grid g3" style="margin-top:12px"><label class="field">Ngày giao<input id="aDate" type="date" value="${today}"></label><label class="field">⏰ Giờ giao <small class="muted">(bỏ trống = giao ngay)</small><input id="aTime" type="time" step="300"></label><label class="field">Hạn nộp<input id="aDue" type="date" value="${nextClassDay(cl, today)}"></label><label class="field">Hướng dẫn cho học sinh<input id="aNote" maxlength="500" placeholder="VD: Quay video nói 1 phút về gia đình"></label></div>
+        <div class="grid g3 as-dates" style="margin-top:12px"><label class="field">Ngày giao<input id="aDate" type="date" value="${today}"></label><label class="field">⏰ Giờ giao <small class="muted">(bỏ trống = giao ngay)</small><input id="aTime" type="time" step="300"></label><label class="field">Hạn nộp<input id="aDue" type="date" value="${nextClassDay(cl, today)}"></label></div>
         <div class="btn-row"><button class="btn primary big" id="aGo">${ed ? "💾 Lưu thay đổi" : "📋 Giao cho cả lớp"}</button></div><div class="auth-msg" id="aMsg"></div>`, "wide");
       m.querySelectorAll(".kp").forEach((b) => (b.onclick = () => { const k = b.dataset.k; if (sel.has(k) && sel.size > 1) sel.delete(k); else sel.add(k); m.querySelectorAll(".kp").forEach((x) => x.classList.toggle("on", sel.has(x.dataset.k))); }));
       $("aDate").onchange = () => { if (!ed) $("aDue").value = nextClassDay(cl, $("aDate").value || today); };
