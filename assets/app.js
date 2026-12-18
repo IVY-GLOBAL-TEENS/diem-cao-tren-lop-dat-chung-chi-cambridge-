@@ -134,7 +134,6 @@
         <a class="card practice" href="phong-thi/?view=ketbank"><span class="pi">📝</span><div><b>Kho đề KET</b><span>Đề tổng hợp + 50 đề theo 25 chủ điểm</span></div></a>
         <a class="card practice" href="phong-thi/pet/"><span class="pi">📘</span><div><b>Kho đề PET</b><span>8 chủ đề B1 · đề gốc + bài tương tự</span></div></a>
         <a class="card practice" href="on-chuyen/"><span class="pi">🏆</span><div><b>Ôn thi chuyên Anh</b><span>IVY GIFTED · lộ trình 90 buổi, 9 Mock Test</span></div></a>
-        <a class="card practice" href="sieu-toc/"><span class="pi">⚡</span><div><b>Level Siêu tốc</b><span>IELTS Teen · bài nghe, bài đọc tự chấm</span></div></a>
         <a class="card practice" href="#/giao-vien"><span class="pi">👩‍🏫</span><div><b>Góc giáo viên</b><span>Lộ trình, giáo án, ngữ pháp, KET</span></div></a>
       </div>
       <h2>Mô hình học tại IVY</h2>
