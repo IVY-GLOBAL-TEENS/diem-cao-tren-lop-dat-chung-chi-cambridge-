@@ -228,26 +228,32 @@ const ACTIONS = {
         const due = str_(x.han) || str_(x.ngay);
         const sb0 = subs.find((r) => r.bai === x.id && r.ma === st.ma), sb = sb0 && !sb0.tra_lai ? sb0 : null;
         const wr = webAll.filter((r) => r.bai === x.id && r.ma === st.ma);
-        const parts = wr.length ? Math.max(1, +wr[0].so_phan || 1) : 1;
-        let at = '', partial = '';
+        // Bài làm trên web nhiều phần: phải làm ĐỦ số phần mới tính đủ số lượng; thiếu phần thì chỉ tính theo tỉ lệ phần đã làm
+        const parts = wr.length ? Math.max(1, ...wr.map((r) => +r.so_phan || 1)) : 1;
+        const done = Math.min(parts, wr.length), full = !wr.length || done >= parts;
+        const tsOf = (d) => (!d ? 0 : d <= due ? 100 : d <= to ? 85 : 0);
+        let at = '', partial = wr.length && parts > 1 ? done + '/' + parts : '';
         if (sb) at = tm(sb.nop_dau || sb.luc);
-        else if (wr.length >= parts) at = wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop();
-        else if (wr.length) partial = wr.length + '/' + parts;
-        const d = at.slice(0, 10);
-        let stt = !at ? (due >= today ? 'wait' : 'miss') : d <= due ? 'ontime' : d <= to ? 'late' : 'next';
+        else if (wr.length) at = wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop();
+        // ngày tính hạn: phần làm cuối cùng (bài web) hoặc lúc nộp
+        const lastWeb = wr.length ? wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop() : '';
+        const d = (full ? at : lastWeb || at).slice(0, 10);
+        let stt = !at ? (due >= today ? 'wait' : 'miss') : !full ? (due >= today ? 'wait' : 'part') : d <= due ? 'ontime' : d <= to ? 'late' : 'next';
+        const vPart = !wr.length ? 0 : Math.round((tsOf(d) * done) / parts);
         let q = null, src = '', pend = false;
-        if (stt === 'ontime' || stt === 'late') {
-          const wq = wr.filter((r) => !luck_(r.phan));
+        if (stt === 'ontime' || stt === 'late' || stt === 'part') {
+          const wq = wr.filter((r) => !luck_(r.phan)), nLuck = wr.length - wq.length;
           const sp = sb ? scorePct_(sb.diem) : null;
           if (sp != null) { q = sp; src = 'gv'; }
-          else if (wq.length) { q = avg(wq.map((r) => +r.cao_nhat || +r.diem || 0)); src = 'web'; }
+          // chất lượng cả bài: phần chưa làm tính 0 điểm
+          else if (wq.length) { q = Math.min(100, Math.round(wq.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / Math.max(1, parts - nLuck))); src = 'web'; }
           else if (sb && (sb.tep || sb.anh || sb.bai_viet)) pend = true;
         }
-        return { id: x.id, st: stt, at: at, part: partial, q: q, src: src, pend: pend, score: sb ? String(sb.diem || '') : '' };
+        return { id: x.id, st: stt, at: at, part: partial, v: stt === 'ontime' ? 100 : stt === 'late' ? 85 : stt === 'part' ? vPart : 0, q: q, src: src, pend: pend, score: sb ? String(sb.diem || '') : '' };
       });
       const cnt = (k) => items.filter((i) => i.st === k).length;
       const counted = items.filter((i) => i.st !== 'wait');
-      const vol = counted.length ? Math.round(counted.reduce((t, i) => t + (i.st === 'ontime' ? 100 : i.st === 'late' ? 85 : 0), 0) / counted.length) : null;
+      const vol = counted.length ? Math.round(counted.reduce((t, i) => t + i.v, 0) / counted.length) : null;
       const qual = avg(items.filter((i) => i.q != null).map((i) => i.q));
       // tự luyện: các trạm / đề làm trong tuần, không tính phần đã nộp cho bài thầy cô giao
       let snap = null; try { snap = prog[st.ma] && prog[st.ma].du_lieu ? JSON.parse(prog[st.ma].du_lieu) : null; } catch (e) {}
@@ -259,7 +265,7 @@ const ACTIONS = {
       const self = { n: acts.length, q: avg(acts.filter((x) => !x.luck).map((x) => x.p)), days: days.map((d) => acts.filter((x) => x.d === d).length) };
       const base = vol == null ? null : qual == null ? vol : 0.4 * vol + 0.6 * qual;
       const score = Math.round(((base || 0) + Math.min(5, self.n * 0.5)) * 10) / 10;
-      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', items: items, nAsg: counted.length, nOn: cnt('ontime'), nLate: cnt('late'), nNext: cnt('next'), nMiss: cnt('miss'), nWait: cnt('wait'),
+      return { code: st.ma, name: st.ho_ten, avatar: st.avatar || '', items: items, nAsg: counted.length, nOn: cnt('ontime'), nLate: cnt('late'), nNext: cnt('next'), nMiss: cnt('miss'), nPart: cnt('part'), nWait: cnt('wait'),
         pend: items.filter((i) => i.pend).length, vol: vol, qual: qual, self: self, score: score };
     });
     const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0) || q.self.n - p.self.n);
