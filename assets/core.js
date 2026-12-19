@@ -334,13 +334,14 @@
         ${sm && sm.of > 1 ? `<div><small>Cả bài: đã làm <b>${sm.done}/${sm.of}</b> phần · điểm TB <b>${sm.pct}%</b></small><div class="bar"><i style="width:${sm.prog}%"></i></div></div>` : ""}
         ${x.submitted ? `<div class="ok">✓ Em đã nộp bài này – kết quả mới nhất đã cập nhật cho thầy cô.</div>`
           : needFile ? `<a class="go" href="${esc(BASE)}#/cua-em">📎 Bài này cần nộp thêm ảnh / ghi âm – mở mục Cần làm</a>`
-          : `<button class="go ${sm && sm.done < sm.of ? "warn" : ""}" data-wsub="${i}">${sm && sm.done < sm.of ? `Nộp bài (còn ${sm.of - sm.done} phần chưa làm)` : "✓ Nộp bài cho thầy cô"}</button>`}`;
+          : sm && sm.done < sm.of ? `<button class="go warn" disabled>🔒 Còn ${sm.of - sm.done} phần chưa làm – làm đủ mới nộp được</button><div class="err">Chưa nộp bài thì thầy cô tính là thiếu bài.</div>`
+          : `<button class="go" data-wsub="${i}">✓ Nộp bài cho thầy cô</button>`}`;
     }).join(`<hr style="border:0;border-top:1px dashed #ccd;margin:12px 0">`);
     document.body.appendChild(el);
     el.querySelector(".x").onclick = () => el.remove();
     el.querySelectorAll("[data-wsub]").forEach((b) => (b.onclick = async () => {
       const x = list[+b.dataset.wsub], sm = workSum(x.web);
-      if (sm && sm.done < sm.of && !b.dataset.sure) { b.dataset.sure = "1"; b.textContent = `Em mới làm ${sm.done}/${sm.of} phần. Bấm lần nữa để vẫn nộp`; return; }
+      if (sm && sm.done < sm.of) return;
       b.disabled = true; b.textContent = "Đang nộp…";
       try {
         const j = await api("submit", { aid: x.a.id, files: [], text: "", note: sm ? `Làm trên web: ${sm.done}/${sm.of} phần · điểm TB ${sm.pct}%` : "" });

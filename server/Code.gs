@@ -192,7 +192,7 @@ const ACTIONS = {
 
   /** Bảng điều khiển giáo viên / quản lý: lớp + học sinh + tiến độ. */
   /** Báo cáo tuần (thứ 2 → chủ nhật) của một lớp, tách 2 phần:
-   *  1) Bài thầy cô giao (theo hạn nộp trong tuần): đúng hạn = 100%, muộn nhưng trong tuần = 85%, muộn sang tuần sau / chưa nộp = 0%.
+   *  1) Bài thầy cô giao (theo hạn nộp trong tuần), phải bấm Nộp bài mới tính (làm trên web mà không nộp = thiếu bài): đúng hạn = 100%, muộn nhưng trong tuần = 85%, muộn sang tuần sau / chưa nộp = 0%.
    *     Chất lượng: bài làm trên web lấy điểm tự chấm; bài nộp lấy điểm thầy cô chấm (thang 10 → %); chưa chấm thì để trống.
    *  2) Tự luyện trên web (Phòng thi ảo, đề thi): số bài và chất lượng (không tính trò may rủi). */
   weekly(req) {
@@ -233,8 +233,8 @@ const ACTIONS = {
         const done = Math.min(parts, wr.length), full = !wr.length || done >= parts;
         const tsOf = (d) => (!d ? 0 : d <= due ? 100 : d <= to ? 85 : 0);
         let at = '', partial = wr.length && parts > 1 ? done + '/' + parts : '';
+        // Không bấm nộp bài thì tính là thiếu bài, dù đã làm trên web
         if (sb) at = tm(sb.nop_dau || sb.luc);
-        else if (wr.length) at = wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop();
         // ngày tính hạn: phần làm cuối cùng (bài web) hoặc lúc nộp
         const lastWeb = wr.length ? wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop() : '';
         const d = (full ? at : lastWeb || at).slice(0, 10);
@@ -776,6 +776,11 @@ const ACTIONS = {
       if (name.indexOf(prefix) !== 0) fail_('Tệp không thuộc bài của em.');
       return { id: id, type: /^(image|video|audio)$/.test(f.type) ? f.type : 'image', mime: String(f.mime || '').slice(0, 60), name: clean_(f.name, 80) };
     });
+    // Bài làm trên web: phải làm đủ tất cả các phần mới được nộp
+    const wr = rows_('web').filter((r) => r.bai === x.id && r.ma === a.ma);
+    const need = wr.length ? Math.max(1, ...wr.map((r) => +r.so_phan || 1)) : 0;
+    if (wr.length && wr.length < need) fail_('Em mới làm ' + wr.length + '/' + need + ' phần. Em làm đủ tất cả các phần rồi mới nộp bài được nhé.');
+    if (!wr.length && /\/(phong-thi|bai-tap\/(luyen-nghe|luyen-doc|workbook))\//.test(String(x.link || '')) && !(Array.isArray(req.files) && req.files.length) && !String(req.text || '').trim() && !img) fail_('Em chưa làm bài trên web. Em làm đủ tất cả các phần rồi mới nộp bài được nhé.');
     const old = rows_('sub').find((r) => r.bai === x.id && r.ma === a.ma);
     if (old) { const keep = {}; files.forEach((f) => (keep[f.id] = 1)); trashFiles_(old.tep, keep); }
     // giờ nộp lần đầu (để biết đúng hạn / muộn); bài bị trả lại thì tính lại từ lần nộp mới

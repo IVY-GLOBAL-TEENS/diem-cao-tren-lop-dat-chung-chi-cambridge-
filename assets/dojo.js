@@ -844,6 +844,8 @@
       const need = ks.filter((k) => k !== "xong");
       const has = { anh: count("image") > 0, video: count("video") > 0, audio: count("audio") > 0, viet: !!text };
       if (need.length && !ks.includes("xong") && !need.some((k) => has[k])) { msg(`Em cần nộp: ${need.map((k) => KIND[k].l.toLowerCase()).join(" hoặc ")}.`, true); return; }
+      const isWeb = linkOk(a.link) && K().parseWork && K().parseWork(a.link);
+      if (isWeb && (!wsm || wsm.done < wsm.of)) { msg(wsm ? `Em mới làm ${wsm.done}/${wsm.of} phần. Em làm đủ tất cả các phần rồi mới nộp bài được nhé (chưa nộp thì thầy cô tính là thiếu bài).` : "Em chưa làm bài trên web. Bấm “Bắt đầu ↗” làm đủ tất cả các phần rồi quay lại nộp bài nhé.", true); return; }
       b.disabled = true; b.textContent = "Đang nộp…";
       const pr = $("smProg"), bar = pr.querySelector("i"), lb = pr.querySelector("span");
       try {
