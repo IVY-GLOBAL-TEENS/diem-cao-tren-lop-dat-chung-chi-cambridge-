@@ -1004,6 +1004,15 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .wk-mx th.wk-ah{text-transform:none;letter-spacing:0}
 .wk-c .wk-q{font-size:14px;font-weight:800}
 .wk-mx thead th{color:#fff}
+/* bảng báo cáo tuần: cố định hàng tiêu đề + cột Hạng, Học sinh khi cuộn */
+.wk-freeze{max-height:75vh;overflow:auto}
+.wk-freeze .wk-mx{border-collapse:separate;border-spacing:0}
+.wk-freeze .wk-mx thead th{position:sticky;top:0;z-index:3;background:var(--blue)}
+.wk-freeze .wk-mx th:nth-child(1),.wk-freeze .wk-mx td:nth-child(1){position:sticky;left:0;z-index:2;width:64px;min-width:64px;max-width:64px}
+.wk-freeze .wk-mx th:nth-child(2),.wk-freeze .wk-mx td:nth-child(2){position:sticky;left:64px;z-index:2;min-width:150px;box-shadow:3px 0 4px -2px rgba(10,20,90,.25)}
+.wk-freeze .wk-mx thead th:nth-child(-n+2){z-index:4}
+.wk-freeze .wk-mx tbody td:nth-child(-n+2){background:#fff}
+.wk-freeze .wk-mx tbody tr.gold td:nth-child(-n+2){background:#fff7d6}
 .ai-wait{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#eef3ff;border:2px dashed #9db0ff;font-size:14.5px}
 
 /* Hướng dẫn cho học sinh: to, rõ, link bấm được */
