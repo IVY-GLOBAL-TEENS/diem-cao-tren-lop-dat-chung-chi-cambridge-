@@ -216,7 +216,7 @@
       const today = isoDay(new Date());
       try {
         const j = await api("assignments");
-        // Quá hạn vẫn làm được (nộp muộn – tính 85% trong báo cáo); chỉ khoá khi thầy cô bấm "tạm khoá" hoặc chưa đến ngày giao.
+        // Quá hạn vẫn làm được (nộp muộn trước hết CN tuần giao – tính 85%, sau CN – 50% trong báo cáo); chỉ khoá khi thầy cô bấm "tạm khoá" hoặc chưa đến ngày giao.
         const exp = (a) => { const t = parseTarget(a.link); return t ? expandTarget(t).map((x) => Object.assign(x, { aid: a.id, title: a.title || "Bài thầy cô giao", due: a.due || a.date, date: a.date, lock: !!a.lock, mode: a.mode || "", link: a.link, late: today > (a.due || a.date) })) : []; };
         const all = (j.assignments || []).flatMap(exp);
         const list = all.filter((g) => !g.lock && g.date <= today);

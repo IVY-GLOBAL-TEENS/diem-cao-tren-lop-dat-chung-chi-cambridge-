@@ -1,5 +1,5 @@
 /* IVY Teen – Báo cáo tuần (thứ 2 → chủ nhật, chốt 23:59 CN), nằm trong tab 📊 Báo cáo của lớp.
-   Phần 1: bài thầy cô giao (đúng hạn 100% · muộn trong tuần 85% · muộn sang tuần sau / chưa nộp 0%; chất lượng = điểm web hoặc điểm thầy cô chấm thang 10).
+   Phần 1: bài thầy cô giao theo ngày giao (trong hạn của bài 100% · muộn nhưng trước hết CN của tuần giao 85% · sau CN 50% · chưa nộp 0%; chất lượng = điểm web hoặc điểm thầy cô chấm thang 10).
    Phần 2: tự luyện trên web. Ảnh báo cáo từng học sinh để gửi phụ huynh. */
 (function () {
   const K = () => window.IVY_CORE;
@@ -13,14 +13,14 @@
   const pct = (v) => (v == null ? "–" : v + "%");
   const ST = {
     ontime: ["Đúng hạn", "#15803d", "#dcfce7", "✅"],
-    late: ["Muộn trong tuần (85%)", "#b45309", "#fef3c7", "🕒"],
+    late: ["Muộn, trước Chủ nhật (85%)", "#b45309", "#fef3c7", "🕒"],
     part: ["Làm thiếu phần", "#c2410c", "#ffedd5", "◐"],
-    next: ["Muộn sang tuần sau", "#9f1239", "#ffe4e6", "⏭"],
+    next: ["Nộp sau Chủ nhật (50%)", "#9f1239", "#ffe4e6", "⏭"],
     miss: ["Chưa nộp", "#b91c1c", "#fee2e2", "✗"],
     wait: ["Chưa đến hạn", "#475569", "#e2e8f0", "…"],
   };
   let P = "tuần"; // "tuần" hoặc "kỳ" (khi thầy cô tự chọn khoảng thời gian)
-  const setPeriod = (custom) => { P = custom ? "kỳ" : "tuần"; ST.late[0] = `Muộn trong ${P} (85%)`; ST.next[0] = custom ? "Nộp sau kỳ" : "Muộn sang tuần sau"; };
+  const setPeriod = (custom) => { P = custom ? "kỳ" : "tuần"; };
   const rangeLbl = (d) => `${dow(d.from)} ${dm(d.from)} – ${dow(d.to)} ${dm(d.to)}/${d.to.slice(0, 4)}`;
   const niceTitle = (A) => A.title || (A.link ? (/claude\.ai\/(public\/)?artifact/.test(A.link) ? "Bài trên web" : "Bài: " + A.link.replace(/^https?:\/\/(www\.)?/, "").split(/[/?#]/)[0]) : "Bài tập");
   const F = (w, s) => `${w} ${s}px "Baloo 2", "Be Vietnam Pro", sans-serif`, FT = (w, s) => `${w} ${s}px "Be Vietnam Pro", sans-serif`;
@@ -28,19 +28,19 @@
   /* ---------- lời nhận xét tự động ---------- */
   function remark(x, data) {
     const a = [], T = (i) => `“${data.asg[i].title}”`;
-    if (x.rank === 1) a.push(`Xuất sắc! Con đứng nhất lớp ${P} này.`);
-    const miss = x.items.map((it, i) => (it.st === "miss" || it.st === "next" ? i : -1)).filter((i) => i >= 0);
+    if (x.rank === 1) a.push(`Xuất sắc! Bạn đứng nhất lớp ${P} này.`);
+    const miss = x.items.map((it, i) => (it.st === "miss" ? i : -1)).filter((i) => i >= 0);
     if (!x.nAsg) a.push(`Trong ${P} này chưa có bài thầy cô giao đến hạn.`);
-    else if (!miss.length && !x.nLate && !x.nPart) a.push(`Con nộp đủ và đúng hạn cả ${x.nOn} bài thầy cô giao.`);
+    else if (!miss.length && !x.nLate && !x.nNext && !x.nPart) a.push(`Bạn nộp đủ và đúng hạn cả ${x.nOn} bài thầy cô giao.`);
     else {
       const pt = x.items.map((it, i) => (it.st === "part" ? i : -1)).filter((i) => i >= 0);
-      if (pt.length) a.push(`Con mới làm một phần của ${pt.length} bài: ${pt.slice(0, 2).map((i) => `${T(i)} (${x.items[i].part} phần)`).join(", ")}${pt.length > 2 ? "…" : ""}; phần chưa làm tính 0 điểm, con làm cho đủ nhé.`);
-      if (miss.length) a.push(`Con còn ${miss.length} bài chưa nộp trong ${P}: ${miss.slice(0, 2).map(T).join(", ")}${miss.length > 2 ? "…" : ""}.`);
-      if (x.nLate) a.push(`Con có ${x.nLate} bài nộp muộn, lần sau con nộp trước hạn để được tính đủ điểm.`);
+      if (pt.length) a.push(`Bạn mới làm một phần của ${pt.length} bài: ${pt.slice(0, 2).map((i) => `${T(i)} (${x.items[i].part} phần)`).join(", ")}${pt.length > 2 ? "…" : ""}; phần chưa làm tính 0 điểm, bạn làm cho đủ nhé.`);
+      if (miss.length) a.push(`Bạn còn ${miss.length} bài chưa nộp trong ${P}: ${miss.slice(0, 2).map(T).join(", ")}${miss.length > 2 ? "…" : ""}.`);
+      if (x.nLate || x.nNext) a.push(`Bạn có ${x.nLate + x.nNext} bài nộp muộn${x.nNext ? ` (${x.nNext} bài nộp sau Chủ nhật chỉ được tính 50%)` : ""}, lần sau bạn nộp trong hạn để được tính đủ điểm.`);
     }
-    if (x.qual != null) a.push(x.qual >= 85 ? "Chất lượng bài làm tốt." : x.qual >= 65 ? "Chất lượng bài khá, con cần cẩn thận hơn để tăng điểm." : "Chất lượng bài chưa tốt, con nên xem lại các lỗi sai.");
-    if (x.self.n >= 5) a.push(`Con chăm tự luyện thêm ${x.self.n} bài trên web, rất đáng khen!`);
-    else if (!x.self.n) a.push("Gia đình khuyến khích con tự luyện thêm trên web mỗi ngày nhé.");
+    if (x.qual != null) a.push(x.qual >= 85 ? "Chất lượng bài làm tốt." : x.qual >= 65 ? "Chất lượng bài khá, bạn cần cẩn thận hơn để tăng điểm." : "Chất lượng bài chưa tốt, bạn nên xem lại các lỗi sai.");
+    if (x.self.n >= 5) a.push(`Bạn chăm tự luyện thêm ${x.self.n} bài trên web, rất đáng khen!`);
+    else if (!x.self.n) a.push("Gia đình khuyến khích bạn tự luyện thêm trên web mỗi ngày nhé.");
     return a.join(" ");
   }
 
@@ -112,8 +112,8 @@
     // PHẦN 1: bài thầy cô giao
     const ay = 360, aH = 290 + listH; rr(c, 40, ay, W - 80, aH, 28); c.fillStyle = "#fff"; c.fill();
     txt(c, "1. BÀI THẦY CÔ GIAO", 70, ay + 50, F(800, 30), "#0a1f7a");
-    txt(c, x.nAsg ? `${x.nAsg} bài đến hạn · ${x.nOn} đúng hạn · ${x.nLate} muộn${x.nPart ? ` · ${x.nPart} làm thiếu` : ""} · ${x.nMiss + x.nNext} chưa nộp` : `Chưa có bài đến hạn trong ${P}`, W - 70, ay + 48, FT(700, 21), "#374151", "right");
-    [[W / 2 - 220, "SỐ LƯỢNG", x.vol, "#22b35e", "đủ bài, đúng hạn mới đạt 100%"], [W / 2 + 220, "CHẤT LƯỢNG", x.qual, "#ff9f1c", "phần chưa làm tính 0 điểm"]].forEach(([cx, lb, v, col, s2]) => {
+    txt(c, x.nAsg ? `${x.nAsg} bài · ${x.nOn} đúng hạn · ${x.nLate + x.nNext} muộn${x.nPart ? ` · ${x.nPart} làm thiếu` : ""} · ${x.nMiss} chưa nộp` : `Chưa có bài đến hạn trong ${P}`, W - 70, ay + 48, FT(700, 21), "#374151", "right");
+    [[W / 2 - 220, "SỐ LƯỢNG", x.vol, "#22b35e", "đủ bài, trong hạn: 100% · muộn 85%"], [W / 2 + 220, "CHẤT LƯỢNG", x.qual, "#ff9f1c", "phần chưa làm tính 0 điểm"]].forEach(([cx, lb, v, col, s2]) => {
       const ry = ay + 150; c.lineCap = "round"; c.lineWidth = 20; c.strokeStyle = "#eef1f6"; c.beginPath(); c.arc(cx - 110, ry, 62, 0, Math.PI * 2); c.stroke();
       if (v) { c.strokeStyle = col; c.beginPath(); c.arc(cx - 110, ry, 62, -Math.PI / 2, -Math.PI / 2 + Math.min(v, 100) / 100 * Math.PI * 2); c.stroke(); }
       txt(c, v == null ? "–" : v + "%", cx - 110, ry + 13, F(800, v >= 100 ? 32 : 38), "#0a1f7a", "center");
@@ -124,14 +124,14 @@
     x.items.forEach((it, i) => {
       const A = data.asg[i], S = ST[it.st];
       if (i % 2 === 0) { rr(c, 56, ly - 4, W - 112, 54, 12); c.fillStyle = "#f6f8fc"; c.fill(); }
-      txt(c, `${dow(A.due)} ${dm(A.due)}`, 74, ly + 31, FT(700, 19), "#6b7280");
+      txt(c, `${dow(A.given)} ${dm(A.given)}`, 74, ly + 31, FT(700, 19), "#6b7280");
       txt(c, A.title, 170, ly + 31, (() => { let f = 22; c.font = FT(700, f); while (c.measureText(A.title).width > 430 && f > 15) { f--; c.font = FT(700, f); } return FT(700, f); })(), "#111827");
       pill(c, 620, ly + 6, S[0] + (it.part ? ` · ${it.part}` : ""), S[1], S[2]);
       const qs = it.q != null ? it.q + "%" : "–";
       txt(c, qs, W - 74, ly + 32, it.q != null ? F(800, 24) : FT(600, 19), it.q != null ? (it.q >= 80 ? "#15803d" : it.q >= 65 ? "#b45309" : "#b91c1c") : "#9ca3af", "right");
       ly += 58;
     });
-    if (rows) { txt(c, "Hạn nộp", 74, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Tên bài", 170, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Tình trạng", 620, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Chất lượng", W - 74, ay + 258, FT(700, 16), "#9ca3af", "right"); }
+    if (rows) { txt(c, "Ngày giao", 74, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Tên bài", 170, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Tình trạng", 620, ay + 258, FT(700, 16), "#9ca3af"); txt(c, "Chất lượng", W - 74, ay + 258, FT(700, 16), "#9ca3af", "right"); }
 
     // PHẦN 2: tự luyện trên web
     const sy = ay + aH + 20; rr(c, 40, sy, W - 80, 190, 28); c.fillStyle = "#fff"; c.fill();
@@ -159,19 +159,19 @@
       setPeriod(d.custom); d.asg.forEach((A) => (A.title = niceTitle(A)));
       const cell = (it) => { const S = ST[it.st]; return `<td class="wk-c" style="background:${S[2]};color:${S[1]}" title="${esc(S[0])}${it.at ? " · nộp " + esc(it.at) : ""}"><b>${S[3]}</b>${it.part ? `<small>${esc(it.part)}</small>` : ""}${it.q != null ? `<small class="wk-q">${it.q}%</small>` : ""}</td>`; };
       box.innerHTML = `<div class="card wk-head"><div class="wk-nav"><button class="btn sm" id="wkPrev">← Tuần trước</button>
-          <div><b>📅 ${d.custom ? "Báo cáo" : "Báo cáo tuần"} ${rangeLbl(d)}</b><small class="muted">${d.custom ? `Khoảng thời gian cô tự chọn · ${d.days.length} ngày` : "Tuần tính từ Thứ 2 đến hết Chủ nhật · Cột ngày trong bảng là hạn nộp của bài · "}${d.custom ? "" : d.ended ? "✅ Đã chốt lúc 23:59 Chủ nhật" : "⏳ Đang tạm tính · tự chốt lúc 23:59 Chủ nhật"}</small></div>
+          <div><b>📅 ${d.custom ? "Báo cáo" : "Báo cáo tuần"} ${rangeLbl(d)}</b><small class="muted">${d.custom ? `Khoảng thời gian cô tự chọn · ${d.days.length} ngày` : "Tuần tính từ Thứ 2 đến hết Chủ nhật · Bài xếp theo ngày giao · "}${d.custom ? "" : d.ended ? "✅ Đã chốt lúc 23:59 Chủ nhật" : "⏳ Đang tạm tính · tự chốt lúc 23:59 Chủ nhật"}</small></div>
           <button class="btn sm" id="wkNext">Tuần sau →</button></div>
           <div class="wk-range"><b>🗓️ Chọn khoảng thời gian:</b><label>Từ <input type="date" id="wkFrom" value="${d.from}"></label><label>đến <input type="date" id="wkTo" value="${d.to}"></label><button class="btn sm primary" id="wkGo">Xem báo cáo</button>${d.custom ? `<button class="btn sm" id="wkBack">↺ Về xem theo tuần</button>` : ""}</div>
           <details class="wk-how"><summary>Cách tính</summary><ul>
-            <li><b>Bài thầy cô giao</b> (theo hạn nộp trong ${P}) · Học sinh phải làm đủ tất cả các phần mới bấm <b>Nộp bài</b> được; <b>không bấm nộp thì tính là chưa nộp (thiếu bài)</b> dù đã làm trên web · <b>Số lượng</b>: nộp đúng hạn = 100%, muộn nhưng vẫn trong ${P} = 85%; bài web nhiều phần phải làm <b>đủ tất cả phần</b> mới được 100%, làm thiếu chỉ tính theo tỉ lệ phần đã làm (VD 3/8 phần đúng hạn = 38%); ${d.custom ? "nộp sau kỳ" : "muộn sang tuần sau"} hoặc chưa nộp = 0%. Bài chưa đến hạn không tính.</li>
+            <li><b>Bài thầy cô giao</b> (theo hạn nộp trong ${P}) · Học sinh phải làm đủ tất cả các phần mới bấm <b>Nộp bài</b> được; <b>không bấm nộp thì tính là chưa nộp (thiếu bài)</b> dù đã làm trên web · <b>Số lượng</b>: nộp đúng hạn = 100%, muộn nhưng vẫn trong ${P} = 85%; bài web nhiều phần phải làm <b>đủ tất cả phần</b> mới được 100%, làm thiếu chỉ tính theo tỉ lệ phần đã làm (VD 3/8 phần đúng hạn = 38%); bài thuộc tuần theo <b>ngày giao</b>. Nộp trong hạn của bài (2 ngày) = 100% · muộn nhưng trước hết <b>Chủ nhật của tuần giao</b> = 85% · nộp sau Chủ nhật = 50% · chưa nộp = 0%. Bài chưa đến hạn không tính.</li>
             <li><b>Chất lượng</b>: bài làm trên web = tổng điểm các phần ÷ số phần của cả bài, <b>phần chưa làm tính 0 điểm</b> (không tính trò may rủi); bài nộp ảnh/ghi âm/bài viết lấy điểm thầy cô chấm thang 10 (8,5 → 85%). Bài chưa chấm để trống và không tính vào trung bình.</li>
             <li><b>Tự luyện trên web</b>: số bài/trạm em tự làm thêm trong tuần và điểm trung bình.</li>
             <li><b>Xếp hạng</b>: 40% số lượng + 60% chất lượng bài giao, cộng tối đa 5 điểm tự luyện (0,5 điểm/bài).</li></ul></details>
           <div class="btn-row" style="margin-top:10px"><button class="btn primary" id="wkAll">⬇ Tải tất cả ảnh</button>${d.students.some((x) => x.pend) ? `<a class="btn" href="#/lop-cua-toi/${encodeURIComponent(cl.id)}?tab=giao-bai">⏳ Chấm ${d.students.reduce((t, x) => t + x.pend, 0)} bài đang chờ</a>` : ""}</div></div>
         <div class="card"><h3 style="margin-top:0">1. Bài thầy cô giao</h3>
           <div class="wk-legend">${Object.values(ST).map((S) => `<span style="background:${S[2]};color:${S[1]}">${S[3]} ${S[0]}</span>`).join("")}</div>
-          <div class="us-scroll"><table class="wk-tbl wk-mx"><thead><tr><th>Hạng</th><th>Học sinh</th>${d.asg.map((A) => `<th class="wk-ah" title="Hạn nộp ${dow(A.due)} ${dm(A.due)} · ${esc(A.title)}">Hạn ${dow(A.due)} ${dm(A.due)}<small>${esc(A.title)}</small></th>`).join("")}<th>Số lượng</th><th>Chất lượng</th><th>Tự luyện</th><th>Điểm xếp hạng</th></tr></thead><tbody>
-          ${d.students.map((x) => `<tr class="${x.rank === 1 ? "gold" : ""}"><td>${x.rank === 1 ? "🏆 1" : x.rank === 2 ? "🥈 2" : x.rank === 3 ? "🥉 3" : x.rank || "–"}</td><td class="us-name">${esc(x.name)}</td>${x.items.map(cell).join("")}<td><b>${pct(x.vol)}</b><small class="muted">${x.nOn}✅ ${x.nLate}🕒 ${x.nPart ? x.nPart + "◐ " : ""}${x.nMiss + x.nNext}✗</small></td><td><b>${pct(x.qual)}</b></td><td><b>${x.self.n}</b> bài<small class="muted">${x.self.q != null ? x.self.q + "%" : ""}</small></td><td>${x.score}</td></tr>`).join("")}</tbody></table></div></div>
+          <div class="us-scroll"><table class="wk-tbl wk-mx"><thead><tr><th>Hạng</th><th>Học sinh</th>${d.asg.map((A) => `<th class="wk-ah" title="Giao ${dow(A.given)} ${dm(A.given)} · hạn ${dow(A.due)} ${dm(A.due)} · hạn cuối ${dow(A.fin)} ${dm(A.fin)} · ${esc(A.title)}">Giao ${dow(A.given)} ${dm(A.given)}<small>hạn ${dm(A.due)}</small><small>${esc(A.title)}</small></th>`).join("")}<th>Số lượng</th><th>Chất lượng</th><th>Tự luyện</th><th>Điểm xếp hạng</th></tr></thead><tbody>
+          ${d.students.map((x) => `<tr class="${x.rank === 1 ? "gold" : ""}"><td>${x.rank === 1 ? "🏆 1" : x.rank === 2 ? "🥈 2" : x.rank === 3 ? "🥉 3" : x.rank || "–"}</td><td class="us-name">${esc(x.name)}</td>${x.items.map(cell).join("")}<td><b>${pct(x.vol)}</b><small class="muted">${x.nOn}✅ ${x.nLate + x.nNext}🕒 ${x.nPart ? x.nPart + "◐ " : ""}${x.nMiss}✗</small></td><td><b>${pct(x.qual)}</b></td><td><b>${x.self.n}</b> bài<small class="muted">${x.self.q != null ? x.self.q + "%" : ""}</small></td><td>${x.score}</td></tr>`).join("")}</tbody></table></div></div>
         <div class="card"><h3 style="margin-top:0">🖼️ Ảnh báo cáo gửi phụ huynh</h3><p class="muted" style="margin:0;font-size:14px">Mỗi ảnh chỉ có tên một em (không lộ tên bạn khác). Bạn đứng nhất tuần có ảnh vàng với cúp và dải NHẤT TUẦN.</p><div class="wk-grid" id="wkGrid">${d.students.map((x, i) => `<div class="wk-item"><div class="wk-img" id="wkI${i}">Đang vẽ ảnh…</div><div class="btn-row"><button class="btn sm primary" data-cp="${i}">📋 Copy ảnh</button><button class="btn sm" data-dl="${i}">⬇ Tải ảnh</button></div></div>`).join("")}</div></div>`;
       box.querySelector("#wkGo").onclick = () => { const f = box.querySelector("#wkFrom").value, t = box.querySelector("#wkTo").value; if (!f || !t) return; range = f <= t ? [f, t] : [t, f]; load(); };
       if (box.querySelector("#wkBack")) box.querySelector("#wkBack").onclick = () => { range = null; load(); };

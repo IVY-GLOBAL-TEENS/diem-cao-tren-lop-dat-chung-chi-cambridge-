@@ -192,7 +192,8 @@ const ACTIONS = {
 
   /** Bảng điều khiển giáo viên / quản lý: lớp + học sinh + tiến độ. */
   /** Báo cáo tuần (thứ 2 → chủ nhật) của một lớp, tách 2 phần:
-   *  1) Bài thầy cô giao (theo hạn nộp trong tuần), phải bấm Nộp bài mới tính (làm trên web mà không nộp = thiếu bài): đúng hạn = 100%, muộn nhưng trong tuần = 85%, muộn sang tuần sau / chưa nộp = 0%.
+   *  1) Bài thầy cô giao (theo NGÀY GIAO trong tuần), phải bấm Nộp bài mới tính (làm trên web mà không nộp = thiếu bài): nộp trong hạn của bài = 100%,
+   *     muộn nhưng trước hết Chủ nhật của tuần giao = 85%, sau Chủ nhật = 50%, chưa nộp = 0%.
    *     Chất lượng: bài làm trên web lấy điểm tự chấm; bài nộp lấy điểm thầy cô chấm (thang 10 → %); chưa chấm thì để trống.
    *  2) Tự luyện trên web (Phòng thi ảo, đề thi): số bài và chất lượng (không tính trò may rủi). */
   weekly(req) {
@@ -217,7 +218,10 @@ const ACTIONS = {
     const tm = (v) => (v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd HH:mm') : String(v || ''));
     const ended = today > to;
     const sts = rows_('acc').filter((x) => x.vai_tro === 'hs' && x.lop === c.ma_lop);
-    const asg = rows_('asg').filter((x) => x.lop === c.ma_lop && inW(str_(x.han) || str_(x.ngay))).sort((p, q) => ((str_(p.han) || str_(p.ngay)) + tm(p.luc) > (str_(q.han) || str_(q.ngay)) + tm(q.luc) ? 1 : -1));
+    // Bài thuộc tuần theo NGÀY GIAO. Hạn của từng bài giữ nguyên (đúng hạn 100%); hạn cuối mọi bài là Chủ nhật của tuần giao bài (muộn 85%); sau Chủ nhật 50%.
+    const gDay = (x) => str_(x.ngay) || str_(x.han);
+    const sunOf = (d) => iso(add(d, (7 - ymd(d).getUTCDay()) % 7));
+    const asg = rows_('asg').filter((x) => x.lop === c.ma_lop && inW(gDay(x))).sort((p, q) => (gDay(p) + tm(p.luc) > gDay(q) + tm(q.luc) ? 1 : -1));
     const aIds = {}; asg.forEach((x) => (aIds[x.id] = x));
     const subs = rows_('sub').filter((x) => aIds[x.bai]);
     const webAll = rows_('web').filter((x) => x.lop === c.ma_lop);
@@ -225,23 +229,23 @@ const ACTIONS = {
     const avg = (a) => (a.length ? Math.round(a.reduce((t, x) => t + x, 0) / a.length) : null);
     const list = sts.map((st) => {
       const items = asg.map((x) => {
-        const due = str_(x.han) || str_(x.ngay);
+        const due = str_(x.han) || str_(x.ngay), fin = sunOf(gDay(x)) > due ? sunOf(gDay(x)) : due;
         const sb0 = subs.find((r) => r.bai === x.id && r.ma === st.ma), sb = sb0 && !sb0.tra_lai ? sb0 : null;
         const wr = webAll.filter((r) => r.bai === x.id && r.ma === st.ma);
         // Bài làm trên web nhiều phần: phải làm ĐỦ số phần mới tính đủ số lượng; thiếu phần thì chỉ tính theo tỉ lệ phần đã làm
         const parts = wr.length ? Math.max(1, ...wr.map((r) => +r.so_phan || 1)) : 1;
         const done = Math.min(parts, wr.length), full = !wr.length || done >= parts;
-        const tsOf = (d) => (!d ? 0 : d <= due ? 100 : d <= to ? 85 : 0);
+        const tsOf = (d) => (!d ? 0 : d <= due ? 100 : d <= fin ? 85 : 50);
         let at = '', partial = wr.length && parts > 1 ? done + '/' + parts : '';
         // Không bấm nộp bài thì tính là thiếu bài, dù đã làm trên web
         if (sb) at = tm(sb.nop_dau || sb.luc);
         // ngày tính hạn: phần làm cuối cùng (bài web) hoặc lúc nộp
         const lastWeb = wr.length ? wr.map((r) => tm(r.luc_dau || r.luc)).sort().pop() : '';
         const d = (full ? at : lastWeb || at).slice(0, 10);
-        let stt = !at ? (due >= today ? 'wait' : 'miss') : !full ? (due >= today ? 'wait' : 'part') : d <= due ? 'ontime' : d <= to ? 'late' : 'next';
+        let stt = !at ? (due >= today ? 'wait' : 'miss') : !full ? (due >= today ? 'wait' : 'part') : d <= due ? 'ontime' : d <= fin ? 'late' : 'next';
         const vPart = !wr.length ? 0 : Math.round((tsOf(d) * done) / parts);
         let q = null, src = '', pend = false;
-        if (stt === 'ontime' || stt === 'late' || stt === 'part') {
+        if (stt === 'ontime' || stt === 'late' || stt === 'next' || stt === 'part') {
           const wq = wr.filter((r) => !luck_(r.phan)), nLuck = wr.length - wq.length;
           const sp = sb ? scorePct_(sb.diem) : null;
           if (sp != null) { q = sp; src = 'gv'; }
@@ -249,7 +253,7 @@ const ACTIONS = {
           else if (wq.length) { q = Math.min(100, Math.round(wq.reduce((t, r) => t + (+r.cao_nhat || +r.diem || 0), 0) / Math.max(1, parts - nLuck))); src = 'web'; }
           else if (sb && (sb.tep || sb.anh || sb.bai_viet)) pend = true;
         }
-        return { id: x.id, st: stt, at: at, part: partial, v: stt === 'ontime' ? 100 : stt === 'late' ? 85 : stt === 'part' ? vPart : 0, q: q, src: src, pend: pend, score: sb ? String(sb.diem || '') : '' };
+        return { id: x.id, st: stt, at: at, part: partial, v: stt === 'ontime' ? 100 : stt === 'late' ? 85 : stt === 'next' ? 50 : stt === 'part' ? vPart : 0, q: q, src: src, pend: pend, score: sb ? String(sb.diem || '') : '' };
       });
       const cnt = (k) => items.filter((i) => i.st === k).length;
       const counted = items.filter((i) => i.st !== 'wait');
@@ -271,7 +275,7 @@ const ACTIONS = {
     const ord = list.slice().sort((p, q) => q.score - p.score || (q.vol || 0) - (p.vol || 0) || q.self.n - p.self.n);
     let rk = 0, prev = null; ord.forEach((x, i) => { if (prev === null || x.score !== prev) rk = i + 1; prev = x.score; x.rank = x.nAsg || x.self.n ? rk : null; });
     return { cls: { id: c.ma_lop, name: c.ten_lop, course: c.khoa }, from: from, to: to, days: days, custom: custom, today: today, ended: ended, total: list.length,
-      asg: asg.map((x) => ({ id: x.id, title: x.tieu_de || '', link: x.link || '', due: str_(x.han) || str_(x.ngay), web: mode_(x.che_do) !== 'nop' && /phong-thi|#\/shadowing|ket|pet/i.test(String(x.link || '')) })), students: ord };
+      asg: asg.map((x) => ({ id: x.id, title: x.tieu_de || '', link: x.link || '', given: gDay(x), due: str_(x.han) || str_(x.ngay), fin: sunOf(gDay(x)) > (str_(x.han) || gDay(x)) ? sunOf(gDay(x)) : (str_(x.han) || gDay(x)), web: mode_(x.che_do) !== 'nop' && /phong-thi|#\/shadowing|ket|pet/i.test(String(x.link || '')) })), students: ord };
   },
 
   /** Điểm theo dõi trên lớp theo Unit: Từ vựng, Ngữ pháp, Nghe, Đọc (số câu đúng). Dòng ma = '__max' lưu tổng số câu của từng bài test. */
