@@ -283,6 +283,9 @@ const GAME={
   if(!VIS.includes(cur)){cur=VIS[0];act=cur.acts[0].k}
   $('#play').hidden=false;
  }
+ /* Mở bằng link giao bài (?u=…): chỉ hiện đúng lesson trong link */
+ const LU=U.find(u=>u.id===QP.get('u'));
+ if(LU&&VIS.includes(LU)){VIS=[LU];cur=LU}
  units();mail();tabs();game();
 })();
 }
