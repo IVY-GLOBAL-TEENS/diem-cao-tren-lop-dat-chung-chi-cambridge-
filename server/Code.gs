@@ -617,7 +617,15 @@ const ACTIONS = {
   setAvatar(req) {
     const a = auth_(req);
     const av = String(req.avatar || '');
-    if (!/^m\d{2}$/.test(av)) fail_('Avatar không hợp lệ.');
+    // thầy cô xoá ảnh không phù hợp của học sinh trong lớp mình (avatar rỗng → quay về gấu trúc đỏ)
+    if (req.code && a.vai_tro !== 'hs') {
+      const st = rows_('acc').find((x) => x.ma === String(req.code) && x.vai_tro === 'hs'); if (!st) fail_('Không tìm thấy học sinh.');
+      ownClass_(a, st.lop); if (av && !/^m\d{2}$/.test(av)) fail_('Avatar không hợp lệ.');
+      st.avatar = av; writeRow_('acc', st); return { avatar: av };
+    }
+    const photo = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(av);
+    if (!/^m\d{2}$/.test(av) && !photo) fail_('Avatar không hợp lệ.');
+    if (photo && av.length > 45000) fail_('Ảnh quá lớn, em chọn ảnh khác nhé.');
     a.avatar = av; writeRow_('acc', a);
     return { avatar: av };
   },

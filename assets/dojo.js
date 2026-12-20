@@ -33,7 +33,14 @@
   ];
   const AVATARS = Array.from({ length: 24 }, (_, i) => "m" + String(i + 1).padStart(2, "0"));
   function hashAv(code) { let h = 0; for (const ch of String(code || "x")) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return AVATARS[h % AVATARS.length]; }
+  /* ảnh học sinh tự tải lên (lưu dạng data:image… ngay trong tài khoản) */
+  const isPhoto = (id) => /^data:image\/(jpeg|png|webp);base64,/.test(id || "");
+  function photoAv(src) {
+    const u = "ph" + (++AVN);
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="av-photo"><defs><clipPath id="${u}"><circle cx="50" cy="50" r="47"/></clipPath></defs><circle cx="50" cy="50" r="48" fill="#e8eeff"/><image href="${src}" xlink:href="${src}" x="3" y="3" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u})"/><circle cx="50" cy="50" r="47" fill="none" stroke="#fff" stroke-width="3"/></svg>`;
+  }
   function monster(id, code) {
+    if (isPhoto(id)) return photoAv(id);
     if (!/^m\d{2}$/.test(id || "")) id = hashAv(code);
     const i = Math.max(0, (parseInt(id.slice(1), 10) || 1) - 1) % 24;
     const ex = i % 4, ac = Math.floor(i / 4) % 6, [b1, b2] = BG[(i + Math.floor(i / 4)) % 6];
@@ -118,8 +125,25 @@
 
   /* ================= chọn avatar ================= */
   function pickAvatar(cur, code, onDone) {
-    const m = modal(`<h2 style="margin-top:0">Chọn gấu trúc đỏ của em</h2><p class="muted" style="margin:-4px 0 14px">Bấm chọn một bạn gấu trúc đỏ IVY. Đổi lại lúc nào cũng được.</p>
+    const m = modal(`<h2 style="margin-top:0">Chọn avatar của em</h2>
+      <div class="av-up"><div class="av-upimg" id="avUpPrev">${isPhoto(cur) ? photoAv(cur) : "📷"}</div><div><b>Tải ảnh của em lên</b><small class="muted">Ảnh chân dung hoặc hình em thích, phù hợp với lớp học. Web tự cắt thành hình tròn.</small>
+        <label class="btn sm primary">📷 Chọn ảnh từ máy<input type="file" accept="image/*" id="avFile" hidden></label></div></div>
+      <p class="muted" style="margin:6px 0 10px">Hoặc chọn một bạn gấu trúc đỏ IVY. Đổi lại lúc nào cũng được.</p>
       <div class="av-grid">${AVATARS.map((a) => `<button class="av-opt ${a === cur ? "on" : ""}" data-av="${a}">${monster(a)}</button>`).join("")}</div><div class="auth-msg" id="avMsg"></div>`, "wide");
+    const save = async (av) => {
+      try { await K().api("setAvatar", { avatar: av }); K().setSession(Object.assign(K().session(), { avatar: av })); close(); onDone && onDone(av); }
+      catch (e) { const el = $("avMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); }
+    };
+    $("avFile").onchange = async (e) => {
+      const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+      const el = $("avMsg"); el.className = "auth-msg"; el.textContent = "Đang xử lý ảnh…";
+      try {
+        const bmp = await createImageBitmap(f), s = Math.min(bmp.width, bmp.height), cv = document.createElement("canvas"); cv.width = cv.height = 160;
+        cv.getContext("2d").drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 3.2 < 0 ? 0 : Math.min((bmp.height - s) / 3.2, bmp.height - s), s, s, 0, 0, 160, 160);
+        let q = 0.82, url = cv.toDataURL("image/jpeg", q); while (url.length > 30000 && q > 0.4) { q -= 0.1; url = cv.toDataURL("image/jpeg", q); }
+        $("avUpPrev").innerHTML = photoAv(url); el.textContent = "Đang lưu…"; await save(url);
+      } catch (err) { el.className = "auth-msg err"; el.textContent = "Không đọc được ảnh này, em chọn ảnh khác nhé (JPG/PNG)."; }
+    };
     m.querySelectorAll("[data-av]").forEach((b) => b.addEventListener("click", async () => {
       m.querySelectorAll(".av-opt").forEach((x) => x.classList.toggle("on", x === b));
       try { await K().api("setAvatar", { avatar: b.dataset.av }); K().setSession(Object.assign(K().session(), { avatar: b.dataset.av })); close(); onDone && onDone(b.dataset.av); }
@@ -170,7 +194,7 @@
     };
     const done = (given) => {
       given.forEach((p) => { points.push(p); (byCode[p.code] = byCode[p.code] || []).push(p); });
-      lastBatch = given; sel.clear(); multi = false; draw();
+      if (given.length) lastBatch = given; sel.clear(); multi = false; draw();
     };
     draw();
   }
@@ -178,7 +202,7 @@
   function giveModal(list, done, whole) {
     if (!list.length) return;
     const one = list.length === 1 ? list[0] : null;
-    const head = one ? `<div class="dj-mh"><span class="dj-av lg">${monster(one.avatar, one.code)}</span><div><h2>${esc(one.name)}</h2><span class="muted">Cộng hoặc trừ sao theo kỹ năng</span></div></div>`
+    const head = one ? `<div class="dj-mh"><span class="dj-av lg">${monster(one.avatar, one.code)}</span><div><h2>${esc(one.name)}</h2><span class="muted">Cộng hoặc trừ sao theo kỹ năng</span>${isPhoto(one.avatar) ? `<button class="btn sm" id="avDel" data-code="${esc(one.code)}" style="display:block;margin-top:6px">🗑 Xoá ảnh đại diện của em này</button>` : ""}</div></div>`
       : `<div class="dj-mh"><span class="dj-av lg"><span class="whole-ic">👥</span></span><div><h2>${whole ? "Cả lớp" : list.length + " học sinh"}</h2><span class="muted">${list.length} em cùng nhận sao</span></div></div>`;
     let n = K().ls.get("dj-amt", 1) || 1;
     const tiles = (arr, sign) => arr.map(([nm, ic]) => `<button class="dj-sk ${sign > 0 ? "pos" : "neg"}" data-sk="${esc(nm)}" data-sign="${sign}"><span class="ic">${ic}</span><b>${esc(nm)}</b><span class="pv">${sign > 0 ? "+" : "−"}<i class="amt">${n}</i></span></button>`).join("");
@@ -191,6 +215,12 @@
     m.querySelectorAll("[data-amt]").forEach((b) => (b.onclick = () => { $("amtIn").value = ""; setAmt(b.dataset.amt); }));
     $("amtIn").oninput = (e) => { if (e.target.value) setAmt(e.target.value); };
     m.querySelectorAll(".dj-tabs button").forEach((b) => (b.onclick = () => { m.querySelectorAll(".dj-tabs button").forEach((x) => x.classList.toggle("on", x === b)); m.querySelectorAll(".dj-sks").forEach((p) => (p.hidden = p.dataset.p !== b.dataset.t)); }));
+    if ($("avDel")) $("avDel").onclick = async (e) => {
+      if (!confirm("Xoá ảnh đại diện của " + one.name + "? Em ấy sẽ quay về gấu trúc đỏ mặc định.")) return;
+      const b = e.currentTarget; b.disabled = true;
+      try { await K().api("setAvatar", { code: one.code, avatar: "" }); one.avatar = ""; close(); done([]); }
+      catch (err) { b.disabled = false; const el = $("gMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(err); }
+    };
     m.querySelectorAll(".dj-sk").forEach((b) => (b.onclick = async () => {
       m.querySelectorAll(".dj-sk").forEach((x) => (x.disabled = true)); b.classList.add("busy");
       const v = +b.dataset.sign * n;
