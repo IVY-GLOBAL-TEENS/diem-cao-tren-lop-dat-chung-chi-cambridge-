@@ -12,7 +12,7 @@
  */
 
 const SHEETS = {
-  acc: ['TaiKhoan', ['ma', 'vai_tro', 'ho_ten', 'lop', 'nguoi_tao', 'salt', 'hash', 'kich_hoat', 'tao_luc', 'lan_cuoi', 'avatar']],
+  acc: ['TaiKhoan', ['ma', 'vai_tro', 'ho_ten', 'lop', 'nguoi_tao', 'salt', 'hash', 'kich_hoat', 'tao_luc', 'lan_cuoi', 'avatar', 'xp_doi']],
   cls: ['Lop', ['ma_lop', 'ten_lop', 'khoa', 'gv', 'khai_giang', 'ngay_hoc', 'tao_luc', 'tu_dong', 'sao_btvn', 'ke_hoach']],
   prog: ['TienDo', ['ma', 'cap_nhat', 'bai_tap_xong', 'sao', 'xp', 'de_ket', 'ket_tb', 'chuoi_ngay', 'hoat_dong_cuoi', 'du_lieu']],
   bonus: ['ThuongSao', ['id', 'ma', 'ho_ten', 'lop', 'so_sao', 'ly_do', 'nguoi_thuong', 'luc']],
@@ -611,7 +611,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 17 }; },
+  ping() { return { version: 18 }; },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -626,8 +626,18 @@ const ACTIONS = {
     const photo = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(av);
     if (!/^m\d{2}$/.test(av) && !photo) fail_('Avatar không hợp lệ.');
     if (photo && av.length > 45000) fail_('Ảnh quá lớn, em chọn ảnh khác nhé.');
+    let cost = 0;
+    if (a.vai_tro === 'hs') {
+      if (av === String(a.avatar || '')) return Object.assign({ avatar: av }, avXp_(a));
+      // lần chọn đầu tiên (đang dùng gấu mặc định) miễn phí; các lần đổi sau tốn AV_COST XP
+      if (a.avatar) {
+        cost = AV_COST; const w = avXp_(a);
+        if (w.xpLeft < cost) fail_('Em cần ' + cost + ' XP để đổi ảnh đại diện, hiện em còn ' + w.xpLeft + ' XP. Em vào Phòng thi ảo làm thêm bài để kiếm XP nhé!');
+        a.xp_doi = String((+a.xp_doi || 0) + cost);
+      }
+    }
     a.avatar = av; writeRow_('acc', a);
-    return { avatar: av };
+    return Object.assign({ avatar: av, cost: cost }, a.vai_tro === 'hs' ? avXp_(a) : {});
   },
 
   /** Cho điểm kiểu ClassDojo: +1 (tích cực) hoặc -1 (cần cố gắng) theo kỹ năng, cho 1 hoặc nhiều em. */
@@ -1007,9 +1017,18 @@ function streak_(days) {
   return n;
 }
 
+/* XP để đổi ảnh đại diện: XP kiếm được (theo tiến độ đã đồng bộ) trừ XP đã tiêu. */
+const AV_COST = 200;
+function avXp_(a) {
+  const p = rows_('prog').find((r) => r.ma === a.ma);
+  let xp = 0; try { xp = +((JSON.parse((p && p.du_lieu) || '{}').exam || {}).xp) || 0; } catch (e) {}
+  const spent = +a.xp_doi || 0;
+  return { xp: xp, xpSpent: spent, xpLeft: Math.max(0, xp - spent), avCost: AV_COST };
+}
 function profile_(a) {
   const out = { code: a.ma, role: a.vai_tro, role_name: ROLE_NAME[a.vai_tro], name: a.ho_ten, avatar: a.avatar || '' };
   if (a.vai_tro === 'hs') {
+    Object.assign(out, avXp_(a));
     const c = rows_('cls').find((x) => x.ma_lop === a.lop);
     if (c) out.cls = cls_(c);
     out.bonus = bonusByStudent_()[a.ma] || [];

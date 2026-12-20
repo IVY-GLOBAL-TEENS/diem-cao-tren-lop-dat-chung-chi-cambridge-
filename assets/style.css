@@ -1023,3 +1023,7 @@ textarea.g-cmt{min-height:150px;font-size:17px;line-height:1.5;resize:vertical;w
 .av-up > div:last-child{display:grid;gap:4px;justify-items:start}
 .av-upimg{width:76px;height:76px;border-radius:50%;background:#e8eeff;display:grid;place-items:center;font-size:30px;flex:0 0 auto;overflow:hidden}
 .av-upimg svg{width:100%;height:100%}
+.av-xp{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff7e0;border:1px solid #f3d27a;font-size:15px;line-height:1.5}
+.av-xp.ok{background:#e9f9ef;border-color:#9fdcb4}
+.av-xp.no{background:#fdecec;border-color:#f2a7a7}
+.av-xp a{color:var(--blue);font-weight:700;text-decoration:underline}

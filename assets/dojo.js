@@ -125,32 +125,63 @@
 
   /* ================= chọn avatar ================= */
   function pickAvatar(cur, code, onDone) {
+    const hs = (K().session() || {}).role === "hs", free = !cur;
+    let W = null; // { xpLeft, avCost }
     const m = modal(`<h2 style="margin-top:0">Chọn avatar của em</h2>
+      ${hs ? `<div class="av-xp" id="avXp">${free ? "🎁 Lần chọn đầu tiên <b>miễn phí</b>. Từ lần sau, mỗi lần đổi ảnh tốn <b>200 XP</b>." : "⏳ Đang kiểm tra XP của em…"}</div>` : ""}
       <div class="av-up"><div class="av-upimg" id="avUpPrev">${isPhoto(cur) ? photoAv(cur) : "📷"}</div><div><b>Tải ảnh của em lên</b><small class="muted">Ảnh chân dung hoặc hình em thích, phù hợp với lớp học. Web tự cắt thành hình tròn.</small>
-        <label class="btn sm primary">📷 Chọn ảnh từ máy<input type="file" accept="image/*" id="avFile" hidden></label></div></div>
-      <p class="muted" style="margin:6px 0 10px">Hoặc chọn một bạn gấu trúc đỏ IVY. Đổi lại lúc nào cũng được.</p>
+        <label class="btn sm primary" id="avFileBtn">📷 Chọn ảnh từ máy<input type="file" accept="image/*" id="avFile" hidden></label></div></div>
+      <p class="muted" style="margin:6px 0 10px">Hoặc chọn một bạn gấu trúc đỏ IVY.</p>
       <div class="av-grid">${AVATARS.map((a) => `<button class="av-opt ${a === cur ? "on" : ""}" data-av="${a}">${monster(a)}</button>`).join("")}</div><div class="auth-msg" id="avMsg"></div>`, "wide");
-    const save = async (av) => {
-      try { await K().api("setAvatar", { avatar: av }); K().setSession(Object.assign(K().session(), { avatar: av })); close(); onDone && onDone(av); }
-      catch (e) { const el = $("avMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e); }
+    const msg = (t, err) => { const el = $("avMsg"); if (el) { el.className = "auth-msg" + (err ? " err" : ""); el.textContent = t; } };
+    const xpLine = () => {
+      const el = $("avXp"); if (!el || free || !W) return;
+      const ok = W.xpLeft >= W.avCost;
+      el.className = "av-xp " + (ok ? "ok" : "no");
+      el.innerHTML = ok ? `🎖 Em đang có <b>${W.xpLeft} XP</b>. Mỗi lần đổi ảnh đại diện tốn <b>${W.avCost} XP</b>.`
+        : `🔒 Đổi ảnh đại diện cần <b>${W.avCost} XP</b>, em mới có <b>${W.xpLeft} XP</b>. Em vào <a href="phong-thi/">Phòng thi ảo</a> làm thêm bài để kiếm XP nhé! (còn thiếu ${W.avCost - W.xpLeft} XP)`;
     };
+    if (hs && !free) (async () => {
+      try { await K().push(true); } catch (e) {}
+      try { const j = await K().api("me"); if (j.profile && j.profile.avCost) W = { xpLeft: +j.profile.xpLeft || 0, avCost: +j.profile.avCost }; } catch (e) {}
+      if (!W) { const el = $("avXp"); if (el) el.innerHTML = "Mỗi lần đổi ảnh đại diện tốn <b>200 XP</b>."; }
+      xpLine();
+    })();
+    const ask = () => {
+      if (!hs || free) return true;
+      if (W && W.xpLeft < W.avCost) { msg(`Em chưa đủ XP: cần ${W.avCost} XP, em có ${W.xpLeft} XP.`, true); return false; }
+      return confirm(`Đổi ảnh đại diện sẽ trừ ${W ? W.avCost : 200} XP${W ? ` (em còn ${W.xpLeft} XP)` : ""}. Em đồng ý đổi không?`);
+    };
+    const save = async (av) => {
+      msg("Đang lưu…");
+      try {
+        if (hs) { try { await K().push(true); } catch (e) {} }
+        const j = await K().api("setAvatar", { avatar: av });
+        K().setSession(Object.assign(K().session(), { avatar: av })); close();
+        if (j && j.cost) toast(`<span class="big">🎖</span><div><b>Đã đổi ảnh đại diện</b><small>−${j.cost} XP · còn ${j.xpLeft} XP</small></div>`, true);
+        onDone && onDone(av);
+      } catch (e) {
+        if (/Không rõ thao tác/.test(e.message) && !isPhoto(av)) { K().setSession(Object.assign(K().session(), { avatar: av })); close(); onDone && onDone(av); return; }
+        msg(srvMsg(e), true);
+      }
+    };
+    $("avFile").onclick = (e) => { if (!ask()) e.preventDefault(); };
     $("avFile").onchange = async (e) => {
       const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-      const el = $("avMsg"); el.className = "auth-msg"; el.textContent = "Đang xử lý ảnh…";
+      msg("Đang xử lý ảnh…");
+      let url;
       try {
         const bmp = await createImageBitmap(f), s = Math.min(bmp.width, bmp.height), cv = document.createElement("canvas"); cv.width = cv.height = 160;
-        cv.getContext("2d").drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 3.2 < 0 ? 0 : Math.min((bmp.height - s) / 3.2, bmp.height - s), s, s, 0, 0, 160, 160);
-        let q = 0.82, url = cv.toDataURL("image/jpeg", q); while (url.length > 30000 && q > 0.4) { q -= 0.1; url = cv.toDataURL("image/jpeg", q); }
-        $("avUpPrev").innerHTML = photoAv(url); el.textContent = "Đang lưu…"; await save(url);
-      } catch (err) { el.className = "auth-msg err"; el.textContent = "Không đọc được ảnh này, em chọn ảnh khác nhé (JPG/PNG)."; }
+        cv.getContext("2d").drawImage(bmp, (bmp.width - s) / 2, Math.max(0, Math.min((bmp.height - s) / 3.2, bmp.height - s)), s, s, 0, 0, 160, 160);
+        let q = 0.82; url = cv.toDataURL("image/jpeg", q); while (url.length > 30000 && q > 0.4) { q -= 0.1; url = cv.toDataURL("image/jpeg", q); }
+      } catch (err) { msg("Không đọc được ảnh này, em chọn ảnh khác nhé (JPG/PNG).", true); return; }
+      $("avUpPrev").innerHTML = photoAv(url); await save(url);
     };
-    m.querySelectorAll("[data-av]").forEach((b) => b.addEventListener("click", async () => {
+    m.querySelectorAll("[data-av]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.av === cur) { close(); return; }
+      if (!ask()) return;
       m.querySelectorAll(".av-opt").forEach((x) => x.classList.toggle("on", x === b));
-      try { await K().api("setAvatar", { avatar: b.dataset.av }); K().setSession(Object.assign(K().session(), { avatar: b.dataset.av })); close(); onDone && onDone(b.dataset.av); }
-      catch (e) {
-        if (/Không rõ thao tác/.test(e.message)) { K().setSession(Object.assign(K().session(), { avatar: b.dataset.av })); close(); onDone && onDone(b.dataset.av); return; }
-        const el = $("avMsg"); el.className = "auth-msg err"; el.textContent = srvMsg(e);
-      }
+      save(b.dataset.av);
     }));
   }
 
