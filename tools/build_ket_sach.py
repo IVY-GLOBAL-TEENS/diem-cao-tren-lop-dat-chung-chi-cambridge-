@@ -45,7 +45,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NEW = "Đúng format A2 Key hiện nay (từ 2020): Reading & Writing 7 part, Listening 5 part."
 CAM = "Cambridge · 4 practice tests"
 MORE = [("trainer-1", "KET Trainer 1 (2020)", "Cambridge · 6 practice tests · format mới", "🌟", "new", NEW)] \
-     + [(f"ket-{i}", f"KET {i}", CAM, "📗", "old", OLD) for i in range(1, 8)] + [("ket-extra", "KET Extra", CAM + " · có trang gợi ý cách làm", "📙", "old", OLD)]
+     + [(f"ket-{i}", f"KET {i}", CAM, "📗", "old", OLD) for i in range(1, 8)] + [("ket-extra", "KET Extra", CAM + " · có trang gợi ý cách làm", "📙", "old", OLD),
+          ("target-ket", "Target KET for Schools", "Richmond · 1 practice test (trong Workbook)", "📕", "old", OLD)]
 def parts(line):
     return [p[1:-1].split(",") if p.startswith("[") else p for p in line.strip().split(";")]
 KEYS = {}
@@ -56,7 +57,7 @@ DRV = json.load(open(os.path.join(HERE, "ket_sach_drive.json"), encoding="utf-8"
 for bid, title, pub, icon, fmt, note in MORE:
     D = DRV[bid]; ns = sorted(k for k in D if k != "s")
     BOOKS.append({"id": bid, "title": title, "pub": pub, "icon": icon, "fmt": fmt, "note": note, "tests": [
-        {"pdf": {"rw": D[n]["rw"], "l": D[n]["l"], "s": D["s"]}, "sAll": True, "rw": KEYS[bid, n, "rw"], "l": KEYS[bid, n, "l"], "audio": D[n].get("a", [])} for n in ns]})
+        {"pdf": {"rw": D[n]["rw"], "l": D[n]["l"], "s": D["s"]}, "sAll": len(ns) > 1, "rw": KEYS[bid, n, "rw"], "l": KEYS[bid, n, "l"], "audio": D[n].get("a", [])} for n in ns]})
 BOOKS.sort(key=lambda b: b["fmt"] != "new")   # sách đúng format hiện nay đứng đầu
 
 # ---- Mở rộng cách viết được chấp nhận ----

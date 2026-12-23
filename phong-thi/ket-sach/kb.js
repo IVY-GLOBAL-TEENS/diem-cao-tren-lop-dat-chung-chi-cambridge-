@@ -115,6 +115,6 @@
     await ensureGrants();
     try { if (!id || id.startsWith("sach-")) home(id.slice(5)); else await paper(id, sk, mode); } catch (e) { console.error(e); app.innerHTML = `<p class="empty">Không tải được bài. Em thử tải lại trang nhé.</p>`; }
   }
-  fetch("books.json?v=202612231930").then((r) => r.json()).then((b) => { BOOKS = b; route(); }).catch(() => (app.innerHTML = `<p class="empty">Không tải được danh sách sách.</p>`));
+  fetch("books.json?v=202612231945").then((r) => r.json()).then((b) => { BOOKS = b; route(); }).catch(() => (app.innerHTML = `<p class="empty">Không tải được danh sách sách.</p>`));
   window.addEventListener("hashchange", route);
 })();

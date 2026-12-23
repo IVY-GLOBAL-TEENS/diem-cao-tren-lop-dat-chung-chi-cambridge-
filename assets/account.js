@@ -72,7 +72,7 @@
   }
   const bar = (pct, cls) => `<div class="progress ${cls || ""}"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div>`;
   const PET_T = { work: "Work and Jobs", leisure: "Leisure Activities", house: "House and Home", travel: "Travel and Holidays", food: "Food and Drink", health: "Health and Fitness", weather: "Weather", environment: "Environment" };
-  const KB_T = { "trainer-schools": "KET for Schools Trainer", "trainer-1": "KET Trainer 1 (2020)", "ket-extra": "KET Extra", ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => ["ket-" + n, "KET " + n])) }; // sách trong phong-thi/ket-sach/
+  const KB_T = { "trainer-schools": "KET for Schools Trainer", "trainer-1": "KET Trainer 1 (2020)", "ket-extra": "KET Extra", "target-ket": "Target KET for Schools", ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => ["ket-" + n, "KET " + n])) }; // sách trong phong-thi/ket-sach/
   function ketLabel(id) { const kb = String(id).match(/^kb-(.+)-(\d+)$/); if (kb) return `${KB_T[kb[1]] || kb[1]} · Test ${kb[2]}`; if (String(id).startsWith("pet-")) return "PET · " + (PET_T[id.slice(4)] || id.slice(4)); const c = catalog && catalog[id]; return c ? `${c[1] === "00" ? "Đề tổng hợp " + c[2] : `Đề ${+c[1]}.${c[2]}`} · ${c[3]}` : id; }
   const keyLabel = (k) => { if (/^[rlsw]-[a-z0-9]+$/.test(k)) return ({ r: "Reading", l: "Listening", s: "Speaking", w: "Writing" }[k[0]]) + (k.endsWith("-goc") ? " · đề gốc" : " · bài luyện"); const [paper, part, mode] = String(k).split("-"); const P = { rw: "Reading & Writing", l: "Listening", s: "Speaking" }[paper] || paper; return `${P} · ${!part || part === "all" ? "cả bài" : "Part " + part} · ${mode === "test" ? "Test" : "Luyện tập"}`; };
 

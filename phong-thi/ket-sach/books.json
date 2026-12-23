@@ -476,5 +476,22 @@
     ]
    }
   ]
+ },
+ {
+  "id": "target-ket",
+  "title": "Target KET for Schools",
+  "pub": "Richmond · 1 practice test (trong Workbook)",
+  "icon": "📕",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "target-ket-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   }
+  ]
  }
 ]

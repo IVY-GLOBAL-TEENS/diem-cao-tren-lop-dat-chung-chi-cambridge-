@@ -76,3 +76,5 @@ ket-extra 3 rw: DCGAF;ACBCA;AABCB;HFECA;BBCACAA;BBCACBBC;[uniform,pocket,coat,ja
 ket-extra 3 l: ACABA;EAGDH;CACBA;[2 (nights),(the) kildare,glass(es) (factory),129,17 November|november];[11.25,coat(s)|coat(s) and bags|coat(s) or bags|coat(s) and/or bags,front (door),library,talk|run|run and talk|run or talk|run and/or talk]
 ket-extra 4 rw: FHEDB;BCABC;ABCAA;DCHGA;BBBABAC;BCABABCA;[village,forest,hills,insects,bridge];[of,be|become,does|doesn't,me,they|they're,would|should|'d|I'd,have|'ve,next|this|one,send|write,about];[4a,(walton) zoo,train,6 January,10]
 ket-extra 4 l: CABAC;EHFBG;ACBCB;[7 April,8.25,(sophie) disley,3.15|15.15,7722801];[blue,110,(bicycle) light(s),6.45|18.45,22 (king street)]
+target-ket 1 rw: GFBHA;CBCAC;ABCBA;FAHED;BBCAABC;AACCABCB;[towel,umbrella,volleyball,café,boat];[for,all,from,than,got,like,on|next|this,have|need,there,if|when|that];[21 May,24|24.00,2 pm|14.00,train,camera]
+target-ket 1 l: ABBCC;BAFHG;BAAAC;[leighton,01746994021,465,horse riding|horse-riding,party];[14,friends,(digital) camera,horsley,13 March]
