@@ -190,6 +190,8 @@
       /* Bộ part lẻ từ nhiều đề: #bo/t04-1.rw1.rw2~t05-1.l3~t06-2.s */
       if (h.startsWith("bo/")) { const set = ketSet(h.slice(3)); return set.length ? { kind: "ket", id: "", part: "", bo: h.slice(3), set } : null; }
       const [id, part] = h.split("/"); return { kind: "ket", id, part: part || "" }; }
+    /* Đề KET theo sách: #<mã đề>?rw | l | s */
+    if (/\/phong-thi\/ket-sach\/(index\.html)?$/.test(p) && h) { const [id, sk] = h.split("?"); return { kind: "kb", id, skill: (sk || "").split("/")[0] }; }
     if (/\/phong-thi\/pet\/(index\.html)?$/.test(p) && h) { const [topic, skill] = h.split("?"); return { kind: "pet", topic: topic.split("/")[0], skill: skill || "" }; }
     if (/\/phong-thi\/(index\.html)?$/.test(p)) { const r = u.searchParams.get("room"); if (r) { const [ex, sk] = r.split("|"); return { kind: "room", ex, sk: sk || "" }; } }
     return null;
@@ -266,6 +268,7 @@
     if (!t || !w || t.kind !== w.kind) return false;
     if (w.kind === "unit") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.act || t.act === w.act) && (!t.sec || t.sec === w.sec);
     if (w.kind === "ket") return t.set ? t.set.some((i) => i.id === w.id && i.paper === w.part && (!i.pn || !w.pn || i.pn === w.pn)) : t.id === w.id && (!t.part || t.part === w.part);
+    if (w.kind === "kb") return t.id === w.id && (!t.skill || t.skill === w.skill);
     if (w.kind === "pet") return t.topic === w.topic && (!t.skill || t.skill === w.skill);
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
     if (w.kind === "shadow") return t.book === w.book || (!!w.whole && t.book === w.whole); // bài giao cả quyển → nhận từng phần
@@ -276,6 +279,7 @@
   function partsOf(t, w) {
     if (w.kind === "unit") return t.act ? 1 : t.sec ? w.ofSec || 1 : w.ofAll || 1;
     if (w.kind === "ket") return t.set ? t.set.length : t.part ? 1 : 2;
+    if (w.kind === "kb") return t.skill ? 1 : w.ofAll || 1;
     if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
     if (w.kind === "wb") return t.sec ? 1 : w.ofAll || 1;
     if (w.kind === "nghe" || w.kind === "doc") return t.act ? 1 : w.ofAll || 1;

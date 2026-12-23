@@ -1,0 +1,59 @@
+[
+ {
+  "id": "trainer-schools",
+  "title": "KET for Schools Trainer",
+  "pub": "Cambridge · 6 practice tests",
+  "icon": "📘",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "trainer-schools-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-schools-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-schools-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-schools-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-schools-5",
+    "n": 5,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-schools-6",
+    "n": 6,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   }
+  ]
+ }
+]

@@ -72,7 +72,8 @@
   }
   const bar = (pct, cls) => `<div class="progress ${cls || ""}"><i style="width:${Math.max(0, Math.min(100, pct || 0))}%"></i></div>`;
   const PET_T = { work: "Work and Jobs", leisure: "Leisure Activities", house: "House and Home", travel: "Travel and Holidays", food: "Food and Drink", health: "Health and Fitness", weather: "Weather", environment: "Environment" };
-  function ketLabel(id) { if (String(id).startsWith("pet-")) return "PET · " + (PET_T[id.slice(4)] || id.slice(4)); const c = catalog && catalog[id]; return c ? `${c[1] === "00" ? "Đề tổng hợp " + c[2] : `Đề ${+c[1]}.${c[2]}`} · ${c[3]}` : id; }
+  const KB_T = { "trainer-schools": "KET for Schools Trainer" }; // sách trong phong-thi/ket-sach/
+  function ketLabel(id) { const kb = String(id).match(/^kb-(.+)-(\d+)$/); if (kb) return `${KB_T[kb[1]] || kb[1]} · Test ${kb[2]}`; if (String(id).startsWith("pet-")) return "PET · " + (PET_T[id.slice(4)] || id.slice(4)); const c = catalog && catalog[id]; return c ? `${c[1] === "00" ? "Đề tổng hợp " + c[2] : `Đề ${+c[1]}.${c[2]}`} · ${c[3]}` : id; }
   const keyLabel = (k) => { if (/^[rlsw]-[a-z0-9]+$/.test(k)) return ({ r: "Reading", l: "Listening", s: "Speaking", w: "Writing" }[k[0]]) + (k.endsWith("-goc") ? " · đề gốc" : " · bài luyện"); const [paper, part, mode] = String(k).split("-"); const P = { rw: "Reading & Writing", l: "Listening", s: "Speaking" }[paper] || paper; return `${P} · ${!part || part === "all" ? "cả bài" : "Part " + part} · ${mode === "test" ? "Test" : "Luyện tập"}`; };
 
   /* ---------- khung chung ---------- */
@@ -262,7 +263,7 @@
         $("syncGo").addEventListener("click", () => busy($("syncGo"), async () => { try { await K.push(true); $("syncTxt").textContent = "Đã lưu về tài khoản ✓"; } catch (e) { $("syncTxt").textContent = e.message; } }));
         if (r.ket.list.length) loadCatalog().then(() => {
           const box = $("meKet"); if (!box) return;
-          box.innerHTML = `<div class="table-wrap flat"><table><thead><tr><th>Đề</th><th>Phần</th><th>Điểm</th><th></th></tr></thead><tbody>${r.ket.list.slice(0, 8).map((x) => `<tr><td>${esc(ketLabel(x.id))}</td><td style="font-size:13.5px">${esc(keyLabel(x.key))}</td><td><b>${x.s}/${x.mx}</b> ${bar((x.s / x.mx) * 100, "sm")}</td><td><a href="${String(x.id).startsWith("pet-") ? `phong-thi/pet/#${esc(x.id.slice(4))}/${esc(x.key)}/luyen` : `phong-thi/ket/#${esc(x.id)}`}">Làm lại</a></td></tr>`).join("")}</tbody></table></div>`;
+          box.innerHTML = `<div class="table-wrap flat"><table><thead><tr><th>Đề</th><th>Phần</th><th>Điểm</th><th></th></tr></thead><tbody>${r.ket.list.slice(0, 8).map((x) => `<tr><td>${esc(ketLabel(x.id))}</td><td style="font-size:13.5px">${esc(keyLabel(x.key))}</td><td><b>${x.s}/${x.mx}</b> ${bar((x.s / x.mx) * 100, "sm")}</td><td><a href="${String(x.id).startsWith("pet-") ? `phong-thi/pet/#${esc(x.id.slice(4))}/${esc(x.key)}/luyen` : String(x.id).startsWith("kb-") ? `phong-thi/ket-sach/#${esc(x.id.slice(3))}?${esc(String(x.key).split("-")[0])}` : `phong-thi/ket/#${esc(x.id)}`}">Làm lại</a></td></tr>`).join("")}</tbody></table></div>`;
         });
       },
     };

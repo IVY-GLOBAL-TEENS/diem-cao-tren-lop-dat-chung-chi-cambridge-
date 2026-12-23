@@ -1104,7 +1104,7 @@
   }
 
   /* Kho bài tập theo khoá: trạm Phòng thi ảo theo Unit, BTVN từng buổi, kho đề KET/PET */
-  let UNITCAT = null, KETCAT = null, PETCAT = null, SHCAT = null, WBCAT = null, UCONTENT = null;
+  let UNITCAT = null, KETCAT = null, KBCAT = null, PETCAT = null, SHCAT = null, WBCAT = null, UCONTENT = null;
   /* Trò chơi cho phép giáo viên tự chọn chủ đề + từng câu: w = từ vựng, g = câu ngữ pháp; max = số câu tối đa */
   const CFG = { vocab: { k: "w", min: 4 }, lw: { k: "w", min: 2, def: 8 }, memory: { k: "w", min: 2, max: 10, def: 6 }, hangman: { k: "w", min: 1, one: true, def: 5 }, taboo: { k: "w", min: 1, def: 5 },
     grammar: { k: "g", min: 1 }, errorhunt: { k: "g", min: 1 }, mystery: { k: "wg", min: 2, max: 12, def: 7 }, millionaire: { k: "wg", min: 3, max: 15, def: 8 }, jeopardy: { k: "wg", min: 2, maxW: 5, maxG: 5 }, speed: { k: "wg", min: 4, def: 12 } };
@@ -1269,6 +1269,8 @@
         if (!q && $("pkNear")) $("pkNear").scrollIntoView({ block: "center" });
       } else if (tab === "ket") {
         KETCAT = KETCAT || (await fetch("phong-thi/ket/catalog.json").then((r) => r.json()).catch(() => []));
+        KBCAT = KBCAT || (await fetch("phong-thi/ket-sach/books.json").then((r) => r.json()).catch(() => []));
+        const KBS = { rw: "Reading & Writing", l: "Listening", s: "Speaking" };
         const P = [["", "Cả đề"], ["l", "Listening"], ["rw", "Reading & Writing"], ["s", "Speaking"]];
         const CH = [["Reading", ["rw1", "rw2", "rw3", "rw4", "rw5"]], ["Writing", ["rw6", "rw7"]], ["Listening", ["l1", "l2", "l3", "l4", "l5"]], ["Speaking", ["s"]]];
         const tokLbl = (k) => (k === "s" ? "Nói" : "P" + k.replace(/\D/g, ""));
@@ -1292,10 +1294,13 @@
               note: `Làm ${n} part: ${desc.join("; ")}. Bấm vào từng đề để làm, điểm từng part tự gửi cho thầy cô.${sp ? " Phần Speaking: ghi âm câu trả lời rồi nộp." : ""}`.slice(0, 500), types: onlySp ? ["audio"] : sp ? ["xong", "audio"] : null });
             KSEL.clear(); };
         };
-        body.innerHTML = `<div class="pk-grid">${KETCAT.filter((t) => hit(`${tl(t).toLowerCase()} ${t[1] === "00" ? "tổng hợp mixed" : ""} ${t[3]}`)).map((t) => { const sel = KSEL.get(t[0]) || new Set();
+        const kbHtml = KBCAT.map((b) => { const ts = b.tests.filter((t) => hit(`${b.title} test ${t.n} sách`)); return ts.length ? `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${b.icon} ${esc(b.title)}</b><small>${esc(b.pub)}</small></summary><p class="muted" style="margin:6px 0">${esc(b.note || "")}</p><div class="pk-grid">${ts.map((t) => `<div class="pk-test"><b>Test ${t.n}</b><div>${t.sk.map((k) => `<button class="btn sm" data-kb="${esc(t.id)}" data-kbs="${k}">${KBS[k]}</button>`).join("")}</div></div>`).join("")}</div></details>` : ""; }).join("");
+        body.innerHTML = `${kbHtml ? `<p class="muted" style="margin:0 0 6px"><b>📚 Đề theo sách</b></p>${kbHtml}<p class="muted" style="margin:14px 0 6px"><b>📝 Đề tổng hợp và theo chủ điểm</b></p>` : ""}<div class="pk-grid">${KETCAT.filter((t) => hit(`${tl(t).toLowerCase()} ${t[1] === "00" ? "tổng hợp mixed" : ""} ${t[3]}`)).map((t) => { const sel = KSEL.get(t[0]) || new Set();
           return `<div class="pk-test ${sel.size ? "on" : ""} ${t[1] === "00" ? "mix" : ""}"><b>${t[1] === "00" ? "🧩 " : ""}${tl(t)}</b><small>${esc(t[3])}</small><div>${P.map(([k, l]) => `<button class="btn sm" data-t="${esc(t[0])}" data-p="${k}">${l}</button>`).join("")}</div>
             <div class="pk-parts">${CH.map(([n, ks]) => `<span><i>${n}</i>${ks.map((k) => `<button class="pk-pt ${sel.has(k) ? "on" : ""}" data-kt="${esc(t[0])}" data-kk="${k}" title="${n} ${k === "s" ? "" : "Part " + k.replace(/\D/g, "")}">${tokLbl(k)}</button>`).join("")}</span>`).join("")}</div></div>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`}</div>
           <div class="pk-basket" id="pkBasket"></div>`;
+        body.querySelectorAll("[data-kb]").forEach((el) => (el.onclick = () => { const b = KBCAT.find((x) => x.tests.some((t) => t.id === el.dataset.kb)), t = b.tests.find((x) => x.id === el.dataset.kb), k = el.dataset.kbs;
+          pick({ title: `${b.title} · Test ${t.n} · ${KBS[k]}`, link: `${base}phong-thi/ket-sach/#${t.id}?${k}`, note: k === "s" ? "Mở đề Speaking, tập nói theo câu hỏi rồi ghi âm và nộp" : `Mở đề, điền phiếu trả lời phần ${KBS[k]} rồi bấm Nộp bài, điểm từng câu tự gửi cho thầy cô`, types: k === "s" ? ["audio"] : null }); }));
         body.querySelectorAll("[data-kt]").forEach((b) => (b.onclick = () => { const id = b.dataset.kt, k = b.dataset.kk; const set = KSEL.get(id) || new Set(); set.has(k) ? set.delete(k) : set.add(k); KSEL.set(id, set);
           b.classList.toggle("on", set.has(k)); b.closest(".pk-test").classList.toggle("on", set.size > 0); basket(); }));
         basket();
