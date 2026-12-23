@@ -25,6 +25,7 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.only-note{grid-column:1/-1;margin:0 0 4px;font-size:17px;background:#fff7d6;border:2px solid #f3d27a;border-radius:14px;padding:10px 16px}
 </style>
 </head>
 <body>
@@ -168,8 +169,8 @@ input.t.ok{border-color:var(--ok)}input.t.no{border-color:var(--bad)}
  <p class="wrap note">Bài nghe và câu hỏi do giáo viên biên soạn theo trình tự chủ đề của giáo trình beginner (chào hỏi → quốc gia → thông tin cá nhân → gia đình → một ngày của em → đồ yêu thích). Giọng đọc do AI (Gemini) tạo; câu nào chưa có file thì dùng giọng của trình duyệt. Điểm cao nhất của em được lưu trên máy này; bài thầy cô giao thì kết quả được gửi về lớp.</p>
 </main>
 
-<script src="../../assets/core.js"></script>
-<script src="data.js"></script>
+<script src="../../assets/core.js?v=202612232113"></script>
+<script src="data.js?v=202612232113"></script>
 <script src="chars.js"></script>
 <script>
 {
@@ -182,7 +183,8 @@ let K='ivy-luyen-nghe:a1',SC={};
 try{SC=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(SC))}catch(e){}};
 const QP=new URLSearchParams(location.search);
-let cur=U.find(u=>u.id===QP.get('u'))||U[0],act=actsOf(cur).some(a=>a[0]===QP.get('act'))?QP.get('act'):actsOf(cur)[0][0],RATE=0.8,S={};
+const ONLY=(QP.get('u')||'').split(',').filter(id=>U.some(u=>u.id===id));
+let cur=U.find(u=>u.id===ONLY[0])||U[0],act=ONLY.length<2&&actsOf(cur).some(a=>a[0]===QP.get('act'))?QP.get('act'):actsOf(cur)[0][0],RATE=0.8,S={};
 
 /* ---------- speech ---------- */
 const TTS='speechSynthesis' in window;
@@ -233,10 +235,11 @@ const setScore=(k,v,ok,n,log)=>{(SC[cur.id]=SC[cur.id]||{})[k]=Math.max(v,(SC[cu
 const unitPct=u=>{const s=SC[u.id]||{},A=actsOf(u);return Math.round(A.reduce((t,[k])=>t+(s[k]||0),0)/A.length)};
 
 /* ---------- render ---------- */
-let VIS=U;
+/* Link thầy cô giao (?u=u1 hoặc ?u=u1,u3,u5): chỉ hiện đúng các lesson đó */
+let VIS=ONLY.length?U.filter(u=>ONLY.includes(u.id)):U;
 try{$('#cast').innerHTML=(window.LN_CAST||[]).map(k=>LN_CHAR(k,118)).join('')}catch(e){}
 const UC=['#f6c64a','#f49ac1','#9cc27a','#f2a35e','#8fc9e8','#c7b3f0','#f4eedb'],ck=u=>(window.LN_CAST||['owl'])[U.indexOf(u)%5];
-function units(){$('#units').innerHTML=VIS.map(u=>`<button class="u" data-u="${u.id}" aria-pressed="${u===cur}" style="--uc:${UC[U.indexOf(u)%UC.length]}"><span class="uc">${window.LN_CHAR?LN_CHAR(ck(u),56):''}</span><small>${u.n}</small><b>${esc(u.t)}</b><small>${esc(u.vn)}</small><span class="bar"><i style="width:${unitPct(u)}%"></i></span></button>`).join('')}
+function units(){$('#units').innerHTML=(ONLY.length?`<p class="only-note">📌 Bài thầy cô giao: <b>${VIS.length} lesson</b>${VIS.length>1?' – em làm lần lượt từng lesson, mỗi lesson đủ các dạng bài':''}.</p>`:'')+VIS.map(u=>`<button class="u" data-u="${u.id}" aria-pressed="${u===cur}" style="--uc:${UC[U.indexOf(u)%UC.length]}"><span class="uc">${window.LN_CHAR?LN_CHAR(ck(u),56):''}</span><small>${u.n}</small><b>${esc(u.t)}</b><small>${esc(u.vn)}</small><span class="bar"><i style="width:${unitPct(u)}%"></i></span></button>`).join('')}
 $('#units').addEventListener('click',e=>{const b=e.target.closest('.u');if(!b)return;stop();cur=U.find(u=>u.id===b.dataset.u);act=actsOf(cur)[0][0];S={};units();panel();$('#panel').scrollIntoView({behavior:'smooth',block:'start'})});
 function panel(){
  if(cur.goc)return panelGoc();
@@ -508,8 +511,8 @@ function rGoc(ab){
   $('#units').innerHTML='<p class="hint">Đang tải bài thầy cô giao…</p>';$('#panel').innerHTML='';
   let err=false;
   try{const j=await K.myAsg(true),today=K.isoDay(new Date());
-   const ids=new Set((j.assignments||[]).filter(a=>a.date<=today).map(a=>K.parseWork(a.link)).filter(t=>t&&t.kind==='nghe').map(t=>t.u));
-   VIS=U.filter(u=>ids.has(u.id))}catch(e){VIS=[];err=true}
+   const ids=new Set((j.assignments||[]).filter(a=>a.date<=today).map(a=>K.parseWork(a.link)).filter(t=>t&&t.kind==='nghe').flatMap(t=>t.us||[t.u]));
+   VIS=U.filter(u=>ids.has(u.id)&&(!ONLY.length||ONLY.includes(u.id)))}catch(e){VIS=[];err=true}
   if(!VIS.length){$('#units').innerHTML=`<p class="hint" style="font-size:17px">${err?'Chưa tải được danh sách bài. Em kiểm tra mạng rồi tải lại trang nhé.':'Thầy cô chưa giao bài luyện nghe nào cho lớp em. Khi có bài, lesson sẽ hiện ở đây.'}</p>`;$('#panel').style.display='none';return}
   if(!VIS.includes(cur)){cur=VIS[0];act=actsOf(cur)[0][0]}
  }

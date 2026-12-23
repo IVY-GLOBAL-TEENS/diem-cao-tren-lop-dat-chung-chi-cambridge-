@@ -260,7 +260,7 @@
     if (/\/phong-thi\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u")) return { kind: "unit", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), act: u.searchParams.get("act") || "", sec: u.searchParams.get("sec") || "" };
     if (/\/phong-thi\/shadowing\/(index\.html)?$/.test(u.pathname) && u.hash.length > 1) return { kind: "shadow", book: decodeURIComponent(u.hash.slice(1)).split(/[/?]/)[0] };
     if (/\/bai-tap\/workbook\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("lv") && u.searchParams.get("u") != null) return { kind: "wb", lv: u.searchParams.get("lv"), u: u.searchParams.get("u"), sec: u.searchParams.get("sec") || "" };
-    if (/\/bai-tap\/luyen-nghe\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("u")) return { kind: "nghe", u: u.searchParams.get("u"), act: u.searchParams.get("act") || "" };
+    if (/\/bai-tap\/luyen-nghe\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("u")) { const us = u.searchParams.get("u").split(",").filter(Boolean); return us.length > 1 ? { kind: "nghe", u: us.join(","), us, act: "" } : { kind: "nghe", u: us[0], act: u.searchParams.get("act") || "" }; }
     if (/\/bai-tap\/luyen-doc\/(index\.html)?$/.test(u.pathname) && u.searchParams.get("u")) return { kind: "doc", u: u.searchParams.get("u"), act: u.searchParams.get("act") || "" };
     return null;
   }
@@ -273,6 +273,7 @@
     if (w.kind === "room") return t.ex === w.ex && (!t.sk || t.sk === w.sk);
     if (w.kind === "shadow") return t.book === w.book || (!!w.whole && t.book === w.whole); // bài giao cả quyển → nhận từng phần
     if (w.kind === "wb") return t.lv === w.lv && String(t.u) === String(w.u) && (!t.sec || t.sec === w.sec);
+    if (w.kind === "nghe" && t.us) return t.us.includes(w.u); // giao nhiều lesson một lúc
     if (w.kind === "nghe" || w.kind === "doc") return t.u === w.u && (!t.act || t.act === w.act);
     return false;
   }
@@ -282,6 +283,7 @@
     if (w.kind === "kb") return t.skill ? 1 : w.ofAll || 1;
     if (w.kind === "pet") return t.skill ? w.ofSkill || 1 : w.ofAll || 1;
     if (w.kind === "wb") return t.sec ? 1 : w.ofAll || 1;
+    if (w.kind === "nghe" && t.us) { const LU = window.LN_UNITS || []; return t.us.reduce((s, id) => { const x = LU.find((y) => y.id === id); return s + (x ? (x.goc ? x.acts.length : 5) : w.ofAll || 5); }, 0); }
     if (w.kind === "nghe" || w.kind === "doc") return t.act ? 1 : w.ofAll || 1;
     if (w.kind === "shadow") return t.book === w.book ? 1 : w.parts || 1;
     return 1;
@@ -307,7 +309,8 @@
     const out = [];
     for (const a of hits) {
       try {
-        const r = await api("webResult", { aid: a.id, key: res.key, title: res.title, pct: res.pct, ok: res.ok, n: res.n, of: partsOf(parseWork(a.link), w), log: (res.log || []).slice(0, 120) });
+        const t = parseWork(a.link);
+        const r = await api("webResult", { aid: a.id, key: t && t.us ? w.u + "·" + res.key : res.key, title: res.title, pct: res.pct, ok: res.ok, n: res.n, of: partsOf(t, w), log: (res.log || []).slice(0, 120) });
         out.push({ a, res, web: r.web || [], submitted: !!r.submitted || (j.submissions || []).some((x) => x.aid === a.id) });
       } catch (e) { out.push({ a, res, error: e.message }); }
     }

@@ -1126,6 +1126,7 @@
       <input class="pk-q" id="pkQ" placeholder="Tìm theo tên bài, chủ đề, từ khoá…"><div id="pkBody" class="pk-body">Đang tải…</div>`, "wide");
     const base = siteBase();
     const pick = (it) => { close(); onPick(it); };
+    const LSEL = new Set(); // lesson Luyện nghe được tick để giao nhiều bài một lúc
     const dates = c && c.sessions && cl.start && (cl.days || []).length ? app.schedule(c, { start: cl.start, days: cl.days , plan: cl.plan }) : null;
     /* Màn chọn chủ đề (Unit) + từng câu hỏi cho một trò chơi */
     const configAct = async (lv, u, a) => {
@@ -1231,9 +1232,19 @@
         body.innerHTML = `<p class="muted" style="margin:0 0 10px">Bài nghe A1 có giọng đọc (Lesson "audio sách" dùng audio gốc Headway phát từ Drive): máy chấm ngay, kết quả từng câu tự gửi cho thầy cô. Giao cả lesson hoặc từng dạng bài; dạng "Nhắc lại & thu âm" học sinh gửi bài thu cho thầy cô nghe, không chấm điểm.</p>` + (LU.map((u) => {
           const A = LAof(u);
           if (!hit(`${u.n} ${u.t} ${u.vn} ${A.map((a) => a[1]).join(" ")}`)) return "";
-          return `<details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.n)} · ${esc(u.t)}</b><small>${esc(u.vn)} · ${A.length} dạng bài</small></summary>
+          return `<div class="pk-mrow"><label class="pk-ck" title="Chọn để giao nhiều lesson một lúc"><input type="checkbox" data-lm="${u.id}" ${LSEL.has(u.id) ? "checked" : ""}></label><details class="pk-unit" ${q ? "open" : ""}><summary><b>${esc(u.n)} · ${esc(u.t)}</b><small>${esc(u.vn)} · ${A.length} dạng bài</small></summary>
             <button class="pk-item whole" data-lu="${u.id}"><span>🗂️</span><b>Cả ${esc(u.n)}</b><small>Em làm lần lượt ${A.length} dạng: ${esc(A.map((a) => a[1]).join(" · "))}</small></button>
-            ${A.map(([k, n, ic]) => `<button class="pk-item" data-lu="${u.id}" data-la="${k}"><span>${ic}</span><b>${esc(n)}</b><small>${esc(u.n)} · ${esc(u.t)}</small></button>`).join("")}</details>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`);
+            ${A.map(([k, n, ic]) => `<button class="pk-item" data-lu="${u.id}" data-la="${k}"><span>${ic}</span><b>${esc(n)}</b><small>${esc(u.n)} · ${esc(u.t)}</small></button>`).join("")}</details></div>`; }).join("") || `<p class="muted">Không tìm thấy.</p>`);
+        const multiBar = `<div class="pk-multi"><span>☑️ <b>Giao nhiều lesson:</b> tick ô vuông cạnh các lesson rồi bấm</span><button class="btn primary sm" id="lnMulti" ${LSEL.size ? "" : "disabled"}>📤 Giao ${LSEL.size} lesson đã chọn</button></div>`;
+        body.insertAdjacentHTML("afterbegin", multiBar);
+        body.querySelectorAll("[data-lm]").forEach((x) => (x.onchange = () => { x.checked ? LSEL.add(x.dataset.lm) : LSEL.delete(x.dataset.lm); const b = $("lnMulti"); b.disabled = !LSEL.size; b.textContent = `📤 Giao ${LSEL.size} lesson đã chọn`; }));
+        $("lnMulti").onclick = () => {
+          const sel = LU.filter((u) => LSEL.has(u.id)); if (!sel.length) return;
+          if (sel.length === 1) { const u = sel[0], A = LAof(u); pick({ title: `Luyện nghe ${u.n} · ${u.t}`, link: `${base}bai-tap/luyen-nghe/?u=${u.id}`, note: `Làm đủ ${A.length} dạng bài Luyện nghe ${u.n} "${u.t}" – mỗi dạng xong sẽ tự gửi kết quả cho thầy cô.` }); return; }
+          const parts = sel.reduce((t, u) => t + LAof(u).length, 0);
+          pick({ title: `Luyện nghe ${sel.map((u) => u.n.replace(/^Lesson\s*/i, "L")).join(" + ")}`, link: `${base}bai-tap/luyen-nghe/?u=${sel.map((u) => u.id).join(",")}`,
+            note: `Làm ${sel.length} lesson Luyện nghe: ${sel.map((u) => `${u.n} "${u.t}"`).join(", ")}. Mỗi lesson làm đủ các dạng bài (tổng ${parts} phần) – mỗi dạng xong sẽ tự gửi kết quả cho thầy cô.` });
+        };
         body.querySelectorAll("[data-lu]").forEach((b) => (b.onclick = () => {
           const u = LU.find((x) => x.id === b.dataset.lu), A = LAof(u), a = A.find((x) => x[0] === b.dataset.la);
           pick({ title: `Luyện nghe ${u.n} · ${a ? a[1] : u.t}`, link: `${base}bai-tap/luyen-nghe/?u=${u.id}${a ? "&act=" + a[0] : ""}`,
