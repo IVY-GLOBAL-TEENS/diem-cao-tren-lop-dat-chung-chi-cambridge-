@@ -7,6 +7,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../pet/pet.css">
+<style>
+.kb-book summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none;min-height:44px}
+.kb-book summary::-webkit-details-marker{display:none}
+.kb-book summary b{display:block;font-size:18px}.kb-book summary small{font-size:13.5px}
+.kb-book summary .bi{font-size:28px}
+.kb-book summary::after{content:"▾";margin-left:auto;font-size:20px;transition:transform .15s}
+.kb-book[open] summary::after{transform:rotate(180deg)}.kb-book[open] summary{margin-bottom:12px}
+.pl iframe{height:220px}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -16,7 +25,7 @@
   <a class="hbtn" href="../../">🏠 Trang chủ</a>
 </div></header>
 <main class="wrap" id="app"><p class="muted" style="padding:40px 0">Đang tải…</p></main>
-<script src="kb.js?v=202612231830"></script>
-<script src="../../assets/core.js?v=202612231830"></script>
+<script src="kb.js?v=202612231930"></script>
+<script src="../../assets/core.js?v=202612231930"></script>
 </body>
 </html>

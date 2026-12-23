@@ -14,24 +14,30 @@
   const res = (id) => ls.get("ketbank:res:kb-" + id, {});
   const prev = (id) => `https://drive.google.com/file/d/${id}/preview`, view = (id) => `https://drive.google.com/file/d/${id}/view`;
   const words = (t) => (String(t || "").trim().match(/\S+/g) || []).length;
-  const norm = (s) => { let t = String(s || "").toLowerCase().replace(/[’‘`]/g, "'").replace(/[£€$]/g, "").replace(/(\d)[:,](\d)/g, "$1.$2").replace(/\s+/g, " ").trim().replace(/\s*\b[ap]\.?m\.?$/, "").replace(/[.,!?;:"]+$/, "").trim(); return /^[\d\s-]+$/.test(t) ? t.replace(/[\s-]/g, "") : t; };
+  const norm = (s) => { let t = String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`´']/g, "").replace(/[–—]/g, "-").replace(/[£€$]/g, "").replace(/(\d)[:,](\d)/g, "$1.$2").replace(/,/g, " ").replace(/\s*\bo ?clock\b/, "").replace(/\s+/g, " ").trim()
+      .replace(/\s*\b[ap]\.?m\.?$/, "").replace(/(\d)\s*(p|pence|pounds?|euros?|dollars?)$/, "$1").replace(/[.,!?;:"]+$/, "").replace(/^(\d+)\.00$/, "$1").trim();
+    if (/^[\d\s-]+$/.test(t)) return t.replace(/[\s-]/g, ""); return t.replace(/-/g, " ").replace(/\s+/g, " ").trim(); };
+  const core = (s) => norm(s).replace(/^(?:(?:the|a|an|some|at|on|in|by|for)\s+)+(?=\S)/, "");
   const testOf = (id) => { for (const b of BOOKS) { const t = b.tests.find((x) => x.id === id); if (t) return { b, t }; } return null; };
   const load = async (id) => cache[id] || (cache[id] = await fetch("tests/" + id + ".json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }));
   const lockBox = (id, sk) => { const C = window.IVY_CORE, why = C && C.lockWhy ? C.lockWhy({ kind: "kb", id, skill: sk || "" }) : ""; return `<div class="crumb"><a href="#">← Kho đề theo sách</a></div><div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">🔒</div><h2>Chưa được giao</h2><p>${esc(why || "Phần này chưa được thầy cô giao hoặc đang khoá. Khi thầy cô giao bài, bài sẽ hiện trong mục Cần làm.")}</p>${GR && GR.error ? `<p class="muted">${esc(GR.error)}</p>` : ""}<p><a class="btn pri" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; };
 
-  function home() {
+  const mine = (b) => b.tests.filter((t) => t.sk.some((k) => ok(t.id, k))).length;
+  function home(want) {
+    const list = IS_HS ? BOOKS.slice().sort((a, b) => !!mine(b) - !!mine(a)) : BOOKS; // học sinh: sách có bài được giao lên đầu
     document.title = "Kho đề KET theo sách – IVY Teen";
-    app.innerHTML = `<section class="hero"><h1>📚 Kho đề KET theo sách</h1><p>Mỗi sách là một mục. Mở đề ngay bên cạnh phiếu trả lời, chọn hoặc điền đáp án, máy chấm từng câu.</p></section>
-      ${BOOKS.map((b) => `<section class="box kb-book" id="sach-${b.id}"><h2>${b.icon} ${esc(b.title)}</h2><p class="muted" style="margin:0 0 8px">${esc(b.pub)}</p>${b.note ? `<p class="note">${esc(b.note)}</p>` : ""}
+    app.innerHTML = `<section class="hero"><h1>📚 Kho đề KET theo sách</h1><p>Mỗi sách là một mục, bấm tên sách để xem các test. Mở đề ngay bên cạnh phiếu trả lời, chọn hoặc điền đáp án, máy chấm từng câu.</p></section>
+      ${list.map((b, i) => `<details class="box kb-book" id="sach-${b.id}" ${(want ? want === b.id : i === 0) ? "open" : ""}><summary><span class="bi">${b.icon}</span><span><b>${esc(b.title)}</b><small class="muted">${esc(b.pub)}${IS_HS && mine(b) ? ` · 📋 ${mine(b)} test được giao` : ""}</small></span></summary>${b.note ? `<p class="note">${esc(b.note)}</p>` : ""}
         <div class="grid" style="margin:0">${b.tests.map((t) => { const r = res(t.id), sks = Object.keys(SK).filter((k) => t.sk.includes(k));
           return `<div class="topic"><h3>Test ${t.n}</h3><div class="act" style="display:grid;gap:7px;margin-top:4px">${sks.map((k) => { const v = r[k + "-all-test"] || r[k + "-all-practice"];
             return ok(t.id, k) ? `<a class="btn" href="#${t.id}?${k}">${SK[k][0]} ${SK[k][1]}${v ? ` · ${v.s}/${v.mx}` : ""}</a>` : `<span class="btn" style="opacity:.55;cursor:not-allowed">🔒 ${SK[k][1]}</span>`; }).join("")}
-            ${!IS_HS && !t.sk.includes("l") ? `<small class="muted">🎧 Listening: chưa có file audio, học sinh chưa thấy. <a href="#${t.id}?l">Xem thử</a></small>` : ""}</div></div>`; }).join("")}</div></section>`).join("")}`;
+            ${!IS_HS && !t.sk.includes("l") ? `<small class="muted">🎧 Listening: chưa có file audio, học sinh chưa thấy. <a href="#${t.id}?l">Xem thử</a></small>` : ""}</div></div>`; }).join("")}</div></details>`).join("")}`;
+    const w = want && document.getElementById("sach-" + want); if (w) w.scrollIntoView();
   }
 
-  const items = (P) => P.groups.flatMap((g) => g.answers.map((a, k) => ({ n: g.from + k, g, a })));
-  const right = (q) => { const v = S.ans[q.n]; return v != null && v !== "" && (Array.isArray(q.a) ? q.a.some((x) => norm(x) === norm(v)) : v === q.a); };
-  const key = (q) => (Array.isArray(q.a) ? q.a.slice(0, 4).join(" / ") : q.a);
+  const items = (P) => P.groups.flatMap((g) => g.answers.map((a, k) => ({ n: g.from + k, g, a, show: g.show && g.show[k] })));
+  const right = (q) => { const v = S.ans[q.n]; return v != null && v !== "" && (Array.isArray(q.a) ? q.a.some((x) => norm(x) === norm(v) || (q.g.answers.length !== 10 && core(x) === core(v))) : v === q.a); };
+  const key = (q) => (q.show ? q.show : Array.isArray(q.a) ? q.a.slice(0, 4).join(" / ") : q.a);
   const shown = (q) => S.sub || (S.mode === "luyen" && S.done[q.n]);
   const dk = () => `kb-draft:${S.id}:${S.sk}:${S.mode}`;
   const keep = () => { if (!S.sub) ls.set(dk(), { ans: S.ans, done: S.done, w: S.w }); };
@@ -43,20 +49,27 @@
     const T = await load(id), P = T.papers[sk];
     mode = mode === "test" || mode === "luyen" ? mode : ok(id, sk, "luyen") ? "luyen" : "test";
     if (sk !== "s" && !ok(id, sk, mode)) mode = mode === "test" ? "luyen" : "test";
-    S = { id, sk, mode, T, P, ans: {}, done: {}, w: "", sub: false, q: P.groups ? items(P) : [] };
-    const d = ls.get(dk(), null); if (d) Object.assign(S, { ans: d.ans || {}, done: d.done || {}, w: d.w || "" });
+    S = { id, sk, mode, T, P, ans: {}, done: {}, w: {}, W: P.write || [], sub: false, q: P.groups ? items(P) : [] };
+    const d = ls.get(dk(), null); if (d) Object.assign(S, { ans: d.ans || {}, done: d.done || {}, w: d.w && typeof d.w === "object" ? d.w : d.w && P.write ? { [P.write[0].n]: d.w } : {} });
     document.title = `Test ${T.n} · ${T.bookTitle}`;
     app.innerHTML = `<div class="crumb"><a href="#">← Kho đề theo sách</a><span class="muted">/ ${esc(T.bookTitle)}</span></div>
       <h1 style="font-size:23px;margin:6px 0 10px">Test ${T.n} · ${SK[sk][1]}</h1>
       <div class="tabs">${Object.keys(SK).filter((k) => (f.t.sk.includes(k) || !IS_HS) && ok(id, k)).map((k) => `<a class="tab ${k === sk ? "on" : ""}" style="text-decoration:none" href="#${id}?${k}">${SK[k][0]} ${SK[k][1]}</a>`).join("")}</div>
-      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.</p>`}
-      ${sk === "l" ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><button class="load" data-aid="${a[1]}">▶ Bấm để tải trình phát</button></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
+      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
+      ${sk === "l" ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
       <div class="split ${S.q.length ? "" : "nodoc"}"><div class="docview"><iframe src="${prev(P.pdf)}" title="Đề Test ${T.n}" allow="fullscreen"></iframe><p style="margin:6px 0 0;font-size:13.5px"><a href="${view(P.pdf)}" target="_blank" rel="noopener">Mở đề ở tab mới ↗</a></p></div>${S.q.length ? `<div id="work"></div>` : ""}</div>
       ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span style="flex:1"></span><button class="btn pri" id="submit">Nộp bài</button><button class="btn ghost" id="redo">↺ Làm lại</button></div>` : ""}`;
     app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => (location.hash = `#${id}?${sk}/${b.dataset.m}`)));
-    app.querySelectorAll("[data-aid]").forEach((b) => (b.onclick = () => { const f = document.createElement("iframe"); f.src = prev(b.dataset.aid); f.allow = "autoplay"; b.replaceWith(f); }));
+    app.querySelectorAll("[data-aid]").forEach(player);
     if (S.q.length) { draw(); $("#submit").onclick = submit; $("#redo").onclick = () => { if (!S.sub && Object.keys(S.ans).length && !confirm("Xoá các câu đã làm và làm lại từ đầu?")) return; ls.del(dk()); paper(id, sk, S.mode); }; }
     window.scrollTo(0, 0);
+  }
+  /* File nghe: Google chặn phát thẳng file Drive từ trang khác (403) nên dùng khung phát của Drive. Mở part khác thì khung cũ đóng lại để không phát chồng. */
+  function player(box) {
+    const btn = () => { box.innerHTML = `<button class="load" type="button">▶ Mở file nghe</button>`; $("button", box).onclick = open; };
+    const open = () => { document.querySelectorAll(".pl").forEach((o) => o !== box && o.close && o.close());
+      box.innerHTML = `<iframe src="${prev(box.dataset.aid)}" allow="autoplay" title="File nghe"></iframe>`; box.close = () => { btn(); box.close = null; }; };
+    btn();
   }
   function rowHtml(q) {
     const sh = shown(q), r = sh && right(q), v = S.ans[q.n];
@@ -74,35 +87,34 @@
       i.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); const nx = $(`#q${q.n + 1} input`); if (nx) nx.focus(); else i.blur(); } }; }
   }
   function draw() {
-    const W = S.P.write;
     $("#work").innerHTML = `<div class="box"><h2>🧾 Phiếu trả lời</h2><div class="sheet">${S.P.groups.map((g) => `<div class="sg"><h4>${esc(g.label)}</h4>${g.answers.map((_, k) => `<div class="srow" id="q${g.from + k}"></div>`).join("")}</div>`).join("")}
-      ${W ? `<div class="sg"><h4>${esc(W.label)} (câu ${W.n})</h4><p class="muted" style="margin:0;font-size:14px">Đọc yêu cầu trong đề rồi viết ${W.min}–35 từ. Thầy cô chấm phần này.</p><textarea id="wr" aria-label="Câu ${W.n}" ${S.sub ? "disabled" : ""}>${esc(S.w)}</textarea><div class="wc" id="wc"></div></div>` : ""}</div></div>`;
+      ${S.W.map((W) => `<div class="sg"><h4>${esc(W.label)} (câu ${W.n})</h4><p class="muted" style="margin:0;font-size:14px">Đọc yêu cầu trong đề rồi viết ${esc(W.len)}. Thầy cô chấm phần này.</p><textarea id="wr${W.n}" aria-label="Câu ${W.n}" ${S.sub ? "disabled" : ""}>${esc(S.w[W.n] || "")}</textarea><div class="wc" id="wc${W.n}"></div></div>`).join("")}</div></div>`;
     S.q.forEach(drawRow);
-    const t = $("#wr"); if (t) { const c = () => ($("#wc").textContent = `${words(t.value)} từ`); c(); t.oninput = () => { S.w = t.value; c(); keep(); score(); }; }
+    S.W.forEach((W) => { const t = $("#wr" + W.n), c = () => ($("#wc" + W.n).textContent = `${words(t.value)} từ`); c(); t.oninput = () => { S.w[W.n] = t.value; c(); keep(); score(); }; });
     score();
   }
-  const miss = () => S.q.filter((q) => !String(S.ans[q.n] || "").trim()).map((q) => q.n).concat(S.P.write && !S.w.trim() ? [S.P.write.n] : []);
-  function score() { const k = S.q.filter(right).length, m = miss().length, tot = S.q.length + (S.P.write ? 1 : 0);
+  const miss = () => S.q.filter((q) => !String(S.ans[q.n] || "").trim()).map((q) => q.n).concat(S.W.filter((W) => !(S.w[W.n] || "").trim()).map((W) => W.n));
+  function score() { const k = S.q.filter(right).length, m = miss().length, tot = S.q.length + S.W.length;
     $("#score").textContent = S.sub ? `🏁 ${k}/${S.q.length} câu đúng (${Math.round((k / S.q.length) * 100)}%)` : `Đã làm ${tot - m}/${tot}`; }
   function toast(m) { const t = document.createElement("div"); t.textContent = m; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw"; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
   function submit() {
     const m = miss();
-    if (m.length) { toast(`Em cần làm đủ mới nộp được. Còn ${m.length} câu: ${m.slice(0, 8).join(", ")}${m.length > 8 ? "…" : ""}`); const el = $(m[0] === (S.P.write || {}).n ? "#wr" : `#q${m[0]}`); el.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (m.length) { toast(`Em cần làm đủ mới nộp được. Còn ${m.length} câu: ${m.slice(0, 8).join(", ")}${m.length > 8 ? "…" : ""}`); const el = $(S.W.some((W) => W.n === m[0]) ? "#wr" + m[0] : `#q${m[0]}`); el.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     const k = S.q.filter(right).length, mx = S.q.length, pm = S.mode === "test" ? "test" : "practice";
     S.sub = true; ls.del(dk()); draw(); $("#submit").remove();
     const R = res(S.id), rk = `${S.sk}-all-${pm}`, o = R[rk]; R[rk] = { s: k, mx, mode: pm, at: Date.now(), best: Math.max(k, (o && o.best) || 0) }; ls.set("ketbank:res:kb-" + S.id, R);
     toast(`Em đúng ${k}/${mx} câu.`);
     const C = window.IVY_CORE; if (!IS_HS || !C || !C.reportWork) return;
     const log = S.q.map((q) => ({ q: `Câu ${q.n} · ${q.g.label}`, a: S.ans[q.n], k: key(q), ok: right(q) }));
-    if (S.P.write) log.push({ q: `Câu ${S.P.write.n} · ${S.P.write.label}`, a: S.w, k: "", ok: null });
+    S.W.forEach((W) => log.push({ q: `Câu ${W.n} · ${W.label}`, a: S.w[W.n], k: "", ok: null }));
     const f = testOf(S.id);
     C.reportWork({ kind: "kb", id: S.id, skill: S.sk, ofAll: f.t.sk.filter((x) => x !== "s").length }, { key: S.sk, title: `${S.T.bookTitle} Test ${S.T.n} · ${SK[S.sk][1]}${pm === "test" ? " · kiểm tra" : " · luyện tập"}`, pct: Math.round((k / mx) * 100), ok: k, n: mx, log });
   }
   async function route() {
     const [id, q] = decodeURIComponent(location.hash.slice(1)).split("?"), [sk, mode] = (q || "").split("/");
     await ensureGrants();
-    try { if (!id) home(); else await paper(id, sk, mode); } catch (e) { console.error(e); app.innerHTML = `<p class="empty">Không tải được bài. Em thử tải lại trang nhé.</p>`; }
+    try { if (!id || id.startsWith("sach-")) home(id.slice(5)); else await paper(id, sk, mode); } catch (e) { console.error(e); app.innerHTML = `<p class="empty">Không tải được bài. Em thử tải lại trang nhé.</p>`; }
   }
-  fetch("books.json?v=202612231830").then((r) => r.json()).then((b) => { BOOKS = b; route(); }).catch(() => (app.innerHTML = `<p class="empty">Không tải được danh sách sách.</p>`));
+  fetch("books.json?v=202612231930").then((r) => r.json()).then((b) => { BOOKS = b; route(); }).catch(() => (app.innerHTML = `<p class="empty">Không tải được danh sách sách.</p>`));
   window.addEventListener("hashchange", route);
 })();

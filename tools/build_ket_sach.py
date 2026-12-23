@@ -2,10 +2,11 @@
 Mỗi sách = 1 mục trong BOOKS. Đề (PDF đã tách từng test, KHÔNG có đáp án) và audio để trên Drive, repo chỉ giữ mã file + đáp án.
 Thêm sách: tách PDF từng test (bỏ trang đáp án), tải lên thư mục Drive chung, thêm 1 mục vào BOOKS rồi chạy lại:
     python3 tools/build_ket_sach.py
-Đáp án: chữ cái viết liền ("HAGEC"); câu điền từ là danh sách, nhiều cách viết đúng ngăn bằng "|"."""
-import json, os
+Đáp án: chữ cái viết liền ("HAGEC"); câu điền từ là danh sách, nhiều cách viết đúng ngăn bằng "|".
+Giờ, ngày, thứ, số được tự thêm cách viết khác (8.30 = half past eight...), xem hàm more()."""
+import json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "phong-thi", "ket-sach")
-MO = {"april": "4", "august": "8", "october": "10"}
+MO = {m: str(i) for i, m in enumerate("january february march april may june july august september october november december".split(), 1)}
 def date(d, m):
     n = MO[m]; o = {1: "st", 2: "nd", 3: "rd"}.get(d if d < 20 else d % 10, "th")
     return "|".join([f"{d} {m}", f"{m} {d}", f"{d}{o} {m}", f"{m} {d}{o}", f"{d}{o} of {m}", f"the {d}{o} of {m}", f"{m} the {d}{o}", f"{d}/{n}", f"{d}/0{n}" if len(n) == 1 else f"{d}/{n}", f"{d}.{n}"])
@@ -39,9 +40,68 @@ BOOKS = [{
             ["a", "are|were", "have", "write", "at", "last", "who|that", "in", "would", "an"], ["598077", "tuesday", "marly park", "white", "10.30"]],
      "l": ["ABBCA", "HAEDG", "CACAB", ["19.99", "pounder", "petrol station", "left", "7.30"], ["17", "monday", "bridge", "gloves", "536621"]]},
   ]}]
+# ---- Các sách còn lại: đáp án ở ket_sach_dap_an.txt, mã file Drive ở ket_sach_drive.json ({sách: {"s": Speaking cả sách, "1": {"rw","l","a": [[nhãn, mã audio]]}}}) ----
+HERE = os.path.dirname(os.path.abspath(__file__))
+NEW = "Đúng format A2 Key hiện nay (từ 2020): Reading & Writing 7 part, Listening 5 part."
+CAM = "Cambridge · 4 practice tests"
+MORE = [("trainer-1", "KET Trainer 1 (2020)", "Cambridge · 6 practice tests · format mới", "🌟", "new", NEW)] \
+     + [(f"ket-{i}", f"KET {i}", CAM, "📗", "old", OLD) for i in range(1, 8)] + [("ket-extra", "KET Extra", CAM + " · có trang gợi ý cách làm", "📙", "old", OLD)]
+def parts(line):
+    return [p[1:-1].split(",") if p.startswith("[") else p for p in line.strip().split(";")]
+KEYS = {}
+for ln in open(os.path.join(HERE, "ket_sach_dap_an.txt"), encoding="utf-8"):
+    if ln.strip() and not ln.startswith("#"):
+        head, body = ln.split(":", 1); KEYS[tuple(head.split())] = parts(body)
+DRV = json.load(open(os.path.join(HERE, "ket_sach_drive.json"), encoding="utf-8"))
+for bid, title, pub, icon, fmt, note in MORE:
+    D = DRV[bid]; ns = sorted(k for k in D if k != "s")
+    BOOKS.append({"id": bid, "title": title, "pub": pub, "icon": icon, "fmt": fmt, "note": note, "tests": [
+        {"pdf": {"rw": D[n]["rw"], "l": D[n]["l"], "s": D["s"]}, "sAll": True, "rw": KEYS[bid, n, "rw"], "l": KEYS[bid, n, "l"], "audio": D[n].get("a", [])} for n in ns]})
+BOOKS.sort(key=lambda b: b["fmt"] != "new")   # sách đúng format hiện nay đứng đầu
+
+# ---- Mở rộng cách viết được chấp nhận ----
+MN = "january february march april may june july august september october november december".split()
+DAYS = {"monday": ["mon"], "tuesday": ["tue", "tues"], "wednesday": ["wed"], "thursday": ["thu", "thur", "thurs"], "friday": ["fri"], "saturday": ["sat"], "sunday": ["sun"]}
+NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+def word(n):
+    if n < 20: return NUM[n]
+    t = {2: "twenty", 3: "thirty", 4: "forty", 5: "fifty"}[n // 10]; return t + (" " + NUM[n % 10] if n % 10 else "")
+def opt(s):   # "coat(s)" -> coats, coat; "(the) city" -> the city, city
+    m = re.search(r"\(([^()]*)\)", s)
+    if not m: return [re.sub(r"\s+", " ", s).strip()]
+    return opt(s[:m.start()] + m[1] + s[m.end():]) + opt(s[:m.start()] + s[m.end():])
+def clock(h, m):
+    h12 = (h - 1) % 12 + 1; nx = word(h12 % 12 + 1); H = word(h12); out = [f"{h12}.{m:02d}"]
+    if m == 0: return out + [str(h12), H]
+    out.append(f"{H} {word(m)}")
+    if m == 15: out += [f"quarter past {H}", f"a quarter past {H}"]
+    elif m == 30: out.append(f"half past {H}")
+    elif m == 45: out += [f"quarter to {nx}", f"a quarter to {nx}"]
+    elif m % 5 == 0: out.append(f"{word(m)} past {H}" if m < 30 else f"{word(60 - m)} to {nx}")
+    return out
+def more(raw):
+    out = []
+    for alt in raw.split("|"):
+        for s in opt(alt):
+            l = s.lower(); out.append(s); d = re.fullmatch(r"(\d{1,2}) ([a-z]+)", l); t = re.fullmatch(r"(\d{1,2})\.(\d\d)", l)
+            if d and d[2] in MN:
+                x = date(int(d[1]), d[2]).split("|"); out += x + [y.replace(d[2], d[2][:3]) for y in x if d[2] in y and len(d[2]) > 4]
+            elif t and 1 <= int(t[1]) <= 24 and int(t[2]) < 60: out += clock(int(t[1]), int(t[2]))
+            elif re.fullmatch(r"\d{1,2}", l) and int(l) < 60: out.append(word(int(l)))
+            elif re.fullmatch(r"\d{1,2} [ap]m", l): out.append(word(int(l.split()[0])))
+            elif l in DAYS: out += DAYS[l] + [l + "s"]
+            elif l in MN and l != "may": out.append(l[:3])
+    return list(dict.fromkeys(x.lower() for x in out))
+def show(raw):   # đáp án hiện cho học sinh xem
+    alts = [re.sub(r"\s+", " ", a).strip() for a in raw.split("|")][:4]
+    return " / ".join(alts)
+
 LAY = {"old": {"rw": [("Part 1", "ABCDEFGH", 5), ("Part 2", "ABC", 5), ("Part 3a", "ABC", 5), ("Part 3b", "ABCDEFGH", 5), ("Part 4", "ABC", 7), ("Part 5", "ABC", 8), ("Part 6", "", 5), ("Part 7", "", 10), ("Part 8", "", 5)],
-               "l": [("Part 1", "ABC", 5), ("Part 2", "ABCDEFGH", 5), ("Part 3", "ABC", 5), ("Part 4", "", 5), ("Part 5", "", 5)]}}
-WR = {"old": {"n": 56, "label": "Part 9 · Viết tin nhắn", "min": 25}}
+               "l": [("Part 1", "ABC", 5), ("Part 2", "ABCDEFGH", 5), ("Part 3", "ABC", 5), ("Part 4", "", 5), ("Part 5", "", 5)]},
+       "new": {"rw": [("Part 1", "ABC", 6), ("Part 2", "ABC", 7), ("Part 3", "ABC", 5), ("Part 4", "ABC", 6), ("Part 5", "", 6)],
+               "l": [("Part 1", "ABC", 5), ("Part 2", "", 5), ("Part 3", "ABC", 5), ("Part 4", "ABC", 5), ("Part 5", "ABCDEFGH", 5)]}}
+WR = {"old": [{"n": 56, "label": "Part 9 · Viết tin nhắn", "len": "25–35 từ"}],
+      "new": [{"n": 31, "label": "Part 6 · Viết email", "len": "từ 25 từ trở lên"}, {"n": 32, "label": "Part 7 · Viết truyện theo tranh", "len": "từ 35 từ trở lên"}]}
 os.makedirs(os.path.join(ROOT, "tests"), exist_ok=True)
 idx = []
 for b in BOOKS:
@@ -53,11 +113,11 @@ for b in BOOKS:
             for (lab, opts, cnt), a in zip(LAY[b["fmt"]][sk], t[sk]):
                 assert len(a) == cnt, (b["id"], i, sk, lab)
                 if opts: assert all(c in opts for c in a), (b["id"], i, lab)
-                gs.append({"label": lab, "from": n, "opts": opts, "answers": list(a) if opts else [x.split("|") for x in a]}); n += cnt
+                gs.append({"label": lab, "from": n, "opts": opts, "answers": list(a) if opts else [more(x) for x in a], **({} if opts else {"show": [show(x) for x in a]})}); n += cnt
             papers[sk] = {"pdf": t["pdf"][sk], "groups": gs}
         papers["rw"]["write"] = WR[b["fmt"]]
         papers["l"]["audio"] = t.get("audio", [])   # [["Part 1","<mã file Drive>"], ...]; trống = học sinh chưa thấy phần nghe
-        papers["s"] = {"pdf": t["pdf"]["s"]}
+        papers["s"] = {"pdf": t["pdf"]["s"], **({"all": 1} if t.get("sAll") else {})}
         tid = f'{b["id"]}-{i}'
         json.dump({"id": tid, "book": b["id"], "bookTitle": b["title"], "n": i, "note": b["note"], "papers": papers}, open(os.path.join(ROOT, "tests", tid + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         row["tests"].append({"id": tid, "n": i, "sk": [s for s in ("rw", "l", "s") if s != "l" or papers["l"]["audio"]]})

@@ -1,5 +1,68 @@
 [
  {
+  "id": "trainer-1",
+  "title": "KET Trainer 1 (2020)",
+  "pub": "Cambridge · 6 practice tests · format mới",
+  "icon": "🌟",
+  "note": "Đúng format A2 Key hiện nay (từ 2020): Reading & Writing 7 part, Listening 5 part.",
+  "tests": [
+   {
+    "id": "trainer-1-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-1-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-1-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-1-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-1-5",
+    "n": 5,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "trainer-1-6",
+    "n": 6,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
   "id": "trainer-schools",
   "title": "KET for Schools Trainer",
   "pub": "Cambridge · 6 practice tests",
@@ -51,6 +114,364 @@
     "n": 6,
     "sk": [
      "rw",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-1",
+  "title": "KET 1",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-1-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-1-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-1-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-1-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-2",
+  "title": "KET 2",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-2-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-2-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-2-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-2-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-3",
+  "title": "KET 3",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-3-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-3-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-3-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-3-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-4",
+  "title": "KET 4",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-4-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-4-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-4-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-4-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-5",
+  "title": "KET 5",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-5-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-5-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-5-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-5-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-6",
+  "title": "KET 6",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-6-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-6-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-6-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-6-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-7",
+  "title": "KET 7",
+  "pub": "Cambridge · 4 practice tests",
+  "icon": "📗",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-7-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-7-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-7-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-7-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ket-extra",
+  "title": "KET Extra",
+  "pub": "Cambridge · 4 practice tests · có trang gợi ý cách làm",
+  "icon": "📙",
+  "note": "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay.",
+  "tests": [
+   {
+    "id": "ket-extra-1",
+    "n": 1,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-extra-2",
+    "n": 2,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-extra-3",
+    "n": 3,
+    "sk": [
+     "rw",
+     "l",
+     "s"
+    ]
+   },
+   {
+    "id": "ket-extra-4",
+    "n": 4,
+    "sk": [
+     "rw",
+     "l",
      "s"
     ]
    }
