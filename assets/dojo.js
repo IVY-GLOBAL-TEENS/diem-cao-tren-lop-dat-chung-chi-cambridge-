@@ -968,6 +968,8 @@
       if (f.some((y) => y.type === "audio")) return `<span class="pf-art">${art("audio")}</span>`;
       if (x.text) return `<span class="pf-txt">${esc(x.text.slice(0, 160))}</span>`;
       if (x.img) return `<span class="pf-art">${art("anh")}</span>`;
+      const ax = asg.find((y) => y.id === x.aid), t = ax && ax.link ? K().parseWork(ax.link) : null;
+      if (t) return `<span class="pf-art pf-noweb">${art("xong")}<small>⚠️ Chỉ bấm "Đã xong"<br>– web chưa nhận kết quả làm bài</small></span>`;
       return `<span class="pf-art">${art("xong")}</span>`; };
     const draw = () => {
       const list = asg.slice().sort((p, q) => (q.date > p.date ? 1 : q.date < p.date ? -1 : q.at > p.at ? 1 : -1));
