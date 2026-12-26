@@ -125,6 +125,12 @@ input.t.ok{border-color:var(--ok)}input.t.no{border-color:var(--bad)}
 .tile{background:var(--soft);border:2px solid var(--line);min-height:40px;padding:4px 12px;border-radius:10px}
 .built{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px}
 .built .tile{background:var(--card);border-color:var(--blue)}
+.built.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.built .slot{min-height:40px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;padding:0 8px;color:#9a93a8}
+.built .slot i,.built .tile i{font-style:normal;font-weight:800;font-size:13px;color:#fff;background:#8a84a0;border-radius:6px;padding:0 6px;margin-right:6px}
+.built .tile i{background:var(--blue)}.built .tile.okc{border-color:#2e9b57;background:#e7f7ec}.built .tile.okc i{background:#2e9b57}
+.built .tile.noc{border-color:#d64545;background:#fdeaea}.built .tile.noc i{background:#d64545}
+.ohint{margin:4px 0 8px;font-size:15px;color:#5b5670}
 .done{margin-top:18px;padding:14px 18px;border-radius:16px;background:var(--soft);font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .note{font-size:14px;color:var(--mute);margin-top:22px}
 .mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 18px}.mc{display:grid;gap:8px;align-content:start}
@@ -169,8 +175,8 @@ input.t.ok{border-color:var(--ok)}input.t.no{border-color:var(--bad)}
  <p class="wrap note">Bài nghe và câu hỏi do giáo viên biên soạn theo trình tự chủ đề của giáo trình beginner (chào hỏi → quốc gia → thông tin cá nhân → gia đình → một ngày của em → đồ yêu thích). Giọng đọc do AI (Gemini) tạo; câu nào chưa có file thì dùng giọng của trình duyệt. Điểm cao nhất của em được lưu trên máy này; bài thầy cô giao thì kết quả được gửi về lớp.</p>
 </main>
 
-<script src="../../assets/core.js?v=202612232113"></script>
-<script src="data.js?v=202612232113"></script>
+<script src="../../assets/core.js?v=202612261531"></script>
+<script src="data.js?v=202612261531"></script>
 <script src="chars.js"></script>
 <script>
 {
@@ -494,14 +500,18 @@ function rGoc(ab){
    st.tries=(st.tries||0)+1;fin(Math.round(ok/a.it.length*100),ok,a.it.length,log);
    $('#wsum').innerHTML=`Đúng <span class="g">${ok}/${a.it.length}</span>. `+(ok<a.it.length?(st.tries>1?'Đáp án hiện bên cạnh ô đỏ.':'Nghe lại và sửa ô đỏ, bấm Kiểm tra lần nữa để xem đáp án.'):'Tuyệt vời!')};return}
  if(a.t==='order'){st=S[a.k]=st||a.it.map(t=>{const w=Array.isArray(t)?t.slice():t.split(' ');return{w,pool:shuffle(w.map((_,i)=>i)),got:[],res:null,first:null}});
-  GB.innerHTML=st.map((s,i)=>`<div class="item"><b>${esc(a.lab||'Câu '+(i+1))}</b><div class="built">${s.got.map((k,j)=>`<button class="tile" data-o="${i}" data-back="${j}">${optH(s.w[k])}</button>`).join('')}</div>
+  GB.innerHTML=st.map((s,i)=>`<div class="item"><b>${esc(a.lab||'Câu '+(i+1))}</b>${s.w.length>3?`<p class="ohint">👆 Bấm các thẻ bên dưới theo đúng thứ tự em nghe được. Thẻ thứ nhất vào chỗ trống số 1, thẻ thứ hai vào số 2… Bấm lại một thẻ đã chọn để bỏ ra.</p>`:''}<div class="built${s.w.length>3?' slots':''}">${s.w.length>3?s.w.map((_,j)=>{const k=s.got[j],m=s.mark&&s.mark[j];return k==null?`<span class="slot"><i>${j+1}</i></span>`:`<button class="tile${m===1?' okc':m===0?' noc':''}" data-o="${i}" data-back="${j}"><i>${j+1}</i>${optH(s.w[k])}</button>`}).join(''):s.got.map((k,j)=>`<button class="tile" data-o="${i}" data-back="${j}">${optH(s.w[k])}</button>`).join('')}</div>
    <div class="row">${s.pool.filter(k=>!s.got.includes(k)).map(k=>`<button class="tile" data-o="${i}" data-k="${k}">${optH(s.w[k])}</button>`).join('')}</div>
-   <div class="row"><button class="sec" data-oc="${i}">Kiểm tra</button><span class="fb">${s.res===true?'<span class="g">Đúng rồi!</span>':s.res===false?'<span class="r">Chưa đúng, nghe lại và thử nữa nhé.</span>':''}</span></div></div>`).join('')+
+   <div class="row"><button class="sec" data-oc="${i}">Kiểm tra</button><span class="fb">${s.res===true?'<span class="g">Đúng rồi!</span>':s.res===false?`<span class="r">${s.mark?`Đúng ${s.mark.filter(x=>x).length}/${s.w.length} chỗ. Ô đỏ chưa đúng – bấm vào ô đỏ để bỏ ra, nghe lại rồi chọn lại nhé.`:'Chưa đúng, nghe lại và thử nữa nhé.'}</span>`:s.need?`<span class="r">Em chọn đủ ${s.w.length} thẻ rồi mới Kiểm tra nhé (còn ${s.w.length-s.got.filter(k=>k!=null).length} chỗ trống).</span>`:''}</span></div></div>`).join('')+
    (st.every(s=>s.res===true)?finish(Math.round(st.filter(s=>s.first).length/st.length*100),a.n):'');
   ab.onclick=e=>{const b=e.target.closest('[data-o],[data-oc]');if(!b)return;
-   if(b.dataset.oc!=null){const s=st[+b.dataset.oc];if(s.got.length<s.w.length)return;s.res=s.got.map(k=>s.w[k]).join(' ')===s.w.join(' ');if(s.first===null)s.first=s.res;
+   if(b.dataset.oc!=null){const s=st[+b.dataset.oc];if(s.got.filter(k=>k!=null).length<s.w.length){s.need=1;rGoc(ab);return}s.need=0;s.res=s.got.map(k=>s.w[k]).join(' ')===s.w.join(' ');s.mark=s.w.length>3?s.got.map((k,j)=>s.w[k]===s.w[j]?1:0):null;if(s.first===null)s.first=s.res;
     if(st.every(x=>x.res===true)){const ok=st.filter(x=>x.first).length;fin(Math.round(ok/st.length*100),ok,st.length,st.map((x,k)=>({q:'Câu '+(k+1),a:x.w.join(' '),k:x.w.join(' '),ok:x.first})))}rGoc(ab);return}
-   const s=st[+b.dataset.o];if(s.res===true)return;s.res=null;if(b.dataset.back!=null)s.got.splice(+b.dataset.back,1);else s.got.push(+b.dataset.k);rGoc(ab)}}
+   const s=st[+b.dataset.o];if(s.res===true)return;s.res=null;s.need=0;
+   if(s.w.length>3){/* chế độ ô đánh số: bỏ thẻ để lại ô trống, thẻ mới vào ô trống đầu tiên */
+    if(b.dataset.back!=null){const j=+b.dataset.back;s.got[j]=null;if(s.mark)s.mark[j]=null}else{let j=s.got.indexOf(null);if(j<0)j=s.got.length;s.got[j]=+b.dataset.k}
+    while(s.got.length&&s.got[s.got.length-1]==null)s.got.pop();rGoc(ab);return}
+   if(b.dataset.back!=null)s.got.splice(+b.dataset.back,1);else s.got.push(+b.dataset.k);rGoc(ab)}}
 }
 
 /* Học sinh chỉ thấy các lesson thầy cô đã giao (đã tới ngày giao); giáo viên, quản lý thấy tất cả */
