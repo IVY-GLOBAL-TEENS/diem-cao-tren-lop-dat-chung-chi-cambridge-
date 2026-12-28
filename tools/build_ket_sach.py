@@ -119,6 +119,11 @@ for b in BOOKS:
         papers["rw"]["write"] = WR[b["fmt"]]
         papers["l"]["audio"] = t.get("audio", [])   # [["Part 1","<mã file Drive>"], ...]; trống = học sinh chưa thấy phần nghe
         papers["s"] = {"pdf": t["pdf"]["s"], **({"all": 1} if t.get("sAll") else {})}
+        cf = os.path.join(HERE, "ket_sach_content", f"{b['id']}-{i}.json")   # đề dạng tương tác (gõ lại từ sách, bỏ phần hướng dẫn)
+        if os.path.exists(cf):
+            C = json.load(open(cf, encoding="utf-8"))
+            for k in ("rw", "l"):
+                if C.get(k): papers[k]["content"] = C[k]
         tid = f'{b["id"]}-{i}'
         json.dump({"id": tid, "book": b["id"], "bookTitle": b["title"], "n": i, "note": b["note"], "papers": papers}, open(os.path.join(ROOT, "tests", tid + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         row["tests"].append({"id": tid, "n": i, "sk": [s for s in ("rw", "l", "s") if s != "l" or papers["l"]["audio"]]})

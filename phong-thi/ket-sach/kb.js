@@ -49,15 +49,16 @@
     const T = await load(id), P = T.papers[sk];
     mode = mode === "test" || mode === "luyen" ? mode : ok(id, sk, "luyen") ? "luyen" : "test";
     if (sk !== "s" && !ok(id, sk, mode)) mode = mode === "test" ? "luyen" : "test";
-    S = { id, sk, mode, T, P, ans: {}, done: {}, w: {}, W: P.write || [], sub: false, q: P.groups ? items(P) : [] };
+    S = { id, sk, mode, T, P, ans: {}, done: {}, w: {}, W: P.write || [], sub: false, q: P.groups ? items(P) : [], ot: {} };
+    if (P.content) P.content.forEach((sec) => (sec.blocks || []).forEach((b) => { if (b.t === "q" && b.opts) S.ot[b.n] = b.opts; }));
     const d = ls.get(dk(), null); if (d) Object.assign(S, { ans: d.ans || {}, done: d.done || {}, w: d.w && typeof d.w === "object" ? d.w : d.w && P.write ? { [P.write[0].n]: d.w } : {} });
     document.title = `Test ${T.n} · ${T.bookTitle}`;
     app.innerHTML = `<div class="crumb"><a href="#">← Kho đề theo sách</a><span class="muted">/ ${esc(T.bookTitle)}</span></div>
       <h1 style="font-size:23px;margin:6px 0 10px">Test ${T.n} · ${SK[sk][1]}</h1>
       <div class="tabs">${Object.keys(SK).filter((k) => (f.t.sk.includes(k) || !IS_HS) && ok(id, k)).map((k) => `<a class="tab ${k === sk ? "on" : ""}" style="text-decoration:none" href="#${id}?${k}">${SK[k][0]} ${SK[k][1]}</a>`).join("")}</div>
       ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
-      ${sk === "l" ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
-      <div class="split ${S.q.length ? "" : "nodoc"}"><div class="docview"><iframe src="${prev(P.pdf)}" title="Đề Test ${T.n}" allow="fullscreen"></iframe><p style="margin:6px 0 0;font-size:13.5px"><a href="${view(P.pdf)}" target="_blank" rel="noopener">Mở đề ở tab mới ↗</a></p></div>${S.q.length ? `<div id="work"></div>` : ""}</div>
+      ${sk === "l" && !P.content ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
+      ${P.content ? `<div id="work" class="kc"></div>` : `<div class="split ${S.q.length ? "" : "nodoc"}"><div class="docview"><iframe src="${prev(P.pdf)}" title="Đề Test ${T.n}" allow="fullscreen"></iframe><p style="margin:6px 0 0;font-size:13.5px"><a href="${view(P.pdf)}" target="_blank" rel="noopener">Mở đề ở tab mới ↗</a></p></div>${S.q.length ? `<div id="work"></div>` : ""}</div>`}
       ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span style="flex:1"></span><button class="btn pri" id="submit">Nộp bài</button><button class="btn ghost" id="redo">↺ Làm lại</button></div>` : ""}`;
     app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => (location.hash = `#${id}?${sk}/${b.dataset.m}`)));
     app.querySelectorAll("[data-aid]").forEach(player);
@@ -74,7 +75,7 @@
   function rowHtml(q) {
     const sh = shown(q), r = sh && right(q), v = S.ans[q.n];
     return `<span class="qn" style="${sh ? `background:var(--${r ? "ok" : "bad"});color:#fff` : ""}">${q.n}</span>` + (q.g.opts
-      ? `<div class="letters">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? "sel" : ""}" data-v="${l}" aria-label="Câu ${q.n}: ${l}">${l}</button>`).join("")}</div>`
+      ? `<div class="letters ${S.ot[q.n] ? "wide" : ""}">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? "sel" : ""}" data-v="${l}" aria-label="Câu ${q.n}: ${l}">${S.ot[q.n] && S.ot[q.n][l] != null ? `<b>${l}</b><span>${S.ot[q.n][l]}</span>` : l}</button>`).join("")}</div>`
       : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${sh ? "disabled" : ""}>${sh && !r ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
   }
   function drawRow(q) {
@@ -86,7 +87,32 @@
       i.onchange = () => { if (i.value.trim()) done(); };
       i.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); const nx = $(`#q${q.n + 1} input`); if (nx) nx.focus(); else i.blur(); } }; }
   }
+  const IMG = (src) => (/^https?:/.test(src) ? src : "img/" + src);
+  function block(b) {
+    switch (b.t) {
+      case "h": return `<h3 class="kh">${b.html}</h3>`;
+      case "p": return `<p class="kp">${b.html}</p>`;
+      case "box": return `<div class="kbox ${b.k || ""}">${b.title ? `<div class="kbt">${b.title}</div>` : ""}${b.head ? `<div class="kmh">${b.head}</div>` : ""}<div class="kbb">${b.html}</div></div>`;
+      case "sign": return `<div class="ksign">${b.html}</div>`;
+      case "img": return `<img class="kimg" src="${IMG(b.src)}" alt="${esc(b.alt || "")}" loading="lazy" style="${b.w ? `max-width:${b.w}px` : ""}">`;
+      case "list": return `<div class="klist">${b.items.map((x) => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
+      case "q": return `<div class="kq"><div class="kst"><span class="kn">${b.n}</span><div>${b.html || ""}</div></div>${b.img ? `<img class="kimg" src="${IMG(b.img)}" alt="Câu ${b.n}" loading="lazy" style="${b.w ? `max-width:${b.w}px` : ""}">` : ""}${b.sign ? `<div class="ksign">${b.sign}</div>` : ""}<div class="srow" id="q${b.n}"></div></div>`;
+      case "write": return `<div class="kq"><textarea id="wr${b.n}" aria-label="Câu ${b.n}" ${S.sub ? "disabled" : ""}>${esc(S.w[b.n] || "")}</textarea><div class="wc" id="wc${b.n}"></div></div>`;
+      case "row": return `<div class="krow">${b.cols.map((c) => `<div>${c.map(block).join("")}</div>`).join("")}</div>`;
+    }
+    return "";
+  }
+  function drawContent() {
+    const aud = (lbl) => { const a = (S.P.audio || []).find((x) => x[0] === lbl); return a ? `<div class="aud"><div class="al">🎵 Nghe ${esc(lbl)}</div><div class="pl" data-aid="${a[1]}"></div></div>` : ""; };
+    $("#work").innerHTML = S.P.content.map((sec) => `<section class="box ksec"><div class="ksh"><b>${esc(sec.part)}</b>${sec.qs ? `<span class="muted">${esc(sec.qs)}</span>` : ""}</div>${sec.instr ? `<p class="kin">${sec.instr}</p>` : ""}${S.sk === "l" ? aud(sec.part) : ""}${(sec.blocks || []).map(block).join("")}</section>`).join("")
+      + (S.sk === "l" && !(S.P.audio || []).length ? `<p class="note">Đề này chưa có file audio.</p>` : "");
+    $("#work").querySelectorAll("[data-aid]").forEach(player);
+    S.q.forEach(drawRow);
+    S.W.forEach((W) => { const t = $("#wr" + W.n); if (!t) return; const c = () => ($("#wc" + W.n).textContent = `${words(t.value)} từ`); c(); t.oninput = () => { S.w[W.n] = t.value; c(); keep(); score(); }; });
+    score();
+  }
   function draw() {
+    if (S.P.content) return drawContent();
     $("#work").innerHTML = `<div class="box"><h2>🧾 Phiếu trả lời</h2><div class="sheet">${S.P.groups.map((g) => `<div class="sg"><h4>${esc(g.label)}</h4>${g.answers.map((_, k) => `<div class="srow" id="q${g.from + k}"></div>`).join("")}</div>`).join("")}
       ${S.W.map((W) => `<div class="sg"><h4>${esc(W.label)} (câu ${W.n})</h4><p class="muted" style="margin:0;font-size:14px">Đọc yêu cầu trong đề rồi viết ${esc(W.len)}. Thầy cô chấm phần này.</p><textarea id="wr${W.n}" aria-label="Câu ${W.n}" ${S.sub ? "disabled" : ""}>${esc(S.w[W.n] || "")}</textarea><div class="wc" id="wc${W.n}"></div></div>`).join("")}</div></div>`;
     S.q.forEach(drawRow);
