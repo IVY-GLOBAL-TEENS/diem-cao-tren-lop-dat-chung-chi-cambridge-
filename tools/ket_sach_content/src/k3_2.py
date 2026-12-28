@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-3-2"
+rw = [
+O1([["A", "<b>School Uniform Department – This floor</b>"], ["B", "DANGER!<br>No hard hat? No boots?<br>NO ENTRANCE"], ["C", "NO BICYCLES AGAINST THIS WINDOW"], ["D", "<b>KEEP OUT</b>"], ["E", "BICYCLES ONLY"], ["F", "<b>Exit to Shoemaker Road</b>"], ["G", "DANGER!<br>KEEP AWAY FROM CHILDREN"], ["H", "BICYCLES TO RENT<br>Adults £3.50 per hour<br>Children £2.00 per hour"]],
+ ["You can't leave your bicycle here.", "Adults shouldn't let children play with this.", "You can buy children's clothes here.", "Do not come in if you are not wearing the right clothes.", "Use this door to go outside."]),
+O2("Read the sentences about going to a new school. <i>Example: It was the morning of Sally's first day at her new school.</i>", [
+ ("Sally felt rather ______ because she didn't know anybody.", ["unhappy", "poor", "single"]),
+ ("The teacher ______ Sally to the classroom.", ["put", "went", "took"]),
+ ("Sally sat next to a girl with blonde ______ called Amy.", ["eyes", "teeth", "hair"]),
+ ("At lunchtime, Amy gave Sally an apple and ______ her all about the school.", ["told", "learned", "spoke"]),
+ ("By the end of the afternoon, Amy was Sally's ______ friend.", ["lovely", "best", "excellent"])]),
+O3a([("£500 is too expensive.", ["Not many.", "Why not?", "I agree."]),
+ ("I've got an appointment with my doctor today.", ["How does he feel?", "What's the matter with you?", "Who do you want?"]),
+ ("Would you like anything else?", ["That's all, thank you.", "Yes, I like everything.", "Two, please."]),
+ ("When is your mother's birthday?", ["She's thirty-nine.", "It was last week.", "It's a long time."]),
+ ("Shall we go to the shops now?", ["I'm too tired.", "They're very good.", "Not at all."])]),
+O3b("Complete the conversation at an airport. What does Stephen say to the airport assistant?",
+ "<b>Assistant:</b> Good morning. Can I see your ticket, please?\n<b>Stephen:</b> <i>(0) G – Yes, here you are.</i>\n<b>Assistant:</b> You're going to fly to Scotland?\n<b>Stephen:</b> {16}\n<b>Assistant:</b> I'm sorry, but there's a short delay because of fog.\n<b>Stephen:</b> {17}\n<b>Assistant:</b> About an hour. It won't be any more.\n<b>Stephen:</b> {18}\n<b>Assistant:</b> It's on the first floor. Can I take your suitcases now, please?\n<b>Stephen:</b> {19}\n<b>Assistant:</b> Yes, you can take one piece of luggage with you. Where would you like to sit?\n<b>Stephen:</b> {20}\n<b>Assistant:</b> There you are. Number 24A. Enjoy your trip.",
+ [["A", "Well, I suppose I can get something to eat. Where's the restaurant?"], ["B", "Here's my passport."], ["C", "Yes, that's right. I'm going to visit my family."], ["D", "By the window, please."], ["E", "Yes, but not this bag. Is it all right to take it on the plane?"], ["F", "That's bad news. How long for?"], ["G", "Yes, here you are."], ["H", "Can I smoke if I sit there?"]]),
+O4("Read the article about a writer.",
+ "Bill Prince-Smith was a farmer and a teacher and a dentist before he became a writer of children's books at the age of 60. Now, thirteen years later, he has written more than 80 books. Every day, he goes into his office and writes. In the evening, he gives the work to his wife to read. 'She tells me when she doesn't like something,' says Bill. 'My ten grandchildren don't live near here but they also read my stories and say if they are good or bad.' And so Bill has learned what young children want to read.\n\nBill writes about the life in his village and on the farms near it. His fifth book is his favourite: <i>The Sheepdog</i> is about a farmer and the dog that helps him. 'I have always liked animals,' says Bill, 'and dogs are so clever, they learn very quickly.'\n\nLast year, the book was made into a film with real animals and actors. The film-makers used the latest computer technology to make people think that the animals are speaking. Bill was very pleased with the film. 'Sometimes film-makers change books, but they didn't change mine and I love the film.'",
+ "Bill Prince-Smith",
+ ["Bill became a writer thirteen years ago.", "Bill writes his books in the evenings.", "Bill shows his writing to his wife.", "Bill writes books about his grandchildren.", "<i>The Sheepdog</i> was Bill's first book.", "Bill prefers writing about animals to writing about people.", "The film of <i>The Sheepdog</i> is different from the book."]),
+O5("Read the article about an animal, the otter.",
+ "Not many people {0} (have) seen an otter. These animals live {28} rivers and make their homes from small pieces of wood. They usually come {29} of their homes at night. Otters are very good in the water and can swim at more than 10 kilometres {30} hour. They have thick brown hair and this {31} them warm in the water. An otter can close {32} ears and nose. This means otters can stay under water {33} several minutes.\n\nTwenty years ago, there were {34} otters in Great Britain. The water in the rivers was so dirty that many fish and insects died and the otters couldn't find anything to eat. But today there is lots of food for them {35} the rivers are clean again.",
+ "Otters",
+ [["at", "near", "next"], ["away", "off", "out"], ["one", "an", "a"], ["keeps", "keep", "kept"], ["the", "their", "its"], ["since", "during", "for"], ["few", "little", "any"], ["after", "because", "when"]]),
+O6(T, "Read the descriptions of some things you can see when you travel by road. What is the word for each description? <i>Example: You can drive fast here. → motorway</i>",
+ ["Go here when you need petrol for your car.", "This will take you over a river or another road.", "You must show this person your driving licence if he asks for it.", "You can go left, right or straight on at this place where two roads meet.", "If these are red, the traffic has to wait."]),
+O7(p("Complete these notes."),
+ box("<b>TO ALL STUDENTS:</b>\nWould you {0} (like) to come on a camping trip {41} weekend?\n\nWe are going to {42} to the forest in the school bus and we will stay at a camp-site {43} Friday to Sunday. {44} has hot showers and {45} small shop and you {46} rent bicycles there.\n\nThe trip {47} £25. It is very cold there {48} night, so you should take warm clothes and you will {49} to wear strong shoes.\n\n{50} you want to come, tell me today.\nAhmed\nStudent Secretary")),
+O8("Read the advertisement for summer jobs and the e-mail message. Fill in the summer job application form.",
+ [box("<b>GRANTON UNIVERSITY STUDENT JOBS – AUGUST</b>\n<b>Europe Computers:</b> Cleaner, start next month.\n<b>Mill Farm:</b> Fruit pickers, until end of this month\n<b>Brown's Hotel:</b> Receptionist needed now, for 4 weeks, must speak a foreign language."),
+  box("<b>To:</b> J & S Becker\nHi Mum and Dad!\nMy history course finishes on 28 July. I want to find a job for a month where I can practise my French and German and perhaps use a computer. I'll come back home to Canada in September.\nLove\nHelen")],
+ "Summer Job Application Form (Name: Helen Becker)", ["Nationality", "University course", "Foreign languages", "Job wanted at", "Which month can you work?"]),
+sec("Part 9", "Câu 56", "Viết ghi chú (25–35 từ).", p("Read this note from your friend, Chris."),
+ box("Why didn't you come to the party last night?\nCan you meet me on Saturday? What do you want to do?\nChris"), p("Write a note to Chris. Answer the questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["What colour is Kathy's bedroom now?", "Which platform does the woman's train leave from?", "How is Susan going to get to the airport?", "Which is Anna's family?", "When is Kim's birthday party?"]),
+OL2("Listen to Rose talking to Steve about her day. What is Rose going to do at each time? <i>Example: 0 9.00 a.m. – E</i>", ["10.00 a.m.", "11.00 a.m.", "12.00 a.m.", "1.00 p.m.", "2.00 p.m."],
+ [["A", "art lesson"], ["B", "have lunch"], ["C", "help Steve"], ["D", "meet Bill"], ["E", "see doctor"], ["F", "see teacher"], ["G", "study"], ["H", "swim"]]),
+OL3("Listen to Peter talking to a friend about learning to drive. <i>Example: The name of Peter's driving school is ABC.</i>", [
+ ("Each driving lesson costs", ["£14.", "£40.", "£60."]),
+ ("A lesson is", ["30 minutes.", "45 minutes.", "60 minutes."]),
+ ("The teacher's car is", ["slow.", "old.", "big."]),
+ ("Peter failed the test because he", ["drove too fast.", "didn't see a crossing.", "didn't stop at the traffic lights."]),
+ ("Peter thinks the teacher is too", ["expensive.", "unfriendly.", "young."])]),
+OL45("Part 4", 16, "You will hear a man asking about theatre tickets. Listen and complete the notes.", "PLAYHOUSE THEATRE – Evening show: The White Room · Afternoon show time: 3 o'clock", ["Time (evening show)", "Afternoon show: The School ______", "Ticket prices: £15 and £ ______", "All tickets £6 on", "Car park in: ______ Street"]),
+OL45("Part 5", 21, "You will hear some information about a health centre. Listen and complete the notes.", "MILL HOUSE HEALTH CENTRE – Opens again tomorrow at: 8 a.m.", ["Phone number (for appointments)", "Phone after", "Get medicines from: ______ Chemist's Shop", "Bus number", "For accidents, go to: ______ Hospital"])]
+save(T, rw, l)

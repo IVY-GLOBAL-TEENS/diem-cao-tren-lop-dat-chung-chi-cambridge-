@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-3-1"
+rw = [
+O1([["A", "<b>YOUTH CLUB<br>Under 16s only</b>"], ["B", "<i>Half-price drinks with 3-course meals!</i>"], ["C", "<b>CITY CENTRE CLOSED TO TRAFFIC ALL DAY TODAY</b>"], ["D", "<i>Tourist Information open 24 hours</i>"], ["E", "<b>NO PETROL STATION ON MOTORWAY</b>"], ["F", "<b>TURNER TRAVEL</b><br><i>Fly away to the sun this summer</i>"], ["G", "<b>SCHOOL OFFICE CLOSED FOR LUNCH</b>"], ["H", "We repair shoes <b>QUICKLY</b><br>8 a.m. – 5 p.m."]],
+ ["This is not for adults.", "You can't drive this way.", "We can help you day and night.", "You can have dinner here.", "Come here to book a holiday."]),
+O2("Read the sentences about Sam's new computer. <i>Example: Sam's father bought him a new computer for his birthday.</i>", [
+ ("He ______ Sam how to use it.", ["learnt", "showed", "studied"]),
+ ("Sam sent an e-mail ______ to his friend Billy to tell him about his nice present.", ["message", "programme", "form"]),
+ ("Billy came to Sam's house and they did their geography ______ together.", ["subject", "homework", "class"]),
+ ("They were ______ because they found some information about rivers on the internet.", ["happy", "interesting", "pleasant"]),
+ ("Afterwards, they ______ playing a new computer game together.", ["wanted", "thanked", "enjoyed"])]),
+O3a([("Who's that man with the green sweater?", ["He's my brother.", "It's John's.", "I don't know it."]),
+ ("Where's Amanda gone?", ["She's at the station.", "She'll arrive tomorrow.", "She's going to leave tonight."]),
+ ("I hate shopping.", ["So do I.", "Certainly.", "That's all right."]),
+ ("How long did the journey take?", ["About 500 kilometres.", "Almost 5 hours.", "Last week."]),
+ ("The room costs £55 a night.", ["I don't take it.", "Give me two, please.", "That's a lot."])]),
+O3b("Complete the conversation in a garage. What does David say to the mechanic?",
+ "<b>Mechanic:</b> Good morning. How can I help you?\n<b>David:</b> <i>(0) E – Would you have a look at my car, please?</i>\n<b>Mechanic:</b> Certainly. What's the problem?\n<b>David:</b> {16}\n<b>Mechanic:</b> How long have you had the car?\n<b>David:</b> {17}\n<b>Mechanic:</b> Hm, there may be something wrong with the engine.\n<b>David:</b> {18}\n<b>Mechanic:</b> I'm afraid we have a lot of work at the moment. I can't do it until Friday.\n<b>David:</b> {19}\n<b>Mechanic:</b> Well, I suppose I can do it on Wednesday.\n<b>David:</b> {20}\n<b>Mechanic:</b> Bring it in at 8.30 in the morning.",
+ [["A", "Oh dear. Can you repair it now?"], ["B", "That will be fine."], ["C", "Thanks. How much will it cost?"], ["D", "It's only Monday today. I'll go to another garage."], ["E", "Would you have a look at my car, please?"], ["F", "I bought it new about four years ago."], ["G", "It goes at eighty kilometres an hour."], ["H", "It won't start in the morning."]]),
+O4("Read the article about Howard Bonnier.",
+ "Bray is a beautiful village about fifty kilometres west of London. A young Englishman named Howard Bonnier opened a restaurant called <i>The Palace</i> there about three and a half months ago. Not many people in Britain know Mr Bonnier's name yet, but he's already quite famous in France. This is because he has written in French magazines about almost all the best restaurants in that country. He's only 29 years old.\n\nWhen Howard was a teenager, he often went to restaurants with his mother and father. He liked doing this so much that he decided not to buy lots of clothes and CDs; instead, he used his money to visit France and eat in good restaurants. He also bought a lot of French and English cookbooks – he says he has more than two hundred and fifty!\n\nSo why did he decide to open a restaurant? Simply because he loves cooking. Has it been an easy thing to do? He says it's expensive to start your own restaurant and it's much more difficult to cook for fifty people than to cook for your family, but he's sure he's done the right thing.",
+ "Howard Bonnier",
+ ["<i>The Palace</i> has been open for less than a year.", "Lots of people in France know about Howard.", "Howard's parents took him out to restaurants.", "Howard has always spent a lot of money on clothes.", "Howard has written books about French cooking.", "It costs a lot of money to eat in Howard's restaurant.", "Howard says cooking for a lot of people is easy."]),
+O5("Read the article about line dancing.",
+ "Thousands of people in Britain {0} (have) a new hobby – line dancing. In almost {28} town, you will find clubs and classes for this new activity.\n\n'Line dancing is easy to learn. If you have two feet and can walk, then you can do it!' Fiona Lever, a teacher, {29}. 'You don't need a partner because you dance {30} groups. It's the {31} way to make new friends. In my classes, {32} are young and old people. The boys like it because they can make a lot of noise with their feet {33} the dances!'\n\nWhen {34} line dancing begin? Most people think it started about fifteen years {35} when American country music became famous in Britain.",
+ "Line dancing",
+ [["all", "some", "every"], ["say", "says", "saying"], ["at", "to", "in"], ["best", "better", "good"], ["here", "there", "they"], ["among", "across", "during"], ["has", "is", "did"], ["after", "ago", "since"]]),
+O6(T, "Read the descriptions of some things you may find in your bag. What is the word for each description? <i>Example: You use this to write with. → pen</i>",
+ ["If you lose this, you won't be able to get into your house.", "Many people put these on when they want to read something.", "People pay for things with this.", "If it has been windy, you may need to do your hair with this.", "You write important dates in this so you don't forget them."]),
+O7(p("Complete this letter."),
+ box("Dear Lynne and Tony,\nI'm writing {0} (to) say thank you {41} the two nights I stayed in {42} lovely home. It {43} good to see you again.\n\nHere {44} the photographs {45} your children that you asked for. They're good photos, aren't {46}? I hope you like {47}. I really love my new camera.\n\nI {48} going to visit my sister in New York next week. I {49} take a lot of photos there, too. I haven't seen my sister for a long {50}.\n\nThanks again.\nLove,\nRoy")),
+O8("Read the two e-mail messages. Fill in the information on the visa application form.",
+ [box("<b>To:</b> Churchill Language School, Oxford\n<b>From:</b> Alice Silveiro\nI would like to study at your school. I work in the reception of a hotel in my home town, Sao Paulo, Brazil, and English is important for my job.\nWhere can I stay in Oxford? I shall spend two months in Britain.\nAlice Silveiro"),
+  box("<b>To:</b> Alice Silveiro\n<b>From:</b> Churchill Language School, Oxford\nWe have six-week courses for people who want to study English. There is a house for students next to the school, in Park Road, at number 26.\nYou will need a visa.\nChurchill Language School")],
+ "Visa Application Form (Name: Alice Silveiro)", ["Nationality", "Job", "Address in Britain", "Why are you visiting Britain?", "How long will you stay?"]),
+sec("Part 9", "Câu 56", "Viết bưu thiếp (25–35 từ).", p("Read this postcard from your friend, Paul."),
+ box("I'm very pleased you're going to visit me on Saturday. How will you get here? What time will you arrive? What shall we do?\nSee you soon.\nYours,\nPaul"), p("Write Paul a postcard. Answer his questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["When did Gary start his new job?", "What time does the film start?", "What was the weather like on Saturday?", "Which motorway will they take?", "Which book does Lorna want?"]),
+OL2("Listen to Sue talking to a friend about her new clothes. Why did Sue decide to buy each thing? <i>Example: 0 jeans – F</i>", ["jacket", "dress", "sweater", "coat", "t-shirt"],
+ [["A", "big"], ["B", "cheap"], ["C", "expensive"], ["D", "light"], ["E", "long"], ["F", "purple"], ["G", "short"], ["H", "soft"]]),
+OL3("Listen to Jan talking to Steve about getting a student travel card. <i>Example: How is Steve going to go to London? → by train</i>", [
+ ("How much is a travel card?", ["£6", "£16", "£60"]),
+ ("Jan will need", ["one photo.", "two photos.", "four photos."]),
+ ("Photos are less expensive", ["in the photographer's shop.", "in the library.", "in the post office."]),
+ ("For the travel card, Jan must take", ["a letter.", "her passport.", "her driving licence."]),
+ ("Jan can get a travel card from", ["her college.", "the travel agent's.", "the tourist office."])]),
+OL45("Part 4", 16, "You will hear a man speaking on the telephone. Listen and complete the message.", "TELEPHONE MESSAGE – To: Mr Brown", ["From: David ______", "Not in school because he has: a bad ______", "Students should read pages: ______ (… to …)", "David will return to school on: ______ afternoon", "at: ______ p.m."]),
+OL45("Part 5", 21, "You will hear some information about a pop concert. Listen and complete the notes.", "POP CONCERT – Name of group: Red River · In London from: October 28th", ["To: November ______", "Price of ticket: £ ______", "Telephone no", "Place: ______ Bank Hall", "In: ______ Street"])]
+save(T, rw, l)
