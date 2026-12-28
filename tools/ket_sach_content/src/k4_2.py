@@ -1,0 +1,51 @@
+from mk import *
+T = "ket-4-2"
+rw = [
+O1([["A", "SEATS AT THE FRONT RESERVED FOR CHILDREN"], ["B", "<b>SATURDAY – SUNDAY</b><br>Travel First Class at Second Class prices"], ["C", "<b>Waiting Room closed for cleaning</b>"], ["D", "<b>— TRAINS —</b><br>For a seat, book early (one week in advance)"], ["E", "WAITING ROOM<br><i>For passengers with First Class tickets</i>"], ["F", "<b>QUEEN'S THEATRE</b><br>ALL TICKETS SOLD OUT<br>STANDING ROOM ONLY"], ["G", "<b>Please wait for a waitress to show you to your seat.</b>"], ["H", "<b><i>THIS WEEK ONLY!</i></b><br>Buy two full-price tickets – get one half-price!"]],
+ ["If you have a second class ticket, you can't go in here.", "You should wait here before you sit down.", "There are no more seats for the show.", "If you want a seat, get your ticket seven days before you travel.", "First class tickets are cheaper at the weekend."]),
+O2("Read the sentences about cooking. <i>Example: I like to help my mother in the kitchen.</i>", [
+ ("My mother often asks me to ______ up the vegetables for her.", ["put", "make", "cut"]),
+ ("Everybody in our family ______ fish to meat.", ["enjoys", "likes", "prefers"]),
+ ("Once, I forgot the cooker was hot and ______ my hand.", ["boiled", "burnt", "fried"]),
+ ("Cooking a good meal can ______ a long time.", ["spend", "use", "take"]),
+ ("At the supermarket, some food like pizza is ______ to cook.", ["right", "ready", "free"])]),
+O3a([("Let's listen to this new CD.", ["Who's the singer?", "It's in the record shop.", "I can hear it."]),
+ ("I'd like two tickets for tonight.", ["I'll just check for you.", "Afternoon and evening.", "How much did you pay?"]),
+ ("What time did the meeting end?", ["In a minute.", "For half an hour.", "Just before lunch."]),
+ ("I can't do this maths problem.", ["I suppose so.", "Let me see.", "Certainly not."]),
+ ("Do you like Jane's new flat?", ["I don't go there.", "She likes the new house.", "The rooms are rather small."])]),
+O3b("Complete the conversation between two friends outside a cinema. What does Mary say to Sarah?",
+ "<b>Sarah:</b> Hi, Mary. Sorry I'm late.\n<b>Mary:</b> <i>(0) E – Oh, that's all right.</i>\n<b>Sarah:</b> Where's John?\n<b>Mary:</b> {16}\n<b>Sarah:</b> The traffic is very bad.\n<b>Mary:</b> {17}\n<b>Sarah:</b> Oh, that's right. He doesn't like driving at night. Well, let's phone him. Have you got his number?\n<b>Mary:</b> {18}\n<b>Sarah:</b> Oh dear, that's a pity. We won't see the beginning of the film. It starts in five minutes.\n<b>Mary:</b> {19}\n<b>Sarah:</b> I'll see you inside then.\n<b>Mary:</b> {20}\n<b>Sarah:</b> Yes, and I'll get some chocolates too. See you in a minute.",
+ [["A", "No, it's in my diary at work."], ["B", "Can you get me an orange juice?"], ["C", "Yes, I have. I'll phone him now."], ["D", "Why don't you go in? I've got John's ticket so I'll wait here."], ["E", "Oh, that's all right."], ["F", "If he doesn't come in five minutes, let's go in."], ["G", "He's late too. I told him to be here at seven."], ["H", "I think he's coming by train."]]),
+O4("Read the article about the sport of snowboarding.",
+ "Victoria Jamieson from Britain started snowboarding at 20. She is now 23 and has won many competitions in this sport. We spoke to her when she was at a snowboarding competition last week in Switzerland and asked her why she started the sport.\n\n'I've always liked all kinds of sports, especially skiing, and it seemed natural to start snowboarding. It doesn't take long to learn and you can become really good in a few months.'\n\nWe asked her if she had to do a lot of practice. 'Well, in winter I snowboard in the mountains every day from 8.30 a.m. until 4 p.m. I also run and go biking. But I just love doing it all! I like the competitions and being in the mountains. It's so beautiful. But free-riding, that's doing what you want when you're not in a competition, is the best thing in the world for me.'\n\nWe asked her what is important when you're learning. 'You can learn quickly but you need lessons. It's also important to have the right clothes so you don't get wet because, to begin with, you spend a lot of time falling down!'",
+ "Snowboarding",
+ ["Victoria was visiting Switzerland for a competition.", "Victoria has won many skiing competitions.", "Victoria thinks that snowboarding is a difficult sport to learn.", "Working hard at her sport is not a problem for Victoria.", "Victoria likes competitions more than anything else.", "Victoria thinks you should have a teacher if you want to learn snowboarding.", "Victoria says you can wear anything you like when you learn to snowboard."]),
+O5("Read the article about bears.",
+ "The bear can {0} (be) a dangerous animal. The adult bear is very strong and it can kill a person. Bears are good at {28} trees and they can run very fast. But they cannot see well and, {29} most animals, they find food by using {30} noses.\n\nThere are seven kinds of bear. The {31} is the white polar bear, which is almost three metres tall. There are two kinds of black bear. {32} lives in the forests of North America, and the other lives in South-East Asia. But not {33} black bears are black. They may be dark brown or a reddish brown.\n\nEveryone loves the black and white panda bear, which comes from China. Not {34} pandas live in the forest today because {35} is difficult to find food.",
+ "Bears",
+ [["climbed", "climb", "climbing"], ["like", "from", "for"], ["them", "those", "their"], ["larger", "largest", "large"], ["Both", "One", "He"], ["every", "all", "each"], ["many", "more", "much"], ["there", "anything", "it"]]),
+O6(T, "Read the descriptions of some feelings. What is the word for each one? <i>Example: If you do not wear a coat outside in the snow, you feel like this. → cold</i>",
+ ["People feel like this when they get good news.", "If you have worked hard all day, you feel like this.", "When you have finished playing football, you want a shower because you feel like this.", "If people go without a meal all day, they begin to feel like this.", "You feel like this if it is hot and there is nothing to drink."]),
+O7(p("Complete these letters."),
+ box("Dear David,\nI'm going to visit your country {0} (next) month. I'm going to travel {41} two friends. We don't know {42} to stay. Are {43} any cheap hotels in your town? We {44} like to stay somewhere in the centre. Can {45} help us?\nCarlos"),
+ box("Dear Carlos,\nHotels in the centre {46} expensive, but I have good news. I {47} spoken to my aunt Gloria about you and she says you can all stay at {48} house. It {49} more bedrooms than my house! That {50} be all right for you, won't it?\nDavid")),
+O8("Read the note and the ticket. Fill in the information in Mary's diary.",
+ [box("Monday\nMary,\nDid you get to your 10 o'clock dentist appointment this morning?\nHere's your ticket for Wednesday night (give me the money then).\nJack phoned – Castle Restaurant is closed on Tuesday, so he'll see you at Bridges Café at 12.45.\nSee you for tennis this afternoon.\nLove, Sam"),
+  box("<b>CONCERT TICKET</b>\nSpanish Guitar Evening\nWednesday, 23 June · 7.45 p.m.\n£16.50 · SEAT: R 12")],
+ "Mary's Diary (Monday 10.00 a.m.: Dentist appointment)", ["Monday 2.30–3.30 p.m.: ______ with Sam", "Tuesday 12.45 p.m.: Lunch with ______", "Meet in ______", "Wednesday 7.45 p.m.: Concert of ______ music", "Give Sam: ______ for my ticket"]),
+sec("Part 9", "Câu 56", "Viết ghi chú (25–35 từ).", p("Read this note from your new penfriend, Alex."),
+ box("Hello. I'm Alex, your new penfriend. How old are you? Have you got any brothers and sisters? What is your favourite hobby?\nAlex"), p("Write a note to Alex. Answer the questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["What are they going to buy for Pam?", "When is the man's appointment?", "Which is the aunt's postcard?", "What time will the plane to Milan leave?", "What does Joe's father do?"]),
+OL2("Listen to Sarah and Matthew talking about the people they met at a party. What do they say about each person? <i>Example: 0 Jenny – A</i>", ["John", "Mary", "Bob", "David", "Sally"],
+ [["A", "blonde"], ["B", "famous"], ["C", "friendly"], ["D", "interesting"], ["E", "quiet"], ["F", "short"], ["G", "tall"], ["H", "young"]]),
+OL3("Listen to Anne asking her friend about going to a shopping centre. <i>Example: The name of the new shopping centre is Queen's.</i>", [
+ ("At the moment, the shopping centre sells", ["clothes.", "books.", "food."]),
+ ("You can take a coach to the shopping centre on", ["Mondays.", "Tuesdays.", "Saturdays."]),
+ ("Anne's coach ticket will cost", ["£2.50.", "£5.60.", "£10.80."]),
+ ("The nearest coach stop to Anne's house is", ["in the bus station.", "in the market square.", "outside the museum."]),
+ ("The coach journey takes", ["10 minutes.", "20 minutes.", "40 minutes."])]),
+OL45("Part 4", 16, "You will hear a telephone conversation about a journey to New York. Listen and complete the notes.", "JOHN LOCKE TRAVEL – Travel to: New York", ["Name: Mr ______", "Will leave on: ______ December", "Will return on: 30th ______", "Price: £ ______", "Travel to airport by"]),
+OL45("Part 5", 21, "You will hear Susanna leaving a phone message for her mother. Listen and complete the message.", "Message – From: Susanna", ["Buy: a white ______", "Name of shop", "In High Street, next to", "Size", "Price: £ ______"])]
+save(T, rw, l)
