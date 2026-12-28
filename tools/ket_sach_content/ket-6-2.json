@@ -1,0 +1,865 @@
+{
+"rw": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Biển báo nào (A–H) nói điều này? Chọn chữ cái đúng cho mỗi câu.",
+"blocks": [
+{
+"t": "list",
+"items": [
+[
+"A",
+"<b>School Trip to the Sea</b><br><i>Don't forget your picnic!</i>"
+],
+[
+"B",
+"<b>City Airport</b><br>Please keep exits free from luggage"
+],
+[
+"C",
+"<b>INGHAM COUNTRY PARK</b><br>After eating, take your picnic things home"
+],
+[
+"D",
+"Please write your name and address on all your suitcases"
+],
+[
+"E",
+"<b><i>Internet Café</i></b><br><i>Send emails, surf the net · £2 per hour</i>"
+],
+[
+"F",
+"<b>Central Station</b><br>Keep your luggage with you at all times"
+],
+[
+"G",
+"Pietro's Café<br>Please only eat food you have bought here"
+],
+[
+"H",
+"<b>SOUTHPORT ART MUSEUM</b><br>Sorry, <u>no</u> cameras"
+]
+]
+},
+{
+"t": "q",
+"n": 1,
+"html": "Do not leave any food here."
+},
+{
+"t": "q",
+"n": 2,
+"html": "Do not leave your suitcases in front of the doors."
+},
+{
+"t": "q",
+"n": 3,
+"html": "You can write to people from here."
+},
+{
+"t": "q",
+"n": 4,
+"html": "Do not bring your own sandwiches here."
+},
+{
+"t": "q",
+"n": 5,
+"html": "Be very careful to watch your bags and suitcases."
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the sentences about Ingrid's home. <i>Example: Ingrid lives in a flat on the seventh floor of a large, modern building.</i>"
+},
+{
+"t": "q",
+"n": 6,
+"html": "Ingrid likes living ______ above the city streets.",
+"opts": {
+"A": "tall",
+"B": "high",
+"C": "long"
+}
+},
+{
+"t": "q",
+"n": 7,
+"html": "Ingrid was born in the countryside, but she ______ living in the city.",
+"opts": {
+"A": "hopes",
+"B": "wants",
+"C": "prefers"
+}
+},
+{
+"t": "q",
+"n": 8,
+"html": "It only ______ Ingrid ten minutes to walk from the flat to her school.",
+"opts": {
+"A": "uses",
+"B": "takes",
+"C": "needs"
+}
+},
+{
+"t": "q",
+"n": 9,
+"html": "When the lift isn't ______ Ingrid has to walk up the stairs to her flat!",
+"opts": {
+"A": "arriving",
+"B": "climbing",
+"C": "working"
+}
+},
+{
+"t": "q",
+"n": 10,
+"html": "When she gets home, her mother cooks a big ______.",
+"opts": {
+"A": "meal",
+"B": "dish",
+"C": "food"
+}
+}
+]
+},
+{
+"part": "Part 3a",
+"qs": "Câu 11–15",
+"instr": "Hoàn thành năm đoạn hội thoại. Chọn A, B hoặc C.",
+"blocks": [
+{
+"t": "q",
+"n": 11,
+"html": "I like your new dress.",
+"opts": {
+"A": "Do you really?",
+"B": "What's it like?",
+"C": "Do you think so?"
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "How did you get to Portugal?",
+"opts": {
+"A": "It was £50.",
+"B": "Last week.",
+"C": "By plane."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "I'm sorry I'm late.",
+"opts": {
+"A": "You can't go.",
+"B": "That's all right.",
+"C": "There isn't time."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "Hello. Can I speak to Jane, please?",
+"opts": {
+"A": "Can I leave a message?",
+"B": "I'll try again later.",
+"C": "Can I ask who's calling?"
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "Remember to buy some coffee!",
+"opts": {
+"A": "I won't forget.",
+"B": "I don't mind.",
+"C": "I'm certain, thank you."
+}
+}
+]
+},
+{
+"part": "Part 3b",
+"qs": "Câu 16–20",
+"instr": "Hoàn thành đoạn hội thoại. Chọn chữ cái đúng (A–H) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the conversation. What does Sara say to her father?"
+},
+{
+"t": "box",
+"html": "<p><b>Father:</b> Hi Sara. Did you have a good day at school?<br><b>Sara:</b> <i>(0) G – Not bad. How was your day?</i><br><b>Father:</b> Good, thanks. I played a game of golf.<br><b>Sara:</b> <span class=\"gap\">16</span><br><b>Father:</b> Oh! Why was that?<br><b>Sara:</b> <span class=\"gap\">17</span><br><b>Father:</b> Oh well. Did you play tennis this afternoon?<br><b>Sara:</b> <span class=\"gap\">18</span><br><b>Father:</b> Good for you! We must have a game at the weekend.<br><b>Sara:</b> <span class=\"gap\">19</span><br><b>Father:</b> Good idea. Would you like to go now?<br><b>Sara:</b> <span class=\"gap\">20</span><br><b>Father:</b> OK. Dinner will be ready at 7, so we can go at about 8.</p>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"Our teacher said we needed it – but it was so boring."
+],
+[
+"B",
+"OK. But why don't we play today?"
+],
+[
+"C",
+"Where did you play?"
+],
+[
+"D",
+"Mm, I should do my homework first. Let's go later."
+],
+[
+"E",
+"You're lucky! We had an extra maths lesson."
+],
+[
+"F",
+"I did. It was really good. I won all my games!"
+],
+[
+"G",
+"Not bad. How was your day?"
+],
+[
+"H",
+"Then we can have dinner after our game."
+]
+]
+},
+{
+"t": "q",
+"n": 16,
+"html": "Chỗ trống (16)"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Chỗ trống (17)"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Chỗ trống (18)"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Chỗ trống (19)"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Chỗ trống (20)"
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 21–27",
+"instr": "Đọc bài. Mỗi câu là Right (A), Wrong (B) hay Doesn't say (C)?",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about two strange meetings."
+},
+{
+"t": "box",
+"html": "<p>My name is Anna King and I was born in a small town called Madison in Wyoming in the centre of the USA. When I was twenty, I moved to the east coast, to a town just south of New York, to start a job in a department store. One day, a young man with short brown hair who was shopping in the store looked at me and asked, 'Are you Michelle Golden?'</p><p>'No,' I said. 'But do you mean Michelle Golden from Madison?' He did. I told him that I was at school with Michelle. She wasn't much older than me and people often said that we looked just like each other. Then the young man told me that Michelle was in the same history class at university as he was.</p><p>Six months later, I got a better job with another department store and moved to the west coast to work at their San Francisco store. One day on my way home from work, a young man with short brown hair passed me in the street and asked, 'Are you Michelle Golden?'</p><p>'No,' I answered. 'You asked me that when we met in a shop several thousand miles away, near New York.'</p>",
+"title": "We meet twice"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Anna left home and began working in a department store.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 22,
+"html": "The young man who spoke to Anna wanted to buy a new jacket.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 23,
+"html": "Anna was younger than Michelle.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 24,
+"html": "Michelle and the young man were students together.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 25,
+"html": "Anna got a job with the same company in San Francisco.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 26,
+"html": "Anna was at work when she met the young man for the second time.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 27,
+"html": "Anna was angry when the young man spoke to her a second time.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 28–35",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about tigers."
+},
+{
+"t": "box",
+"html": "<p>Tigers are the <span class=\"gap\">0</span> (largest) cats of all. A hundred years ago 100,000 tigers lived across Asia, but today <span class=\"gap\">28</span> are only about 6000, with <span class=\"gap\">29</span> living in zoos around the world.</p><p>Tigers usually live in forests but <span class=\"gap\">30</span> are found in wetter areas. Most of them live <span class=\"gap\">31</span> 12 to 18 years, but in zoos they can live <span class=\"gap\">32</span> they are 25. The coats of <span class=\"gap\">33</span> beautiful animals are orange and black but, surprisingly, no two coats are ever the <span class=\"gap\">34</span>. They look for food at night, and will eat fish and birds as well as larger animals.</p><p>Tigers are different from most cats because they like water. They are strong swimmers, and often go into rivers when the weather gets <span class=\"gap\">35</span> hot.</p>",
+"title": "Tigers"
+},
+{
+"t": "q",
+"n": 28,
+"opts": {
+"A": "that",
+"B": "it",
+"C": "there"
+}
+},
+{
+"t": "q",
+"n": 29,
+"opts": {
+"A": "much",
+"B": "many",
+"C": "any"
+}
+},
+{
+"t": "q",
+"n": 30,
+"opts": {
+"A": "each",
+"B": "every",
+"C": "some"
+}
+},
+{
+"t": "q",
+"n": 31,
+"opts": {
+"A": "from",
+"B": "in",
+"C": "through"
+}
+},
+{
+"t": "q",
+"n": 32,
+"opts": {
+"A": "during",
+"B": "until",
+"C": "above"
+}
+},
+{
+"t": "q",
+"n": 33,
+"opts": {
+"A": "these",
+"B": "those",
+"C": "this"
+}
+},
+{
+"t": "q",
+"n": 34,
+"opts": {
+"A": "same",
+"B": "one",
+"C": "other"
+}
+},
+{
+"t": "q",
+"n": 35,
+"opts": {
+"A": "such",
+"B": "too",
+"C": "enough"
+}
+}
+]
+},
+{
+"part": "Part 6",
+"qs": "Câu 36–40",
+"instr": "Đọc mô tả và viết từ đúng. Chữ cái đầu đã có sẵn, mỗi gạch là một chữ cái.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the descriptions of some things people often carry with them in their bags or pockets. What is the word for each one? <i>Example: If you drive a car, you should carry this with you. → licence</i>"
+},
+{
+"t": "q",
+"n": 36,
+"html": "People often write their appointments in this.<br><b class='kblank'>d _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 37,
+"html": "Some people wear these so they can see better.<br><b class='kblank'>g _ _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 38,
+"html": "You will need to keep this with you when you travel by train.<br><b class='kblank'>t _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 39,
+"html": "You can read about famous people in this and it also has lots of pictures.<br><b class='kblank'>m _ _ _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 40,
+"html": "Many people keep their money inside this.<br><b class='kblank'>w _ _ _ _ _</b>"
+}
+]
+},
+{
+"part": "Part 7",
+"qs": "Câu 41–50",
+"instr": "Điền MỘT từ vào mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the email."
+},
+{
+"t": "box",
+"html": "<p>Thank you <span class=\"gap\">0</span> (for) letting me stay <span class=\"gap\">41</span> you in Ljubljana last week. Slovenia's a great country and <span class=\"gap\">42</span> was really nice to spend a <span class=\"gap\">43</span> days with you and your family. I learned so <span class=\"gap\">44</span> about Slovenian cooking from your mother!</p><p>I really enjoyed meeting your friends <span class=\"gap\">45</span> the university too. Please say hello to all of <span class=\"gap\">46</span>.</p><p>I <span class=\"gap\">47</span> like to come back to Slovenia. If I do that, I'll make sure I can speak more <span class=\"gap\">48</span> your language. What <span class=\"gap\">49</span> the best Slovene textbook?</p><p>I <span class=\"gap\">50</span> everyone in your family is well.</p>",
+"head": "<b>From:</b> Margaret &nbsp; <b>To:</b> Lidija"
+},
+{
+"t": "q",
+"n": 41,
+"html": "Ô (41)"
+},
+{
+"t": "q",
+"n": 42,
+"html": "Ô (42)"
+},
+{
+"t": "q",
+"n": 43,
+"html": "Ô (43)"
+},
+{
+"t": "q",
+"n": 44,
+"html": "Ô (44)"
+},
+{
+"t": "q",
+"n": 45,
+"html": "Ô (45)"
+},
+{
+"t": "q",
+"n": 46,
+"html": "Ô (46)"
+},
+{
+"t": "q",
+"n": 47,
+"html": "Ô (47)"
+},
+{
+"t": "q",
+"n": 48,
+"html": "Ô (48)"
+},
+{
+"t": "q",
+"n": 49,
+"html": "Ô (49)"
+},
+{
+"t": "q",
+"n": 50,
+"html": "Ô (50)"
+}
+]
+},
+{
+"part": "Part 8",
+"qs": "Câu 51–55",
+"instr": "Đọc các văn bản rồi điền thông tin vào ghi chú.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the advertisement and the email. Fill in the information in Marco's notes."
+},
+{
+"t": "box",
+"html": "<p><b>CAMP BELLAMY – SPRING ACTIVITIES</b><br><b>Climbing</b> (Ages 13–16) £60 · <b>Sailing</b> (Ages 17–19) £80<br><b>Times:</b> 8.30 am or 2.30 pm<br><b>Courses begin:</b> 14 April and 21 April</p>"
+},
+{
+"t": "box",
+"html": "<p>I've booked us on the climbing course in the afternoon at Camp Bellamy because we're not old enough to go sailing.</p><p>I know you're on holiday until 15 April, so we will start on 21 April. You need to bring some food with you but we are given special shoes when we arrive.</p>",
+"head": "<b>From:</b> Connor &nbsp; <b>To:</b> Marco"
+},
+{
+"t": "p",
+"html": "<b>Marco's notes – Spring activities (Name of camp: Camp Bellamy)</b>"
+},
+{
+"t": "q",
+"n": 51,
+"html": "Activity booked: ______"
+},
+{
+"t": "q",
+"n": 52,
+"html": "Start date: ______"
+},
+{
+"t": "q",
+"n": 53,
+"html": "Time: ______"
+},
+{
+"t": "q",
+"n": 54,
+"html": "Price per person: £ ______"
+},
+{
+"t": "q",
+"n": 55,
+"html": "Take: ______"
+}
+]
+},
+{
+"part": "Part 9",
+"qs": "Câu 56",
+"instr": "Viết tin nhắn / ghi chú (25–35 từ).",
+"blocks": [
+{
+"t": "p",
+"html": "You have just started a new summer job. Write an email to your English friend, Pat.<br>Say:<br>• what your new job is<br>• which days you work<br>• why you like it.<br>Write <b>25–35 words</b>."
+},
+{
+"t": "write",
+"n": 56
+}
+]
+}
+],
+"l": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Nghe và chọn tranh đúng (A, B hoặc C) cho mỗi câu hỏi.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear five short conversations. You will hear each conversation twice. <i>(Trong sách tranh không ghi chữ: tranh trái là A, giữa là B, phải là C.)</i>"
+},
+{
+"t": "q",
+"n": 1,
+"html": "Which day is the man's appointment?",
+"img": "ket-6-2/l1-1.jpg"
+},
+{
+"t": "q",
+"n": 2,
+"html": "What is the woman going to eat?",
+"img": "ket-6-2/l1-2.jpg"
+},
+{
+"t": "q",
+"n": 3,
+"html": "Which train will the woman take?",
+"img": "ket-6-2/l1-3.jpg"
+},
+{
+"t": "q",
+"n": 4,
+"html": "How much did the man pay for the camera?",
+"img": "ket-6-2/l1-4.jpg"
+},
+{
+"t": "q",
+"n": 5,
+"html": "Which race did the girl win?",
+"img": "ket-6-2/l1-5.jpg"
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Nghe và chọn chữ cái (A–H) cho mỗi người / mục.",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to Rosie talking to a friend about places for a party. What is the problem with each place? <i>Example: 0 University Hotel – G</i>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"closed"
+],
+[
+"B",
+"cold"
+],
+[
+"C",
+"dark"
+],
+[
+"D",
+"dirty"
+],
+[
+"E",
+"expensive"
+],
+[
+"F",
+"full"
+],
+[
+"G",
+"old"
+],
+[
+"H",
+"small"
+]
+]
+},
+{
+"t": "q",
+"n": 6,
+"html": "Brown's Café"
+},
+{
+"t": "q",
+"n": 7,
+"html": "Rivers Hotel"
+},
+{
+"t": "q",
+"n": 8,
+"html": "Bridge Restaurant"
+},
+{
+"t": "q",
+"n": 9,
+"html": "Garden House"
+},
+{
+"t": "q",
+"n": 10,
+"html": "Opera Café"
+}
+]
+},
+{
+"part": "Part 3",
+"qs": "Câu 11–15",
+"instr": "Nghe và chọn đáp án đúng (A, B hoặc C).",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to Joe asking about a French language course. <i>Example: Lessons for beginners are on Wednesday.</i>"
+},
+{
+"t": "q",
+"n": 11,
+"html": "The best class for Joe is",
+"opts": {
+"A": "French Conversation.",
+"B": "Business French.",
+"C": "French for Tourists."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "Joe's class begins at",
+"opts": {
+"A": "6.30.",
+"B": "7.15.",
+"C": "8.30."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "How many other students will there be in Joe's class?",
+"opts": {
+"A": "9",
+"B": "14",
+"C": "15"
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "What should Joe take to his first class?",
+"opts": {
+"A": "a dictionary",
+"B": "a coursebook",
+"C": "a notebook"
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "Joe will pay",
+"opts": {
+"A": "£25.",
+"B": "£145.",
+"C": "£170."
+}
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 16–20",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear a girl asking for information about going to Kendal by bus. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>Bus to Kendal – First bus leaves at: 6.45 am</b>"
+},
+{
+"t": "q",
+"n": 16,
+"html": "Cost of single ticket: £ ______"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Buy ticket from: ______"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Address of bus station: ______ Street"
+},
+{
+"t": "q",
+"n": 19,
+"html": "next to: ______"
+},
+{
+"t": "q",
+"n": 20,
+"html": "At bus station, you can buy: ______ and newspapers"
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 21–25",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear a telephone message about a trip to the theatre. Listen and complete the message."
+},
+{
+"t": "p",
+"html": "<b>Telephone message – To: Jamie · From: Michael</b>"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Name of play: The ______ Party"
+},
+{
+"t": "q",
+"n": 22,
+"html": "Date: ______ August"
+},
+{
+"t": "q",
+"n": 23,
+"html": "The theatre is opposite: the ______"
+},
+{
+"t": "q",
+"n": 24,
+"html": "Meet Michael at: ______ pm"
+},
+{
+"t": "q",
+"n": 25,
+"html": "Mobile number: ______"
+}
+]
+}
+]
+}

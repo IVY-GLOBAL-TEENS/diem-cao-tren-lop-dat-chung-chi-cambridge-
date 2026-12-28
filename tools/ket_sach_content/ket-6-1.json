@@ -1,0 +1,864 @@
+{
+"rw": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Biển báo nào (A–H) nói điều này? Chọn chữ cái đúng cho mỗi câu.",
+"blocks": [
+{
+"t": "list",
+"items": [
+[
+"A",
+"Passport photographs are ready in 5 minutes"
+],
+[
+"B",
+"<i>Monica's art class will be in room 31 today</i>"
+],
+[
+"C",
+"<b>City Museum</b><br>Talk on 16th-century artists<br>Wednesday, 6.30 pm £2"
+],
+[
+"D",
+"The Art Centre library is now closed on Fridays"
+],
+[
+"E",
+"Winton Stores<br>Postcards by our village photographer on sale inside"
+],
+[
+"F",
+"<b>Homestore</b><br>all paint half-price – for one month only"
+],
+[
+"G",
+"<b>Wet Paint!<br>Please use other entrance</b>"
+],
+[
+"H",
+"Burley Art Club<br>Sale of paintings starts Monday"
+]
+]
+},
+{
+"t": "q",
+"n": 1,
+"html": "You can learn how to paint here."
+},
+{
+"t": "q",
+"n": 2,
+"html": "If you go shopping here this week, you'll pay much less than usual."
+},
+{
+"t": "q",
+"n": 3,
+"html": "This place is not open every day."
+},
+{
+"t": "q",
+"n": 4,
+"html": "You won't have to wait long before you get your pictures."
+},
+{
+"t": "q",
+"n": 5,
+"html": "Someone has just painted a door in this building."
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the sentences about camping. <i>Example: A lot of families prefer to stay on a campsite because it is cheaper than a hotel.</i>"
+},
+{
+"t": "q",
+"n": 6,
+"html": "For some campsites, you have to phone and ______ before you go.",
+"opts": {
+"A": "book",
+"B": "take",
+"C": "spend"
+}
+},
+{
+"t": "q",
+"n": 7,
+"html": "Some people play loud music on campsites so it can be very ______.",
+"opts": {
+"A": "angry",
+"B": "busy",
+"C": "noisy"
+}
+},
+{
+"t": "q",
+"n": 8,
+"html": "One of the nicest things about camping is ______ breakfast outside.",
+"opts": {
+"A": "doing",
+"B": "having",
+"C": "putting"
+}
+},
+{
+"t": "q",
+"n": 9,
+"html": "It is better to use plastic cups and plates for camping because they don't ______ easily.",
+"opts": {
+"A": "break",
+"B": "hurt",
+"C": "fail"
+}
+},
+{
+"t": "q",
+"n": 10,
+"html": "One problem with camping is making ______ insects don't get into the tent.",
+"opts": {
+"A": "careful",
+"B": "clear",
+"C": "sure"
+}
+}
+]
+},
+{
+"part": "Part 3a",
+"qs": "Câu 11–15",
+"instr": "Hoàn thành năm đoạn hội thoại. Chọn A, B hoặc C.",
+"blocks": [
+{
+"t": "q",
+"n": 11,
+"html": "Is it a good film?",
+"opts": {
+"A": "That's right.",
+"B": "It's OK.",
+"C": "I don't agree."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "I'm going to Tom's party tonight.",
+"opts": {
+"A": "Can I go too?",
+"B": "Let's go.",
+"C": "Was it good?"
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "When did you lose your watch?",
+"opts": {
+"A": "Once a week.",
+"B": "For six days.",
+"C": "A month ago."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "Sorry, I don't understand you.",
+"opts": {
+"A": "Let me explain.",
+"B": "I don't know.",
+"C": "What does it mean?"
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "Shall we ask Paul to come with us?",
+"opts": {
+"A": "I believe it.",
+"B": "I'm sure.",
+"C": "If you like."
+}
+}
+]
+},
+{
+"part": "Part 3b",
+"qs": "Câu 16–20",
+"instr": "Hoàn thành đoạn hội thoại. Chọn chữ cái đúng (A–H) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the telephone conversation between two friends. What does Jennifer say to Lily?"
+},
+{
+"t": "box",
+"html": "<p><b>Lily:</b> Hi Jennifer, it will be lovely to see you on Friday.<br><b>Jennifer:</b> <i>(0) B – Yes, I haven't seen you for so long.</i><br><b>Lily:</b> What time is your train?<br><b>Jennifer:</b> <span class=\"gap\">16</span><br><b>Lily:</b> OK. I'll meet you. Would you like to go out that evening?<br><b>Jennifer:</b> <span class=\"gap\">17</span><br><b>Lily:</b> If you want to. Then on Saturday we can go to the new shopping centre.<br><b>Jennifer:</b> <span class=\"gap\">18</span><br><b>Lily:</b> And in the evening we can go to Oliver's party.<br><b>Jennifer:</b> <span class=\"gap\">19</span><br><b>Lily:</b> Oh anything. It doesn't matter.<br><b>Jennifer:</b> <span class=\"gap\">20</span><br><b>Lily:</b> Yes. It's a good place for a party.</p>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"I have to go home at 6 o'clock."
+],
+[
+"B",
+"Yes, I haven't seen you for so long."
+],
+[
+"C",
+"I've heard it's really big."
+],
+[
+"D",
+"Is he still living in the same house?"
+],
+[
+"E",
+"It should arrive early afternoon."
+],
+[
+"F",
+"How long will we stay with him there?"
+],
+[
+"G",
+"I think I'll be tired. Shall we just stay at home?"
+],
+[
+"H",
+"Great! What should I bring to wear?"
+]
+]
+},
+{
+"t": "q",
+"n": 16,
+"html": "Chỗ trống (16)"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Chỗ trống (17)"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Chỗ trống (18)"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Chỗ trống (19)"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Chỗ trống (20)"
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 21–27",
+"instr": "Đọc bài. Mỗi câu là Right (A), Wrong (B) hay Doesn't say (C)?",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about a man who swam across New Zealand's Cook Strait."
+},
+{
+"t": "box",
+"html": "<p>David Johnson has loved swimming all his life. When he was 27, he swam in a race near his home in the USA. The sea was very cold and David started to feel unwell. He was taken to hospital but he soon got better and started swimming again. In 1983, he became the first person to swim from Santa Cruz Island to the Californian coast.</p><p>In January 2004, at the age of 52, David crossed New Zealand's Cook Strait in 9 hours and 38 minutes. The oldest swimmer before David was only 42 years old. David spent over a year getting ready to swim the Strait. Then, he and his wife flew to New Zealand so that David could practise for a few weeks there. But, only days after they arrived, the weather improved so David decided to start his swim. He did it with the help of a team. 'They were great,' David said. 'They were in a boat next to me all the time! After a few hours, I thought about stopping but I didn't and went on swimming.'</p><p>Afterwards, David and his wife travelled around New Zealand before returning to the USA.</p>",
+"title": "David swims the Cook Strait"
+},
+{
+"t": "q",
+"n": 21,
+"html": "David Johnson had problems during a swimming competition in the USA.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 22,
+"html": "After 1983, many people swam between Santa Cruz Island and the Californian coast.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 23,
+"html": "In January 2004, David was the first person of his age to swim across the Cook Strait.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 24,
+"html": "David practised for more than a year to swim across the Cook Strait.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 25,
+"html": "David was in New Zealand for a long time before he swam across the Cook Strait.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 26,
+"html": "David's wife was in the boat beside him when he swam the Cook Strait.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 27,
+"html": "David had to stop for a short time while swimming the Cook Strait.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 28–35",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about doing homework."
+},
+{
+"t": "box",
+"html": "<p>It is a good idea to <span class=\"gap\">0</span> (start) your homework early. If you can do it <span class=\"gap\">28</span> your evening meal, you will have <span class=\"gap\">29</span> time later to do things that you enjoy, like talking <span class=\"gap\">30</span> the phone.</p><p>It is also better to do homework as soon as possible after the teacher has given it to you. Then, if the homework is difficult and you <span class=\"gap\">31</span> time to think about it, you will <span class=\"gap\">32</span> have time to do it.</p><p>Always turn off your mobile phone and the television when you <span class=\"gap\">33</span> doing homework. You will work a lot <span class=\"gap\">34</span> without them. Make sure you have a quiet place to work, with <span class=\"gap\">35</span> light and a comfortable chair.</p>",
+"title": "Doing homework"
+},
+{
+"t": "q",
+"n": 28,
+"opts": {
+"A": "since",
+"B": "before",
+"C": "until"
+}
+},
+{
+"t": "q",
+"n": 29,
+"opts": {
+"A": "more",
+"B": "much",
+"C": "most"
+}
+},
+{
+"t": "q",
+"n": 30,
+"opts": {
+"A": "by",
+"B": "at",
+"C": "on"
+}
+},
+{
+"t": "q",
+"n": 31,
+"opts": {
+"A": "should",
+"B": "need",
+"C": "must"
+}
+},
+{
+"t": "q",
+"n": 32,
+"opts": {
+"A": "still",
+"B": "yet",
+"C": "already"
+}
+},
+{
+"t": "q",
+"n": 33,
+"opts": {
+"A": "have",
+"B": "are",
+"C": "were"
+}
+},
+{
+"t": "q",
+"n": 34,
+"opts": {
+"A": "fastest",
+"B": "fast",
+"C": "faster"
+}
+},
+{
+"t": "q",
+"n": 35,
+"opts": {
+"A": "enough",
+"B": "all",
+"C": "many"
+}
+}
+]
+},
+{
+"part": "Part 6",
+"qs": "Câu 36–40",
+"instr": "Đọc mô tả và viết từ đúng. Chữ cái đầu đã có sẵn, mỗi gạch là một chữ cái.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the descriptions of some things you can find in a kitchen. What is the word for each one? <i>Example: Breakfast, lunch and dinner are all examples of this. → meal</i>"
+},
+{
+"t": "q",
+"n": 36,
+"html": "This keeps food and drink cold.<br><b class='kblank'>f _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 37,
+"html": "You use this to cut things.<br><b class='kblank'>k _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 38,
+"html": "You do this to water to make it hot enough for a cup of coffee.<br><b class='kblank'>b _ _ _</b>"
+},
+{
+"t": "q",
+"n": 39,
+"html": "Some people put this in their drinks to make them sweet.<br><b class='kblank'>s _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 40,
+"html": "You can make chips with this vegetable.<br><b class='kblank'>p _ _ _ _ _</b>"
+}
+]
+},
+{
+"part": "Part 7",
+"qs": "Câu 41–50",
+"instr": "Điền MỘT từ vào mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the letter."
+},
+{
+"t": "box",
+"html": "<p>Dear Giulia,<br>Thank you <span class=\"gap\">0</span> (for) the lovely birthday present. I already had some CDs by the same singer but I didn't have <span class=\"gap\">41</span> one. I like it <span class=\"gap\">42</span> much.</p><p>I <span class=\"gap\">43</span> a lovely time on my birthday. My parents took me <span class=\"gap\">44</span> a Japanese restaurant for lunch. The food was excellent and <span class=\"gap\">45</span> all enjoyed it. <span class=\"gap\">46</span> were some famous actors sitting near to <span class=\"gap\">47</span> table. I asked <span class=\"gap\">48</span> to write their names on my menu. They wrote: 'To Sunniya with love on your birthday'. It was <span class=\"gap\">49</span> great day. I'll <span class=\"gap\">50</span> forget meeting them.</p><p>Love,<br>Sunniya</p>"
+},
+{
+"t": "q",
+"n": 41,
+"html": "Ô (41)"
+},
+{
+"t": "q",
+"n": 42,
+"html": "Ô (42)"
+},
+{
+"t": "q",
+"n": 43,
+"html": "Ô (43)"
+},
+{
+"t": "q",
+"n": 44,
+"html": "Ô (44)"
+},
+{
+"t": "q",
+"n": 45,
+"html": "Ô (45)"
+},
+{
+"t": "q",
+"n": 46,
+"html": "Ô (46)"
+},
+{
+"t": "q",
+"n": 47,
+"html": "Ô (47)"
+},
+{
+"t": "q",
+"n": 48,
+"html": "Ô (48)"
+},
+{
+"t": "q",
+"n": 49,
+"html": "Ô (49)"
+},
+{
+"t": "q",
+"n": 50,
+"html": "Ô (50)"
+}
+]
+},
+{
+"part": "Part 8",
+"qs": "Câu 51–55",
+"instr": "Đọc các văn bản rồi điền thông tin vào ghi chú.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the advertisement and the email. Fill in the information in Anna's notes."
+},
+{
+"t": "box",
+"html": "<p><b><i>Cinemax Cinema</i></b><br>Monday 8 – Sunday 14 June<br><b>BLUE JUICE</b>: 4.30 pm | 7.15 pm | 8.30 pm<br><b>Moon Race</b>: 3.45 pm | 8.45 pm<br>Tickets: £4.75 · £5.50 for films after 6 pm</p>"
+},
+{
+"t": "box",
+"html": "<p>Can you book our tickets? I'm working Friday evening but can go on Saturday. I don't want to see Blue Juice – I think the other film is better. Shall we go at the later time? Then we can eat before it starts. I'll wait for you in the café opposite at 7.30.</p>",
+"head": "<b>From:</b> Jed &nbsp; <b>To:</b> Anna"
+},
+{
+"t": "p",
+"html": "<b>Anna's notes – Cinema visit (Name of cinema: Cinemax)</b>"
+},
+{
+"t": "q",
+"n": 51,
+"html": "Name of film: ______"
+},
+{
+"t": "q",
+"n": 52,
+"html": "Day: ______"
+},
+{
+"t": "q",
+"n": 53,
+"html": "Start time: ______ pm"
+},
+{
+"t": "q",
+"n": 54,
+"html": "Cost per person: £ ______"
+},
+{
+"t": "q",
+"n": 55,
+"html": "Place to meet Jed: ______"
+}
+]
+},
+{
+"part": "Part 9",
+"qs": "Câu 56",
+"instr": "Viết tin nhắn / ghi chú (25–35 từ).",
+"blocks": [
+{
+"t": "p",
+"html": "Your friend Sam is coming to your house tomorrow evening. Write a note to Sam.<br>Tell Sam:<br>• what time to come<br>• what to bring<br>• how to get to your house.<br>Write <b>25–35 words</b>."
+},
+{
+"t": "write",
+"n": 56
+}
+]
+}
+],
+"l": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Nghe và chọn tranh đúng (A, B hoặc C) cho mỗi câu hỏi.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear five short conversations. You will hear each conversation twice. <i>(Trong sách tranh không ghi chữ: tranh trái là A, giữa là B, phải là C.)</i>"
+},
+{
+"t": "q",
+"n": 1,
+"html": "What must the man turn off?",
+"img": "ket-6-1/l1-1.jpg"
+},
+{
+"t": "q",
+"n": 2,
+"html": "Where's the girl's pen?",
+"img": "ket-6-1/l1-2.jpg"
+},
+{
+"t": "q",
+"n": 3,
+"html": "What will the boy do this evening?",
+"img": "ket-6-1/l1-3.jpg"
+},
+{
+"t": "q",
+"n": 4,
+"html": "What animals did they see on their holiday?",
+"img": "ket-6-1/l1-4.jpg"
+},
+{
+"t": "q",
+"n": 5,
+"html": "What does the man want to buy?",
+"img": "ket-6-1/l1-5.jpg"
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Nghe và chọn chữ cái (A–H) cho mỗi người / mục.",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to David and Eva talking about a school art lesson. Where did they and their friends go to draw their pictures? <i>Example: 0 David – E</i>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"bank"
+],
+[
+"B",
+"café"
+],
+[
+"C",
+"castle"
+],
+[
+"D",
+"market"
+],
+[
+"E",
+"museum"
+],
+[
+"F",
+"park"
+],
+[
+"G",
+"river"
+],
+[
+"H",
+"swimming pool"
+]
+]
+},
+{
+"t": "q",
+"n": 6,
+"html": "Eva"
+},
+{
+"t": "q",
+"n": 7,
+"html": "Luke"
+},
+{
+"t": "q",
+"n": 8,
+"html": "Mary"
+},
+{
+"t": "q",
+"n": 9,
+"html": "Patrick"
+},
+{
+"t": "q",
+"n": 10,
+"html": "Cristina"
+}
+]
+},
+{
+"part": "Part 3",
+"qs": "Câu 11–15",
+"instr": "Nghe và chọn đáp án đúng (A, B hoặc C).",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to Dawn talking about her trip to California. <i>Example: Dawn went to California last month.</i>"
+},
+{
+"t": "q",
+"n": 11,
+"html": "Dawn booked the concert ticket",
+"opts": {
+"A": "on the internet.",
+"B": "over the phone.",
+"C": "by post."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "Dawn's plane ticket cost",
+"opts": {
+"A": "£230.",
+"B": "£300.",
+"C": "£350."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "Dawn stayed in",
+"opts": {
+"A": "a student hotel.",
+"B": "a family friend's home.",
+"C": "a campsite."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "Dawn thought the concert was",
+"opts": {
+"A": "not very good.",
+"B": "too short.",
+"C": "too noisy."
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "Most of the time, Dawn was",
+"opts": {
+"A": "on the beach.",
+"B": "on a tour bus.",
+"C": "in the shops."
+}
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 16–20",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear André telling a friend about his tennis lessons. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>André's tennis lessons – Teacher's name: Paul</b>"
+},
+{
+"t": "q",
+"n": 16,
+"html": "Day: ______"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Cost: £ ______ per hour"
+},
+{
+"t": "q",
+"n": 18,
+"html": "At tennis courts in: ______ Street"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Starting time: ______ pm"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Wear: ______ and T-shirt"
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 21–25",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear someone talking on the radio about a hotel in Ireland. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>Hotel in Ireland – Best time to visit: June</b>"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Name: The ______ Hotel"
+},
+{
+"t": "q",
+"n": 22,
+"html": "Where: ______ Island"
+},
+{
+"t": "q",
+"n": 23,
+"html": "Hotel first built in the year: ______"
+},
+{
+"t": "q",
+"n": 24,
+"html": "Number of bedrooms: ______"
+},
+{
+"t": "q",
+"n": 25,
+"html": "Restaurant famous for: ______"
+}
+]
+}
+]
+}
