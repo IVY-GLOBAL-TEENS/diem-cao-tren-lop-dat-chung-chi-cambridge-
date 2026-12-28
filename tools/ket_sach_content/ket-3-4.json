@@ -1,0 +1,863 @@
+{
+"rw": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Biển báo nào (A–H) nói điều này? Chọn chữ cái đúng cho mỗi câu.",
+"blocks": [
+{
+"t": "list",
+"items": [
+[
+"A",
+"<b>WANTED</b><br>Spanish lessons<br>evenings or weekends"
+],
+[
+"B",
+"<b>English Language Student Library</b><br>books, magazines and cassettes"
+],
+[
+"C",
+"College Film Night 'TITANIC'<br>College students £2.50 · Others £3.00"
+],
+[
+"D",
+"<i>The Biggest Video Store in Town</i><br>OPEN 24 HOURS"
+],
+[
+"E",
+"<b>YORK MUSEUM</b><br>Mon–Fri £5<br>Sat–Sun £2 / Students free"
+],
+[
+"F",
+"<b>Weekend Travel Card £10</b><br>Train or Bus<br>Central London only"
+],
+[
+"G",
+"Learn to play the guitar in four months<br>Video course – £50"
+],
+[
+"H",
+"Colour Photos<br>Passport size only 4 for £3"
+]
+]
+},
+{
+"t": "q",
+"n": 1,
+"html": "You can use this for two days."
+},
+{
+"t": "q",
+"n": 2,
+"html": "Students do not have to pay to go here at weekends."
+},
+{
+"t": "q",
+"n": 3,
+"html": "Someone would like to speak another language."
+},
+{
+"t": "q",
+"n": 4,
+"html": "If you study here, you will pay less for this."
+},
+{
+"t": "q",
+"n": 5,
+"html": "You can find things to listen to here in the college."
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the sentences about Jane's hobby. <i>Example: Jane's favourite hobby is taking photographs.</i>"
+},
+{
+"t": "q",
+"n": 6,
+"html": "She hopes to ______ a photographer for a newspaper one day.",
+"opts": {
+"A": "work",
+"B": "become",
+"C": "do"
+}
+},
+{
+"t": "q",
+"n": 7,
+"html": "She ______ a photography club to learn more about using a camera.",
+"opts": {
+"A": "made",
+"B": "went",
+"C": "joined"
+}
+},
+{
+"t": "q",
+"n": 8,
+"html": "Jane says it's ______ to take pictures of children or animals because they are always moving.",
+"opts": {
+"A": "careful",
+"B": "hard",
+"C": "fast"
+}
+},
+{
+"t": "q",
+"n": 9,
+"html": "There was a ______ about a competition in a photography magazine.",
+"opts": {
+"A": "notice",
+"B": "bill",
+"C": "ticket"
+}
+},
+{
+"t": "q",
+"n": 10,
+"html": "Jane ______ the first prize for one of her pictures.",
+"opts": {
+"A": "won",
+"B": "carried",
+"C": "caught"
+}
+}
+]
+},
+{
+"part": "Part 3a",
+"qs": "Câu 11–15",
+"instr": "Hoàn thành năm đoạn hội thoại. Chọn A, B hoặc C.",
+"blocks": [
+{
+"t": "q",
+"n": 11,
+"html": "When will lunch be ready?",
+"opts": {
+"A": "Quite soon.",
+"B": "It's soup and toast.",
+"C": "I hope you're hungry."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "It's very hot in here.",
+"opts": {
+"A": "Do you feel cold?",
+"B": "I'll turn on the heating.",
+"C": "Let's go outside then."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "Have you met Henry before?",
+"opts": {
+"A": "Yes, at first.",
+"B": "Yes, on holiday.",
+"C": "Yes, I do."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "Do you like visiting museums?",
+"opts": {
+"A": "I'd love to!",
+"B": "No, I haven't.",
+"C": "Not really."
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "I've broken my glasses.",
+"opts": {
+"A": "Here's another one.",
+"B": "You can't see.",
+"C": "That's a pity!"
+}
+}
+]
+},
+{
+"part": "Part 3b",
+"qs": "Câu 16–20",
+"instr": "Hoàn thành đoạn hội thoại. Chọn chữ cái đúng (A–H) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the conversation. What does the student say to the assistant in the tourist information office?"
+},
+{
+"t": "box",
+"html": "<p><b>Assistant:</b> Hello, can I help you?<br><b>Student:</b> <i>(0) H – Yes, please. Where are the tennis courts?</i><br><b>Assistant:</b> Do you want the university tennis courts or the city ones?<br><b>Student:</b> <span class=\"gap\">16</span><br><b>Assistant:</b> Yes. Are you a university student? They can use the university ones.<br><b>Student:</b> <span class=\"gap\">17</span><br><b>Assistant:</b> So, you need the city tennis courts. They're in Park Street.<br><b>Student:</b> <span class=\"gap\">18</span><br><b>Assistant:</b> Well, if you walk, it's about 20 minutes.<br><b>Student:</b> <span class=\"gap\">19</span><br><b>Assistant:</b> That's right. Take the third road on the left, then it's on the right.<br><b>Student:</b> <span class=\"gap\">20</span><br><b>Assistant:</b> You're welcome.</p>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"Thank you. I'll go there now."
+],
+[
+"B",
+"I suppose so."
+],
+[
+"C",
+"Oh, are there different ones? I didn't know."
+],
+[
+"D",
+"That's fine. Is Park Street just after the High Street?"
+],
+[
+"E",
+"Can I use them?"
+],
+[
+"F",
+"Is that far from here?"
+],
+[
+"G",
+"Well, I'm a student at a language school, not the university."
+],
+[
+"H",
+"Yes, please. Where are the tennis courts?"
+]
+]
+},
+{
+"t": "q",
+"n": 16,
+"html": "Chỗ trống (16)"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Chỗ trống (17)"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Chỗ trống (18)"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Chỗ trống (19)"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Chỗ trống (20)"
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 21–27",
+"instr": "Đọc bài. Mỗi câu là Right (A), Wrong (B) hay Doesn't say (C)?",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about a singer."
+},
+{
+"t": "box",
+"html": "<p>In a park in a small town in central England, John Pickering cuts the grass and waters the flowers. But all last week he was in Tokyo and millions of Japanese people watched the thirty-five-year-old gardener on television because John is the number one singer in Japan at the moment. John visited Japan a few months ago to sing in dance clubs in Osaka and Nagoya. A disc jockey heard his songs and played them on his radio show. Hundreds of young people phoned the radio and asked the disc jockey to play the songs once more.</p><p>John, who uses the name Jon Otis when he sings in Japan, is not going to stop working in the park in England. He does not know yet how much he will earn from his music. 'I must keep my job in the park,' he says. 'I still have to pay my bills!' The other gardeners do not know that he is famous in Japan. They've never even heard him sing.</p><p>John's wife, Denise, a hospital worker, says, 'This will not change the way we live. I only know John Pickering, not Jon Otis!'</p>",
+"title": "John Pickering"
+},
+{
+"t": "q",
+"n": 21,
+"html": "A few days ago, John was on television in Japan.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 22,
+"html": "John's first show in Japan was on the radio.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 23,
+"html": "John hopes to become famous in England one day.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 24,
+"html": "John Pickering and Jon Otis are the same person.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 25,
+"html": "John will still work in the park because he needs the money.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 26,
+"html": "John's colleagues think his songs are very good.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 27,
+"html": "John's wife would like him to stop singing.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 28–35",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about postcards."
+},
+{
+"t": "box",
+"html": "<p>Today, people like to send postcards <span class=\"gap\">0</span> (to) their friends and family. These postcards often <span class=\"gap\">28</span> pictures of beaches, mountains or castles on them and you <span class=\"gap\">29</span> write a message on the back. Many people send postcards <span class=\"gap\">30</span> they are on holiday because postcards are cheap and the pictures on them are often <span class=\"gap\">31</span> than people's own photos.</p><p>Somebody sent the first postcard <span class=\"gap\">32</span> the end of the nineteenth century. It had a picture of a town by the sea on it. Later on, postcards had pictures showing something in the news that week, perhaps an accident <span class=\"gap\">33</span> an important person's visit. People liked to <span class=\"gap\">34</span> them because they did <span class=\"gap\">35</span> have pictures in their newspapers then.</p>",
+"title": "Postcards"
+},
+{
+"t": "q",
+"n": 28,
+"opts": {
+"A": "had",
+"B": "has",
+"C": "have"
+}
+},
+{
+"t": "q",
+"n": 29,
+"opts": {
+"A": "can",
+"B": "shall",
+"C": "do"
+}
+},
+{
+"t": "q",
+"n": 30,
+"opts": {
+"A": "until",
+"B": "when",
+"C": "during"
+}
+},
+{
+"t": "q",
+"n": 31,
+"opts": {
+"A": "best",
+"B": "better",
+"C": "good"
+}
+},
+{
+"t": "q",
+"n": 32,
+"opts": {
+"A": "at",
+"B": "in",
+"C": "on"
+}
+},
+{
+"t": "q",
+"n": 33,
+"opts": {
+"A": "also",
+"B": "too",
+"C": "or"
+}
+},
+{
+"t": "q",
+"n": 34,
+"opts": {
+"A": "see",
+"B": "saw",
+"C": "seen"
+}
+},
+{
+"t": "q",
+"n": 35,
+"opts": {
+"A": "never",
+"B": "not",
+"C": "no"
+}
+}
+]
+},
+{
+"part": "Part 6",
+"qs": "Câu 36–40",
+"instr": "Đọc mô tả và viết từ đúng. Chữ cái đầu đã có sẵn, mỗi gạch là một chữ cái.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the descriptions of some things you may learn about in a geography lesson. What is the word for each description? <i>Example: This is a large group of trees. → forest</i>"
+},
+{
+"t": "q",
+"n": 36,
+"html": "You may find snow on the top of this at all times of the year.<br><b class='kblank'>m _ _ _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 37,
+"html": "The farmer puts animals or plants here.<br><b class='kblank'>f _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 38,
+"html": "People have to cross water to get to this.<br><b class='kblank'>i _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 39,
+"html": "The water in this starts in the hills and runs to the sea.<br><b class='kblank'>r _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 40,
+"html": "Engineers build this to take things in boats from one place to another.<br><b class='kblank'>c _ _ _ _</b>"
+}
+]
+},
+{
+"part": "Part 7",
+"qs": "Câu 41–50",
+"instr": "Điền MỘT từ vào mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the letter."
+},
+{
+"t": "box",
+"html": "<p>Dear Mrs Brian,<br>I <span class=\"gap\">0</span> (am) sorry but I can't come to your class <span class=\"gap\">41</span> more because I have <span class=\"gap\">42</span> return to my country. My sister is going to get married <span class=\"gap\">43</span> month. I want to go shopping <span class=\"gap\">44</span> her to choose a dress. My parents <span class=\"gap\">45</span> going to make a big meal for the guests and there will <span class=\"gap\">46</span> a lot of work in the kitchen.</p><p>I'm sorry I <span class=\"gap\">47</span> leave the English class. You are <span class=\"gap\">48</span> very good teacher. Please <span class=\"gap\">49</span> goodbye to the other students for <span class=\"gap\">50</span>.</p><p>Thanks again.<br>Best wishes,<br>Soraya</p>"
+},
+{
+"t": "q",
+"n": 41,
+"html": "Ô (41)"
+},
+{
+"t": "q",
+"n": 42,
+"html": "Ô (42)"
+},
+{
+"t": "q",
+"n": 43,
+"html": "Ô (43)"
+},
+{
+"t": "q",
+"n": 44,
+"html": "Ô (44)"
+},
+{
+"t": "q",
+"n": 45,
+"html": "Ô (45)"
+},
+{
+"t": "q",
+"n": 46,
+"html": "Ô (46)"
+},
+{
+"t": "q",
+"n": 47,
+"html": "Ô (47)"
+},
+{
+"t": "q",
+"n": 48,
+"html": "Ô (48)"
+},
+{
+"t": "q",
+"n": 49,
+"html": "Ô (49)"
+},
+{
+"t": "q",
+"n": 50,
+"html": "Ô (50)"
+}
+]
+},
+{
+"part": "Part 8",
+"qs": "Câu 51–55",
+"instr": "Đọc các văn bản rồi điền thông tin vào ghi chú.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the note and the information about music lessons. Fill in the information on the application form."
+},
+{
+"t": "box",
+"html": "<p><i>Dear Mrs Bell,<br>I would like to join your piano class. I can play some classical music, but now I'd like to learn to play modern music. I have English classes with Mr Smith every morning, but I am free in the afternoons.<br>Maria Gomez</i></p>"
+},
+{
+"t": "box",
+"html": "<p><b>MUSIC LESSONS – Mrs Bell</b><br>Wednesday: 10 am Piano · 2 pm Guitar<br>Thursday: 9.30 am Guitar · 3.30 pm Piano</p>"
+},
+{
+"t": "p",
+"html": "<b>College Music Lessons – Application Form (Name: Maria Gomez)</b>"
+},
+{
+"t": "q",
+"n": 51,
+"html": "Teacher: ______"
+},
+{
+"t": "q",
+"n": 52,
+"html": "Musical instrument: ______"
+},
+{
+"t": "q",
+"n": 53,
+"html": "What kind of music do you want to learn?: ______"
+},
+{
+"t": "q",
+"n": 54,
+"html": "Day of class: ______"
+},
+{
+"t": "q",
+"n": 55,
+"html": "Time of class: ______"
+}
+]
+},
+{
+"part": "Part 9",
+"qs": "Câu 56",
+"instr": "Viết tin nhắn / ghi chú (25–35 từ).",
+"blocks": [
+{
+"t": "p",
+"html": "You are going to go walking with your English friend next Friday. Write a note to your friend.<br>Say:<br>• where you can go walking<br>• what you are going to wear<br>• what your friend should bring.<br>Write <b>25–35 words</b>."
+},
+{
+"t": "write",
+"n": 56
+}
+]
+}
+],
+"l": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Nghe và chọn tranh đúng (A, B hoặc C) cho mỗi câu hỏi.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation."
+},
+{
+"t": "q",
+"n": 1,
+"html": "Which is Tom's mother?",
+"img": "ket-3-4/l1-1.jpg"
+},
+{
+"t": "q",
+"n": 2,
+"html": "Where will the beach party be?",
+"img": "ket-3-4/l1-2.jpg"
+},
+{
+"t": "q",
+"n": 3,
+"html": "What will Fiona wear to the dance?",
+"img": "ket-3-4/l1-3.jpg"
+},
+{
+"t": "q",
+"n": 4,
+"html": "What homework is the girl doing now?",
+"img": "ket-3-4/l1-4.jpg"
+},
+{
+"t": "q",
+"n": 5,
+"html": "What's David going to buy?",
+"img": "ket-3-4/l1-5.jpg"
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Nghe và chọn chữ cái (A–H) cho mỗi người / mục.",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to Sonya talking to Martin about her family. How old are her brothers and sisters? <i>Example: 0 Sonya – H</i>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"two"
+],
+[
+"B",
+"five"
+],
+[
+"C",
+"seven"
+],
+[
+"D",
+"ten"
+],
+[
+"E",
+"thirteen"
+],
+[
+"F",
+"fifteen"
+],
+[
+"G",
+"eighteen"
+],
+[
+"H",
+"twenty"
+]
+]
+},
+{
+"t": "q",
+"n": 6,
+"html": "Sally"
+},
+{
+"t": "q",
+"n": 7,
+"html": "Vivienne"
+},
+{
+"t": "q",
+"n": 8,
+"html": "Roger"
+},
+{
+"t": "q",
+"n": 9,
+"html": "Frank"
+},
+{
+"t": "q",
+"n": 10,
+"html": "Deborah"
+}
+]
+},
+{
+"part": "Part 3",
+"qs": "Câu 11–15",
+"instr": "Nghe và chọn đáp án đúng (A, B hoặc C).",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to a woman asking a travel agent for some information about a park in the mountains. <i>Example: The woman will visit the park for one week.</i>"
+},
+{
+"t": "q",
+"n": 11,
+"html": "In the park, there is",
+"opts": {
+"A": "a café.",
+"B": "a hotel.",
+"C": "a guest-house."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "The village has a",
+"opts": {
+"A": "swimming pool.",
+"B": "cinema.",
+"C": "food shop."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "You can only go through the park",
+"opts": {
+"A": "by car.",
+"B": "by bus.",
+"C": "on foot."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "On weekdays, a visit to the park costs",
+"opts": {
+"A": "$12.",
+"B": "$13.",
+"C": "$16."
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "In the park, the woman will see",
+"opts": {
+"A": "animals.",
+"B": "flowers.",
+"C": "snow."
+}
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 16–20",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear Mats talking to his friend, Sarah, about a trip to Manchester in England. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>TRIP TO MANCHESTER – Go to Manchester in: October</b>"
+},
+{
+"t": "q",
+"n": 16,
+"html": "Temperature in autumn: ______ degrees"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Will need to wear: ______"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Name of train station in London: ______"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Cost of train: £ ______"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Take Sarah some: ______"
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 21–25",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear some information about a museum. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>THE REDFERN MUSEUM – Open: Monday to Thursday</b>"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Downstairs: old ______"
+},
+{
+"t": "q",
+"n": 22,
+"html": "Upstairs: pictures by ______ artists"
+},
+{
+"t": "q",
+"n": 23,
+"html": "Concerts during month of: ______"
+},
+{
+"t": "q",
+"n": 24,
+"html": "Student ticket: £ ______"
+},
+{
+"t": "q",
+"n": 25,
+"html": "Telephone number: ______"
+}
+]
+}
+]
+}

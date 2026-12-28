@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-3-3"
+rw = [
+O1([["A", "<i>(Biển trống trong sách)</i>"], ["B", "COFFEE MACHINE UPSTAIRS"], ["C", "<b>DANGER – FOG!<br>MOTORWAY CLOSED</b>"], ["D", "<b>COMPUTER ROOM</b><br>No food or drinks inside"], ["E", "<i>Restaurant closed<br>Tuesday and Thursday lunchtime</i>"], ["F", "Ladies' and children's coats upstairs"], ["G", "<b>Kenyan Coffee Centre</b><br>Opening hours: 8 a.m. – 6 p.m. daily"], ["H", "Under 12s swimming course<br>Saturday 10 a.m."]],
+ ["This is only for young people.", "Go to the next floor if you want a drink.", "You cannot drive here today.", "We are open every day.", "Do not bring your lunch in here."]),
+O2("Read the sentences about a shopping trip. <i>Example: Jack needed to buy a new pair of shoes for school.</i>", [
+ ("He ______ a bus to the big department store in the centre of town.", ["travelled", "went", "took"]),
+ ("The shoes were on the top ______ near to the café.", ["stairs", "floor", "room"]),
+ ("The assistant showed Jack several pairs but they were all the ______ size.", ["wrong", "different", "big"]),
+ ("Then he ______ on some red and black leather football boots.", ["tried", "wore", "chose"]),
+ ("'They're not too ______ so I'll have them,' Jack said.", ["high", "great", "expensive"])]),
+O3a([("It's my sister's birthday tomorrow!", ["Happy New Year!", "Is she going to have a party?", "How old are they?"]),
+ ("Mary will help the teacher.", ["Are you certain?", "Do you understand?", "Can you hear?"]),
+ ("I would like to see the doctor.", ["I hope you'll feel better soon.", "It hurts a lot.", "Have you got an appointment?"]),
+ ("Shall we leave now?", ["Have you got time?", "Near the station?", "I'd like to stay."]),
+ ("Anything else?", ["No, it isn't.", "Not at all.", "Not today, thanks."])]),
+O3b("Complete the conversation. What does Chris say to the waiter?",
+ "<b>Waiter:</b> Good evening. Can I help you?\n<b>Chris:</b> <i>(0) G – Have you got a table for two, please?</i>\n<b>Waiter:</b> I'm afraid we haven't got a table free at the moment.\n<b>Chris:</b> {16}\n<b>Waiter:</b> About a quarter of an hour. Those people in the corner have nearly finished.\n<b>Chris:</b> {17}\n<b>Waiter:</b> Of course. Can I bring you a drink?\n<b>Chris:</b> {18}\n<b>Waiter:</b> Certainly. Anything else I can do for you?\n<b>Chris:</b> {19}\n<b>Waiter:</b> There's a phone outside the kitchen.\n<b>Chris:</b> {20}\n<b>Waiter:</b> I'll take them for you. Your table will be ready soon.",
+ [["A", "I'd like a salad and a main course."], ["B", "How long will we have to wait?"], ["C", "Yes, we'll have two glasses of mineral water."], ["D", "Right. Where can we leave our coats?"], ["E", "I need to make a telephone call."], ["F", "We'll go somewhere else."], ["G", "Have you got a table for two, please?"], ["H", "That's all right. Can we see the menu, please?"]]),
+O4("Read the article about some pop stars.",
+ "<b>Stephen:</b> Sleeping well is very important. When I can get home to my mother's house, I sleep for ten hours. But I find it very difficult to sleep at night after a concert because my head is full of music.\n\n<b>Keith:</b> Sport is important. Before I had a car accident I was at the sports centre two and a half hours a day, five days a week. I can't do that now so I do about 150 sit-ups a day.\n\n<b>Ronan:</b> I don't drink alcohol or smoke. I try to eat well. Also I drink a lot of water because it's good for your health. I should have about eight glasses a day but I don't always drink so much.\n\n<b>Shane:</b> People shouldn't work all the time. I love my job but there are other things I like doing too. In my free time I just listen to music or watch TV. It's good for you to do nothing sometimes.\n\n<b>Mikey:</b> I don't get tired any more since the doctor told me to eat better. Now I eat lots of things like carrots and spinach every day. But I still eat burgers sometimes!",
+ "How do the Irish pop-group 'Boyzone' live a healthy life?",
+ ["Stephen thinks a lot about music after a concert.", "Keith's accident happened last year.", "Keith goes to the sports centre five days a week now.", "Ronan thinks he drinks enough water every day.", "Shane is only happy when he's working.", "Mikey was often tired before he started eating vegetables.", "Mikey's favourite food is burgers."]),
+O5("Read the article about a picture on a hill.",
+ "Sherborne and Dorchester are two towns {0} (in) the south of England that are quite near each other. On the road between them, {28} are a lot of green hills and fields. On one of {29} hills is a picture of a very large man. The man in the picture is called the <i>Cerne Giant</i> because the village that is {30} to him is called Cerne.\n\nNobody really {31} when the <i>Cerne Giant</i> was made, but people think that it was a very {32} time ago. To {33} nearer the picture, you can walk from Cerne. If you {34} on the first of May when the sun comes up, you will see all the people {35} the village dancing around the man on the hill.",
+ "The Cerne Giant",
+ [["there", "they", "where"], ["another", "its", "these"], ["beside", "next", "behind"], ["known", "knows", "know"], ["longest", "long", "longer"], ["get", "got", "getting"], ["go", "goes", "going"], ["on", "at", "from"]]),
+O6(T, "Read the descriptions of some things you may find at a party. What is the word for each description? <i>Example: Everybody likes to eat a piece of this. → cake</i>",
+ ["You need this if you want to dance.", "If it's your birthday, your guests may give you this.", "You need this to put your drink in.", "You can buy this drink in a bottle or a can.", "You hope these people will come to your party."]),
+O7(p("Complete the letter."),
+ box("Dear Lorna,\nHow {0} (are) you? I'm happy because {41} month I got a new job in the city centre. I {42} working in a Tourist Information Office and {43} is very interesting. I start work {44} morning at half past seven, so I {45} to get up very early! I love this job because I meet people from a {46} of different countries. I like telling them {47} our city. Here is {48} photo of me. I'm {49} my new uniform. {50} you like it?\nLove,\nGloria")),
+O8("Read the two e-mail messages. Fill in the Flower Order Form.",
+ [box("<b>To:</b> Stephen Jones · <b>Date:</b> 21 August\nStephen!\nRemember it's your sister's birthday tomorrow. She'll be 16. Have you got her new address in York? She lives in Shirley Road now, at number 47.\nMother"),
+  box("<b>To:</b> Mary Jones · <b>Date:</b> 21 August\nDon't worry Mum! I won't forget Lulu's special day tomorrow! I'm getting her some flowers – Garden Gate Flowers will send them for £15 or £20. I'll choose the cheaper ones, of course, with a nice card saying 'Happy Birthday'!\nStephen")],
+ "Garden Gate Flowers – Flower Order Form (From: Stephen Jones)", ["To", "Date", "Address", "Price", "Message on card"]),
+sec("Part 9", "Câu 56", "Viết ghi chú (25–35 từ).", p("You want to sell your bicycle and you see this notice at your college."),
+ box("<b>BICYCLE WANTED</b>\nHave you got a bicycle to sell?\nHow much is it? How old is it?\nWhen can I see it?\n<i>(Leave a note in reception for Gary Jones.)</i>"), p("Write a note to Gary Jones. Answer his questions about your bicycle. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["When will they go on holiday?", "How is Patti going to travel?", "What will Sam do?", "What was the weather like in Portugal?", "What has the girl broken?"]),
+OL2("Listen to Patrick talking to his mother about a photo of his old school friends. What is each person wearing? <i>Example: 0 Peter – D</i>", ["Martin", "Joanna", "Amy", "James", "Robert"],
+ [["A", "coat"], ["B", "dress"], ["C", "hat"], ["D", "jacket"], ["E", "jeans"], ["F", "shirt"], ["G", "sweater"], ["H", "t-shirt"]]),
+OL3("Listen to Jenny asking Mark about school holiday activities. <i>Example: The children's show is at the library.</i>", [
+ ("The show begins at", ["1.15.", "2.00.", "3.30."]),
+ ("A child's ticket costs", ["25p.", "75p.", "£1.50."]),
+ ("The holiday reading course is for", ["4 weeks.", "6 weeks.", "10 weeks."]),
+ ("This year from the library, children can win", ["a pen.", "a school bag.", "a book."]),
+ ("Jenny should meet Mark again", ["next week.", "tomorrow.", "today."])]),
+OL45("Part 4", 16, "You will hear Judy asking about music lessons. Listen and complete the notes.", "GUITAR LESSONS FOR JUDY – Class: Beginners", ["Day", "Starting time", "Price of each lesson: £ ______", "Teacher's name: Mrs ______", "Room number"]),
+OL45("Part 5", 21, "You will hear a teacher talking about a school trip. Listen and complete the notes.", "SCHOOL TRIP – Day: Saturday", ["Visit", "Leave at", "Meet in", "Cost: £ ______", "Bring"])]
+save(T, rw, l)
