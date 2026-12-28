@@ -102,7 +102,7 @@ function doPost(e) {
   const fn = ACTIONS[req.action];
   if (!fn) return json_({ ok: false, error: 'Không rõ thao tác: ' + req.action });
   const lock = LockService.getScriptLock();
-  const NOLOCK = { upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1, regradeShadow: 1, aiTick: 1 };
+  const NOLOCK = { kbAudio: 1, upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1, regradeShadow: 1, aiTick: 1 };
   try {
     if (!NOLOCK[req.action]) lock.waitLock(20000);
     const out = fn(req) || {};
@@ -611,7 +611,23 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 18 }; },
+  ping() { return { version: 19 }; },
+
+  /** Bài nghe Kho đề KET theo sách: trả từng đoạn file Drive (base64) để trang tự phát, không cho tua.
+   *  Chỉ phát các mã có trong phong-thi/ket-sach/audio-ids.json trên GitHub. */
+  kbAudio(req) {
+    auth_(req, ['hs', 'gv', 'ql', 'cv']);
+    const id = String(req.id || '');
+    if (!/^[\w-]{20,80}$/.test(id) || kbAudioIds_().indexOf(id) < 0) fail_('File nghe không có trong kho đề.');
+    const CH = 3 * 1024 * 1024, i = Math.max(0, parseInt(req.part, 10) || 0);
+    const meta = JSON.parse(UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?fields=size,mimeType&supportsAllDrives=true', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } }).getContentText());
+    const size = +meta.size, from = i * CH, to = Math.min(size, from + CH) - 1;
+    if (from >= size) fail_('Hết file.');
+    const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?alt=media&supportsAllDrives=true', { muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken(), Range: 'bytes=' + from + '-' + to } });
+    if (r.getResponseCode() !== 206 && r.getResponseCode() !== 200) fail_('Không đọc được file nghe (' + r.getResponseCode() + ').');
+    let b = r.getContent(); if (r.getResponseCode() === 200 && b.length > CH) b = b.slice(from, to + 1);
+    return { size: size, mime: meta.mimeType || 'audio/mpeg', parts: Math.ceil(size / CH), part: i, data: Utilities.base64Encode(b) };
+  },
 
   /** Chọn avatar cho tài khoản. */
   setAvatar(req) {
@@ -1149,6 +1165,15 @@ function ownStudent_(a, code) {
   if (!s || s.vai_tro !== 'hs') fail_('Không tìm thấy học sinh.');
   if (a.vai_tro !== 'ql') ownClass_(a, s.lop);
   return s;
+}
+
+function kbAudioIds_() {
+  const c = CacheService.getScriptCache(), k = 'kb-audio-ids', v = c.get(k);
+  if (v) return JSON.parse(v);
+  const r = UrlFetchApp.fetch('https://raw.githubusercontent.com/IVY-GLOBAL-TEENS/diem-cao-tren-lop-dat-chung-chi-cambridge-/main/phong-thi/ket-sach/audio-ids.json?t=' + Date.now(), { muteHttpExceptions: true });
+  const ids = r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : [];
+  if (ids.length) try { c.put(k, JSON.stringify(ids), 3600); } catch (e) {}
+  return ids;
 }
 
 function auth_(req, roles) {

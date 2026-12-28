@@ -43,6 +43,7 @@
   const keep = () => { if (!S.sub) ls.set(dk(), { ans: S.ans, done: S.done, w: S.w }); };
 
   async function paper(id, sk, mode) {
+    AUS.forEach((a) => { try { a.pause(); } catch (e) {} }); AUS.clear();
     const f = testOf(id); if (!f) return home();
     if (!SK[sk]) sk = f.t.sk.find((k) => ok(id, k)) || "rw";
     if ((IS_HS && !f.t.sk.includes(sk)) || !ok(id, sk)) { app.innerHTML = lockBox(id, sk); return; }
@@ -62,15 +63,64 @@
       ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span style="flex:1"></span><button class="btn pri" id="submit">Nộp bài</button><button class="btn ghost" id="redo">↺ Làm lại</button></div>` : ""}`;
     app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => (location.hash = `#${id}?${sk}/${b.dataset.m}`)));
     app.querySelectorAll("[data-aid]").forEach(player);
-    if (S.q.length) { draw(); $("#submit").onclick = submit; $("#redo").onclick = () => { if (!S.sub && Object.keys(S.ans).length && !confirm("Xoá các câu đã làm và làm lại từ đầu?")) return; ls.del(dk()); paper(id, sk, S.mode); }; }
+    if (S.q.length) { draw(); $("#submit").onclick = submit; $("#redo").onclick = () => { if (!S.sub && Object.keys(S.ans).length && !confirm("Xoá các câu đã làm và làm lại từ đầu?")) return; ls.del(dk()); if (S.sub) (S.P.audio || []).forEach((a) => ls.del(lk(a[1]))); paper(id, sk, S.mode); }; }
     window.scrollTo(0, 0);
   }
-  /* File nghe: Google chặn phát thẳng file Drive từ trang khác (403) nên dùng khung phát của Drive. Mở part khác thì khung cũ đóng lại để không phát chồng. */
+  /* File nghe: tải qua máy chủ (thao tác kbAudio, từng đoạn 3 MB) rồi tự phát, KHÔNG cho tua.
+   * Học sinh: Kiểm tra nghe tối đa 2 lần, Luyện tập 3 lần (đếm khi bấm nghe từ đầu; Kiểm tra không có nút dừng). Giáo viên không giới hạn. */
+  const MAXL = { test: 2, luyen: 3 }, blobs = {}, AUS = new Set();
+  const lk = (aid) => `kb-listen:${S.id}:${S.mode}:${aid}`;
+  async function fetchAudio(aid, prog) {
+    if (blobs[aid]) return blobs[aid];
+    let cs = null; try { cs = await caches.open("kb-audio-v1"); const hit = await cs.match("/kb-audio/" + aid); if (hit) return (blobs[aid] = await hit.blob()); } catch (e) { cs = null; }
+    const C = await whenCore(); if (!C || !C.API) throw new Error("Website chưa kết nối máy chủ.");
+    const first = await C.api("kbAudio", { id: aid, part: 0 }), parts = [first.data], n = first.parts; let got = 1; prog(got / n);
+    const rest = []; for (let i = 1; i < n; i++) rest.push(i);
+    const worker = async () => { while (rest.length) { const i = rest.shift(); const r = await C.api("kbAudio", { id: aid, part: i }); parts[i] = r.data; prog(++got / n); } };
+    await Promise.all([worker(), worker(), worker()]);
+    const bin = parts.map((d) => { const s2 = atob(d), u = new Uint8Array(s2.length); for (let i = 0; i < s2.length; i++) u[i] = s2.charCodeAt(i); return u; });
+    const blob = new Blob(bin, { type: first.mime || "audio/mpeg" });
+    try { if (cs) await cs.put("/kb-audio/" + aid, new Response(blob)); } catch (e) {}
+    return (blobs[aid] = blob);
+  }
+  const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   function player(box) {
-    const btn = () => { box.innerHTML = `<button class="load" type="button">▶ Mở file nghe</button>`; $("button", box).onclick = open; };
-    const open = () => { document.querySelectorAll(".pl").forEach((o) => o !== box && o.close && o.close());
-      box.innerHTML = `<iframe src="${prev(box.dataset.aid)}" allow="autoplay" title="File nghe"></iframe>`; box.close = () => { btn(); box.close = null; }; };
-    btn();
+    const aid = box.dataset.aid, max = IS_HS ? MAXL[S.mode] || 3 : 0, canPause = S.mode !== "test" || !IS_HS;
+    let au = null, url = "";
+    const used = () => ls.get(lk(aid), 0);
+    const info = () => (max ? `Đã nghe ${Math.min(used(), max)}/${max} lần` : "Giáo viên: nghe không giới hạn");
+    box.innerHTML = `<div class="ap"><button class="apb" type="button">▶ Nghe</button><div class="apt"><div class="apbar"><i></i></div><div class="apm"><span class="aps">${info()}</span><span class="apc"></span></div></div></div>`;
+    const btn = $(".apb", box), bar = $(".apbar i", box), st = $(".aps", box), clk = $(".apc", box);
+    const sync = () => {
+      const left = !max || used() < max, playing = au && !au.paused && !au.ended;
+      st.textContent = info();
+      if (playing) { btn.textContent = canPause ? "⏸ Dừng" : "🔊 Đang phát…"; btn.disabled = !canPause; }
+      else if (au && au.currentTime > 0 && !au.ended) { btn.textContent = "▶ Nghe tiếp"; btn.disabled = false; }
+      else { btn.textContent = left ? (used() ? "▶ Nghe lại từ đầu" : "▶ Nghe") : "Hết lượt nghe"; btn.disabled = !left; }
+    };
+    btn.onclick = async () => {
+      if (au && !au.paused && !au.ended) { if (canPause) au.pause(); return sync(); }
+      if (au && au.currentTime > 0 && !au.ended) { au.play(); return; }
+      if (max && used() >= max) return sync();
+      if (max && used() && !confirm(`Em còn ${max - used()} lượt nghe. Nghe lại từ đầu?`)) return;
+      if (!au) {
+        btn.disabled = true; btn.textContent = "Đang tải…";
+        try { const b = await fetchAudio(aid, (f) => (btn.textContent = `Đang tải ${Math.round(f * 100)}%`)); url = URL.createObjectURL(b); }
+        catch (e) { st.textContent = "Không tải được file nghe: " + (e.message || e) + " Em bấm lại để thử."; btn.disabled = false; btn.textContent = "↻ Thử lại"; return; }
+        au = new Audio(url); au.preload = "auto";
+        au.ontimeupdate = () => { if (au.duration) bar.style.width = (100 * au.currentTime / au.duration) + "%"; clk.textContent = `${mmss(au.currentTime)} / ${mmss(au.duration)}`; };
+        au.onseeking = () => { if (au._t != null && Math.abs(au.currentTime - au._t) > 1.5) au.currentTime = au._t; };
+        au.addEventListener("timeupdate", () => { if (!au.seeking) au._t = au.currentTime; });
+        au.onplay = au.onpause = sync; au.onended = () => { au._t = 0; au.currentTime = 0; bar.style.width = "0"; sync(); };
+        box._au = au; AUS.add(au);
+      }
+      document.querySelectorAll(".pl").forEach((o) => o !== box && o._au && !o._au.paused && o._au.pause());
+      if (max) ls.set(lk(aid), used() + 1);
+      au._t = 0; au.currentTime = 0;
+      try { await au.play(); } catch (e) { st.textContent = "Trình duyệt chặn phát âm thanh. Em bấm nút Nghe lần nữa."; if (max) ls.set(lk(aid), Math.max(0, used() - 1)); }
+      sync();
+    };
+    sync();
   }
   function rowHtml(q) {
     const sh = shown(q), r = sh && right(q), v = S.ans[q.n];

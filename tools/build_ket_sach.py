@@ -104,7 +104,7 @@ LAY = {"old": {"rw": [("Part 1", "ABCDEFGH", 5), ("Part 2", "ABC", 5), ("Part 3a
 WR = {"old": [{"n": 56, "label": "Part 9 · Viết tin nhắn", "len": "25–35 từ"}],
       "new": [{"n": 31, "label": "Part 6 · Viết email", "len": "từ 25 từ trở lên"}, {"n": 32, "label": "Part 7 · Viết truyện theo tranh", "len": "từ 35 từ trở lên"}]}
 os.makedirs(os.path.join(ROOT, "tests"), exist_ok=True)
-idx = []
+idx = []; AIDS = set()
 for b in BOOKS:
     row = {k: b[k] for k in ("id", "title", "pub", "icon", "note")}; row["tests"] = []
     for i, t in enumerate(b["tests"], 1):
@@ -117,7 +117,8 @@ for b in BOOKS:
                 gs.append({"label": lab, "from": n, "opts": opts, "answers": list(a) if opts else [more(x) for x in a], **({} if opts else {"show": [show(x) for x in a]})}); n += cnt
             papers[sk] = {"pdf": t["pdf"][sk], "groups": gs}
         papers["rw"]["write"] = WR[b["fmt"]]
-        papers["l"]["audio"] = t.get("audio", [])   # [["Part 1","<mã file Drive>"], ...]; trống = học sinh chưa thấy phần nghe
+        papers["l"]["audio"] = t.get("audio", [])
+        AIDS.update(a[1] for a in papers["l"]["audio"])
         papers["s"] = {"pdf": t["pdf"]["s"], **({"all": 1} if t.get("sAll") else {})}
         cf = os.path.join(HERE, "ket_sach_content", f"{b['id']}-{i}.json")   # đề dạng tương tác (gõ lại từ sách, bỏ phần hướng dẫn)
         if os.path.exists(cf):
@@ -128,5 +129,7 @@ for b in BOOKS:
         json.dump({"id": tid, "book": b["id"], "bookTitle": b["title"], "n": i, "note": b["note"], "papers": papers}, open(os.path.join(ROOT, "tests", tid + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         row["tests"].append({"id": tid, "n": i, "sk": [s for s in ("rw", "l", "s") if s != "l" or papers["l"]["audio"]]})
     idx.append(row)
+# Danh sách mã audio được phép phát qua máy chủ (server/Code.gs, thao tác kbAudio)
+json.dump(sorted(AIDS), open(os.path.join(ROOT, "audio-ids.json"), "w"), indent=0)
 json.dump(idx, open(os.path.join(ROOT, "books.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(idx), "sách,", sum(len(b["tests"]) for b in idx), "đề")
