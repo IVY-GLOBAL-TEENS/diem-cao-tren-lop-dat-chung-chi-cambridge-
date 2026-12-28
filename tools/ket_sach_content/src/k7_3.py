@@ -1,0 +1,49 @@
+from mk import *
+T = "ket-7-3"
+rw = [
+O1([["A", "<b>This month only – 60% discount on all pet care magazines</b>"], ["B", "Special offer!<br>Free toy with every box of dog food"], ["C", "Animal World<br>Free parking for customers (Monday – Saturday)"], ["D", "<b>Pete's Pets</b><br>8 a.m. - 6 p.m. weekdays<br>8 a.m. - midday weekends"], ["E", "<b>Wanted – Sales Assistants</b><br>Saturday to Sunday 11 a.m. – 6 p.m.<br>£6 per hour"], ["F", "Japanese goldfish for sale<br>£5 each"], ["G", "ALL CUSTOMERS<br>DURING BUILDING WORK USE SIDE DOOR ONLY"], ["H", "<i>Bags of animal food too heavy? Our staff will carry them for you</i>"]],
+ ["You shouldn't go in through the front entrance of the shop.", "Extra staff are needed here for weekend work.", "Please ask the shop assistants if you need any help.", "You cannot buy a pet here on Saturday or Sunday afternoon.", "These are cheaper at the moment."]),
+O2("Read the sentences about going to a restaurant. <i>Example: Joe and his friends often go to their favourite pizza restaurant in town.</i>", [
+ ("Joe enjoys ______ different dishes on the menu.", ["doing", "trying", "using"]),
+ ("The pizza restaurant is often ______ of people at the weekends.", ["busy", "crowded", "full"]),
+ ("The waiters at the restaurant are really ______ to their customers.", ["fast", "friendly", "careful"]),
+ ("Joe and his friends often share a pizza, so the meal doesn't ______ too much.", ["cost", "spend", "pay"]),
+ ("Joe thinks he would ______ to work in a restaurant when he is older.", ["like", "want", "decide"])]),
+O3a([("The TV's broken!", ["No, certainly not!", "Not too much.", "Not again!"]),
+ ("Does that shop sell chocolate?", ["Yes, I'd like to very much.", "No, I don't think you can.", "Only the expensive kind."]),
+ ("Do you know Raj?", ["Will he mind?", "I'm sure he doesn't.", "Not very well."]),
+ ("I don't speak much French.", ["It's not really enough.", "That won't be a problem.", "I'm afraid I don't want to."]),
+ ("Is everything OK with your meal?", ["The soup's a bit cold.", "How much does it cost?", "Steak, chips and salad please."])]),
+O3b("Complete the conversation. What does Xavier say to Toby?",
+ "<b>Toby:</b> Hi, Xavier. It's Toby here.\n<b>Xavier:</b> <i>(0) D – Hi Toby. How are you?</i>\n<b>Toby:</b> I'm fine, thanks. Listen, do you know about the new guitar lessons at school?\n<b>Xavier:</b> {16}\n<b>Toby:</b> Well, I might, but I'll have to find out the cost of the instrument and lessons first.\n<b>Xavier:</b> {17}\n<b>Toby:</b> Really? Do you know why that is?\n<b>Xavier:</b> {18}\n<b>Toby:</b> That sounds great! I've always wanted to be in a band.\n<b>Xavier:</b> {19}\n<b>Toby:</b> Yes, but I don't think they were very good.\n<b>Xavier:</b> {20}\n<b>Toby:</b> I'm sure you're right!",
+ [["A", "Maybe we'll be better!"], ["B", "Yes. Shall I ask the teacher?"], ["C", "Me too. Wasn't your father in one with his friends?"], ["D", "Hi Toby. How are you?"], ["E", "Yes. Are you going to do them?"], ["F", "My friend Susie is a really good singer."], ["G", "They want to make sure we are interested before we start paying."], ["H", "I think the teacher said they are free the first term."]]),
+O4("Read the article about Erden Eruç, a famous explorer.",
+ "Erden Eruç is Turkish but now lives in Seattle, USA, with his wife Nancy. In July 2012, he completed an amazing 5-year journey, becoming the first person ever to travel all the way around the world with no help from engines or sails. All he used were his own arms and legs, to cycle, row, and walk around the world.\n\nHis plan before beginning the trip was to climb the highest mountain on each of the six continents that he went through. Unfortunately he was only able to climb three of them because of bad weather and money problems.\n\nErden spent a lot of his time on the trip rowing his boat. His journey across the Pacific Ocean took 312 days. Being alone for that much time was not at all easy, but he kept busy by listening to music and studying Spanish. He took dried food with him and had a water machine to make fresh water out of seawater. However, it only worked on sunny days.\n\nErden is sure he will have more adventures one day. But at the moment all he wants to do is rest, think about his trip and spend time with Nancy.",
+ "An Amazing Adventure",
+ ["Erden began his journey around the world in 2012.", "Erden travelled around the world by bike, boat and on foot.", "The plan to climb the mountains was made after Erden started the journey.", "It was difficult for Erden to be by himself for so long while he was rowing.", "Erden already spoke a little Spanish before he began his trip.", "Erden was able to use his water machine every day.", "As soon as he returned, Erden began planning his next adventure."]),
+O5("Read the article about African elephants.",
+ "African elephants are the {0} (largest) land animals on earth. They live together in family groups and move from place {28} place looking for food and water. They do not sleep {29} and can walk an amazing 80km without {30} a rest. Adult elephants eat up to 130kg of food a day. They eat plants of almost any size, from grass to trees.\n\nElephants must have water for cleaning {31} as well as for drinking, {32} they prefer to live as close to rivers and lakes as possible. Female elephants have a baby {33} four years. Other elephants in {34} same group help the females to look after the babies. This shows {35} family groups are very important for these wonderful animals.",
+ "The African Elephant",
+ [["at", "to", "by"], ["much", "more", "most"], ["need", "needed", "needing"], ["themselves", "yourselves", "ourselves"], ["except", "if", "so"], ["every", "all", "each"], ["a", "the", "one"], ["what", "which", "that"]]),
+O6(T, "Read the descriptions of some words about shopping. What is the word for each one? <i>Example: This person works in a shop and can help you find what you need. → assistant</i>",
+ ["This is often made of leather and men keep their money in it.", "You may go here to get some cash before you go shopping.", "If you need medicine, you can buy it at this shop.", "If you are tired after shopping, you can have something to eat or drink here.", "After shopping, you may catch this to go home."]),
+O7(p("Complete the email."),
+ mail("Conny", "Marcia", "Hi Marcia,\n\nDo you remember I wanted {0} (to) invite you, Sasha and John to my new house? Well, {41} about next Saturday evening? We {42} a beautiful garden with lots {43} trees. We may have a barbeque outside {44} it doesn't rain. My mother is {45} really good cook and I {46} going to help her make the food.\n\nAfterwards, {47} don't we watch a film? {48} you bring a DVD with you as I haven't got many here?\n\nJohn's coming {49} bike and Sasha is getting a lift {50} her father. I hope you'll be able to come too.\n\nLet me know soon!\n\nConny")),
+O8("Read the notice and the email. Fill in the information in Paulo's notes.",
+ [box("<b>Liston Sports Centre</b>\nAfter-school swimming lessons 4 p.m. to 5 p.m. daily\n<i>Tom is teaching the over 18s this term so Julie is teaching these classes:</i>\nLevel 1 – Monday · Level 2 – Tuesday · Level 3 – Wednesday · Level 4 – Thursday · Level 5 – Friday\n<b>Prices:</b> Ages 11–14 £65 · Ages 15–18 £85"),
+  mail("Suli", "Paulo", "Thanks for booking our swimming lessons! We were level 3 last term so we'll be level 4 now, and we've both turned 15, which means it's a bit more expensive. Don't forget Lena can't come this time, so there'll be two of us instead of three.")],
+ "Paulo's Notes – Swimming Course (Place: Liston Sports Centre)", ["Time lesson starts: ______ p.m.", "Price: £ ______", "Day", "Name of our teacher", "Number of people"]),
+sec("Part 9", "Câu 56", "Viết email (25–35 từ).", p("Read this email from your English friend Sami."), mail("Sami", "", "Please tell me about the concert next Friday. Where is it? What time does it start? How are we going to get there?"), p("Write an email to Sami and answer the questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["What instrument is Edward learning to play?", "What will Anna have for breakfast today?", "How much is the watch?", "What does Mandy's brother do?", "Who is coming to stay this weekend?"]),
+OL2("Listen to the conversation between Sally and her father about a computer course. How many free places are there on the computer course each day? <i>Example: 0 Monday – D</i>", ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+ [["A", "none"], ["B", "one"], ["C", "two"], ["D", "three"], ["E", "four"], ["F", "five"], ["G", "six"], ["H", "seven"]]),
+OL3("Listen to Stephen talking to Jenny about making some soup. <i>Example: To make the soup, Jenny uses a can of tomatoes.</i>", [
+ ("Jenny was shown how to make the soup by", ["her aunt.", "her friend.", "her mother."]),
+ ("How has Jenny improved the soup?", ["She adds less water.", "She makes it thinner.", "She uses bigger cups."]),
+ ("To make it really good, Jenny adds", ["milk.", "butter.", "cream."]),
+ ("How long does the soup take to make?", ["about 5 minutes", "about 10 minutes", "about 20 minutes"]),
+ ("What will they eat next?", ["fruit cake", "pasta", "lemon chicken"])]),
+OL45("Part 4", 16, "You will hear a boy asking for information about a plant. Listen and complete the notes.", "Plant for Mum – Name of plant: Sweet William", ["Colour of flowers", "Season to see flowers", "Month to put plant outside", "Final size of plant: ______ cm tall", "Price of plant today: £ ______"]),
+OL45("Part 5", 21, "You will hear some information about a day trip. Listen and complete the notes.", "Day trip to the lake – Name of lake: North Lake", ["Travel there by", "Time to meet: ______ p.m.", "Activities: walking and ______", "How much money to take: £ ______", "Meet at end of day at: the ______ Hotel"])]
+save(T, rw, l)
