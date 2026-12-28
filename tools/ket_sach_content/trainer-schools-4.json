@@ -1,0 +1,618 @@
+{
+"rw": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Biển báo nào (A–H) nói điều này? Chọn chữ cái đúng cho mỗi câu.",
+"blocks": [
+{
+"t": "list",
+"items": [
+[
+"A",
+"<b>Heating problems!</b><br>For all science lessons go to room 5A today"
+],
+[
+"B",
+"<i>Note:</i> YEAR 11<br>School disco tickets now on sale (£3)<br><i>Mr Janis</i>"
+],
+[
+"C",
+"<i>Computer Club – first meeting after school this afternoon!</i>"
+],
+[
+"D",
+"For guitar and piano lessons, please speak to Mrs Wantage"
+],
+[
+"E",
+"<b>Parking for teaching staff bikes and cars only!</b>"
+],
+[
+"F",
+"School library books must be returned by 3 p.m. on Fridays"
+],
+[
+"G",
+"Do not leave computers on after lesson has finished"
+],
+[
+"H",
+"These books and magazines must not be taken home after school"
+]
+]
+},
+{
+"t": "q",
+"n": 1,
+"html": "Go and see this person if you want to learn an instrument."
+},
+{
+"t": "q",
+"n": 2,
+"html": "These classes will be in another part of the school this morning."
+},
+{
+"t": "q",
+"n": 3,
+"html": "Computers must be turned off at the end of classes."
+},
+{
+"t": "q",
+"n": 4,
+"html": "There will be a new school activity at the end of lessons today."
+},
+{
+"t": "q",
+"n": 5,
+"html": "You should take these books back to school before the weekend."
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the sentences about a new shop that teenagers will want to visit. <i>Example: A new shop for teenagers has just opened in the town.</i>"
+},
+{
+"t": "q",
+"n": 6,
+"html": "You can ______ lots of exciting games, books, CDs and DVDs there!",
+"opts": {
+"A": "get",
+"B": "give",
+"C": "take"
+}
+},
+{
+"t": "q",
+"n": 7,
+"html": "Lisa and her friend, Kristina, went there ______ Saturday.",
+"opts": {
+"A": "late",
+"B": "left",
+"C": "last"
+}
+},
+{
+"t": "q",
+"n": 8,
+"html": "Lisa bought a fantastic new computer game ______ 'Find the Dragon'.",
+"opts": {
+"A": "said",
+"B": "called",
+"C": "told"
+}
+},
+{
+"t": "q",
+"n": 9,
+"html": "Kristina got a really useful book about ______ the internet.",
+"opts": {
+"A": "doing",
+"B": "putting",
+"C": "using"
+}
+},
+{
+"t": "q",
+"n": 10,
+"html": "Lisa found a great ______ for her brother's birthday – a hip hop CD!",
+"opts": {
+"A": "present",
+"B": "piece",
+"C": "prize"
+}
+}
+]
+},
+{
+"part": "Part 3a",
+"qs": "Câu 11–15",
+"instr": "Hoàn thành năm đoạn hội thoại. Chọn A, B hoặc C.",
+"blocks": [
+{
+"t": "q",
+"n": 11,
+"html": "Did you enjoy doing the school quiz?",
+"opts": {
+"A": "Of course, I will.",
+"B": "What's the matter?",
+"C": "It was lots of fun!"
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "Let's buy this pink purse for Mum!",
+"opts": {
+"A": "Yes, you're right.",
+"B": "Good idea!",
+"C": "I'm fine, thanks."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "How much are those socks, please?",
+"opts": {
+"A": "The white ones?",
+"B": "Do you agree?",
+"C": "How about you?"
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "What was Irene's party like?",
+"opts": {
+"A": "I didn't go to it.",
+"B": "Thanks, that's nice.",
+"C": "I'd like a big cake."
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "Send me a text message tomorrow.",
+"opts": {
+"A": "I phoned him at 7.30.",
+"B": "What's your number?",
+"C": "Thank you, Dad."
+}
+}
+]
+},
+{
+"part": "Part 3b",
+"qs": "Câu 16–20",
+"instr": "Hoàn thành đoạn hội thoại. Chọn chữ cái đúng (A–H) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the telephone conversation between two friends. What does Jim say to Sally?"
+},
+{
+"t": "box",
+"html": "<p><b>Sally:</b> Hi Jim! Are you going to the basketball match on Saturday?<br><b>Jim:</b> <i>(0) C – Why? Are you going?</i><br><b>Sally:</b> I think so, but I don't want to go alone.<br><b>Jim:</b> <span class=\"gap\">16</span><br><b>Sally:</b> Great! Do you know what time it starts?<br><b>Jim:</b> <span class=\"gap\">17</span><br><b>Sally:</b> OK. I'll check the times on the internet.<br><b>Jim:</b> <span class=\"gap\">18</span><br><b>Sally:</b> All right, but I don't know your number.<br><b>Jim:</b> <span class=\"gap\">19</span><br><b>Sally:</b> OK. I'll speak to you later. Why don't you ask Pete to come too?<br><b>Jim:</b> <span class=\"gap\">20</span><br><b>Sally:</b> Really? What a pity!</p>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"I've just got a new mobile. It's 066554, I think!"
+],
+[
+"B",
+"The last one goes at 6.30 in the evening."
+],
+[
+"C",
+"Why? Are you going?"
+],
+[
+"D",
+"Good idea! Then call me, OK?"
+],
+[
+"E",
+"Hey! I'll come with you."
+],
+[
+"F",
+"I think he's playing hockey that afternoon."
+],
+[
+"G",
+"It's usually three o'clock. But we should be there half an hour before that."
+],
+[
+"H",
+"No, I live at 1035, Crystal Avenue now."
+]
+]
+},
+{
+"t": "q",
+"n": 16,
+"html": "Chỗ trống (16)"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Chỗ trống (17)"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Chỗ trống (18)"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Chỗ trống (19)"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Chỗ trống (20)"
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 21–27",
+"instr": "Đọc bài. Mỗi câu là Right (A), Wrong (B) hay Doesn't say (C)?",
+"blocks": [
+{
+"t": "p",
+"html": "Read the magazine article about Tessa Watts' school trip to Canada."
+},
+{
+"t": "box",
+"html": "<p>I had a great time on my adventure trip to Canada. I went with two teachers and all my classmates. I missed my family at first but by the end of the holiday, I didn't want to go home!</p><p>On my favourite day, we went on a really long walk in the mountains. We had to carry all our things in bags on our backs which was hard work but we never got bored because we all chatted the whole time. We had a rock climbing lesson just before our picnic lunch and later that afternoon we arrived at a lake where we camped for the night. Three of the others tried to fish, without success! I helped build the fire instead. The teachers and two of the older students made supper, then we sat in our blankets around the fire and sang songs and made wishes in the dark.</p><p>We decided not to sleep inside the tents, but outdoors because we wanted to look at the stars. Some of the boys made 'bear' noises trying to make us afraid, but we were still laughing at midnight because we were having so much fun. I'll never forget that day.</p>",
+"title": "My trip to Canada by Tessa Watts (14)"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Tessa felt happy on the first day because she was with her family.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 22,
+"html": "It snowed on Tessa's favourite day in the mountains.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 23,
+"html": "Tessa talked a lot with other people on the walk.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 24,
+"html": "After their picnic lunch, the group had a lesson in rock climbing.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 25,
+"html": "Some of the other students caught three fish in the lake.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 26,
+"html": "The group slept outside so they could look up at the sky.",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+},
+{
+"t": "q",
+"n": 27,
+"html": "The boys were very good at making bear noises!",
+"opts": {
+"A": "Right",
+"B": "Wrong",
+"C": "Doesn't say"
+}
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 28–35",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about rice."
+},
+{
+"t": "box",
+"html": "<p>Long ago, Chinese people didn't say, '<span class=\"gap\">0</span> (How) are you?' when they met each other or saw their friends. They said, '<span class=\"gap\">28</span> you eaten your rice today?' Eating rice <span class=\"gap\">29</span> such an important part of daily life in China!</p><p>Rice is still one of the <span class=\"gap\">30</span> important kinds of food in the modern world. Nearly half the people that live on our planet eat <span class=\"gap\">31</span> every day and in some countries, an adult eats more <span class=\"gap\">32</span> 100 kilos of rice each year.</p><p>We think that people first <span class=\"gap\">33</span> rice in India. In China, people began eating rice about 5,000 years ago. Rice wasn't eaten in North America until <span class=\"gap\">34</span> 17th century, but many Americans prefer to eat pasta these days <span class=\"gap\">35</span> only eat about 2 kilos of rice per year.</p>",
+"title": "Rice"
+},
+{
+"t": "q",
+"n": 28,
+"opts": {
+"A": "Did",
+"B": "Have",
+"C": "Were"
+}
+},
+{
+"t": "q",
+"n": 29,
+"opts": {
+"A": "been",
+"B": "was",
+"C": "be"
+}
+},
+{
+"t": "q",
+"n": 30,
+"opts": {
+"A": "most",
+"B": "both",
+"C": "much"
+}
+},
+{
+"t": "q",
+"n": 31,
+"opts": {
+"A": "one",
+"B": "them",
+"C": "it"
+}
+},
+{
+"t": "q",
+"n": 32,
+"opts": {
+"A": "than",
+"B": "with",
+"C": "by"
+}
+},
+{
+"t": "q",
+"n": 33,
+"opts": {
+"A": "grew",
+"B": "grown",
+"C": "grow"
+}
+},
+{
+"t": "q",
+"n": 34,
+"opts": {
+"A": "a",
+"B": "the",
+"C": "this"
+}
+},
+{
+"t": "q",
+"n": 35,
+"opts": {
+"A": "if",
+"B": "because",
+"C": "and"
+}
+}
+]
+},
+{
+"part": "Part 6",
+"qs": "Câu 36–40",
+"instr": "Đọc mô tả và viết từ đúng. Chữ cái đầu đã có sẵn, mỗi gạch là một chữ cái.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the descriptions of some things you might see in a living room. What is the word for each one? <i>Example: You look at this when you want to know the time. → clock</i>"
+},
+{
+"t": "q",
+"n": 36,
+"html": "This is comfortable and it's big enough for three friends to sit on!<br><b class='kblank'>s _ _ _</b>"
+},
+{
+"t": "q",
+"n": 37,
+"html": "You close these at night so people can't see through your window.<br><b class='kblank'>c _ _ _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 38,
+"html": "If you want, you can look in this and see your own face!<br><b class='kblank'>m _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 39,
+"html": "This is usually on the wall and you can put DVDs and books on it.<br><b class='kblank'>s _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 40,
+"html": "You can watch all kinds of interesting programmes on this.<br><b class='kblank'>t _ _ _ _ _ _ _ _ _</b>"
+}
+]
+},
+{
+"part": "Part 7",
+"qs": "Câu 41–50",
+"instr": "Điền MỘT từ vào mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the email."
+},
+{
+"t": "box",
+"html": "<p>Hi Tom!</p><p>Did you have <span class=\"gap\">0</span> (a) good weekend? <span class=\"gap\">41</span> Saturday, my uncle came to see us. He's got a new motorbike! He took me for a ride on <span class=\"gap\">42</span> through the park. <span class=\"gap\">43</span> lot of people were there. I saw Helen, Lucy <span class=\"gap\">44</span> some other friends from school. They looked really surprised when I waved and said 'Hello!' <span class=\"gap\">45</span> them!</p><p>On Sunday morning, I cleaned my bicycle <span class=\"gap\">46</span> it was so dirty. I <span class=\"gap\">47</span> love to buy a new one! Mine's so slow. It needs new tyres <span class=\"gap\">48</span> lights too.</p><p>What <span class=\"gap\">49</span> going to the skate park tomorrow? There's a competition there. Text me <span class=\"gap\">50</span> you want to go!</p><p>Paul</p>",
+"head": "<b>From:</b> Paul &nbsp; <b>To:</b> Tom"
+},
+{
+"t": "q",
+"n": 41,
+"html": "Ô (41)"
+},
+{
+"t": "q",
+"n": 42,
+"html": "Ô (42)"
+},
+{
+"t": "q",
+"n": 43,
+"html": "Ô (43)"
+},
+{
+"t": "q",
+"n": 44,
+"html": "Ô (44)"
+},
+{
+"t": "q",
+"n": 45,
+"html": "Ô (45)"
+},
+{
+"t": "q",
+"n": 46,
+"html": "Ô (46)"
+},
+{
+"t": "q",
+"n": 47,
+"html": "Ô (47)"
+},
+{
+"t": "q",
+"n": 48,
+"html": "Ô (48)"
+},
+{
+"t": "q",
+"n": 49,
+"html": "Ô (49)"
+},
+{
+"t": "q",
+"n": 50,
+"html": "Ô (50)"
+}
+]
+},
+{
+"part": "Part 8",
+"qs": "Câu 51–55",
+"instr": "Đọc các văn bản rồi điền thông tin vào ghi chú.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the notice and the email. Fill in the information in Maria's notes."
+},
+{
+"t": "box",
+"html": "<p><b>Teenage Fashion Show</b><br>this Sunday<br><b>Tentagel Centre</b><br><i>(opposite Grandly underground station)</i><br>Shows at 3.30 p.m. and 5.30 p.m.<br>Adults £5, Students £2.50<br><b>Starting next Wednesday – Film club</b><br><i>for more information ☎ 822043</i></p>"
+},
+{
+"t": "box",
+"html": "<p>Hi Maria!</p><p>I can go to the fashion show this weekend. Mum will take me to the earlier show in the car. Come with me! It's not expensive, because we're still at school, and everyone gets a free T-shirt! They're having a film club there too now! We can find out about that.</p><p>Text me tomorrow on 078112.</p>",
+"head": "<b>From:</b> Linda &nbsp; <b>To:</b> Maria"
+},
+{
+"t": "p",
+"html": "<b>Maria's Notes – Fashion show (Place: Tentagel Centre)</b>"
+},
+{
+"t": "q",
+"n": 51,
+"html": "Day: ______"
+},
+{
+"t": "q",
+"n": 52,
+"html": "Cost: £ ______ each"
+},
+{
+"t": "q",
+"n": 53,
+"html": "Travel there by: ______"
+},
+{
+"t": "q",
+"n": 54,
+"html": "Time show begins: ______ p.m."
+},
+{
+"t": "q",
+"n": 55,
+"html": "Linda's phone number: ______"
+}
+]
+},
+{
+"part": "Part 9",
+"qs": "Câu 56",
+"instr": "Viết email (25–35 từ).",
+"blocks": [
+{
+"t": "p",
+"html": "Read this email from your English friend, Alex."
+},
+{
+"t": "box",
+"html": "<p>Hi!</p><p>Let's go to the sports centre tomorrow. What time can you get there? Where shall we meet in the sports centre? What would you like to do there?</p>",
+"head": "<b>From:</b> Alex &nbsp; <b>To:</b> "
+},
+{
+"t": "p",
+"html": "Write an email to Alex and answer the questions. Write <b>25–35 words</b>."
+},
+{
+"t": "write",
+"n": 56
+}
+]
+}
+],
+"l": null
+}

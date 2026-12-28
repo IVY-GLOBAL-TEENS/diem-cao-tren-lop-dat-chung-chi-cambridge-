@@ -1,0 +1,613 @@
+{
+"rw": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Biển báo nào (A–H) nói điều này? Chọn chữ cái đúng cho mỗi câu.",
+"blocks": [
+{
+"t": "list",
+"items": [
+[
+"A",
+"Students must buy tickets before getting on college bus"
+],
+[
+"B",
+"<b>Forest Park Road</b><br>Drive slowly<br>Cyclists use this path"
+],
+[
+"C",
+"<b>Leon Airport</b><br>Keep your luggage with you at all times"
+],
+[
+"D",
+"<b>Rod's Bikes</b><br>Tyres or brakes repaired while you wait!"
+],
+[
+"E",
+"<b>Remember!</b><br>Keep your return ticket in a safe place"
+],
+[
+"F",
+"<b>Coach station</b><br>City tour leaves from this stop every 45 minutes"
+],
+[
+"G",
+"River Severn – next boat trip 2.15<br><b>Buy tickets here</b>"
+],
+[
+"H",
+"<b>Weekend rail tickets</b><br>discounts for student card holders"
+]
+]
+},
+{
+"t": "q",
+"n": 1,
+"html": "You should not drive fast here because people like to cycle in this place."
+},
+{
+"t": "q",
+"n": 2,
+"html": "Do not leave your suitcases or bags anywhere while you wait for your flight."
+},
+{
+"t": "q",
+"n": 3,
+"html": "If you can show that you're a student, you will pay less for this."
+},
+{
+"t": "q",
+"n": 4,
+"html": "You should not travel on this unless you have already paid for your journey."
+},
+{
+"t": "q",
+"n": 5,
+"html": "You won't have to wait longer than three quarters of an hour to go on this."
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the sentences about Inez and her visit to England. <i>Example: Inez stayed with an English family last summer.</i>"
+},
+{
+"t": "q",
+"n": 6,
+"html": "The house was on the corner of a ______ city street.",
+"opts": {
+"A": "fast",
+"B": "busy",
+"C": "quick"
+}
+},
+{
+"t": "q",
+"n": 7,
+"html": "Inez's room was ______ but it was quite cold.",
+"opts": {
+"A": "lovely",
+"B": "special",
+"C": "well"
+}
+},
+{
+"t": "q",
+"n": 8,
+"html": "She asked for two more ______ to put on her bed.",
+"opts": {
+"A": "curtains",
+"B": "sheets",
+"C": "blankets"
+}
+},
+{
+"t": "q",
+"n": 9,
+"html": "Inez liked ______ off the lights and looking out of her window at the city each night.",
+"opts": {
+"A": "taking",
+"B": "getting",
+"C": "turning"
+}
+},
+{
+"t": "q",
+"n": 10,
+"html": "One evening, the family ______ a party so Inez met all their friends.",
+"opts": {
+"A": "made",
+"B": "had",
+"C": "took"
+}
+}
+]
+},
+{
+"part": "Part 3a",
+"qs": "Câu 11–15",
+"instr": "Hoàn thành năm đoạn hội thoại. Chọn A, B hoặc C.",
+"blocks": [
+{
+"t": "q",
+"n": 11,
+"html": "What was the dinosaur film like?",
+"opts": {
+"A": "It was boring.",
+"B": "A long tail and big teeth.",
+"C": "Yes, I did!"
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "I don't know your email address.",
+"opts": {
+"A": "They're in Castle Street.",
+"B": "How do you do?",
+"C": "I'll give it to you."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "Why don't we go windsurfing today?",
+"opts": {
+"A": "What a great idea!",
+"B": "Yes, we do, don't we?",
+"C": "Thank you very much."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "Shall we buy these earrings for Mum?",
+"opts": {
+"A": "So do I!",
+"B": "How much are they?",
+"C": "She's really pretty!"
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "Sorry! I can't play volleyball with you.",
+"opts": {
+"A": "What a pity!",
+"B": "I'm sorry, I'm late.",
+"C": "I suppose so."
+}
+}
+]
+},
+{
+"part": "Part 3b",
+"qs": "Câu 16–20",
+"instr": "Hoàn thành đoạn hội thoại. Chọn chữ cái đúng (A–H) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the conversation between Linda and her cousin, Vince. They're talking about cooking. What does Vince say?"
+},
+{
+"t": "box",
+"html": "<p><b>Linda:</b> I'm learning to make cakes. Can you cook, Vince?<br><b>Vince:</b> <i>(0) E – I can cook pasta, that's all.</i><br><b>Linda:</b> I can't. How long does that take to cook?<br><b>Vince:</b> <span class=\"gap\">16</span><br><b>Linda:</b> That's quick! And do you have that with tomatoes and cheese? I love that!<br><b>Vince:</b> <span class=\"gap\">17</span><br><b>Linda:</b> That sounds great! Why don't we make a meal for everyone?<br><b>Vince:</b> <span class=\"gap\">18</span><br><b>Linda:</b> Let's do it at your house. How about next Friday?<br><b>Vince:</b> <span class=\"gap\">19</span><br><b>Linda:</b> OK. You do the main course and I'll make a chocolate cake. It'll be fun!<br><b>Vince:</b> <span class=\"gap\">20</span><br><b>Linda:</b> I hope so!</p>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"So do I! But I like it with chicken, eggs and cream too."
+],
+[
+"B",
+"Not long – you boil it in water for about ten minutes."
+],
+[
+"C",
+"Is it? What do you need?"
+],
+[
+"D",
+"Yes, it will. I'll check with Mum, but it'll be OK, I'm sure."
+],
+[
+"E",
+"I can cook pasta, that's all."
+],
+[
+"F",
+"Saturday's better, Linda. Mum has to work on Friday nights."
+],
+[
+"G",
+"No, there'll only be your parents, my parents and Sue."
+],
+[
+"H",
+"That's a great idea. Shall we do that at our house or at your house?"
+]
+]
+},
+{
+"t": "q",
+"n": 16,
+"html": "Chỗ trống (16)"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Chỗ trống (17)"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Chỗ trống (18)"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Chỗ trống (19)"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Chỗ trống (20)"
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 21–27",
+"instr": "Đọc bài rồi chọn đáp án đúng (A, B hoặc C).",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about a boy who became a businessman at 14 and then answer the questions."
+},
+{
+"t": "box",
+"html": "<p>Robbie enjoyed art most at school. He liked maths and music too, but because it was hard for Robbie to spell words correctly or to understand texts, he didn't enjoy being at school. In English, he had lots of problems. So, when Robbie was 12, his parents decided he should leave school and be taught differently at home. There, he learnt about business and working on computers, and spent more time happily studying art, exercising and practising on his violin.</p><p>Robbie's grandmother started teaching him to cook too, which, like his mother and aunt, he really enjoyed doing. One day, she told him her secret way of making jam. Robbie made too much for the family to eat so he took it to other people in his street. He made more and more jam. It tasted so good that his parents' friends started buying it from him. Robbie added all his costs together then decided on a price. Then he made a business plan on the computer with help from his dad. His jam is now sold at a weekly market. It tastes wonderful and it's healthy because Robbie uses grape juice instead of sugar to make it.</p><p>'I'm still only 14 but I'm already a businessman!' Robbie laughs. 'Last week I earned £93 because 87 different customers bought 52 kilos of my jam, and a supermarket wants to sell it too. My career is in jam-making, I think!'</p>",
+"title": "Robbie's first business!"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Robbie had problems in his English lessons because",
+"opts": {
+"A": "he couldn't understand the teacher.",
+"B": "he hated reading.",
+"C": "he couldn't spell very well."
+}
+},
+{
+"t": "q",
+"n": 22,
+"html": "After he was 12, Robbie was taught",
+"opts": {
+"A": "at a different school.",
+"B": "in his own home.",
+"C": "at a business college."
+}
+},
+{
+"t": "q",
+"n": 23,
+"html": "After he left school, Robbie had more time to play",
+"opts": {
+"A": "computer games.",
+"B": "different sports.",
+"C": "an instrument."
+}
+},
+{
+"t": "q",
+"n": 24,
+"html": "Who told Robbie the secret way to make jam?",
+"opts": {
+"A": "his aunt",
+"B": "his grandmother",
+"C": "his mother"
+}
+},
+{
+"t": "q",
+"n": 25,
+"html": "Who did Robbie give the extra jam to?",
+"opts": {
+"A": "his neighbours",
+"B": "his parents",
+"C": "his school friends"
+}
+},
+{
+"t": "q",
+"n": 26,
+"html": "Where can people now buy Robbie's jam?",
+"opts": {
+"A": "online",
+"B": "at a market",
+"C": "from his father's business"
+}
+},
+{
+"t": "q",
+"n": 27,
+"html": "How much jam did Robbie sell last week?",
+"opts": {
+"A": "52 kg",
+"B": "87 kg",
+"C": "93 kg"
+}
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 28–35",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about gold."
+},
+{
+"t": "box",
+"html": "<p>People <span class=\"gap\">0</span> (have) always loved gold because it is beautiful and useful. Gold is a soft, heavy, brilliant yellow metal <span class=\"gap\">28</span> it doesn't change colour in the air or water.</p><p>People have used gold money for hundreds <span class=\"gap\">29</span> years, but people all <span class=\"gap\">30</span> the world wear gold wedding rings too. You can even <span class=\"gap\">31</span> gold in racing-car engines because gold is able to carry electricity.</p><p><span class=\"gap\">32</span> 1880 and 2002 most gold came from South Africa, but now more gold comes from China. People in India buy more gold <span class=\"gap\">33</span> any other nationality.</p><p>One kilo of gold <span class=\"gap\">34</span> about 35,000 dollars at the moment. That's a lot of money! But if you want some gold for free, remember that all the winners in the Olympic Games <span class=\"gap\">35</span> given gold medals. Train hard at school in your sports lessons!</p>",
+"title": "Gold!"
+},
+{
+"t": "q",
+"n": 28,
+"opts": {
+"A": "and",
+"B": "or",
+"C": "after"
+}
+},
+{
+"t": "q",
+"n": 29,
+"opts": {
+"A": "by",
+"B": "of",
+"C": "from"
+}
+},
+{
+"t": "q",
+"n": 30,
+"opts": {
+"A": "above",
+"B": "over",
+"C": "about"
+}
+},
+{
+"t": "q",
+"n": 31,
+"opts": {
+"A": "finds",
+"B": "finding",
+"C": "find"
+}
+},
+{
+"t": "q",
+"n": 32,
+"opts": {
+"A": "Between",
+"B": "Before",
+"C": "Through"
+}
+},
+{
+"t": "q",
+"n": 33,
+"opts": {
+"A": "what",
+"B": "when",
+"C": "than"
+}
+},
+{
+"t": "q",
+"n": 34,
+"opts": {
+"A": "cost",
+"B": "costs",
+"C": "costing"
+}
+},
+{
+"t": "q",
+"n": 35,
+"opts": {
+"A": "be",
+"B": "is",
+"C": "are"
+}
+}
+]
+},
+{
+"part": "Part 6",
+"qs": "Câu 36–40",
+"instr": "Đọc mô tả và viết từ đúng. Chữ cái đầu đã có sẵn, mỗi gạch là một chữ cái.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the descriptions of some things you might see when you travel around a city. What is the word for each one? <i>Example: You can see important sports matches here. → stadium</i>"
+},
+{
+"t": "q",
+"n": 36,
+"html": "These are people who travel to a city and look around it on holiday.<br><b class='kblank'>t _ _ _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 37,
+"html": "People come to learn about history and very old things in this place.<br><b class='kblank'>m _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 38,
+"html": "This building is like a small cathedral.<br><b class='kblank'>c _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 39,
+"html": "People can cross a river if they walk over this.<br><b class='kblank'>b _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 40,
+"html": "People live in these. They are in buildings with lots of floors.<br><b class='kblank'>f _ _ _ _</b>"
+}
+]
+},
+{
+"part": "Part 7",
+"qs": "Câu 41–50",
+"instr": "Điền MỘT từ vào mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the emails."
+},
+{
+"t": "box",
+"html": "<p>Hi Teresa!</p><p>I <span class=\"gap\">0</span> (got) some great news today! I've <span class=\"gap\">41</span> my music test! My teacher gave the diploma to <span class=\"gap\">42</span> this morning.</p><p>I'm really pleased <span class=\"gap\">43</span> now I'll be able to join the advanced class! Do <span class=\"gap\">44</span> study music at college too? Write <span class=\"gap\">45</span> tell me!</p><p>Love from Paula</p>",
+"head": "<b>From:</b> Paula &nbsp; <b>To:</b> Teresa"
+},
+{
+"t": "box",
+"html": "<p>Hello Paula!</p><p>Congratulations! I can <span class=\"gap\">46</span> the guitar, but I'm not good <span class=\"gap\">47</span> it yet. I'm only a beginner. We only listen <span class=\"gap\">48</span> classical music at school this year <span class=\"gap\">49</span> we're going to study world music next year. It'll be fun to find out <span class=\"gap\">50</span> that.</p><p>Bye for now!<br>Teresa</p>",
+"head": "<b>From:</b> Teresa &nbsp; <b>To:</b> Paula"
+},
+{
+"t": "q",
+"n": 41,
+"html": "Ô (41)"
+},
+{
+"t": "q",
+"n": 42,
+"html": "Ô (42)"
+},
+{
+"t": "q",
+"n": 43,
+"html": "Ô (43)"
+},
+{
+"t": "q",
+"n": 44,
+"html": "Ô (44)"
+},
+{
+"t": "q",
+"n": 45,
+"html": "Ô (45)"
+},
+{
+"t": "q",
+"n": 46,
+"html": "Ô (46)"
+},
+{
+"t": "q",
+"n": 47,
+"html": "Ô (47)"
+},
+{
+"t": "q",
+"n": 48,
+"html": "Ô (48)"
+},
+{
+"t": "q",
+"n": 49,
+"html": "Ô (49)"
+},
+{
+"t": "q",
+"n": 50,
+"html": "Ô (50)"
+}
+]
+},
+{
+"part": "Part 8",
+"qs": "Câu 51–55",
+"instr": "Đọc các văn bản rồi điền thông tin vào ghi chú.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the notice and the text message. Fill in the information in Ivan's notes."
+},
+{
+"t": "box",
+"html": "<p><b>CCC Cross-country club</b><br><b>15-kilometre races</b><br>October 7th – under 14s<br>October 14th – 14+<br>Races begin at 9.45 from Forge Farm. Runners arrive by 9.15.<br>Call club secretary by Sept 30th (094577) to enter the race.<br>Barbecue at 12.30. Bring own food (meat, bread, salad, etc.)<br><b>All welcome.</b></p>"
+},
+{
+"t": "box",
+"html": "<p>Hi Ivan<br>My new mobile is 076554. We're too old for the race on 7 Oct, but the other one is OK for us. You bring the bread, I'll bring some burgers. It's only 5 km to the farm so let's cycle there. Meet me at the park gates at 8.45.<br>Ricky</p>"
+},
+{
+"t": "p",
+"html": "<b>Ivan's Notes – CCC race (Race from: Forge Farm)</b>"
+},
+{
+"t": "q",
+"n": 51,
+"html": "Date: ______"
+},
+{
+"t": "q",
+"n": 52,
+"html": "Food I must take: ______"
+},
+{
+"t": "q",
+"n": 53,
+"html": "How long is race: ______ km"
+},
+{
+"t": "q",
+"n": 54,
+"html": "Meet Ricky at: ______ a.m."
+},
+{
+"t": "q",
+"n": 55,
+"html": "CCC phone number: ______"
+}
+]
+},
+{
+"part": "Part 9",
+"qs": "Câu 56",
+"instr": "Viết tin nhắn / ghi chú (25–35 từ).",
+"blocks": [
+{
+"t": "p",
+"html": "You want to visit the science museum soon. Write a message to your English friend, Sam.<br>Say:<br>• where you want to go<br>• which day to go<br>• how you can go to the museum.<br>Write <b>25–35 words</b>."
+},
+{
+"t": "write",
+"n": 56
+}
+]
+}
+],
+"l": null
+}
