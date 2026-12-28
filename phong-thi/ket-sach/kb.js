@@ -154,7 +154,8 @@
   }
   function drawContent() {
     const aud = (lbl) => { const a = (S.P.audio || []).find((x) => x[0] === lbl); return a ? `<div class="aud"><div class="al">🎵 Nghe ${esc(lbl)}</div><div class="pl" data-aid="${a[1]}"></div></div>` : ""; };
-    $("#work").innerHTML = S.P.content.map((sec) => `<section class="box ksec"><div class="ksh"><b>${esc(sec.part)}</b>${sec.qs ? `<span class="muted">${esc(sec.qs)}</span>` : ""}</div>${sec.instr ? `<p class="kin">${sec.instr}</p>` : ""}${S.sk === "l" ? aud(sec.part) : ""}${(sec.blocks || []).map(block).join("")}</section>`).join("")
+    const parts = S.P.content.map((x) => x.part), rest = S.sk === "l" ? (S.P.audio || []).filter((a) => parts.indexOf(a[0]) < 0) : [];
+    $("#work").innerHTML = (rest.length ? `<div class="box kaud-top">${rest.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : "") + S.P.content.map((sec) => `<section class="box ksec"><div class="ksh"><b>${esc(sec.part)}</b>${sec.qs ? `<span class="muted">${esc(sec.qs)}</span>` : ""}</div>${sec.instr ? `<p class="kin">${sec.instr}</p>` : ""}${S.sk === "l" ? aud(sec.part) : ""}${(sec.blocks || []).map(block).join("")}</section>`).join("")
       + (S.sk === "l" && !(S.P.audio || []).length ? `<p class="note">Đề này chưa có file audio.</p>` : "");
     $("#work").querySelectorAll("[data-aid]").forEach(player);
     S.q.forEach(drawRow);

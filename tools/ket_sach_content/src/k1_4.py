@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-1-4"
+rw = [
+O1([["A", "<b>CHILDREN CROSSING</b>"], ["B", "PLEASE PAY HERE"], ["C", "Boil for 1½ hours"], ["D", "WE DO NOT ACCEPT CHEQUES OR CREDIT CARDS"], ["E", "<b>Sorry<br>No Lesson Today</b>"], ["F", "<i>Open Weekdays</i>"], ["G", "<i>Hand Luggage Only</i>"], ["H", "LIFT<br>OUT OF ORDER"]],
+ ["You must use the stairs.", "You can't go to class.", "You should drive carefully.", "You mustn't take your suitcase.", "You must pay in cash."]),
+O2("Read the sentences about going on holiday. <i>Example: Tom put his clothes into a suitcase.</i>", [
+ ("His father and mother were ______ for him in the car.", ["sitting", "staying", "waiting"]),
+ ("It was a long ______ to their hotel by the sea.", ["way", "travel", "road"]),
+ ("When they arrived there, it was getting ______.", ["difficult", "slow", "late"]),
+ ("Their rooms were on the top floor so they ______ the lift.", ["went", "took", "drove"]),
+ ("After supper, they were quite ______ so they went straight to bed.", ["boring", "tired", "hungry"])]),
+O3a([("Excuse me, when does the next train leave?", ["From Platform 4.", "Yesterday.", "In ten minutes."]),
+ ("When can we go to the cinema?", ["I'm free on Saturday.", "I like the cinema.", "I hope you can come."]),
+ ("Have a good holiday.", ["You have.", "You will.", "You too."]),
+ ("How do you like your meat done?", ["I don't like it.", "I like it very much.", "I like it well done."]),
+ ("How do you do?", ["Very well.", "I'm a doctor.", "How do you do?"])]),
+O3b("Complete the conversation. What does David say to the waiter?",
+ "<b>Waiter:</b> Good evening, sir. How can I help you?\n<b>David:</b> <i>(0) B – Good evening. I'd like a table for one.</i>\n<b>Waiter:</b> Certainly, sir. This one by the window?\n<b>David:</b> {16}\n<b>Waiter:</b> And what would you like to eat?\n<b>David:</b> {17}\n<b>Waiter:</b> Spaghetti with meat and tomato sauce is very nice, or there is four-cheese pizza.\n<b>David:</b> {18}\n<b>Waiter:</b> Fine. And would you like anything with it? Garlic bread or ...\n<b>David:</b> {19}\n<b>Waiter:</b> OK. And to drink?\n<b>David:</b> {20}\n<b>Waiter:</b> Yes, certainly. So that's one four-cheese pizza, one green salad and one mineral water. Thank you, sir.",
+ [["A", "Have you got mineral water?"], ["B", "Good evening. I'd like a table for one."], ["C", "How much is it?"], ["D", "What have you got?"], ["E", "I think I'll have the pizza."], ["F", "Can you bring me the menu, please?"], ["G", "Nothing more, thanks. Oh yes, perhaps a green salad."], ["H", "Yes, that's fine."]]),
+O4("Read the article about burglars.",
+ "Most house burglaries happen between 2 p.m. and 6 p.m., say the police.\n\nInspector Ian Saunders told our newspaper that the number of house burglaries has gone up by more than 30% compared with last year. He also said that 67% of burglaries happen when people have gone out and forgotten to close a door or a window.\n\nHe went on to report that night-time burglaries are unusual because families are usually at home at that time. But he said that winter afternoons are the best time for burglars because it is dark and they can't be seen easily. Also many houses are empty at that time, because people are often still at work.\n\nInspector Saunders said that it is a good idea to leave lights on in living rooms and bedrooms when you go on holiday. This will help to keep burglars away. He also asked neighbours to watch the other houses in the street when people are not at home. They should call the police if they see anything strange. 'We will also tell you how to make your house safe,' Inspector Saunders said. 'This kind of help costs nothing.'",
+ "Burglars love the afternoon",
+ ["The number of house burglaries is the same as last year.", "Most burglars are men.", "People sometimes make things easy for burglars.", "The summer is more difficult for burglars.", "Burglars don't usually go to houses with lights on.", "Burglars usually drive cars.", "You have to pay for information from the police."]),
+O5("Read the information about Madame Tussaud's museum in London.",
+ "One very famous place for tourists in London is Madame Tussaud's museum. Here people {0} (can) see figures of famous people made of wax.\n\nMadame Tussaud was born {28} France in 1761. Her uncle, a doctor, {29} wax figures of people. He opened {30} museum of these figures in Paris. Marie helped {31} in his work.\n\nIn 1789, during the French Revolution, Marie {32} sent to prison. Here she had to copy {33} heads of famous people when they were dead, including Queen Marie Antoinette's.\n\nIn 1795, Marie married François Tussaud {34} in 1802 she came to London with her wax figures. Here she opened a museum and her figures can {35} be seen today.",
+ "Madame Tussaud's",
+ [["at", "by", "in"], ["make", "made", "makes"], ["a", "one", "some"], ["her", "him", "them"], ["has", "is", "was"], ["any", "the", "those"], ["and", "because", "when"], ["ever", "still", "yet"]]),
+O6(T, "Read the descriptions of some parts of the body. What is the word for each description? <i>Example: This grows on your head. → hair</i>",
+ ["You have got two of these with five toes on each one.", "You use these for hearing conversation, music and lots of other things.", "If you break one of these, you can't walk.", "You open and close this when you talk.", "If these hurt, you must visit the dentist."]),
+O7(p("Complete the memos."),
+ box("<b>Memo</b> – To: All staff · From: D Brown · Subject: Holidays · Date: 22.2.02\n\nI {0} (am) planning the holidays for next year. Please {41} me when you would like {42} take your holiday. If possible, {43} you give me two dates? Please give me {44} answer by the end {45} the month.\n\nThank you.\nD Brown"),
+ box("<b>Memo</b> – To: D Brown · From: J Green · Subject: Holidays · Date: 23.2.02\n\nCould I take two weeks' holiday {46} July? I'd {47} to take the first two weeks, but if {48} is not possible, the last two weeks will {49} OK. Also, can {50} take three extra days in the first week of December?\nJohn")),
+O8("Read the advertisement for student rooms and the letter from Jane Forrest. Fill in the information on the Application Form.",
+ [box("<b>Can you help?</b>\nWe need rooms for students (maximum 10 km from university)\nRooms needed from <b>30 September</b> or <b>1 January</b>\nSam Byers, Student Rooms Officer\nWest Street, Newcastle"),
+  box("3 Bridge Avenue, Newcastle\nDear Mr Byers,\nMy house is 8 km from the university and has four bedrooms and two bathrooms for students. I am out at work all day, so I can cook breakfast and dinner for them, but not lunch. My rooms are free at the beginning of next year.\nYours,\nJane Forrest")],
+ "University Student Rooms – Application Form (Name: Jane Forrest)", ["Address", "Number of student bedrooms", "How far from University", "Number of meals per day", "Starting date"]),
+O9("You cannot be at the railway station when your father arrives there. Your friend is going to meet him for you. Write a note to your friend.<br>Say:<br>• when your father will arrive<br>• what he looks like<br>• what he will be wearing.<br>Write <b>25–35 words</b>.")]
+l = [
+OL1(T, ["When is the party?", "Where are the glasses?", "How much are the shoes?", "What will the weather be like in the afternoon?", "What time will she take the train?"]),
+OL2("Listen to Teresa talking to Paul about presents for his family. What is she going to buy for each person? <i>Example: 0 Kevin – A</i>", ["Jon", "Ann", "Mother", "Father", "Paul"],
+ [["A", "book"], ["B", "cassette"], ["C", "football"], ["D", "meal"], ["E", "shirt"], ["F", "theatre tickets"], ["G", "tie"], ["H", "video"]]),
+OL3("Listen to Carlos asking for information about a library. <i>Example: The library is closed until Thursday.</i>", [
+ ("What must Carlos take to the library?", ["a student card", "a teacher's letter", "a passport"]),
+ ("How much will it cost Carlos to join?", ["10 euros", "15 euros", "20 euros"]),
+ ("Carlos will get", ["2 library tickets.", "3 library tickets.", "4 library tickets."]),
+ ("On Saturdays, the library opens at", ["10.30 a.m.", "11.00 a.m.", "2.30 p.m."]),
+ ("The library is in", ["Murdoch Street.", "Murdosh Street.", "Murdock Street."])]),
+OL45("Part 4", 16, "You will hear a woman telephoning a garage about her car. Listen and complete the notes.", "Jackson's Garage – Customer's name: Mary Wilson", ["Trouble with car", "Office address: 31 ______ Road", "Customer's phone number", "Time of appointment", "Colour of car"]),
+OL45("Part 5", 21, "You will hear a man talking on the radio. Listen and complete the notes.", "Old School Friends – Please contact: First name: Janet", ["Last name", "Name of school: Green ______ School", "From", "To", "Telephone number"])]
+save(T, rw, l)

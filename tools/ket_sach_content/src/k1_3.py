@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-1-3"
+rw = [
+O1([["A", "<b>TOMATO JUICE</b><br><i>10% extra – FREE</i>"], ["B", "<b>NO RIGHT TURN</b>"], ["C", "Admission: £6.00<br>Schoolchildren, Students and Over-65s: £3.00"], ["D", "Pat's Pizza Place<br>Open 12 noon till late, seven days a week"], ["E", "<b>Beach Umbrellas For Hire</b>"], ["F", "<b>YELLOWBIRD TAXIS</b><br><i>24-hour service</i>"], ["G", "7.30 p.m. – 9.30 p.m.<br>Adult Swimming Only"], ["H", "<b>NO SMOKING SECTION</b>"]],
+ ["You can get a car at any time.", "You pay the same price but you get more.", "In the evening, children may not come in.", "There are two prices for tickets.", "You can buy food here on Sunday."]),
+O2("Read the sentences about going to a restaurant. <i>Example: A new restaurant has just opened near our house.</i>", [
+ ("One day, we decided to go there for a ______.", ["plate", "meal", "dish"]),
+ ("First we telephoned to ______ a table.", ["book", "keep", "take"]),
+ ("The ______ was very long so it was difficult to choose what to eat.", ["advertisement", "programme", "menu"]),
+ ("The food was very ______ so everyone enjoyed it.", ["good", "sweet", "great"]),
+ ("We were pleased when we got the bill because it was quite ______.", ["little", "cheap", "small"])]),
+O3a([("Why don't you ask Sandra?", ["I hope so.", "Never mind.", "That's a good idea."]),
+ ("Congratulations!", ["I'm sorry.", "Thank you.", "What a pity!"]),
+ ("How is your son?", ["Fine, thanks.", "Four months old.", "With his father."]),
+ ("Can I help you?", ["At two o'clock.", "I can help you.", "Yes, please."]),
+ ("I'd like to try those shoes on, please.", ["What size are you?", "Are they black?", "Do you like it?"])]),
+O3b("Complete the telephone conversation. What does Tom say to Maria?",
+ "<b>Maria:</b> Hello, Tom. This is Maria.\n<b>Tom:</b> <i>(0) E – Hi Maria, how are you?</i>\n<b>Maria:</b> Fine. Thank you for the party last night. I had a great time.\n<b>Tom:</b> {16}\n<b>Maria:</b> Tom, did I leave my coat at your house last night?\n<b>Tom:</b> {17}\n<b>Maria:</b> It's green with a black collar.\n<b>Tom:</b> {18}\n<b>Maria:</b> I'm going to work now. Can I come and get it this evening?\n<b>Tom:</b> {19}\n<b>Maria:</b> I'll come at 6.30.\n<b>Tom:</b> {20}\n<b>Maria:</b> OK. Goodbye.",
+ [["A", "Well, two people left their coats behind. What colour is yours?"], ["B", "You'll have to come before 7.15. I'm going out then."], ["C", "Yes, there's a green one here."], ["D", "What time is it?"], ["E", "Hi Maria, how are you?"], ["F", "All right, see you later."], ["G", "It's a beautiful coat, isn't it?"], ["H", "Good. I'm glad you enjoyed it."]]),
+O4("Read the article about the Edinburgh Festival.",
+ "Every year, thousands of people come to Edinburgh, the capital city of Scotland, to be part of the Edinburgh Festival. For three weeks every August and September the city is filled with actors and artists from all over the world. They come to Edinburgh for the biggest arts festival in Britain. During this time the streets of the city are alive with music and dance from early morning until late at night. You can even see artists painting pictures on the streets. One of the best parts of the Festival is the 'Fringe', where students do comedy shows in small halls and cafés.\n\nTens of thousands of tourists come to the Festival to see new films and plays and hear music played by famous musicians. This year, you can see over five hundred performances with actors from more than forty countries.\n\nThe tickets for these performances are quite cheap and it is usually easier to see your favourite star in Edinburgh than it is in London. So come to Edinburgh next summer, but remember it can be difficult to find a room, so why not book your hotel now!",
+ "Visit the Edinburgh Festival!",
+ ["The Edinburgh Festival is a month long.", "The Edinburgh Festival is in October.", "Actors come to the Edinburgh Festival from lots of different countries.", "You can hear music all day.", "More than ten thousand students come to the Edinburgh Festival every year.", "It is expensive to go to the theatre in Edinburgh.", "It is usually more difficult to see famous actors in London than in Edinburgh."]),
+O5("Read the information about rhinos.",
+ "There {0} (are) five different types of rhino in the world today. The Black and White Rhino live in {28} open fields of Africa. The others live in forests in Asia.\n\nAll rhinos have big, heavy bodies. Their skin is very hard and they have very {29} hair. The great body {30} the rhino stands {31} four short legs. Each foot has three toes. They usually walk very {32}, but they can run at 50 kilometres an hour. Rhinos are usually quiet and calm animals, and they only {33} grass and other plants.\n\nA baby rhino weighs 40 kilos when it is born. It has been inside its mother {34} about fifteen months. An adult rhino weighs over 200 kilos and may {35} to be 50 years old.",
+ "The Rhino",
+ [["these", "the", "an"], ["little", "many", "few"], ["to", "of", "for"], ["on", "in", "at"], ["slow", "slower", "slowly"], ["eat", "eats", "ate"], ["since", "during", "for"], ["lives", "living", "live"]]),
+O6(T, "Read the descriptions of some things you can see at the beach. What is the word for each description? <i>Example: You lie on this on the beach. → towel</i>",
+ ["You can have a ride on the water in this.", "You may see these swimming in the water.", "You put these on when the sun is too strong for your eyes.", "People enjoy throwing and catching this.", "You can make this with bread at home and eat it on the beach."]),
+O7(p("Complete this letter."),
+ box("17 Green Street, Camden, London – 29th August 2002\n\nDear John,\nThank you for helping {0} (me) with my English. You are {41} very good teacher. I enjoyed my stay {42} Cambridge.\n\nNow I am staying at my brother's flat. {43} is studying to be a doctor. I will stay {44} him for two weeks and then go home {45} Greece.\n\nI like London very {46}. We {47} to Regents Park by bus yesterday. It {48} very sunny and we had a good time.\n\nTonight, I am {49} to see a film with my brother and some {50} his friends.\n\nI'll write again from Greece.\nBest wishes,\nKostas")),
+O8("Read the advertisement and the letter about the Young People's Camp. Fill in the information on the Application Form.",
+ [box("<b>Young People's Camp</b>\n3–9 August OR 10–16 August\nAges 12–16\n<b>Horse-riding · Swimming · Sports</b>\n<b>Write to:</b> Mrs Smith, Sunnysands Campsite, Westsea"),
+  box("Crow Cottage, Bradley\nDear Mrs Smith,\nWe would like our daughter, Claire, to have a place at the camp at the beginning of August. She is thirteen years old. She likes swimming and playing the piano. Her best friend, Rosie Brown, wants to come to the camp, too.\nLinda and Derek Drake")],
+ "Young People's Camp Application Form (Name: Claire Drake)", ["Age next birthday", "Address", "Hobbies", "Dates", "I would like to be in the same tent as"]),
+sec("Part 9", "Câu 56", "Viết ghi chú (25–35 từ).", p("Read the note from your friend Eric. Write a note to Eric to answer his questions."),
+ box("I'll make the meal tonight.\nWould you like meat or fish?\nWhat vegetables do you want?\nWhat time will you be home?\nBest wishes,\nEric"), p("Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["How does the man travel to Liverpool?", "Which bill has just arrived?", "What will they do tomorrow afternoon?", "How did the man hear about the fire?", "What time did Mr Thompson ring?"]),
+OL2("Listen to Jim and Julie talking at a party. What do the guests want to eat or drink? <i>Example: 0 Kevin – E</i>", ["Barbara", "Paul", "Diana", "Jim", "Julie"],
+ [["A", "coffee"], ["B", "coke"], ["C", "ice-cream"], ["D", "milk"], ["E", "orange juice"], ["F", "sandwich"], ["G", "tea"], ["H", "water"]]),
+OL3("Listen to a man asking for information in a travel agency. <i>Example: You can fly to Buenos Aires three times a week.</i>", [
+ ("The plane leaves at", ["12 a.m.", "2 p.m.", "3 p.m."]),
+ ("The bus station is in", ["Bill Street.", "Hill Street.", "Mill Street."]),
+ ("The journey to the airport takes", ["1 hour 15 minutes.", "1 hour 30 minutes.", "1 hour 45 minutes."]),
+ ("The man's ticket to Buenos Aires will cost", ["£240.", "£300.", "£320."]),
+ ("The coach costs", ["£13.50.", "£14.50.", "£30.50."])]),
+OL45("Part 4", 16, "You will hear a girl talking about her brother, Toni. Listen and complete the notes.", "Toni's had an accident. (He's hurt his: leg)", ["Name of hospital", "Room", "Floor", "Visiting hours: 4 p.m. to ______ every day", "Please take"]),
+OL45("Part 5", 21, "You will hear some information about a farm. Listen and complete the notes.", "PARK FARM – To see: Farm Animals · Closes at: 5 p.m.", ["Food in: ______ Cat Tea Room", "Opens at", "Family ticket costs: £ ______", "Don't bring", "Not far from"])]
+save(T, rw, l)

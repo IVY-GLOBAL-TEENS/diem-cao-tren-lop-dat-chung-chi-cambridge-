@@ -77,3 +77,13 @@ def O8(intro, texts, notes_title, labels):
     return sec("Part 8", "Câu 51–55", "Đọc các văn bản rồi điền thông tin vào ghi chú.", p(intro), *texts, p(f"<b>{notes_title}</b>"), *[q(51 + i, l if "______" in l else f"{l}: ______") for i, l in enumerate(labels)])
 def O9(task):
     return sec("Part 9", "Câu 56", "Viết tin nhắn / ghi chú (25–35 từ).", p(task), write(56))
+
+# ---------- Listening format KET cũ ----------
+def OL1(tid, stems, intro="You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation."):
+    return sec("Part 1", "Câu 1–5", "Nghe và chọn tranh đúng (A, B hoặc C) cho mỗi câu hỏi.", p(intro), *[q(i + 1, s, img=f"{tid}/l1-{i + 1}.jpg") for i, s in enumerate(stems)])
+def OL2(intro, people, opts, head=("PEOPLE", "")):
+    return sec("Part 2", "Câu 6–10", "Nghe và chọn chữ cái (A–H) cho mỗi người / mục.", p(intro), lst(opts), *[q(6 + i, x) for i, x in enumerate(people)])
+def OL3(intro, items):
+    return sec("Part 3", "Câu 11–15", "Nghe và chọn đáp án đúng (A, B hoặc C).", p(intro), *[q(11 + i, s, abc(*o)) for i, (s, o) in enumerate(items)])
+def OL45(part, start, intro, title, labels):
+    return sec(part, f"Câu {start}–{start + 4}", "Nghe và điền thông tin vào chỗ trống.", p(intro), p(f"<b>{title}</b>"), *[q(start + i, l if "______" in l else f"{l}: ______") for i, l in enumerate(labels)])
