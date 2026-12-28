@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-5-4"
+rw = [
+O1([["A", "JULES FOURNIER PLAYS CLASSICAL GUITAR<br>Students half price"], ["B", "The ABC cinema closes for two weeks today for repairs"], ["C", "<b>SUMMERTOWN SCHOOL</b><br>NO TICKETS LEFT FOR NEXT WEEK'S CONCERT"], ["D", "<b>NEW THEATRE RESTAURANT</b><br>Meals half price today only"], ["E", "<b>Music Shop</b><br>Closed for lunch"], ["F", "Piano and guitar courses at City College<br>Beginners welcome"], ["G", "MUSIC STORE<br>Low prices on latest CDs<br>Next two weeks only"], ["H", "<i>Please do not take any food or drink into theatre</i>"]],
+ ["You cannot come here tomorrow.", "If you want to play music well, you can study here.", "You will have to pay more if you come to this place tomorrow.", "You can get cheaper tickets if you are at college.", "You can buy music more cheaply here for a short time."]),
+O2("Read the sentences about horse-riding lessons. <i>Example: Sam has horse-riding lessons every Saturday morning.</i>", [
+ ("Sam ______ to ride when he was seven years old.", ["knew", "practised", "learnt"]),
+ ("He has to wear a special riding hat to keep himself ______.", ["safe", "careful", "sure"]),
+ ("Sam got first ______ at a riding competition last week.", ["time", "race", "prize"]),
+ ("He ______ that one day he will have his own horse.", ["wants", "hopes", "likes"]),
+ ("Sam is doing a Saturday job to try to ______ enough money to buy his own horse.", ["earn", "pay", "spend"])]),
+O3a([("It's too cold today.", ["It's all day.", "It will be warmer tomorrow.", "No, I don't like it."]),
+ ("Have you seen John?", ["He's just gone out.", "I don't mind where.", "He's happy to do that."]),
+ ("Please tell Liz I'll call her again this evening.", ["I haven't called her.", "I'll leave a note.", "I don't know."]),
+ ("Can you all give me your homework now?", ["Not since Friday.", "It's easier than mine.", "I've only done one page."]),
+ ("You're looking really well.", ["Never mind.", "Do you think so?", "It doesn't matter."])]),
+O3b("Complete the conversation in a shop. What does Tanya say to the shop assistant?",
+ "<b>Assistant:</b> Good afternoon. Can I help you?\n<b>Tanya:</b> <i>(0) H – Yes, I'm looking for a ski hat.</i>\n<b>Assistant:</b> We've only got two left. Would you like to try them on?\n<b>Tanya:</b> {16}\n<b>Assistant:</b> I agree, but it's too small for you. What about this one?\n<b>Tanya:</b> {17}\n<b>Assistant:</b> That's a pity. That's all the ski hats we've got.\n<b>Tanya:</b> {18}\n<b>Assistant:</b> There's one near the chemist's.\n<b>Tanya:</b> {19}\n<b>Assistant:</b> That's right. If they haven't got any, try the sports shop on Harrey Street.\n<b>Tanya:</b> {20}\n<b>Assistant:</b> You're welcome. Goodbye.",
+ [["A", "Thanks. This one's a nice colour."], ["B", "Is there another shop that sells them?"], ["C", "I'll do that. Thanks a lot."], ["D", "I'm not sure how to get there."], ["E", "I don't think it will look right with my red ski jacket."], ["F", "Have you got a bigger one?"], ["G", "Is it on the ground floor of the shopping centre, by the entrance?"], ["H", "Yes, I'm looking for a ski hat."]]),
+O4("Read the article about Indian films.",
+ "'Bollywood', which is the name of the film industry in Mumbai, India, makes almost 1,000 films a year. Since making its first film in 1913, Bollywood has made over 29,000 films. This is a much higher number than the USA and means it is the biggest film industry in the world. Most Indians like watching films better than any other free-time activity and ten million of them go to the cinema every day. Bollywood films tell romantic love stories, and singing and dancing are an important part of every film. Indian films are also enjoyed outside India. Last year, Bollywood made over $500 million by selling its films to other countries.\n\nIndian actors make more films each year than American actors in Hollywood, but they are not paid as much. This is why most Bollywood films only cost about $2 million to make. A Hollywood film is never made for under $5 million.\n\nMost Bollywood actors are young. They work hard but only for a few years. Amitabh Bachchan, who some people say is India's greatest actor, is different. He has been the star of more than 140 films during an acting career of almost 40 years.",
+ "Bollywood",
+ ["Since 1913, Bollywood has made just under 29,000 films.", "A lot more films are made in India than in the USA.", "Going to the cinema is most Indians' favourite hobby.", "Bollywood spends a lot of money on advertisements to sell its films.", "Films are cheaper to make in Bollywood than in Hollywood.", "Most Bollywood actors work in films until they are quite old.", "Many young Indian actors would like to work with the Bollywood star Amitabh Bachchan."]),
+O5("Read the article about buildings.",
+ "People {0} (have) always made buildings. We need houses to keep us warm and dry and we build stadiums {28} we can watch football matches and pop concerts. We use {29} buildings, like museums, to keep beautiful things in.\n\n{30} people work together on a building. The architect decides how the building is going to look and draws pictures that show people his or her ideas. Engineers make sure the building will {31} strong and safe. Then, the workers carefully build {32}.\n\nThe Sydney Opera House is a famous modern building with a lovely roof. But the building is beautiful from {33} side, not only from the top. There is also a famous roof on the Olympic Stadium {34} Munich. This interesting building looks like a tent that is {35} of glass.",
+ "Buildings",
+ [["or", "but", "so"], ["other", "each", "another"], ["Much", "More", "Many"], ["be", "was", "been"], ["them", "it", "her"], ["some", "every", "both"], ["in", "on", "from"], ["made", "make", "making"]]),
+O6(T, "Read the descriptions of some words for jobs. What is the word for each one? <i>Example: You go to see this person if you are ill. → doctor</i>",
+ ["This person lives in the countryside where he grows food and keeps animals.", "If you have a problem with your car, this person can repair it.", "This person writes for a newspaper.", "You speak to this person when you ask for a meal in a restaurant.", "This person uses a camera in his work."]),
+O7(p("Complete the letter."),
+ box("Dear Keira,\nThank you {0} (for) your letter. I had my first day {41} my new school today. A girl {42} Nicole looked after me and showed me {43} my classrooms were. She is very nice and I {44} going to visit her this weekend.\n\nMy favourite lesson today was Maths and I was happy because I knew more {45} the other girls. I also played hockey for {46} first time. I really enjoyed it.\n\nMost of the teachers seem friendly but I'm afraid {47} the head teacher. No one likes {48} because he shouts {49} lot.\n\nI must go now because I have {50} do my homework.\nHester")),
+O8("Read the advertisement and the email. Fill in the information in Nina's notes.",
+ [box("<b>EUROPA RESTAURANT</b>\nItalian food: Monday – Tuesday\nGreek food: Wednesday – Sunday\n35 seats\nOpen 7 p.m. – midnight\nDinner – £25 per person (£20 for groups of ten or more)"),
+  mail("Susie", "Nina", "It's Bella's birthday next week. What about Europa Restaurant for her birthday party? Can you book a table for eighteen of us?\n\nShe prefers Italian food to Greek food and she's not free on Monday so let's go there next Tuesday. 7 p.m. is early, so say half past when you phone.\n\nThanks.")],
+ "Nina's notes – Book table for Bella's party (Restaurant: Europa)", ["Day", "Type of food wanted", "Time: ______ p.m.", "Number of people", "Price per person: £ ______"]),
+sec("Part 9", "Câu 56", "Viết ghi chú (25–35 từ).", p("Read this note from your friend, Sarah."),
+ box("Yes, I would like to play tennis this evening.\nWhat time shall we meet at your house? How are we going to get to the sports centre? What do I need to wear?"), p("Write a note to Sarah and answer her questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["What are the boys going to do?", "Which tent does the girl choose?", "Which one is Ruth's bike?", "What does Sarah's dad do?", "Which picture is the woman asking about?"]),
+OL2("Listen to Kerri talking to a friend about her new room. Where do they decide to put her things? <i>Example: 0 computer – D</i>", ["books", "plant", "lamp", "pillow", "toy bear"],
+ [["A", "bed"], ["B", "big cupboard"], ["C", "small cupboard"], ["D", "desk"], ["E", "floor"], ["F", "shelf"], ["G", "sofa"], ["H", "table"]]),
+OL3("Listen to Jim talking to Sarah about things to take on holiday. <i>Example: Last month, Jim went to Austria.</i>", [
+ ("Where did Jim buy his walking shoes?", ["at the market", "in a supermarket", "in a shoe shop"]),
+ ("The shoes cost Jim", ["£20.", "£48.", "£68."]),
+ ("Jim says Sarah should take", ["a jacket.", "a sweater.", "a sun hat."]),
+ ("How many T-shirts should Sarah take?", ["one", "five", "seven"]),
+ ("Sarah should take her phone because she may want to", ["phone the hotel.", "phone home.", "phone for help."])]),
+OL45("Part 4", 16, "You will hear Sally asking a friend about some homework. Listen and complete the notes.", "Homework – Subject: Biology", ["Name of book", "Written by: Martin ______", "Read: pages ______", "Learn about", "Finish by"]),
+OL45("Part 5", 21, "You will hear some information on the radio about a summer music school. Listen and complete the notes.", "Summer music school – Place: Arts Centre", ["Starting date: ______ July", "Learn to play: piano, guitar, ______", "Classes start at: ______ a.m.", "Cost of classes: £ ______ a day", "Phone number"])]
+save(T, rw, l)
