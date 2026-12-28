@@ -102,7 +102,9 @@ function doPost(e) {
   const fn = ACTIONS[req.action];
   if (!fn) return json_({ ok: false, error: 'Không rõ thao tác: ' + req.action });
   const lock = LockService.getScriptLock();
-  const NOLOCK = { kbAudio: 1, upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1, regradeShadow: 1, aiTick: 1 };
+  const NOLOCK = { kbAudio: 1, upStart: 1, upChunk: 1, ping: 1, selfTest: 1, shadowScore: 1, regradeShadow: 1, aiTick: 1,
+    // thao tác chỉ đọc: không xếp hàng chờ khoá, để trang lớp/bảng điểm không báo "Thời gian chờ khóa" khi có nhiều bài nộp cùng lúc
+    check: 1, me: 1, pull: 1, weekly: 1, unitScores: 1, unitScoresAI: 1, dash: 1, attendance: 1, speechStatus: 1, stories: 1, assignments: 1, webDetail: 1, submissionImg: 1 };
   try {
     if (!NOLOCK[req.action]) lock.waitLock(20000);
     const out = fn(req) || {};
@@ -611,7 +613,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 19 }; },
+  ping() { return { version: 20 }; },
 
   /** Bài nghe Kho đề KET theo sách: trả từng đoạn file Drive (base64) để trang tự phát, không cho tua.
    *  Chỉ phát các mã có trong phong-thi/ket-sach/audio-ids.json trên GitHub. */
