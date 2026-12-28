@@ -1,0 +1,49 @@
+from mk import *
+T = "ket-7-1"
+rw = [
+O1([["A", "Star Cinema<br>New staff member wanted to work evenings"], ["B", "<u>This way to staff car park</u><br>No exit for cinema customers"], ["C", "Booked online by credit card?<br>Collect tickets from machine near entrance"], ["D", "<b>Special Offer!</b><br>Teenagers – ask staff about discounts on tickets"], ["E", "<u>Children's film</u><br>No tickets left for 11 a.m. show – afternoon show only"], ["F", "Cash only when paying for sweets"], ["G", "<b>Snack bar</b><br>Food available from 3 p.m. weekends and 5 p.m. weekdays"], ["H", "Children under 12 may only see this film with an adult."]],
+ ["Teenagers can go in here alone.", "Get your tickets here if you've already paid to see the film.", "This place doesn't open in the mornings.", "You can only use this door if you work here.", "You can't use a credit card here."]),
+O2("Read the sentences about travelling by plane. <i>Example: Richard often travels to Canada to visit his family.</i>", [
+ ("The airport gets very ______ at weekends, so Richard travels during the week when it's quieter.", ["busy", "strong", "heavy"]),
+ ("Richard ______ has a coffee when he arrives at the airport.", ["already", "once", "usually"]),
+ ("Richard ______ looking around the shops before he gets on the plane.", ["hopes", "enjoys", "wants"]),
+ ("Richard hates it when there's a ______, as he likes to arrive on time.", ["difference", "moment", "delay"]),
+ ("Richard often watches films during the flight, or ______ to the person next to him.", ["says", "tells", "talks"])]),
+O3a([("We've just missed the 3 p.m. train.", ["Shall I get it?", "In about an hour.", "Then let's get the next one."]),
+ ("Do you want to come to the shops with us?", ["That would be great.", "I don't mind it.", "Not very often."]),
+ ("I haven't finished packing my suitcase yet.", ["I'll take you on holiday.", "When did it happen?", "Well, hurry up then."]),
+ ("My sister's just had a baby!", ["How lovely!", "I'd love to!", "Yes, she does!"]),
+ ("Is that Shelley in the blue coat?", ["This is Amanda speaking.", "She doesn't want to.", "I think it may be."])]),
+O3b("Complete the conversation. What does Ben say to his mother?",
+ "<b>Mother:</b> So, Ben, did you enjoy your first day back at school?\n<b>Ben:</b> <i>(0) D – Yes, it was fine. We've got some great new teachers.</i>\n<b>Mother:</b> Oh, that's good. Are there any new students?\n<b>Ben:</b> {16}\n<b>Mother:</b> Really? Do you think you'll be friends?\n<b>Ben:</b> {17}\n<b>Mother:</b> Why don't you invite him to go at the weekend instead?\n<b>Ben:</b> {18}\n<b>Mother:</b> I'm sure I can find time for that.\n<b>Ben:</b> {19}\n<b>Mother:</b> Good idea. Now, have you got any homework?\n<b>Ben:</b> {20}\n<b>Mother:</b> I'd prefer you to do your homework now, please.",
+ [["A", "Maybe. I'm going to ask if he wants to go swimming with me tomorrow."], ["B", "Yes, it's too easy for me."], ["C", "Alright. Will you be able to drive us?"], ["D", "Yes, it was fine. We've got some great new teachers."], ["E", "Just a little. Can I watch TV first?"], ["F", "Where shall I meet him?"], ["G", "Just one. We sat next to each other."], ["H", "I'll see what he thinks tomorrow then."]]),
+O4("Read the article about a young racing driver.",
+ "Jann Mardenborough has loved cars since he was given a toy one as a baby. He loved them so much that when he was eight his father took him to a place where children race small cars called karts. Staff at the kart centre told Jann he drove so well, he might one day become a racing driver. Unfortunately, the kart centre closed soon afterwards, and there wasn't another one near enough to his home that he could get to.\n\nAs he couldn't race karts any more, Jann decided to try computer racing games. After lots of practice, he became very good. However, he never told his parents what he was doing. Then, one day, when he was 18, he told them that he was one of the top ten winners of a computer racing competition. They were very surprised. His prize was to drive a real car in a race against the other nine top players.\n\nIt was Jann's first time in a racing car, but, amazingly, he won the race! The prize this time was a free course to learn to be a racing driver. He did really well, and has found a job driving in a racing team.",
+ "Jann Mardenborough",
+ ["When he was a child, workers at the kart centre said Jann was a good driver.", "Jann stopped racing karts because he became bored with it.", "Jann was good at computer racing games immediately.", "Jann played computer racing games with school friends.", "Jann told his parents about the computer competition after it ended.", "The people Jann raced against were from different countries.", "Jann's parents had to pay for his driving course."]),
+O5("Read the article about the history of chocolate.",
+ "The history of chocolate began {0} (over) three and a half thousand years ago. At that time, people in the Americas {28} as the Mayans and the Aztecs grew the beans and made chocolate drinks {29} them. Around 1500, Christopher Columbus took cocoa beans to Europe, and chocolate drinks {30} became popular in Spain. However, it wasn't until nearly 100 years {31} that people started drinking chocolate in {32} parts of Europe.\n\nIn 1657, a Frenchman opened the first chocolate house in London. The drink was expensive, so only rich people {33} enjoy it. Chocolate continued to become more popular, {34} it wasn't until 1847 that the first modern chocolate bar was {35}. Now chocolate is available everywhere, and we also eat it in foods like cakes, biscuits and sweets.",
+ "The History of Chocolate",
+ [["such", "most", "much"], ["by", "in", "from"], ["soon", "ever", "already"], ["late", "later", "latest"], ["both", "other", "every"], ["must", "need", "could"], ["but", "because", "when"], ["making", "make", "made"]]),
+O6(T, "Read the descriptions of some words about spending time outdoors. What is the word for each one? <i>Example: You can do this activity in the sea or in a pool. → swimming</i>",
+ ["This is by the sea and you can lie here in the sun.", "You sleep in a tent when you do this activity.", "You take this meal with you and eat it outside.", "This place has grass and trees and people go there to enjoy being outside.", "You play this sport with a racket and ball."]),
+O7(p("Complete the letter."),
+ box("Dear Aunt Fabienne,\nMum asked {0} (me) to let you know that I arrived home okay. I enjoyed travelling back {41} train, and I was surprised that {42} only took me three hours to get home. Thank you very {43} for looking after me {44} I was in France. I'm going back to school {45} week. My French is a lot better {46} it was before, so I hope my marks will improve!\n\nI {47} like to keep practising French and I'm looking {48} a pen friend. I thought of your friend's son Elian. We can send emails once a week. Let me know {49} you think.\n\nI {50} we can see each other soon.\n\nDaniel")),
+O8("Read the advertisement and the email. Fill in the information in Martina's notes.",
+ [box("<b><i>Starlight Dance Studio</i></b>\nNew term starts June 30th\n<b>Hip-Hop</b>: Wednesday or Saturday, 10 a.m. or 4 p.m.\n<b>Jazz Dance</b>: Sunday or Thursday, 11 a.m. or 5 p.m.\nMornings: £7 · Afternoons: £9"),
+  mail("Nicole", "Martina", "Martina, dance classes start again soon. We did Jazz Dance last term, so let's try Hip-Hop. I can't do weekdays because of work, and I'd prefer a morning class. Afternoon classes are more expensive anyway. Let's go by car, as it's not easy to get there by bus.")],
+ "Martina's Notes – Dance classes with Nicole (Where: Starlight Dance Studio)", ["Type of dance", "Day of my class", "Time of class", "Travel there by", "Each class costs"]),
+sec("Part 9", "Câu 56", "Viết email (25–35 từ).", p("Read this email from your friend, Jem."), mail("Jem", "", "I heard you lost your school bag yesterday. Where did you last see it? What does it look like? What was in it?"), p("Write an email to Jem and answer the questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["Which T-shirt does the woman buy?", "When is the girl's swimming lesson next week?", "Which bus stop does the woman need?", "Which is the man's raincoat?", "Which is the office manager?"]),
+OL2("Listen to Amy and James talking about planning a birthday party. What job is each person going to do? <i>Example: 0 Chris – F</i>", ["Amy", "James", "Claire", "Tom", "Jane"],
+ [["A", "book the room"], ["B", "buy a present"], ["C", "buy party food"], ["D", "get drinks"], ["E", "invite guests"], ["F", "make cake"], ["G", "plan the music"], ["H", "put up balloons"]]),
+OL3("Listen to Jessica talking to Frank about a dance class. <i>Example: The class starts at 8 p.m.</i>", [
+ ("The class takes", ["half an hour.", "three quarters of an hour.", "an hour."]),
+ ("What doesn't Frank need to take?", ["trainers", "sports clothes", "drink"]),
+ ("The teacher needs to know", ["if people are beginners.", "how fit people are.", "people's age."]),
+ ("The normal price of classes is", ["£5.", "£6.", "£8."]),
+ ("They will meet", ["at Jessica's house.", "at college.", "in the café."])]),
+OL45("Part 4", 16, "You will hear a woman asking about a tour of a castle. Listen and complete the notes.", "Castle Tours – Time of first tour: 10 a.m.", ["Tour takes: ______ minutes", "Price of a family ticket: £ ______", "Ticket includes: soft drink or ______", "Name of gardens", "What to see in gardens: 800-year-old ______"]),
+OL45("Part 5", 21, "You will hear someone talking on the radio about a cooking programme. Listen and complete the notes.", "New cooking programme – Name of programme: Cooking for Beginners", ["Day of programme", "Start time: ______ p.m.", "Total number of shows", "Things to cook: cakes, main courses and ______", "Date of first programme"])]
+save(T, rw, l)
