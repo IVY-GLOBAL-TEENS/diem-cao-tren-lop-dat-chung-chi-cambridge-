@@ -1,0 +1,867 @@
+{
+"rw": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Biển báo nào (A–H) nói điều này? Chọn chữ cái đúng cho mỗi câu.",
+"blocks": [
+{
+"t": "list",
+"items": [
+[
+"A",
+"<b>KEEP IN FRIDGE</b>"
+],
+[
+"B",
+"Door locked at midnight – ask for key before going out."
+],
+[
+"C",
+"<b>SOUP AND HOT PIES ONLY</b>"
+],
+[
+"D",
+"TICKETS FOR OASIS CONCERT ON SALE HERE<br><i>from 8 p.m.</i>"
+],
+[
+"E",
+"ALL THIS WEEK<br>BUY 5<br>GET 1 FREE"
+],
+[
+"F",
+"<b>NO ANIMALS IN RESTAURANT</b>"
+],
+[
+"G",
+"ALL TICKETS SOLD"
+],
+[
+"H",
+"<b>USE BY 19 JULY</b>"
+]
+]
+},
+{
+"t": "q",
+"n": 1,
+"html": "These are cheaper if you buy several of them."
+},
+{
+"t": "q",
+"n": 2,
+"html": "You can't get many different meals here."
+},
+{
+"t": "q",
+"n": 3,
+"html": "Put this in a cold place."
+},
+{
+"t": "q",
+"n": 4,
+"html": "You are too late to get a seat for this show."
+},
+{
+"t": "q",
+"n": 5,
+"html": "This place is not open all night."
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the sentences about Lisa and her friend, Jane. <i>Example: Lisa called her friend Jane on the phone.</i>"
+},
+{
+"t": "q",
+"n": 6,
+"html": "'Let's get a video and ______ it at my house this evening,' she said.",
+"opts": {
+"A": "look",
+"B": "watch",
+"C": "listen"
+}
+},
+{
+"t": "q",
+"n": 7,
+"html": "'That's a great ______!' said Jane. 'I've got nothing else to do.'",
+"opts": {
+"A": "pity",
+"B": "thing",
+"C": "idea"
+}
+},
+{
+"t": "q",
+"n": 8,
+"html": "They went to the video shop and ______ a film with their favourite actor in it.",
+"opts": {
+"A": "chose",
+"B": "decided",
+"C": "thought"
+}
+},
+{
+"t": "q",
+"n": 9,
+"html": "Then they bought some ______ of cola to drink and a big bag of sweets.",
+"opts": {
+"A": "plates",
+"B": "cups",
+"C": "cans"
+}
+},
+{
+"t": "q",
+"n": 10,
+"html": "They took everything back to Lisa's house and ______ the film together.",
+"opts": {
+"A": "enjoyed",
+"B": "laughed",
+"C": "liked"
+}
+}
+]
+},
+{
+"part": "Part 3a",
+"qs": "Câu 11–15",
+"instr": "Hoàn thành năm đoạn hội thoại. Chọn A, B hoặc C.",
+"blocks": [
+{
+"t": "q",
+"n": 11,
+"html": "Let's walk to the park.",
+"opts": {
+"A": "All right.",
+"B": "I think so.",
+"C": "I'm sorry."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "When did you arrive?",
+"opts": {
+"A": "Tomorrow.",
+"B": "Yesterday.",
+"C": "For two days."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "Shall I open the window?",
+"opts": {
+"A": "Yes, I shall.",
+"B": "Yes, you will.",
+"C": "Yes, please."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "I got a letter from Paul this morning.",
+"opts": {
+"A": "I'm afraid not.",
+"B": "That's nice.",
+"C": "He's fine."
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "How's your sister?",
+"opts": {
+"A": "She's Jane.",
+"B": "She's at school.",
+"C": "She's very well."
+}
+}
+]
+},
+{
+"part": "Part 3b",
+"qs": "Câu 16–20",
+"instr": "Hoàn thành đoạn hội thoại. Chọn chữ cái đúng (A–H) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete the conversation. What does the tourist say to the shop assistant?"
+},
+{
+"t": "box",
+"html": "<p><b>Assistant:</b> Good morning. Can I help you?<br><b>Tourist:</b> <i>(0) D – Yes, please. I'd like a book about London.</i><br><b>Assistant:</b> For children or adults?<br><b>Tourist:</b> <span class=\"gap\">16</span><br><b>Assistant:</b> A lot of tourists buy this one.<br><b>Tourist:</b> <span class=\"gap\">17</span><br><b>Assistant:</b> What about this one with fewer pages?<br><b>Tourist:</b> <span class=\"gap\">18</span><br><b>Assistant:</b> The hardback is £8, and the paperback £3.50.<br><b>Tourist:</b> <span class=\"gap\">19</span><br><b>Assistant:</b> Fine. Shall I put it in a bag for you?<br><b>Tourist:</b> <span class=\"gap\">20</span><br><b>Assistant:</b> Here you are. Thank you.<br><b>Tourist:</b> Thanks. Goodbye.</p>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"I'll take the cheaper one."
+],
+[
+"B",
+"Oh, it's for me. I want a guide book."
+],
+[
+"C",
+"I haven't got any children."
+],
+[
+"D",
+"Yes, please. I'd like a book about London."
+],
+[
+"E",
+"No, thank you. I want to use it now."
+],
+[
+"F",
+"That's very heavy. Have you got a smaller one?"
+],
+[
+"G",
+"Is it a good book?"
+],
+[
+"H",
+"That looks better. How much is it?"
+]
+]
+},
+{
+"t": "q",
+"n": 16,
+"html": "Chỗ trống (16)"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Chỗ trống (17)"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Chỗ trống (18)"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Chỗ trống (19)"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Chỗ trống (20)"
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 21–27",
+"instr": "Đọc bài rồi chọn đáp án đúng (A, B hoặc C).",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about a young woman and then answer the questions."
+},
+{
+"t": "box",
+"html": "<p>Rebecca Stevens was the first woman to climb Mount Everest. Before she went up the highest mountain in the world, she was a journalist and lived in a small flat in south London.</p><p>In 1993, Rebecca left her job and her family and travelled to Asia with some other climbers. She found that life on Everest is hard. 'You must carry everything on your back,' she explained, 'so you can only take things that you will need. You can't wash on the mountain, and in the end I didn't even take a toothbrush. I am usually a clean person but there is no water, only snow. Water is very heavy so you only take enough to drink!'</p><p>When Rebecca reached the top of Mount Everest on May 17 1993, it was the best moment of her life. Suddenly she became famous.</p><p>Now she has written a book about the trip and people often ask her to talk about it. She has a new job too, on a science programme on television.</p><p>Rebecca is well known today and she has more money, but she still lives in the little flat in south London among her pictures and books about mountains!</p>",
+"title": "Rebecca Stevens"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Before Rebecca climbed Everest, she worked for",
+"opts": {
+"A": "a bookshop.",
+"B": "a newspaper.",
+"C": "a travel agent."
+}
+},
+{
+"t": "q",
+"n": 22,
+"html": "Rebecca went to Everest",
+"opts": {
+"A": "with her family.",
+"B": "with a climbing group.",
+"C": "without anyone."
+}
+},
+{
+"t": "q",
+"n": 23,
+"html": "Rebecca didn't take much luggage because she",
+"opts": {
+"A": "didn't have many things.",
+"B": "had a bad back.",
+"C": "had to carry it herself."
+}
+},
+{
+"t": "q",
+"n": 24,
+"html": "Rebecca didn't wash on Everest because",
+"opts": {
+"A": "it was too cold.",
+"B": "there was not enough water.",
+"C": "she is a dirty person."
+}
+},
+{
+"t": "q",
+"n": 25,
+"html": "Rebecca carried water for",
+"opts": {
+"A": "drinking.",
+"B": "cooking.",
+"C": "cleaning her teeth."
+}
+},
+{
+"t": "q",
+"n": 26,
+"html": "Rebecca became famous when she",
+"opts": {
+"A": "got to the highest place in the world.",
+"B": "wrote a book about her trip.",
+"C": "was on a television programme."
+}
+},
+{
+"t": "q",
+"n": 27,
+"html": "After her trip, Rebecca",
+"opts": {
+"A": "earned the same money.",
+"B": "stayed in the same flat.",
+"C": "did the same job."
+}
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 28–35",
+"instr": "Chọn từ đúng nhất (A, B hoặc C) cho mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the article about the ostrich."
+},
+{
+"t": "box",
+"html": "<p>The ostrich is the <span class=\"gap\">0</span> (largest) bird in the world, and an adult can be more <span class=\"gap\">28</span> 90 kilos. Most wild ostriches live <span class=\"gap\">29</span> southern Africa, but there are only a <span class=\"gap\">30</span> of them left. Like all birds, ostriches have wings, <span class=\"gap\">31</span> they cannot fly. They use <span class=\"gap\">32</span> wings to help them turn when they are running. Ostriches can run very fast, from 65 to 90 kilometres <span class=\"gap\">33</span> hour, so it is very difficult <span class=\"gap\">34</span> other animals to catch them.</p><p>Baby ostriches are the same size as chickens and take about 3 years to become adults. Ostriches <span class=\"gap\">35</span> plants and can live for many days without water.</p>",
+"title": "The Ostrich"
+},
+{
+"t": "q",
+"n": 28,
+"opts": {
+"A": "than",
+"B": "of",
+"C": "like"
+}
+},
+{
+"t": "q",
+"n": 29,
+"opts": {
+"A": "on",
+"B": "in",
+"C": "at"
+}
+},
+{
+"t": "q",
+"n": 30,
+"opts": {
+"A": "few",
+"B": "little",
+"C": "lot"
+}
+},
+{
+"t": "q",
+"n": 31,
+"opts": {
+"A": "or",
+"B": "and",
+"C": "but"
+}
+},
+{
+"t": "q",
+"n": 32,
+"opts": {
+"A": "them",
+"B": "their",
+"C": "its"
+}
+},
+{
+"t": "q",
+"n": 33,
+"opts": {
+"A": "a",
+"B": "an",
+"C": "one"
+}
+},
+{
+"t": "q",
+"n": 34,
+"opts": {
+"A": "for",
+"B": "to",
+"C": "by"
+}
+},
+{
+"t": "q",
+"n": 35,
+"opts": {
+"A": "ate",
+"B": "eats",
+"C": "eat"
+}
+}
+]
+},
+{
+"part": "Part 6",
+"qs": "Câu 36–40",
+"instr": "Đọc mô tả và viết từ đúng. Chữ cái đầu đã có sẵn, mỗi gạch là một chữ cái.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the descriptions of some things you can find in a house. What is the word for each description? <i>Example: You sleep in this at night. → bed</i>"
+},
+{
+"t": "q",
+"n": 36,
+"html": "People sit round this to eat their meals.<br><b class='kblank'>t _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 37,
+"html": "You can keep your clothes in this.<br><b class='kblank'>c _ _ _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 38,
+"html": "You wash yourself with soap and water in this.<br><b class='kblank'>s _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 39,
+"html": "You look through this to see outside.<br><b class='kblank'>w _ _ _ _ _</b>"
+},
+{
+"t": "q",
+"n": 40,
+"html": "People often put books or flowers on this.<br><b class='kblank'>s _ _ _ _</b>"
+}
+]
+},
+{
+"part": "Part 7",
+"qs": "Câu 41–50",
+"instr": "Điền MỘT từ vào mỗi chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "Complete these letters."
+},
+{
+"t": "box",
+"html": "<p>Dear Jacqueline,<br>Would you <span class=\"gap\">0</span> (like) to come <span class=\"gap\">41</span> the cinema <span class=\"gap\">42</span> me after school today? We can go to see <i>Pocahontas</i> at the ABC cinema. The film starts <span class=\"gap\">43</span> 6 o'clock. Shall <span class=\"gap\">44</span> meet outside the cinema?<br>Love,<br>Isabella</p>"
+},
+{
+"t": "box",
+"html": "<p>Dear Isabella,<br>I am very sorry but I can't go to the cinema <span class=\"gap\">45</span> evening. My mother has <span class=\"gap\">46</span> work, and I <span class=\"gap\">47</span> going to cook dinner.<br>Why don't you <span class=\"gap\">48</span> Karen to go? I hope <span class=\"gap\">49</span> like the film. You can tell me <span class=\"gap\">50</span> it tomorrow.<br>Love,<br>Jacqueline</p>"
+},
+{
+"t": "q",
+"n": 41,
+"html": "Ô (41)"
+},
+{
+"t": "q",
+"n": 42,
+"html": "Ô (42)"
+},
+{
+"t": "q",
+"n": 43,
+"html": "Ô (43)"
+},
+{
+"t": "q",
+"n": 44,
+"html": "Ô (44)"
+},
+{
+"t": "q",
+"n": 45,
+"html": "Ô (45)"
+},
+{
+"t": "q",
+"n": 46,
+"html": "Ô (46)"
+},
+{
+"t": "q",
+"n": 47,
+"html": "Ô (47)"
+},
+{
+"t": "q",
+"n": 48,
+"html": "Ô (48)"
+},
+{
+"t": "q",
+"n": 49,
+"html": "Ô (49)"
+},
+{
+"t": "q",
+"n": 50,
+"html": "Ô (50)"
+}
+]
+},
+{
+"part": "Part 8",
+"qs": "Câu 51–55",
+"instr": "Đọc các văn bản rồi điền thông tin vào ghi chú.",
+"blocks": [
+{
+"t": "p",
+"html": "Read the letter and the information about Mr Ando, who is staying at a hotel in Leeds. Fill in the Hotel Registration Form."
+},
+{
+"t": "box",
+"html": "<p>Grange Hotel, Leeds – Sunday 14 April<br>Dear Joe,<br>We like Oxford and I love my job there. We're renting a nice house at 23 Mount Road. We arrived in Leeds yesterday and will go back to Oxford tomorrow. I am here for a meeting and my wife, Keiko, has come too. She has a job as a teacher in Oxford. We will return to Japan next year.<br>Yours,<br>Toshi</p>"
+},
+{
+"t": "box",
+"html": "<p><b>OXFORD WORLD COMPUTERS</b><br><b>Toshi Ando</b><br>Engineer<br>Date and place of birth: 12.03.76, Tokyo, Japan<br>Married, no children</p>"
+},
+{
+"t": "p",
+"html": "<b>Hotel Registration Form (Name: Toshi Ando)</b>"
+},
+{
+"t": "q",
+"n": 51,
+"html": "UK address: ______"
+},
+{
+"t": "q",
+"n": 52,
+"html": "Nationality: ______"
+},
+{
+"t": "q",
+"n": 53,
+"html": "Occupation: ______"
+},
+{
+"t": "q",
+"n": 54,
+"html": "Name of wife/husband: ______"
+},
+{
+"t": "q",
+"n": 55,
+"html": "Leaving date: ______"
+}
+]
+},
+{
+"part": "Part 9",
+"qs": "Câu 56",
+"instr": "Viết tin nhắn / ghi chú (25–35 từ).",
+"blocks": [
+{
+"t": "p",
+"html": "You are going to have a party. Write a note to a friend:<br>• <b>Ask</b> your friend to come.<br>• <b>Say when</b> and <b>where</b> the party is.<br>Write <b>25–35 words</b>."
+},
+{
+"t": "write",
+"n": 56
+}
+]
+}
+],
+"l": [
+{
+"part": "Part 1",
+"qs": "Câu 1–5",
+"instr": "Nghe và chọn tranh đúng (A, B hoặc C) cho mỗi câu hỏi.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear five short conversations. You will hear each conversation twice. There is one question for each conversation."
+},
+{
+"t": "q",
+"n": 1,
+"html": "Where's the sports centre?",
+"img": "ket-2-3/l1-1.jpg"
+},
+{
+"t": "q",
+"n": 2,
+"html": "How much petrol does the woman want?",
+"img": "ket-2-3/l1-2.jpg"
+},
+{
+"t": "q",
+"n": 3,
+"html": "Which table do they buy?",
+"img": "ket-2-3/l1-3.jpg"
+},
+{
+"t": "q",
+"n": 4,
+"html": "What time does the class start?",
+"img": "ket-2-3/l1-4.jpg"
+},
+{
+"t": "q",
+"n": 5,
+"html": "What was the weather like on Emma's holiday?",
+"img": "ket-2-3/l1-5.jpg"
+}
+]
+},
+{
+"part": "Part 2",
+"qs": "Câu 6–10",
+"instr": "Nghe và chọn chữ cái (A–H) cho mỗi người / mục.",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to Jane talking to a friend about some clothes that she has bought for her holiday. What colours are her clothes? <i>Example: 0 shirt – H</i>"
+},
+{
+"t": "list",
+"items": [
+[
+"A",
+"black"
+],
+[
+"B",
+"blue"
+],
+[
+"C",
+"brown"
+],
+[
+"D",
+"green"
+],
+[
+"E",
+"grey"
+],
+[
+"F",
+"orange"
+],
+[
+"G",
+"red"
+],
+[
+"H",
+"white"
+]
+]
+},
+{
+"t": "q",
+"n": 6,
+"html": "dress"
+},
+{
+"t": "q",
+"n": 7,
+"html": "jacket"
+},
+{
+"t": "q",
+"n": 8,
+"html": "sweater"
+},
+{
+"t": "q",
+"n": 9,
+"html": "coat"
+},
+{
+"t": "q",
+"n": 10,
+"html": "shoes"
+}
+]
+},
+{
+"part": "Part 3",
+"qs": "Câu 11–15",
+"instr": "Nghe và chọn đáp án đúng (A, B hoặc C).",
+"blocks": [
+{
+"t": "p",
+"html": "Listen to Mrs Lee talking to her secretary about her business trip. <i>Example: Mrs Lee will leave on Saturday.</i>"
+},
+{
+"t": "q",
+"n": 11,
+"html": "Mrs Lee's plane goes at",
+"opts": {
+"A": "8 a.m.",
+"B": "10 a.m.",
+"C": "11 a.m."
+}
+},
+{
+"t": "q",
+"n": 12,
+"html": "She is going to",
+"opts": {
+"A": "Amsterdam.",
+"B": "Frankfurt.",
+"C": "London."
+}
+},
+{
+"t": "q",
+"n": 13,
+"html": "First she will go to",
+"opts": {
+"A": "a factory.",
+"B": "an office.",
+"C": "a hotel."
+}
+},
+{
+"t": "q",
+"n": 14,
+"html": "She will have dinner in",
+"opts": {
+"A": "a restaurant.",
+"B": "her hotel.",
+"C": "someone's house."
+}
+},
+{
+"t": "q",
+"n": 15,
+"html": "The next morning she will travel by",
+"opts": {
+"A": "plane.",
+"B": "train.",
+"C": "car."
+}
+}
+]
+},
+{
+"part": "Part 4",
+"qs": "Câu 16–20",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear a man asking for some information about a language school. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>School of Italian Studies – Length of courses: 6 or 9 months · Monday to Friday: 8 a.m. to 7 p.m.</b>"
+},
+{
+"t": "q",
+"n": 16,
+"html": "Next course begins on: ______"
+},
+{
+"t": "q",
+"n": 17,
+"html": "Number of students in each class: ______"
+},
+{
+"t": "q",
+"n": 18,
+"html": "Cost of coursebook: £ ______"
+},
+{
+"t": "q",
+"n": 19,
+"html": "Saturday: from ______"
+},
+{
+"t": "q",
+"n": 20,
+"html": "Nearest underground station: ______"
+}
+]
+},
+{
+"part": "Part 5",
+"qs": "Câu 21–25",
+"instr": "Nghe và điền thông tin vào chỗ trống.",
+"blocks": [
+{
+"t": "p",
+"html": "You will hear a man talking about a day trip. Listen and complete the notes."
+},
+{
+"t": "p",
+"html": "<b>DAY TRIP – Leave: 9.30 a.m. · We will stop at three places:</b>"
+},
+{
+"t": "q",
+"n": 21,
+"html": "Trip will take: ______ hours"
+},
+{
+"t": "q",
+"n": 22,
+"html": "Stop 1: ______"
+},
+{
+"t": "q",
+"n": 23,
+"html": "Stop 2: ______ at 1 o'clock"
+},
+{
+"t": "q",
+"n": 24,
+"html": "Stop 3: ______"
+},
+{
+"t": "q",
+"n": 25,
+"html": "Take your: ______"
+}
+]
+}
+]
+}
