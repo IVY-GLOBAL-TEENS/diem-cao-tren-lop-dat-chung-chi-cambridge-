@@ -1,0 +1,50 @@
+from mk import *
+T = "ket-4-4"
+rw = [
+O1([["A", "<b>STUDENT LIBRARY</b><br>Return books to shelves after use"], ["B", "<b>All flights half price<br>(weekdays only)</b>"], ["C", "<b>THURSDAY 8 PM</b><br>MARTIN BANKS WILL READ FROM HIS LATEST BOOK"], ["D", "<b><i>Only take small bags into the library</i></b>"], ["E", "LANGUAGE CLUB<br>English Conversation: 1–2 pm Fridays<br>— Bring sandwiches! —"], ["F", "<i>Dictionary found. Phone Simon on 529164 to get it back.</i>"], ["G", "<b><i>CITY AIRPORT</i></b><br>DO NOT LEAVE YOUR LUGGAGE UNATTENDED"], ["H", "CONCERT TICKET OFFICE<br>CLOSED FOR LUNCH<br>24-HOUR BOOKING LINE: 0845 388420"]],
+ ["You can listen to a writer here one evening this week.", "If you have lost a book, call this number.", "Always keep your bags with you.", "When you have finished reading, put back all the books.", "You can eat lunch during this meeting."]),
+O2("Read the sentences about going to a concert. <i>Example: I went to a pop concert with some friends last Friday.</i>", [
+ ("I finished my classes at 5 and went home to ______ ready for the concert.", ["get", "come", "put"]),
+ ("I spent half an hour ______ for the tickets.", ["finding", "keeping", "looking"]),
+ ("The concert started at 8 and I didn't want to arrive ______ for the first band.", ["slowly", "late", "soon"]),
+ ("The music was very ______ so I had to shout to my friends.", ["loud", "bright", "strong"]),
+ ("I ______ an excellent time at the concert.", ["had", "made", "did"])]),
+O3a([("I don't think I can come to the concert.", ["What time will you arrive?", "Are you sure you can't?", "Do you think you can?"]),
+ ("Let's have supper now.", ["You aren't eating.", "There aren't any.", "Bill isn't here yet."]),
+ ("Have you shut the windows?", ["I'll just check.", "You don't remember.", "It isn't open."]),
+ ("My street is too noisy.", ["That's a pity!", "Do you like it?", "Be careful!"]),
+ ("Can I speak to John, please?", ["Speaking.", "It doesn't matter.", "How are you?"])]),
+O3b("Complete the conversation between two friends. What does Helen say to Amy?",
+ "<b>Amy:</b> Helen, you went to university, didn't you? Can I ask you something?\n<b>Helen:</b> <i>(0) C – Of course you can. What's the problem?</i>\n<b>Amy:</b> I can't decide what subject to study at university.\n<b>Helen:</b> {16}\n<b>Amy:</b> I always do well in chemistry exams.\n<b>Helen:</b> {17}\n<b>Amy:</b> I don't agree. I don't like it. What I really enjoy studying is history.\n<b>Helen:</b> {18}\n<b>Amy:</b> Yes. They all say I should choose the subject I enjoy the most.\n<b>Helen:</b> {19}\n<b>Amy:</b> Well, Dad wants me to do business studies so I can earn a lot like you!\n<b>Helen:</b> {20}\n<b>Amy:</b> So I should choose history then!",
+ [["A", "I don't like history much."], ["B", "What about your parents?"], ["C", "Of course you can. What's the problem?"], ["D", "Well, that's an interesting and useful science subject."], ["E", "Where will you study?"], ["F", "I agree, money is quite important but I think your teachers are right."], ["G", "Have you talked to your teachers about it?"], ["H", "Which subject are you best at?"]]),
+O4("Read the article about Corryvale Farm.",
+ "Corryvale Farm is in the west of England. Stephen and Jenny Blackler keep cows and chickens and sell milk and eggs. But most of their money comes from Jenny's sheep.\n\nShe has 50 sheep and each one has enough wool for six sweaters. Every six months, Stephen cuts this wool off the sheep so they won't get too warm. Five years ago, Jenny made some sweaters with the wool and tried to sell them at country markets. But it was summer and the weather was hot so people didn't want to buy sweaters. She then made some socks. Everybody loved them because they were cheap, strong and easy to wash.\n\nThat's how Jenny's business started. At first she made the socks at home, but soon she had thousands of customers so she had to send the wool to a factory, where all the socks are now made on machines. There are six colours, five sizes for all ages, and different socks for walkers, sportsmen and skiers. Jenny is busiest at Christmas because Corryvale socks are a favourite present. On the walls of Jenny's office, there are lots of letters from happy customers all over the world.",
+ "Corryvale Farm",
+ ["Jenny only gets wool from her sheep once a year.", "It took Jenny a long time to make the sweaters.", "Jenny couldn't sell the sweaters because it was the wrong time of year.", "Jenny decided that socks were easier to make than sweaters.", "Corryvale socks are still made on the farm.", "You can't buy Corryvale socks for children.", "People from many different countries buy Corryvale socks."]),
+O5("Read the article about the Globe Theatre.",
+ "Visiting the theatre in London 400 years {0} (ago) was very different from visiting a modern theatre. The building was round, {28} was no roof, and people got cold and wet {29} the weather was bad. The queen loved {30} to the Globe Theatre, by the River Thames, to see the plays of William Shakespeare. All the actors at that time {31} men. The visitors ate, talked to {32} friends, walked about during the show, and {33} people even threw things at the actors!\n\nToday, it is still possible to visit the Globe Theatre. A new theatre stands in the same place {34} the river. You can enjoy a Shakespeare play there or just learn {35} life in the seventeenth century.",
+ "The Globe Theatre",
+ [["there", "here", "it"], ["that", "if", "so"], ["go", "going", "went"], ["were", "was", "are"], ["those", "his", "their"], ["any", "every", "some"], ["near", "next", "at"], ["to", "for", "about"]]),
+O6(T, "Read the descriptions of some food and drink words. What is the word for each one? <i>Example: You need this to cut up meat. → knife</i>",
+ ["Soup is usually put in this.", "A carrot or an onion is an example of this.", "If you eat in a restaurant, this person brings your food to you.", "You can drink the juice of this yellow fruit, but it isn't sweet.", "To make chips, you cut up potatoes, put them in oil and do this."]),
+O7(p("Complete this letter."),
+ box("Dear Jeff,\nI'm having a good holiday {0} (in) Australia. When we arrived two weeks {41} the weather was bad and {42} was cold. Now the weather is better and we go to the beach {43} day.\n\nThis week we {44} staying in Sydney but {45} week we went to the Great Barrier Reef. Because {46} water was so warm, I loved swimming there. The fish were all different {47}: red, yellow, purple! Australia {48} very beautiful. We don't want {49} come home!\n\nSee you at the end {50} September.\nSue")),
+O8("Read the advertisement for a book and the e-mail. Fill in the information on the order form.",
+ [box("<b>A BOY'S LIFE</b>\nby Mick Blake\n£12.99 · NEW"),
+  mail("Jane Usher", "Ron Baker", "Can you get Mick Blake's new book for me? I think it costs £15. I can't remember what it's called. I liked his other book, 'Football Families'.\n\nI'm going to go on holiday on 20th December so I want it by the 19th.\n\nIf there's a problem, phone me at work (922769) or in the evening, at home (765541).\n\nThanks.\nJane Usher")],
+ "Book Order Form (Customer's name: Jane Usher)", ["Daytime phone number", "Name of book", "Name of writer", "Price: £ ______", "Date needed by"]),
+sec("Part 9", "Câu 56", "Viết ghi chú (25–35 từ).", p("Read this note from your friend, Ally."),
+ box("Sorry I couldn't come to your birthday party.\nWhat did you do at the party? Who was there? What presents did you get?\nAlly"), p("Write a note to Ally and answer her questions. Write <b>25–35 words</b>."), write(56))]
+l = [
+OL1(T, ["How much is the car?", "What's Elena going to take to the party?", "Where will Susan buy her eggs?", "What time does the film begin?", "How will the man travel to London?"]),
+OL2("Listen to Sarah talking to a friend about a sports centre. What is the problem with the different things at the sports centre? <i>Example: 0 T-shirt – A</i>", ["swimming pool", "car park", "café", "football club", "tennis lessons"],
+ [["A", "big"], ["B", "cold"], ["C", "dirty"], ["D", "expensive"], ["E", "hot"], ["F", "late"], ["G", "noisy"], ["H", "small"]]),
+OL3("Listen to Philip talking to a friend about his photography course. <i>Example: Where does Philip do the photography classes? → City College</i>", [
+ ("What time do the photography classes begin?", ["5.15 p.m.", "6.00 p.m.", "6.45 p.m."]),
+ ("How much does Philip pay for the photography course?", ["£55", "£75", "£95"]),
+ ("Philip's happy with the course because he's", ["learning about famous photographers.", "using a new camera.", "getting better at photography."]),
+ ("Philip thinks it's easy to take photographs of", ["trees.", "animals.", "children."]),
+ ("After the course, Philip will", ["buy a new camera.", "get a job in photography.", "make photography his hobby."])]),
+OL45("Part 4", 16, "You will hear a man asking for information about the Westwood English School. Listen and complete the notes.", "WESTWOOD ENGLISH SCHOOL – Evening classes on: Thursday", ["Next course starts on: 22 ______", "Speaking class with: Miss ______", "Cost for 12 classes: £ ______", "Address: ______ Fitzroy Square", "School is next to the"]),
+OL45("Part 5", 21, "You will hear some information about Finchester Zoo. Listen and complete the notes.", "Finchester Zoo – Closed on: Monday", ["Closing time in summer: ______ p.m.", "Meeting place for tour", "At 2 p.m., see: ______ eat their food", "Zoo shop sells: books and ______", "Child's ticket costs: £ ______"])]
+save(T, rw, l)
