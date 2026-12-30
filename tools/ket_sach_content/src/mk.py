@@ -43,9 +43,12 @@ def W7(tid): return sec("Part 7", "Câu 32", "Nhìn ba bức tranh. Viết câu 
 import json as _json
 REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
 def KEY(tid, k="rw"):
-    d = _json.load(open(f"{REPO}/phong-thi/ket-sach/tests/{tid}.json", encoding="utf-8"))
+    # đáp án nằm ngoài repo: <IVY_PRIVATE>/ket_sach_keys.json (sinh bởi tools/build_ket_sach.py)
+    import os
+    priv = os.environ.get("IVY_PRIVATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "ivy-private"))
+    d = _json.load(open(os.path.join(priv, "ket_sach_keys.json"), encoding="utf-8"))
     out = {}
-    for g in d["papers"][k]["groups"]:
+    for g in d[tid][k]:
         for i, a in enumerate(g["answers"]): out[g["from"] + i] = a
     return out
 def blanks(ans):

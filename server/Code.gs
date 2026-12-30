@@ -22,6 +22,7 @@ const SHEETS = {
   asg: ['BaiTap', ['id', 'lop', 'tieu_de', 'link', 'ngay', 'han', 'ghi_chu', 'nguoi_giao', 'luc', 'kieu', 'khoa', 'che_do', 'anh_hd', 'gio']],
   sub: ['NopBai', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'anh', 'ghi_chu', 'luc', 'tep', 'bai_viet', 'diem', 'nhan_xet', 'cham_luc', 'tra_lai', 'tra_luc', 'nop_dau']],
   unit: ['DiemUnit', ['id', 'lop', 'unit', 'ma', 'ho_ten', 'tv', 'np', 'nghe', 'doc', 'nguoi_nhap', 'luc']],
+  kbx: ['ThiKET', ['id', 'bai', 'ma', 'de', 'phan', 'loai', 'khoa', 'so', 'luc']], // giờ bắt đầu làm bài Kiểm tra, số lần nghe (đề KET theo sách)
   web: ['KetQuaWeb', ['id', 'bai', 'ma', 'ho_ten', 'lop', 'phan', 'tieu_de', 'diem', 'dung', 'tong', 'so_phan', 'lan', 'cao_nhat', 'luc', 'chi_tiet', 'luc_dau', 'ai_luc']],
 };
 const BONUS_MAX = 10; // tối đa sao cho 1 lần thưởng / 1 em
@@ -613,14 +614,15 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 21 }; },
+  ping() { return { version: 22 }; },
 
   /** Bài nghe Kho đề KET theo sách: trả từng đoạn file Drive (base64) để trang tự phát, không cho tua.
    *  Chỉ phát các mã có trong phong-thi/ket-sach/audio-ids.json trên GitHub. */
   kbAudio(req) {
-    auth_(req, ['hs', 'gv', 'ql', 'cv']);
+    const who = auth_(req, ['hs', 'gv', 'ql', 'cv']);
     const id = String(req.id || '');
     if (!/^[\w-]{20,80}$/.test(id) || kbAudioIds_().indexOf(id) < 0) fail_('File nghe không có trong kho đề.');
+    if (who.vai_tro === 'hs' && !CacheService.getScriptCache().get('kbl:' + who.ma + ':' + id)) fail_('Em bấm nút Nghe để bắt đầu lượt nghe.');
     const CH = 3 * 1024 * 1024, i = Math.max(0, parseInt(req.part, 10) || 0);
     const meta = JSON.parse(UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + id + '?fields=size,mimeType&supportsAllDrives=true', { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } }).getContentText());
     const size = +meta.size, from = i * CH, to = Math.min(size, from + CH) - 1;
@@ -912,6 +914,7 @@ const ACTIONS = {
     let det = JSON.stringify(log);
     while (det.length > 45000 && log.length) { log.pop(); det = JSON.stringify(log); }
     const old = rows_('web').find((r) => r.bai === x.id && r.ma === a.ma && r.phan === key);
+    if (!req._kb && /(^|\/)phong-thi\/ket-sach\//.test(String(x.link || ''))) fail_('Đề KET theo sách do máy chủ chấm, em tải lại trang rồi nộp lại nhé.');
     // Đề thi (Luyện đề KET, Kho đề KET theo sách): chỉ tính lần làm đầu tiên. Muốn làm lại, giáo viên bấm "Cho làm lại" (webReset).
     if (old && once_(x)) fail_('Em đã nộp phần này rồi (lần đầu được ' + (+old.diem || 0) + '%). Lần làm lại không được tính điểm. Muốn làm lại, em xin thầy cô mở lại bài nhé.');
     const o = Object.assign(old || { id: 'W' + Date.now().toString(36).toUpperCase() + rand_(3), lan: 0, cao_nhat: 0 }, {
@@ -926,6 +929,68 @@ const ACTIONS = {
     return { web: mine, submitted: !!sub, assignment: asgOut_(x) };
   },
 
+  /* ===== Kho đề KET theo sách: máy chủ giữ đáp án và chấm điểm (đáp án KHÔNG có trong website công khai) ===== */
+  /** Giáo viên lấy đáp án 1 đề (xem thử / chữa bài). */
+  kbKey(req) {
+    auth_(req, ['gv', 'ql', 'cv']);
+    return { key: kbKeys_(String(req.id || '')) };
+  },
+  /** Học sinh mở 1 phần đề được giao: trả trạng thái (đã nộp chưa), giờ bắt đầu (Kiểm tra), số lần đã nghe. */
+  kbStart(req) {
+    const a = auth_(req, ['hs']);
+    const k = kbAsg_(a, req), x = k.x, sk = k.sk, mode = k.mode;
+    const done = rows_('web').find((r) => r.bai === x.id && r.ma === a.ma && r.phan === sk);
+    const mine = rows_('kbx').filter((r) => r.bai === x.id && r.ma === a.ma && r.de === k.id);
+    const listens = {}; mine.filter((r) => r.loai === 'listen').forEach((r) => (listens[r.khoa] = +r.so || 0));
+    if (done) return { done: { pct: +done.diem || 0, ok: +done.dung || 0, n: +done.tong || 0, at: str_(done.luc) }, listens: listens, max: kbMax_(x, mode) };
+    let start = null;
+    if (mode === 'test') {
+      let r = mine.find((y) => y.loai === 'start' && y.phan === sk);
+      if (!r) { r = { id: 'K' + Date.now().toString(36).toUpperCase() + rand_(3), bai: x.id, ma: a.ma, de: k.id, phan: sk, loai: 'start', khoa: 'test', so: Date.now(), luc: now_() }; writeRow_('kbx', r); }
+      start = +r.so;
+    }
+    return { start: start, now: Date.now(), limit: kbLimit_(k.id, sk), listens: listens, max: kbMax_(x, mode) };
+  },
+  /** Học sinh bấm Nghe: máy chủ đếm lượt (Kiểm tra 2, Luyện tập 3; tính chung mọi chế độ) rồi mới cho tải file. */
+  kbListen(req) {
+    const a = auth_(req, ['hs']);
+    const k = kbAsg_(a, req), x = k.x, aud = String(req.audio || '');
+    if (k.sk !== 'l' || kbAudioIds_().indexOf(aud) < 0) fail_('File nghe không có trong đề.');
+    if (rows_('web').find((r) => r.bai === x.id && r.ma === a.ma && r.phan === 'l')) fail_('Em đã nộp phần Listening này rồi.');
+    const max = kbMax_(x, k.mode);
+    let r = rows_('kbx').find((y) => y.bai === x.id && y.ma === a.ma && y.de === k.id && y.loai === 'listen' && y.khoa === aud);
+    if (r && +r.so >= max) fail_('Em đã hết ' + max + ' lượt nghe file này.');
+    r = Object.assign(r || { id: 'K' + Date.now().toString(36).toUpperCase() + rand_(3), bai: x.id, ma: a.ma, de: k.id, phan: 'l', loai: 'listen', khoa: aud, so: 0 }, { luc: now_() });
+    r.so = (+r.so || 0) + 1; writeRow_('kbx', r);
+    CacheService.getScriptCache().put('kbl:' + a.ma + ':' + aud, '1', 3 * 3600);
+    return { used: r.so, max: max };
+  },
+  /** Học sinh nộp bài: máy chủ chấm theo đáp án riêng, lưu vào bài được giao (chỉ lần đầu). Không trả đáp án. */
+  kbSubmit(req) {
+    const a = auth_(req, ['hs']);
+    const k = kbAsg_(a, req), x = k.x, sk = k.sk, mode = k.mode;
+    if (rows_('web').find((r) => r.bai === x.id && r.ma === a.ma && r.phan === sk)) fail_('Em đã nộp phần này rồi. Muốn làm lại, em xin thầy cô mở lại bài nhé.');
+    const key = kbKeys_(k.id), groups = key[sk] || [], ans = req.ans && typeof req.ans === 'object' ? req.ans : {}, w = req.w && typeof req.w === 'object' ? req.w : {};
+    let late = '';
+    if (mode === 'test') {
+      const st = rows_('kbx').find((y) => y.bai === x.id && y.ma === a.ma && y.de === k.id && y.loai === 'start' && y.phan === sk);
+      if (!st) fail_('Em mở lại đề rồi làm bài nhé.');
+      const over = Math.floor((Date.now() - +st.so) / 60000) - kbLimit_(k.id, sk);
+      if (over > 2) late = ' · nộp quá giờ ' + over + ' phút';
+    }
+    const log = []; let ok = 0, n = 0;
+    groups.forEach((g) => g.answers.forEach((ak, i) => {
+      const q = g.from + i, v = String(ans[q] == null ? '' : ans[q]).slice(0, 200);
+      const r = v !== '' && (Array.isArray(ak) ? ak.some((y) => kbNorm_(y) === kbNorm_(v) || (g.answers.length !== 10 && kbCore_(y) === kbCore_(v))) : v === ak);
+      n++; if (r) ok++;
+      log.push({ q: 'Câu ' + q + ' · ' + g.label, a: v, k: g.show ? g.show[i] : Array.isArray(ak) ? ak.slice(0, 4).join(' / ') : ak, ok: r });
+    }));
+    if (sk === 'rw') (key.write || []).forEach((W) => log.push({ q: 'Câu ' + W.n + ' · ' + W.label, a: String(w[W.n] || '').slice(0, 1500), k: '', ok: null }));
+    const pct = n ? Math.round(ok / n * 100) : 0;
+    const out = ACTIONS.webResult(Object.assign({}, req, { aid: x.id, key: sk, title: clean_(req.title, 90) + (mode === 'test' ? ' · kiểm tra' : ' · luyện tập') + late, pct: pct, ok: ok, n: n, of: Math.max(1, Math.min(3, +req.of || 1)), log: log, _kb: 1 }));
+    return { pct: pct, ok: ok, n: n, web: out.web, submitted: out.submitted };
+  },
+
   /** Giáo viên cho 1 học sinh làm lại phần làm trên web của 1 bài (xoá kết quả web của em đó; key để trống = mọi phần). */
   webReset(req) {
     const a = auth_(req, ['gv', 'ql']);
@@ -936,6 +1001,8 @@ const ACTIONS = {
     if (!code) fail_('Thiếu mã học sinh.');
     const sh = sheet_('web'); let n = 0;
     rows_('web').filter((r) => r.bai === x.id && r.ma === code && (!key || r.phan === key)).sort((p, q) => q._row - p._row).forEach((r) => { sh.deleteRow(r._row); n++; });
+    const shk = sheet_('kbx'); // đề KET theo sách: xoá cả giờ bắt đầu và số lần nghe để em làm lại từ đầu
+    rows_('kbx').filter((r) => r.bai === x.id && r.ma === code && (!key || r.phan === key)).sort((p, q) => q._row - p._row).forEach((r) => shk.deleteRow(r._row));
     return { removed: n };
   },
 
@@ -1249,6 +1316,41 @@ function clean_(s, max) { return String(s == null ? '' : s).replace(/[\u0000-\u0
 function cleanML_(s, max) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f<>]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max); }
 function date_(s) { s = String(s || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; }
 function days_(d) { return (Array.isArray(d) ? d : String(d || '').split(',')).map(String).filter((x) => /^[0-6]$/.test(x)).join(','); }
+const KB_KEYS_FILE = '1hxntCltBRp9plCbtw_K3VK78xmX7suMU'; // ket_sach_keys.json trên Drive – file RIÊNG TƯ, không chia sẻ (sinh bằng tools/build_ket_sach.py)
+function kbKeys_(id) {
+  if (!/^[\w-]{3,40}$/.test(id)) fail_('Mã đề không hợp lệ.');
+  const c = CacheService.getScriptCache(), hit = c.get('kbk:' + id);
+  if (hit) return JSON.parse(hit);
+  const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + KB_KEYS_FILE + '?alt=media&supportsAllDrives=true', { muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
+  if (r.getResponseCode() !== 200) fail_('Máy chủ chưa đọc được file đáp án (' + r.getResponseCode() + ').');
+  const all = JSON.parse(r.getContentText('UTF-8')), put = {};
+  Object.keys(all).forEach((k) => (put['kbk:' + k] = JSON.stringify(all[k])));
+  c.putAll(put, 21600);
+  if (!all[id]) fail_('Không có đáp án cho đề này.');
+  return all[id];
+}
+/** Bài giao của học sinh khớp đề KET theo sách: link …/phong-thi/ket-sach/#<mã đề>?rw|l. Chế độ theo bài giao. */
+function kbAsg_(a, req) {
+  const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+  if (!x || x.lop !== a.lop) fail_('Không tìm thấy bài tập trong lớp của em.');
+  if (str_(x.ngay) > Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')) fail_('Bài này chưa đến ngày làm.');
+  if (String(x.khoa || '') === '1') fail_('Thầy cô đang khoá quyền làm bài này.');
+  const m = String(x.link || '').match(/(?:^|\/)phong-thi\/ket-sach\/(?:index\.html)?#(.+)$/);
+  if (!m) fail_('Bài này không phải đề KET theo sách.');
+  const h = decodeURIComponent(m[1]).split('?'), id = h[0], ls = (h[1] || '').split('/')[0], sk = String(req.sk || '');
+  if (String(req.id || '') !== id || (sk !== 'rw' && sk !== 'l') || (ls && ls !== sk)) fail_('Phần đề này không thuộc bài được giao.');
+  const am = mode_(x.che_do), want = req.mode === 'test' ? 'test' : 'luyen';
+  if (am && am !== want) fail_(am === 'test' ? 'Bài này thầy cô giao chế độ Kiểm tra.' : 'Bài này thầy cô giao chế độ Luyện tập.');
+  return { x: x, id: id, sk: sk, mode: want };
+}
+function kbLimit_(id, sk) { return sk === 'rw' ? (/^trainer-1-/.test(id) ? 60 : 70) : 40; } // phút
+function kbMax_(x, mode) { return mode_(x.che_do) === 'test' || mode === 'test' ? 2 : 3; }
+function kbNorm_(s) {
+  let t = String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`´']/g, '').replace(/[–—]/g, '-').replace(/[£€$]/g, '').replace(/(\d)[:,](\d)/g, '$1.$2').replace(/,/g, ' ').replace(/\s*\bo ?clock\b/, '').replace(/\s+/g, ' ').trim()
+    .replace(/\s*\b[ap]\.?m\.?$/, '').replace(/(\d)\s*(p|pence|pounds?|euros?|dollars?)$/, '$1').replace(/[.,!?;:"]+$/, '').replace(/^(\d+)\.00$/, '$1').trim();
+  if (/^[\d\s-]+$/.test(t)) return t.replace(/[\s-]/g, ''); return t.replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function kbCore_(s) { return kbNorm_(s).replace(/^(?:(?:the|a|an|some|at|on|in|by|for)\s+)+(?=\S)/, ''); }
 /** Bài giao là đề thi (Luyện đề KET tự tạo / Kho đề KET theo sách): mỗi phần chỉ tính lần làm đầu tiên. */
 function once_(x) { return /(^|\/)phong-thi\/(ket|ket-sach)\//.test(String(x.link || '')); }
 function now_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'); }

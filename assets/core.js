@@ -358,6 +358,6 @@
     }));
   }
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, lockWhy, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork };
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, lockWhy, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork, workPanel };
   window.dispatchEvent(new Event("ivy-core"));
 })();

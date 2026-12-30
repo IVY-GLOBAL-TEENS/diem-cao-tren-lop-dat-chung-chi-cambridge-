@@ -35,13 +35,12 @@
     const w = want && document.getElementById("sach-" + want); if (w) w.scrollIntoView();
   }
 
-  const items = (P) => P.groups.flatMap((g) => g.answers.map((a, k) => ({ n: g.from + k, g, a, show: g.show && g.show[k] })));
-  const right = (q) => { const v = S.ans[q.n]; return v != null && v !== "" && (Array.isArray(q.a) ? q.a.some((x) => norm(x) === norm(v) || (q.g.answers.length !== 10 && core(x) === core(v))) : v === q.a); };
+  /* Đáp án KHÔNG có trong file đề công khai: giáo viên lấy qua máy chủ (kbKey); học sinh nộp bài thì máy chủ chấm (kbSubmit). */
+  const items = (P) => P.groups.flatMap((g) => Array.from({ length: g.n || (g.answers || []).length }, (_, k) => ({ n: g.from + k, g, a: g.answers ? g.answers[k] : undefined, show: g.show && g.show[k] })));
+  const right = (q) => { const v = S.ans[q.n]; return q.a !== undefined && v != null && v !== "" && (Array.isArray(q.a) ? q.a.some((x) => norm(x) === norm(v) || (q.g.answers.length !== 10 && core(x) === core(v))) : v === q.a); };
   const key = (q) => (q.show ? q.show : Array.isArray(q.a) ? q.a.slice(0, 4).join(" / ") : q.a);
-  /* Học sinh: câu nào đã xem đúng/sai ở Luyện tập thì khoá luôn, kể cả khi chuyển sang Kiểm tra (dùng chung 1 bản nháp);
-   * học sinh không được xem đáp án đúng trên trang (chỉ thấy đúng/sai) – đáp án xem trong mục bài làm sau khi hết hạn. */
-  const shown = (q) => S.sub || ((S.mode === "luyen" || IS_HS) && S.done[q.n]);
-  const KEYS = () => !IS_HS;
+  /* Học sinh làm như thi thật: không thấy đúng/sai từng câu, nộp 1 lần, máy chủ chấm; đáp án xem trong mục bài làm sau khi hết hạn. */
+  const shown = (q) => !IS_HS && (S.sub || (S.mode === "luyen" && S.done[q.n]));
   const dk = () => (IS_HS ? `kb-draft2:${S.id}:${S.sk}` : `kb-draft:${S.id}:${S.sk}:${S.mode}`);
   const keep = () => { if (!S.sub) ls.set(dk(), { ans: S.ans, done: S.done, w: S.w }); };
 
@@ -53,31 +52,52 @@
     const T = await load(id), P = T.papers[sk];
     mode = mode === "test" || mode === "luyen" ? mode : ok(id, sk, "luyen") ? "luyen" : "test";
     if (sk !== "s" && !ok(id, sk, mode)) mode = mode === "test" ? "luyen" : "test";
-    S = { id, sk, mode, T, P, ans: {}, done: {}, w: {}, W: P.write || [], sub: false, q: P.groups ? items(P) : [], ot: {} };
+    clearInterval(TM);
+    if (!IS_HS && P.groups && !P.groups[0].answers) { const C = await whenCore(); try { if (C && C.isStaff && C.isStaff()) { const k = (await C.api("kbKey", { id })).key; ["rw", "l"].forEach((x) => (k[x] || []).forEach((g, i) => T.papers[x] && T.papers[x].groups[i] && Object.assign(T.papers[x].groups[i], { answers: g.answers, show: g.show }))); } } catch (e) {} }
+    let SV = null;
+    if (IS_HS && P.groups) {
+      const C = await whenCore();
+      try {
+        const j = await C.myAsg(true), today = C.isoDay(new Date());
+        const asgs = (j.assignments || []).filter((a) => a.date <= today && C.workMatch(C.parseWork(a.link), { kind: "kb", id, skill: sk }));
+        if (!asgs.length) { app.innerHTML = lockBox(id, sk); return; }
+        SV = Object.assign(await C.api("kbStart", { aid: asgs[0].id, id, sk, mode }), { asgs, aid: asgs[0].id, t0: Date.now() });
+      } catch (e) { app.innerHTML = `<div class="crumb"><a href="#">← Kho đề theo sách</a></div><div class="box" style="text-align:center;padding:28px 18px"><div style="font-size:42px">⚠️</div><h2>Chưa mở được bài</h2><p>${esc(e.message || e)}</p><p><a class="btn pri" href="../../#/cua-em">📋 Xem bài cần làm</a></p></div>`; return; }
+    }
+    S = { id, sk, mode, T, P, ans: {}, done: {}, w: {}, W: P.write || [], sub: false, q: P.groups ? items(P) : [], ot: {}, sv: SV, lock: !!(SV && SV.done), listens: (SV && SV.listens) || {} };
     if (P.content) P.content.forEach((sec) => (sec.blocks || []).forEach((b) => { if (b.t === "q" && b.opts) S.ot[b.n] = b.opts; }));
     const d = ls.get(dk(), null); if (d) Object.assign(S, { ans: d.ans || {}, done: d.done || {}, w: d.w && typeof d.w === "object" ? d.w : d.w && P.write ? { [P.write[0].n]: d.w } : {} });
     document.title = `Test ${T.n} · ${T.bookTitle}`;
     app.innerHTML = `<div class="crumb"><a href="#">← Kho đề theo sách</a><span class="muted">/ ${esc(T.bookTitle)}</span></div>
       <h1 style="font-size:23px;margin:6px 0 10px">Test ${T.n} · ${SK[sk][1]}</h1>
       <div class="tabs">${Object.keys(SK).filter((k) => (f.t.sk.includes(k) || !IS_HS) && ok(id, k)).map((k) => `<a class="tab ${k === sk ? "on" : ""}" style="text-decoration:none" href="#${id}?${k}">${SK[k][0]} ${SK[k][1]}</a>`).join("")}</div>
-      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}${IS_HS ? " Bài thầy cô giao chỉ tính lần nộp đầu tiên." : ""}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
+      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${IS_HS ? (mode === "luyen" ? "Luyện tập: không tính giờ, nghe tối đa 3 lần, được dừng." : "Kiểm tra: tính giờ như thi thật, nghe tối đa 2 lần, không dừng.") + " Nộp 1 lần, máy chấm sau khi nộp." : mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
       ${sk === "l" && !P.content ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
       ${P.content ? `<div id="work" class="kc"></div>` : `<div class="split ${S.q.length ? "" : "nodoc"}"><div class="docview"><iframe src="${prev(P.pdf)}" title="Đề Test ${T.n}" allow="fullscreen"></iframe><p style="margin:6px 0 0;font-size:13.5px"><a href="${view(P.pdf)}" target="_blank" rel="noopener">Mở đề ở tab mới ↗</a></p></div>${S.q.length ? `<div id="work"></div>` : ""}</div>`}
-      ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span style="flex:1"></span><button class="btn pri" id="submit">Nộp bài</button><button class="btn ghost" id="redo">↺ Làm lại</button></div>` : ""}`;
+      ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span id="timer" style="font-weight:800;margin-left:10px"></span><span style="flex:1"></span>${S.lock ? "" : `<button class="btn pri" id="submit">Nộp bài</button>`}${IS_HS ? "" : `<button class="btn ghost" id="redo">↺ Làm lại</button>`}</div>` : ""}`;
     app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => (location.hash = `#${id}?${sk}/${b.dataset.m}`)));
     app.querySelectorAll("[data-aid]").forEach(player);
-    if (S.q.length) { draw(); $("#submit").onclick = submit; $("#redo").onclick = () => { if (IS_HS && !S.sub && Object.keys(S.done).length) return toast("Các câu em đã xem đúng/sai thì không làm lại được. Em làm tiếp các câu còn lại rồi nộp bài nhé.");
-      if (IS_HS && S.sub && !confirm("Bài thầy cô giao chỉ tính lần làm đầu tiên. Làm lại chỉ để em ôn, không gửi điểm mới. Em vẫn muốn làm lại?")) return;
+    if (S.q.length) { draw(); if ($("#submit")) $("#submit").onclick = () => submit(); timer(); if ($("#redo")) $("#redo").onclick = () => {
       if (!S.sub && Object.keys(S.ans).length && !confirm("Xoá các câu đã làm và làm lại từ đầu?")) return; ls.del(dk()); if (S.sub) (S.P.audio || []).forEach((a) => ls.del(lk(a[1]))); paper(id, sk, S.mode); }; }
     window.scrollTo(0, 0);
   }
   /* File nghe: tải qua máy chủ (thao tác kbAudio, từng đoạn 3 MB) rồi tự phát, KHÔNG cho tua.
    * Học sinh: Kiểm tra nghe tối đa 2 lần, Luyện tập 3 lần (đếm khi bấm nghe từ đầu; Kiểm tra không có nút dừng). Giáo viên không giới hạn. */
+  let TM = 0;
+  /* Kiểm tra (học sinh): đếm ngược theo giờ bắt đầu lưu trên máy chủ (tải lại trang không được thêm giờ); hết giờ tự nộp. */
+  function timer() {
+    const sv = S.sv; if (!sv || !sv.start || S.lock) return;
+    const end = sv.t0 + (sv.start + sv.limit * 60000 - sv.now), el = $("#timer");
+    const tick = () => { const left = Math.round((end - Date.now()) / 1000); if (!el.isConnected) return clearInterval(TM);
+      el.textContent = `⏱ ${left > 0 ? mmss(left) : "0:00"}`; el.style.color = left < 300 ? "#c62828" : "";
+      if (left <= 0) { clearInterval(TM); toast("Hết giờ làm bài – bài được nộp tự động."); submit(true); } };
+    tick(); TM = setInterval(tick, 1000);
+  }
   const MAXL = { test: 2, luyen: 3 }, blobs = {}, AUS = new Set();
   const lk = (aid) => `kb-listen:${S.id}:${S.mode}:${aid}`;
   async function fetchAudio(aid, prog) {
     if (blobs[aid]) return blobs[aid];
-    let cs = null; try { cs = await caches.open("kb-audio-v1"); const hit = await cs.match("/kb-audio/" + aid); if (hit) return (blobs[aid] = await hit.blob()); } catch (e) { cs = null; }
+    let cs = null; if (!IS_HS) try { cs = await caches.open("kb-audio-v1"); const hit = await cs.match("/kb-audio/" + aid); if (hit) return (blobs[aid] = await hit.blob()); } catch (e) { cs = null; }
     const C = await whenCore(); if (!C || !C.API) throw new Error("Website chưa kết nối máy chủ.");
     const first = await C.api("kbAudio", { id: aid, part: 0 }), parts = [first.data], n = first.parts; let got = 1; prog(got / n);
     const rest = []; for (let i = 1; i < n; i++) rest.push(i);
@@ -90,9 +110,9 @@
   }
   const mmss = (t) => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   function player(box) {
-    const aid = box.dataset.aid, max = IS_HS ? MAXL[S.mode] || 3 : 0, canPause = S.mode !== "test" || !IS_HS;
+    const aid = box.dataset.aid, max = IS_HS ? (S.sv && S.sv.max) || MAXL[S.mode] || 3 : 0, canPause = S.mode !== "test" || !IS_HS;
     let au = null, url = "";
-    const used = () => ls.get(lk(aid), 0);
+    const used = () => (IS_HS ? +S.listens[aid] || 0 : 0); // học sinh: máy chủ đếm lượt nghe
     const info = () => (max ? `Đã nghe ${Math.min(used(), max)}/${max} lần` : "Giáo viên: nghe không giới hạn");
     box.innerHTML = `<div class="ap"><button class="apb" type="button">▶ Nghe</button><div class="apt"><div class="apbar"><i></i></div><div class="apm"><span class="aps">${info()}</span><span class="apc"></span></div></div></div>`;
     const btn = $(".apb", box), bar = $(".apbar i", box), st = $(".aps", box), clk = $(".apc", box);
@@ -107,7 +127,9 @@
       if (au && !au.paused && !au.ended) { if (canPause) au.pause(); return sync(); }
       if (au && au.currentTime > 0 && !au.ended) { au.play(); return; }
       if (max && used() >= max) return sync();
+      if (IS_HS && S.lock) { st.textContent = "Em đã nộp bài này."; return; }
       if (max && used() && !confirm(`Em còn ${max - used()} lượt nghe. Nghe lại từ đầu?`)) return;
+      if (IS_HS) { btn.disabled = true; try { const C = await whenCore(), r = await C.api("kbListen", { aid: S.sv.aid, id: S.id, sk: "l", mode: S.mode, audio: aid }); S.listens[aid] = r.used; } catch (e) { st.textContent = e.message || String(e); btn.disabled = false; return; } }
       if (!au) {
         btn.disabled = true; btn.textContent = "Đang tải…";
         try { const b = await fetchAudio(aid, (f) => (btn.textContent = `Đang tải ${Math.round(f * 100)}%`)); url = URL.createObjectURL(b); }
@@ -120,9 +142,8 @@
         box._au = au; AUS.add(au);
       }
       document.querySelectorAll(".pl").forEach((o) => o !== box && o._au && !o._au.paused && o._au.pause());
-      if (max) ls.set(lk(aid), used() + 1);
       au._t = 0; au.currentTime = 0;
-      try { await au.play(); } catch (e) { st.textContent = "Trình duyệt chặn phát âm thanh. Em bấm nút Nghe lần nữa."; if (max) ls.set(lk(aid), Math.max(0, used() - 1)); }
+      try { await au.play(); } catch (e) { st.textContent = "Trình duyệt chặn phát âm thanh. Em bấm vào nút ▶ trên trang rồi thử lại."; }
       sync();
     };
     sync();
@@ -130,13 +151,13 @@
   function rowHtml(q) {
     const sh = shown(q), r = sh && right(q), v = S.ans[q.n];
     return `<span class="qn" style="${sh ? `background:var(--${r ? "ok" : "bad"});color:#fff` : ""}">${q.n}</span>` + (q.g.opts
-      ? `<div class="letters ${S.ot[q.n] ? "wide" : ""}">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (KEYS() ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? (r ? "right" : "wrong") : "") : l === v ? "sel" : ""}" data-v="${l}" aria-label="Câu ${q.n}: ${l}">${S.ot[q.n] && S.ot[q.n][l] != null ? `<b>${l}</b><span>${S.ot[q.n][l]}</span>` : l}</button>`).join("")}</div>`
-      : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${sh ? "disabled" : ""}>${sh && !r && KEYS() ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
+      ? `<div class="letters ${S.ot[q.n] ? "wide" : ""}">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? "sel" : ""}" ${S.lock ? "disabled" : ""} data-v="${l}" aria-label="Câu ${q.n}: ${l}">${S.ot[q.n] && S.ot[q.n][l] != null ? `<b>${l}</b><span>${S.ot[q.n][l]}</span>` : l}</button>`).join("")}</div>`
+      : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${sh || S.lock ? "disabled" : ""}>${sh && !r && q.a !== undefined ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
   }
   function drawRow(q) {
     const el = $(`#q${q.n}`); el.innerHTML = rowHtml(q);
-    if (shown(q)) return;
-    const done = () => { if (S.mode === "luyen") { S.done[q.n] = true; drawRow(q); } keep(); score(); };
+    if (shown(q) || S.lock) return;
+    const done = () => { if (S.mode === "luyen" && !IS_HS) { S.done[q.n] = true; drawRow(q); } keep(); score(); };
     el.querySelectorAll(".lt").forEach((b) => (b.onclick = () => { S.ans[q.n] = b.dataset.v; if (S.mode === "test") drawRow(q); done(); }));
     const i = $("input", el); if (i) { i.oninput = () => { S.ans[q.n] = i.value; keep(); score(); };
       i.onchange = () => { if (i.value.trim()) done(); };
@@ -152,7 +173,7 @@
       case "img": return `<img class="kimg" src="${IMG(b.src)}" alt="${esc(b.alt || "")}" loading="lazy" style="${b.w ? `max-width:${b.w}px` : ""}">`;
       case "list": return `<div class="klist">${b.items.map((x) => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`;
       case "q": return `<div class="kq"><div class="kst"><span class="kn">${b.n}</span><div>${b.html || ""}</div></div>${b.img ? `<img class="kimg" src="${IMG(b.img)}" alt="Câu ${b.n}" loading="lazy" style="${b.w ? `max-width:${b.w}px` : ""}">` : ""}${b.sign ? `<div class="ksign">${b.sign}</div>` : ""}<div class="srow" id="q${b.n}"></div></div>`;
-      case "write": return `<div class="kq"><textarea id="wr${b.n}" aria-label="Câu ${b.n}" ${S.sub ? "disabled" : ""}>${esc(S.w[b.n] || "")}</textarea><div class="wc" id="wc${b.n}"></div></div>`;
+      case "write": return `<div class="kq"><textarea id="wr${b.n}" aria-label="Câu ${b.n}" ${S.sub || S.lock ? "disabled" : ""}>${esc(S.w[b.n] || "")}</textarea><div class="wc" id="wc${b.n}"></div></div>`;
       case "row": return `<div class="krow">${b.cols.map((c) => `<div>${c.map(block).join("")}</div>`).join("")}</div>`;
     }
     return "";
@@ -177,10 +198,15 @@
   }
   const miss = () => S.q.filter((q) => !String(S.ans[q.n] || "").trim()).map((q) => q.n).concat(S.W.filter((W) => !(S.w[W.n] || "").trim()).map((W) => W.n));
   function score() { const k = S.q.filter(right).length, m = miss().length, tot = S.q.length + S.W.length;
+    if (IS_HS && S.lock) { const d = S.sv && S.sv.done; $("#score").textContent = d ? `🏁 Em đã nộp: đúng ${d.ok}/${d.n} câu (${d.pct}%)` : "🏁 Em đã nộp bài"; return; }
+    if (IS_HS) { $("#score").textContent = `Đã làm ${tot - m}/${tot}`; return; }
     $("#score").textContent = S.sub ? `🏁 ${k}/${S.q.length} câu đúng (${Math.round((k / S.q.length) * 100)}%)` : `Đã làm ${tot - m}/${tot}`; }
   function toast(m) { const t = document.createElement("div"); t.textContent = m; t.setAttribute("role", "status"); t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:50;max-width:90vw"; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
-  function submit() {
+  async function submit(force) {
+    if (S.lock || S.busy) return;
     const m = miss();
+    if (IS_HS) return submitHs(force, m);
+    if (S.q.length && S.q[0].a === undefined) return toast("Đăng nhập tài khoản giáo viên để máy chấm và xem đáp án.");
     if (m.length) { toast(`Em cần làm đủ mới nộp được. Còn ${m.length} câu: ${m.slice(0, 8).join(", ")}${m.length > 8 ? "…" : ""}`); const el = $(S.W.some((W) => W.n === m[0]) ? "#wr" + m[0] : `#q${m[0]}`); el.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     const k = S.q.filter(right).length, mx = S.q.length, pm = S.mode === "test" ? "test" : "practice";
     S.sub = true; ls.del(dk()); draw(); $("#submit").remove();
@@ -191,6 +217,25 @@
     S.W.forEach((W) => log.push({ q: `Câu ${W.n} · ${W.label}`, a: S.w[W.n], k: "", ok: null }));
     const f = testOf(S.id);
     C.reportWork({ kind: "kb", id: S.id, skill: S.sk, ofAll: f.t.sk.filter((x) => x !== "s").length }, { key: S.sk, title: `${S.T.bookTitle} Test ${S.T.n} · ${SK[S.sk][1]}${pm === "test" ? " · kiểm tra" : " · luyện tập"}`, pct: Math.round((k / mx) * 100), ok: k, n: mx, log });
+  }
+  /* Học sinh nộp: gửi câu trả lời lên máy chủ chấm (đáp án không có trên trang). */
+  async function submitHs(force, m) {
+    if (!force && m.length) { toast(`Em cần làm đủ mới nộp được. Còn ${m.length} câu: ${m.slice(0, 8).join(", ")}${m.length > 8 ? "…" : ""}`); const el = $(S.W.some((W) => W.n === m[0]) ? "#wr" + m[0] : `#q${m[0]}`); el.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (!force && !confirm("Nộp bài? Em chỉ được nộp 1 lần.")) return;
+    const C = await whenCore(), btn = $("#submit"); S.busy = true; if (btn) { btn.disabled = true; btn.textContent = "Đang nộp…"; }
+    const f = testOf(S.id), title = `${S.T.bookTitle} Test ${S.T.n} · ${SK[S.sk][1]}`, out = [];
+    let r0 = null, err = "";
+    for (const a of S.sv.asgs) {
+      try { const r = await C.api("kbSubmit", { aid: a.id, id: S.id, sk: S.sk, mode: S.mode, ans: S.ans, w: S.w, title, of: f.t.sk.filter((x) => x !== "s").length }); r0 = r0 || r; out.push({ a, res: { title, pct: r.pct, ok: r.ok, n: r.n }, web: r.web || [], submitted: !!r.submitted }); }
+      catch (e) { err = e.message || String(e); }
+    }
+    S.busy = false;
+    if (!r0) { if (btn) { btn.disabled = false; btn.textContent = "Nộp bài"; } toast("Chưa nộp được: " + err + " Em bấm Nộp bài lần nữa."); return; }
+    clearInterval(TM); S.lock = true; S.sub = true; S.sv.done = { pct: r0.pct, ok: r0.ok, n: r0.n }; ls.del(dk());
+    const R = res(S.id), pm = S.mode === "test" ? "test" : "practice"; R[`${S.sk}-all-${pm}`] = { s: r0.ok, mx: r0.n, mode: pm, at: Date.now(), best: r0.ok }; ls.set("ketbank:res:kb-" + S.id, R);
+    draw(); if (btn) btn.remove(); $("#timer").textContent = "";
+    toast(`Đã nộp. Em đúng ${r0.ok}/${r0.n} câu.`);
+    if (C.workPanel) C.workPanel(out);
   }
   async function route() {
     const [id, q] = decodeURIComponent(location.hash.slice(1)).split("?"), [sk, mode] = (q || "").split("/");

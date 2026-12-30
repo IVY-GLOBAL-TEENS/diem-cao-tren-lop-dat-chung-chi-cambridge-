@@ -1,10 +1,11 @@
 """Sinh dữ liệu Kho đề KET theo sách: phong-thi/ket-sach/books.json + tests/<mã đề>.json
-Mỗi sách = 1 mục trong BOOKS. Đề (PDF đã tách từng test, KHÔNG có đáp án) và audio để trên Drive, repo chỉ giữ mã file + đáp án.
+Mỗi sách = 1 mục trong BOOKS. Đề (PDF đã tách từng test, KHÔNG có đáp án) và audio để trên Drive, repo chỉ giữ mã file. ĐÁP ÁN để ngoài repo (thư mục IVY_PRIVATE, bản lưu trên Drive), máy chủ chấm điểm.
 Thêm sách: tách PDF từng test (bỏ trang đáp án), tải lên thư mục Drive chung, thêm 1 mục vào BOOKS rồi chạy lại:
     python3 tools/build_ket_sach.py
 Đáp án: chữ cái viết liền ("HAGEC"); câu điền từ là danh sách, nhiều cách viết đúng ngăn bằng "|".
 Giờ, ngày, thứ, số được tự thêm cách viết khác (8.30 = half past eight...), xem hàm more()."""
 import json, os, re
+PRIV = os.environ.get("IVY_PRIVATE", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ivy-private"))  # ĐÁP ÁN: để NGOÀI repo (repo công khai)
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "phong-thi", "ket-sach")
 MO = {m: str(i) for i, m in enumerate("january february march april may june july august september october november december".split(), 1)}
 def date(d, m):
@@ -12,34 +13,8 @@ def date(d, m):
     return "|".join([f"{d} {m}", f"{m} {d}", f"{d}{o} {m}", f"{m} {d}{o}", f"{d}{o} of {m}", f"the {d}{o} of {m}", f"{m} the {d}{o}", f"{d}/{n}", f"{d}/0{n}" if len(n) == 1 else f"{d}/{n}", f"{d}.{n}"])
 OLD = "Format KET trước 2020 (Reading & Writing 9 part, 56 câu). Dùng để luyện thêm kỹ năng, không giống hệt đề A2 Key hiện nay."
 # rw: [P1 A–H, P2, P3a, P3b A–H, P4, P5, P6, P7, P8]; l: [P1, P2 A–H, P3, P4, P5]
-BOOKS = [{
-  "id": "trainer-schools", "title": "KET for Schools Trainer", "pub": "Cambridge · 6 practice tests", "icon": "📘", "fmt": "old", "note": OLD,
-  "tests": [
-    {"pdf": {"rw": "12qLifA6UMRVKEIVN7w7YGRYQcpKgZ__v", "l": "1DRDxDVhnCGJjWnnTf8Aqcfn1dlBYaqo6", "s": "16vRQgFMTpCllozbint-vMHfuLzt-nmAA"},
-     "rw": ["HAGEC", "CCABB", "BACCA", "HAGCF", "ACBACBA", "BCAACBAB", ["sandwich", "glasses", "camera", "towel", "shorts"],
-            ["on", "more", "a", "do", "take|drive", "call|phone|ring|text", "number", "for", "having", "are"], [date(11, "april"), "drink|a drink", "coach|by coach", "playground|the playground|school playground|the school playground", "4.30"]],
-     "l": ["BCAAB", "DBHEC", "BCACA", ["wednesday", "6.15", "7", "science", "coastley"], ["120", "silver and gold|gold and silver", "7.30", "argyll", "052214"]]},
-    {"pdf": {"rw": "1PJ-LJZtqok23_ar3W1-8l0MhGVtxU8Pg", "l": "11tWKTIor9wY84IhpQiY_Jj12N0ilLcjo", "s": "1Y2rQgesCg7_91PwDDDk9YpiEEoYVv8ij"},
-     "rw": ["BCHAF", "BACCB", "ACABA", "BAHFD", "CBCBABA", "ABBCACBC", ["tourists", "museum", "church", "bridge", "flats"],
-            ["passed", "me", "because", "you", "and", "play", "at", "to", "but", "about"], [date(14, "october"), "bread|some bread", "15", "8.45", "094577"]],
-     "l": ["BBACA", "EFDGC", "BACAB", ["canada", "stadium", "january", "12", "1.30"], ["17", date(20, "august"), "crystal", "bus|buses|special bus|special buses|by bus|by special bus", "212699"]]},
-    {"pdf": {"rw": "1YAZLtXvT7BFFN9nXLu8fWOapO1w0V57b", "l": "14V1FAYtHIGSDQw2rVUSQO4MbLVIAwDJ3", "s": "16TAL2nUvRWw2Y4ZLL--lc4JLWxxtX9Ts"},
-     "rw": ["CFDHA", "ABBAC", "ACCBB", "GDBEA", "ABCBBAA", "ABCBBAAC", ["farm", "river", "forest", "hills", "village"],
-            ["to", "it", "at", "of", "on", "last", "do", "playing", "cook|fry|roast", "and"], ["cassie", "7.50", "6", "thursdays|thursday", "beginners"]],
-     "l": ["ABAAC", "EFBDH", "ABCCA", ["monday", "dance", "bird", "625", "42"], ["17|17th", "hall", "7.30", "helicopter", "boyle"]]},
-    {"pdf": {"rw": "1Y8uBXhNaPX-w1D1DQNXyOI8YoW3N8E9s", "l": "1GcHjKnNEClAWYW6vua6v1t3TqgswsetE", "s": "17IKgVjUUjN4XmdUD8kf8eKNT_U13-_vT"},
-     "rw": ["DAGCF", "ACBCA", "CBAAB", "EGDAF", "BCABBAC", "BBACAABC", ["sofa", "curtains", "mirror", "shelf", "television"],
-            ["on", "it", "a", "and", "to", "because|as", "would", "and", "about", "if|when"], ["sunday", "2.50", "car|by car|linda's mum's car|linda's mum's car", "3.30", "078112"]],
-     "l": ["BABCB", "CEAHB", "BCAAB", ["1½|1 1/2|1.5|one and a half", "35", "fruit", "music", "gainly"], ["7.45", "coach|by coach", "uniform|school uniform", "videos", "water|some water"]]},
-    {"pdf": {"rw": "1aABBjKA1_ELyhXta22DtE1ReBf4SaltT", "l": "1oPS5WYV5KvUJyGYg4e_DcR12UeYf93xo", "s": "1Au5zJqvIf6yIm48atkqGTIgAoUBrs8r-"},
-     "rw": ["HACGE", "BBACA", "ACBAB", "CFADB", "ABCCABA", "CCBABAAB", ["sugar", "coffee", "potatoes", "juice", "burger"],
-            ["we", "any", "of", "how", "have", "saw|watched|heard", "was", "who|that", "to", "they"], ["saturday", "3.50", "7.30", "013338", "bus|by bus"]],
-     "l": ["ACCAB", "AEDBF", "BCBAC", ["1994", "boats", "purple", "starwick", "350"], ["51", "578610", "3.45|quarter to four|a quarter to four", "warm clothes", "car|by car"]]},
-    {"pdf": {"rw": "1ocoIcWjlOyRtsKpNbzJ_412GmQr0Ah51", "l": "1PADN9KGZDweHv8QoS-hjscqnxrSNdzHp", "s": "1Vr-NCRIo3qi0r9T91a7YHb8kKizY0YhW"},
-     "rw": ["CHAFE", "CBABA", "ACBAC", "DHECB", "BCACACB", "CBACBABC", ["menu", "postcards", "diary", "text", "letter"],
-            ["a", "are|were", "have", "write", "at", "last", "who|that", "in", "would", "an"], ["598077", "tuesday", "marly park", "white", "10.30"]],
-     "l": ["ABBCA", "HAEDG", "CACAB", ["19.99", "pounder", "petrol station", "left", "7.30"], ["17", "monday", "bridge", "gloves", "536621"]]},
-  ]}]
+BOOKS = [{"id": "trainer-schools", "title": "KET for Schools Trainer", "pub": "Cambridge · 6 practice tests", "icon": "📘", "fmt": "old", "note": OLD, "tests": [{"pdf": {"rw": "12qLifA6UMRVKEIVN7w7YGRYQcpKgZ__v", "l": "1DRDxDVhnCGJjWnnTf8Aqcfn1dlBYaqo6", "s": "16vRQgFMTpCllozbint-vMHfuLzt-nmAA"}}, {"pdf": {"rw": "1PJ-LJZtqok23_ar3W1-8l0MhGVtxU8Pg", "l": "11tWKTIor9wY84IhpQiY_Jj12N0ilLcjo", "s": "1Y2rQgesCg7_91PwDDDk9YpiEEoYVv8ij"}}, {"pdf": {"rw": "1YAZLtXvT7BFFN9nXLu8fWOapO1w0V57b", "l": "14V1FAYtHIGSDQw2rVUSQO4MbLVIAwDJ3", "s": "16TAL2nUvRWw2Y4ZLL--lc4JLWxxtX9Ts"}}, {"pdf": {"rw": "1Y8uBXhNaPX-w1D1DQNXyOI8YoW3N8E9s", "l": "1GcHjKnNEClAWYW6vua6v1t3TqgswsetE", "s": "17IKgVjUUjN4XmdUD8kf8eKNT_U13-_vT"}}, {"pdf": {"rw": "1aABBjKA1_ELyhXta22DtE1ReBf4SaltT", "l": "1oPS5WYV5KvUJyGYg4e_DcR12UeYf93xo", "s": "1Au5zJqvIf6yIm48atkqGTIgAoUBrs8r-"}}, {"pdf": {"rw": "1ocoIcWjlOyRtsKpNbzJ_412GmQr0Ah51", "l": "1PADN9KGZDweHv8QoS-hjscqnxrSNdzHp", "s": "1Vr-NCRIo3qi0r9T91a7YHb8kKizY0YhW"}}]}]
+for _t, _a in zip(BOOKS[0]["tests"], json.load(open(os.path.join(PRIV, "trainer_schools_dap_an.json"), encoding="utf-8"))): _t.update(_a)
 # ---- Các sách còn lại: đáp án ở ket_sach_dap_an.txt, mã file Drive ở ket_sach_drive.json ({sách: {"s": Speaking cả sách, "1": {"rw","l","a": [[nhãn, mã audio]]}}}) ----
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEW = "Đúng format A2 Key hiện nay (từ 2020): Reading & Writing 7 part, Listening 5 part."
@@ -50,7 +25,7 @@ MORE = [("trainer-1", "KET Trainer 1 (2020)", "Cambridge · 6 practice tests · 
 def parts(line):
     return [p[1:-1].split(",") if p.startswith("[") else p for p in line.strip().split(";")]
 KEYS = {}
-for ln in open(os.path.join(HERE, "ket_sach_dap_an.txt"), encoding="utf-8"):
+for ln in open(os.path.join(PRIV, "ket_sach_dap_an.txt"), encoding="utf-8"):
     if ln.strip() and not ln.startswith("#"):
         head, body = ln.split(":", 1); KEYS[tuple(head.split())] = parts(body)
 DRV = json.load(open(os.path.join(HERE, "ket_sach_drive.json"), encoding="utf-8"))
@@ -104,7 +79,7 @@ LAY = {"old": {"rw": [("Part 1", "ABCDEFGH", 5), ("Part 2", "ABC", 5), ("Part 3a
 WR = {"old": [{"n": 56, "label": "Part 9 · Viết tin nhắn", "len": "25–35 từ"}],
       "new": [{"n": 31, "label": "Part 6 · Viết email", "len": "từ 25 từ trở lên"}, {"n": 32, "label": "Part 7 · Viết truyện theo tranh", "len": "từ 35 từ trở lên"}]}
 os.makedirs(os.path.join(ROOT, "tests"), exist_ok=True)
-idx = []; AIDS = set()
+idx = []; AIDS = set(); KEYS = {}
 for b in BOOKS:
     row = {k: b[k] for k in ("id", "title", "pub", "icon", "note")}; row["tests"] = []
     for i, t in enumerate(b["tests"], 1):
@@ -114,9 +89,10 @@ for b in BOOKS:
             for (lab, opts, cnt), a in zip(LAY[b["fmt"]][sk], t[sk]):
                 assert len(a) == cnt, (b["id"], i, sk, lab)
                 if opts: assert all(c in opts for c in a), (b["id"], i, lab)
-                gs.append({"label": lab, "from": n, "opts": opts, "answers": list(a) if opts else [more(x) for x in a], **({} if opts else {"show": [show(x) for x in a]})}); n += cnt
+                gs.append({"label": lab, "from": n, "opts": opts, "n": cnt}); KEYS.setdefault(f'{b["id"]}-{i}', {}).setdefault(sk, []).append({"label": lab, "from": n, "opts": opts, "answers": list(a) if opts else [more(x) for x in a], **({} if opts else {"show": [show(x) for x in a]})}); n += cnt
             papers[sk] = {"pdf": t["pdf"][sk], "groups": gs}
         papers["rw"]["write"] = WR[b["fmt"]]
+        KEYS[f'{b["id"]}-{i}']["write"] = WR[b["fmt"]]
         papers["l"]["audio"] = t.get("audio", [])
         AIDS.update(a[1] for a in papers["l"]["audio"])
         papers["s"] = {"pdf": t["pdf"]["s"], **({"all": 1} if t.get("sAll") else {})}
@@ -131,5 +107,7 @@ for b in BOOKS:
     idx.append(row)
 # Danh sách mã audio được phép phát qua máy chủ (server/Code.gs, thao tác kbAudio)
 json.dump(sorted(AIDS), open(os.path.join(ROOT, "audio-ids.json"), "w"), indent=0)
+# Đáp án chỉ ghi vào thư mục riêng → tải lên Drive (file riêng tư) cho máy chủ chấm; KHÔNG để trong repo
+json.dump(KEYS, open(os.path.join(PRIV, "ket_sach_keys.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump(idx, open(os.path.join(ROOT, "books.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(idx), "sách,", sum(len(b["tests"]) for b in idx), "đề")
