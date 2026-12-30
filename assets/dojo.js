@@ -860,7 +860,7 @@
       ${guideView(a)}
       ${sub && sub.ret ? `<div class="td-ret big">↩️ <b>Thầy cô trả bài, em làm lại nhé:</b> ${esc(sub.ret)}</div>` : ""}
       ${sub && (sub.score || sub.comment) ? `<div class="td-grade big">🏅 Thầy cô chấm: ${sub.score ? `<b>${esc(sub.score)}</b>` : ""} ${esc(sub.comment || "")}</div>` : ""}
-      ${wsm ? `<div class="wr-box">${ring(wsm.pct, 64)}<div style="flex:1">${wsumLine(wsm, "Em đã làm")}<small class="muted">Kết quả tự gửi cho thầy cô mỗi khi em làm xong một phần trên web. Làm lại thì thầy cô thấy lần mới nhất.</small><div><button type="button" class="btn sm" id="wrMine">🔍 Xem lại bài em đã làm</button></div></div></div><div id="wrMineBox"></div>`
+      ${wsm ? `<div class="wr-box">${ring(wsm.pct, 64)}<div style="flex:1">${wsumLine(wsm, "Em đã làm")}<small class="muted">Kết quả tự gửi cho thầy cô mỗi khi em làm xong một phần trên web. ${/(^|\/)phong-thi\/(ket|ket-sach)\//.test(a.link || "") ? "Đề KET chỉ tính lần làm đầu tiên; đáp án xem được sau khi hết hạn nộp." : "Làm lại thì thầy cô thấy lần mới nhất."}</small><div><button type="button" class="btn sm" id="wrMine">🔍 Xem lại bài em đã làm</button></div></div></div><div id="wrMineBox"></div>`
         : linkOk(a.link) && K().parseWork && K().parseWork(a.link) ? `<p class="sm-note">📊 Làm bài trên web xong, điểm từng phần sẽ tự gửi cho thầy cô.</p>` : ""}
       ${sub && ((sub.files || []).length || sub.text || sub.img) ? `<details class="sm-mine" open><summary>📎 Bài em đã nộp <small class="muted">· ${esc(ago(sub.at))} · bấm vào ảnh để xem to</small></summary><div id="smMine">${mediaView(sub, "")}</div></details>` : ""}
       <p class="sm-ask">${sub && sub.ret ? "Sửa bài theo đúng yêu cầu: bỏ tệp chưa đúng, thêm bài mới rồi bấm Nộp lại." : sub ? "Muốn sửa bài? Thêm / bỏ tệp rồi bấm Nộp lại." : `Thầy cô muốn em nộp${ks.length > 1 ? " (một hoặc nhiều cách)" : ""}:`}</p>
@@ -960,6 +960,18 @@
     const byStu = {}; sts.forEach((x) => (byStu[x.code] = x));
     const wrows = (aid, code) => web.filter((w) => w.aid === aid && w.code === code);
     const wsOf = (aid, code) => wsum(wrows(aid, code));
+    /* Cho 1 học sinh làm lại phần làm trên web (đề KET chỉ tính lần đầu nên cần cô mở lại) */
+    const resetBox = (aid, code) => {
+      if (RO || !wrows(aid, code).length || !$("wvBox")) return;
+      const aa = asg.find((y) => y.id === aid), once = /(^|\/)phong-thi\/(ket|ket-sach)\//.test((aa && aa.link) || "");
+      $("wvBox").insertAdjacentHTML("afterend", `<div class="card" id="wrRst" style="margin-top:10px"><b>↺ Cho em làm lại phần làm trên web</b><p class="muted" style="margin:4px 0 8px;font-size:13.5px">${once ? "Đề KET chỉ tính lần làm đầu tiên. " : ""}Xoá kết quả web hiện tại của em trong bài này để em làm lại từ đầu (bài nộp và điểm cô chấm vẫn giữ).</p><button class="btn sm danger" id="wrRstGo">↺ Xoá kết quả & cho làm lại</button> <span class="auth-msg" id="wrRstMsg"></span></div>`);
+      $("wrRstGo").onclick = async (e) => {
+        if (!confirm("Xoá kết quả làm trên web của em này trong bài và cho em làm lại?")) return;
+        e.target.disabled = true; const m = $("wrRstMsg"); m.className = "auth-msg"; m.textContent = "Đang xoá…";
+        try { await K().api("webReset", { aid, code }); web = web.filter((w) => !(w.aid === aid && w.code === code)); m.className = "auth-msg ok"; m.textContent = "Đã mở lại ✓ – em vào làm lại bài là được."; if ($("wvBox")) $("wvBox").innerHTML = `<p class="muted">Đã xoá kết quả cũ.</p>`; draw(); }
+        catch (err) { e.target.disabled = false; m.className = "auth-msg err"; m.textContent = srvMsg(err); }
+      };
+    };
     /* Điểm TB cả lớp của 1 bài (các em đã làm trên web) */
     const classAvg = (aid) => { const ss = sts.map((x) => wsOf(aid, x.code)).filter(Boolean); return ss.length ? { avg: Math.round(ss.reduce((t, m) => t + m.pct, 0) / ss.length), n: ss.length } : null; };
     const thumb = (x) => { const f = (x.files || []); const sm = wsOf(x.aid, x.code);
@@ -1014,6 +1026,7 @@
     const viewWork = async (a, st) => {
       if (!st) return;
       modal(`<div class="dj-mh"><span class="dj-av lg">${monster(st.avatar, st.code)}</span><div><h2>${esc(st.name)}</h2><span class="muted">${esc(a.title || a.link)} · chưa nộp bài</span></div></div>${wsumLine(wsOf(a.id, st.code), "Em đã làm")}<div id="wvBox"><p class="muted">Đang tải bài làm…</p></div>`, "wide");
+      resetBox(a.id, st.code);
       try { const j = await K().api("webDetail", { aid: a.id, code: st.code }); if ($("wvBox")) $("wvBox").innerHTML = webDetailHTML(j.web); } catch (e) { if ($("wvBox")) $("wvBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(e))}</p>`; }
     };
     const viewSub = async (x) => {
@@ -1043,6 +1056,7 @@
       const smx = wsOf(x.aid, x.code);
       if (smx) {
         if (!x.score) { $("gScore").placeholder = `Gợi ý: ${Math.round(smx.pct / 10 * 4) / 4}`; $("gScore").insertAdjacentHTML("afterend", `<button type="button" class="btn sm" id="gUseWeb" style="margin-top:6px">Dùng điểm web: ${smx.pct}%</button>`); $("gUseWeb").onclick = () => { $("gScore").value = Math.round(smx.pct / 10 * 4) / 4; $("gScore").oninput(); }; }
+        resetBox(x.aid, x.code);
         K().api("webDetail", { aid: x.aid, code: x.code }).then((j) => { if ($("wvBox")) $("wvBox").innerHTML = webDetailHTML(j.web); }).catch((e) => { if ($("wvBox")) $("wvBox").innerHTML = `<p class="auth-msg err">${esc(srvMsg(e))}</p>`; });
       }
       if (x.img) K().api("submissionImg", { sid: x.id }).then((j) => { if (j.img && $("mvBox")) $("mvBox").innerHTML = mediaView(x, j.img); }).catch(() => {});

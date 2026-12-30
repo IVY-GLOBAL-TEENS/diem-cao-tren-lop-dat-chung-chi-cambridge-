@@ -38,8 +38,11 @@
   const items = (P) => P.groups.flatMap((g) => g.answers.map((a, k) => ({ n: g.from + k, g, a, show: g.show && g.show[k] })));
   const right = (q) => { const v = S.ans[q.n]; return v != null && v !== "" && (Array.isArray(q.a) ? q.a.some((x) => norm(x) === norm(v) || (q.g.answers.length !== 10 && core(x) === core(v))) : v === q.a); };
   const key = (q) => (q.show ? q.show : Array.isArray(q.a) ? q.a.slice(0, 4).join(" / ") : q.a);
-  const shown = (q) => S.sub || (S.mode === "luyen" && S.done[q.n]);
-  const dk = () => `kb-draft:${S.id}:${S.sk}:${S.mode}`;
+  /* Học sinh: câu nào đã xem đúng/sai ở Luyện tập thì khoá luôn, kể cả khi chuyển sang Kiểm tra (dùng chung 1 bản nháp);
+   * học sinh không được xem đáp án đúng trên trang (chỉ thấy đúng/sai) – đáp án xem trong mục bài làm sau khi hết hạn. */
+  const shown = (q) => S.sub || ((S.mode === "luyen" || IS_HS) && S.done[q.n]);
+  const KEYS = () => !IS_HS;
+  const dk = () => (IS_HS ? `kb-draft2:${S.id}:${S.sk}` : `kb-draft:${S.id}:${S.sk}:${S.mode}`);
   const keep = () => { if (!S.sub) ls.set(dk(), { ans: S.ans, done: S.done, w: S.w }); };
 
   async function paper(id, sk, mode) {
@@ -57,13 +60,15 @@
     app.innerHTML = `<div class="crumb"><a href="#">← Kho đề theo sách</a><span class="muted">/ ${esc(T.bookTitle)}</span></div>
       <h1 style="font-size:23px;margin:6px 0 10px">Test ${T.n} · ${SK[sk][1]}</h1>
       <div class="tabs">${Object.keys(SK).filter((k) => (f.t.sk.includes(k) || !IS_HS) && ok(id, k)).map((k) => `<a class="tab ${k === sk ? "on" : ""}" style="text-decoration:none" href="#${id}?${k}">${SK[k][0]} ${SK[k][1]}</a>`).join("")}</div>
-      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
+      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}${IS_HS ? " Bài thầy cô giao chỉ tính lần nộp đầu tiên." : ""}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
       ${sk === "l" && !P.content ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
       ${P.content ? `<div id="work" class="kc"></div>` : `<div class="split ${S.q.length ? "" : "nodoc"}"><div class="docview"><iframe src="${prev(P.pdf)}" title="Đề Test ${T.n}" allow="fullscreen"></iframe><p style="margin:6px 0 0;font-size:13.5px"><a href="${view(P.pdf)}" target="_blank" rel="noopener">Mở đề ở tab mới ↗</a></p></div>${S.q.length ? `<div id="work"></div>` : ""}</div>`}
       ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span style="flex:1"></span><button class="btn pri" id="submit">Nộp bài</button><button class="btn ghost" id="redo">↺ Làm lại</button></div>` : ""}`;
     app.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => (location.hash = `#${id}?${sk}/${b.dataset.m}`)));
     app.querySelectorAll("[data-aid]").forEach(player);
-    if (S.q.length) { draw(); $("#submit").onclick = submit; $("#redo").onclick = () => { if (!S.sub && Object.keys(S.ans).length && !confirm("Xoá các câu đã làm và làm lại từ đầu?")) return; ls.del(dk()); if (S.sub) (S.P.audio || []).forEach((a) => ls.del(lk(a[1]))); paper(id, sk, S.mode); }; }
+    if (S.q.length) { draw(); $("#submit").onclick = submit; $("#redo").onclick = () => { if (IS_HS && !S.sub && Object.keys(S.done).length) return toast("Các câu em đã xem đúng/sai thì không làm lại được. Em làm tiếp các câu còn lại rồi nộp bài nhé.");
+      if (IS_HS && S.sub && !confirm("Bài thầy cô giao chỉ tính lần làm đầu tiên. Làm lại chỉ để em ôn, không gửi điểm mới. Em vẫn muốn làm lại?")) return;
+      if (!S.sub && Object.keys(S.ans).length && !confirm("Xoá các câu đã làm và làm lại từ đầu?")) return; ls.del(dk()); if (S.sub) (S.P.audio || []).forEach((a) => ls.del(lk(a[1]))); paper(id, sk, S.mode); }; }
     window.scrollTo(0, 0);
   }
   /* File nghe: tải qua máy chủ (thao tác kbAudio, từng đoạn 3 MB) rồi tự phát, KHÔNG cho tua.
@@ -125,8 +130,8 @@
   function rowHtml(q) {
     const sh = shown(q), r = sh && right(q), v = S.ans[q.n];
     return `<span class="qn" style="${sh ? `background:var(--${r ? "ok" : "bad"});color:#fff` : ""}">${q.n}</span>` + (q.g.opts
-      ? `<div class="letters ${S.ot[q.n] ? "wide" : ""}">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? "sel" : ""}" data-v="${l}" aria-label="Câu ${q.n}: ${l}">${S.ot[q.n] && S.ot[q.n][l] != null ? `<b>${l}</b><span>${S.ot[q.n][l]}</span>` : l}</button>`).join("")}</div>`
-      : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${sh ? "disabled" : ""}>${sh && !r ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
+      ? `<div class="letters ${S.ot[q.n] ? "wide" : ""}">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (KEYS() ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? (r ? "right" : "wrong") : "") : l === v ? "sel" : ""}" data-v="${l}" aria-label="Câu ${q.n}: ${l}">${S.ot[q.n] && S.ot[q.n][l] != null ? `<b>${l}</b><span>${S.ot[q.n][l]}</span>` : l}</button>`).join("")}</div>`
+      : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${sh ? "disabled" : ""}>${sh && !r && KEYS() ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
   }
   function drawRow(q) {
     const el = $(`#q${q.n}`); el.innerHTML = rowHtml(q);

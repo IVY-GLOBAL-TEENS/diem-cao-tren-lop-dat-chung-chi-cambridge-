@@ -613,7 +613,7 @@ const ACTIONS = {
   },
 
   /** Kiểm tra phiên bản máy chủ. */
-  ping() { return { version: 20 }; },
+  ping() { return { version: 21 }; },
 
   /** Bài nghe Kho đề KET theo sách: trả từng đoạn file Drive (base64) để trang tự phát, không cho tua.
    *  Chỉ phát các mã có trong phong-thi/ket-sach/audio-ids.json trên GitHub. */
@@ -912,6 +912,8 @@ const ACTIONS = {
     let det = JSON.stringify(log);
     while (det.length > 45000 && log.length) { log.pop(); det = JSON.stringify(log); }
     const old = rows_('web').find((r) => r.bai === x.id && r.ma === a.ma && r.phan === key);
+    // Đề thi (Luyện đề KET, Kho đề KET theo sách): chỉ tính lần làm đầu tiên. Muốn làm lại, giáo viên bấm "Cho làm lại" (webReset).
+    if (old && once_(x)) fail_('Em đã nộp phần này rồi (lần đầu được ' + (+old.diem || 0) + '%). Lần làm lại không được tính điểm. Muốn làm lại, em xin thầy cô mở lại bài nhé.');
     const o = Object.assign(old || { id: 'W' + Date.now().toString(36).toUpperCase() + rand_(3), lan: 0, cao_nhat: 0 }, {
       bai: x.id, ma: a.ma, ho_ten: a.ho_ten, lop: a.lop, phan: key, tieu_de: clean_(req.title, 120), diem: pct,
       dung: Math.max(0, Math.floor(+req.ok || 0)), tong: Math.max(0, Math.floor(+req.n || 0)), so_phan: Math.max(1, Math.min(200, Math.floor(+req.of || 1))),
@@ -924,6 +926,19 @@ const ACTIONS = {
     return { web: mine, submitted: !!sub, assignment: asgOut_(x) };
   },
 
+  /** Giáo viên cho 1 học sinh làm lại phần làm trên web của 1 bài (xoá kết quả web của em đó; key để trống = mọi phần). */
+  webReset(req) {
+    const a = auth_(req, ['gv', 'ql']);
+    const x = rows_('asg').find((r) => r.id === String(req.aid || ''));
+    if (!x) fail_('Không tìm thấy bài tập.');
+    if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
+    const code = String(req.code || ''), key = String(req.key || '');
+    if (!code) fail_('Thiếu mã học sinh.');
+    const sh = sheet_('web'); let n = 0;
+    rows_('web').filter((r) => r.bai === x.id && r.ma === code && (!key || r.phan === key)).sort((p, q) => q._row - p._row).forEach((r) => { sh.deleteRow(r._row); n++; });
+    return { removed: n };
+  },
+
   /** Xem chi tiết từng câu trả lời của một học sinh trong một bài (giáo viên lớp đó, hoặc chính học sinh đó). */
   webDetail(req) {
     const a = auth_(req);
@@ -933,8 +948,11 @@ const ACTIONS = {
     if (a.vai_tro === 'hs') { if (x.lop !== a.lop) fail_('Không có quyền.'); }
     else if (a.vai_tro !== 'ql') ownClass_(a, x.lop);
     const all = a.vai_tro !== 'hs' && code === '*'; // giáo viên: cả lớp (phân tích câu sai nhiều)
+    const hide = a.vai_tro === 'hs' && once_(x) && Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd') <= (str_(x.han) || str_(x.ngay));
     const list = rows_('web').filter((r) => r.bai === x.id && (all || r.ma === code)).map((r) => {
-      const o = webOut_(r); try { o.log = r.chi_tiet ? JSON.parse(r.chi_tiet) : []; } catch (e) { o.log = []; } return o; });
+      const o = webOut_(r); try { o.log = r.chi_tiet ? JSON.parse(r.chi_tiet) : []; } catch (e) { o.log = []; }
+      if (hide) o.log = o.log.map((q) => Object.assign({}, q, { k: '' })); // học sinh: chưa hết hạn thì chưa xem đáp án (tránh chép cho bạn)
+      return o; });
     return { web: list };
   },
 
@@ -1231,6 +1249,8 @@ function clean_(s, max) { return String(s == null ? '' : s).replace(/[\u0000-\u0
 function cleanML_(s, max) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f<>]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max); }
 function date_(s) { s = String(s || ''); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : ''; }
 function days_(d) { return (Array.isArray(d) ? d : String(d || '').split(',')).map(String).filter((x) => /^[0-6]$/.test(x)).join(','); }
+/** Bài giao là đề thi (Luyện đề KET tự tạo / Kho đề KET theo sách): mỗi phần chỉ tính lần làm đầu tiên. */
+function once_(x) { return /(^|\/)phong-thi\/(ket|ket-sach)\//.test(String(x.link || '')); }
 function now_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'); }
 function str_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(v == null ? '' : v); }
 function fail_(msg) { throw { msg: msg }; }
