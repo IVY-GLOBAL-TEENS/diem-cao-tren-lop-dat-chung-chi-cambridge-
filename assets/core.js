@@ -9,6 +9,7 @@
     del(k) { try { localStorage.removeItem(k); } catch (e) {} },
     keys() { try { return Object.keys(localStorage); } catch (e) { return []; } },
   };
+  const SRC = (document.currentScript && document.currentScript.src) || new URL("assets/core.js", location.href).href;
   const pad = (n) => String(n).padStart(2, "0");
   const isoDay = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 
@@ -16,6 +17,10 @@
   const setSession = (s) => ls.set("ivy-acc", s);
 
   async function api(action, data, opt) {
+    const v = session(); if (v && v.view) return viewApi(action, data || {}, opt);
+    return rawApi(action, data, opt);
+  }
+  async function rawApi(action, data, opt) {
     if (!API) throw new Error("Website chưa kết nối máy chủ tài khoản.");
     const s = session();
     const body = JSON.stringify(Object.assign({ action, token: s && s.token }, data || {}));
@@ -24,11 +29,87 @@
     catch (e) { throw new Error("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."); }
     let j; try { j = await r.json(); } catch (e) { throw new Error("Máy chủ trả lời không hợp lệ."); }
     if (!j.ok) {
-      if (j.auth && s) { ls.del("ivy-acc"); window.dispatchEvent(new Event("ivy-auth")); }
+      if (j.auth && s) { viewClean(); ls.del("ivy-acc"); window.dispatchEvent(new Event("ivy-auth")); }
       const err = new Error(j.error || "Có lỗi xảy ra."); err.auth = !!j.auth; throw err;
     }
     return j;
   }
+
+  /* ---------- Xem như học sinh (giáo viên) ----------
+   * Giáo viên thấy đúng giao diện và bài giao của lớp như một học sinh mới. Phiên thật cất ở "ivy-acc-staff".
+   * Mọi thao tác ghi (nộp bài, điểm, đồng bộ…) chỉ giả lập trên máy này; máy chủ chỉ nhận các thao tác ĐỌC trong viewApi. */
+  const VIEW_PREFIX = ["ivy-hw-v2-", "ketbank:", "kb-draft", "kb-listen:"], VIEW_KEYS = ["ivy-exam-v3", "ivy-days", "ivy-sync-fp", "ivy-sync-at", "ivy-myclass", "ivy-hw-v1", "dj-noti-seen", "dj-me-tab2", "dj-av-asked"];
+  const viewKeys = () => ls.keys().filter((k) => VIEW_KEYS.includes(k) || VIEW_PREFIX.some((p) => k.startsWith(p)));
+  const viewing = () => { const s = session(); return !!(s && s.view); };
+  function startView(cls) {
+    const s = session(); if (!s || s.view || s.role === "hs" || !cls) return;
+    const keep = {}; viewKeys().forEach((k) => { keep[k] = localStorage.getItem(k); ls.del(k); });
+    ls.set("ivy-view-keep", keep); ls.set("ivy-view-data", { web: [], sub: [], start: {}, listen: {} });
+    ls.set("ivy-acc-staff", s); ls.set("dj-av-asked", true);
+    setSession({ token: s.token, code: "XEM-THU", role: "hs", role_name: "Học sinh", name: "Học sinh xem thử", cls, bonus: [], points: [], avatar: "", at: Date.now(), checked: Date.now(), view: true });
+    applyClass(cls);
+    location.hash = "#/"; location.reload();
+  }
+  /* Dọn dữ liệu xem thử, trả lại dữ liệu cũ của máy và phiên giáo viên. */
+  function viewClean() {
+    const st = ls.get("ivy-acc-staff", null); if (!st) return null;
+    viewKeys().forEach((k) => ls.del(k));
+    const keep = ls.get("ivy-view-keep", {}) || {}; Object.keys(keep).forEach((k) => { try { localStorage.setItem(k, keep[k]); } catch (e) {} });
+    ["ivy-view-keep", "ivy-view-data", "ivy-acc-staff"].forEach((k) => ls.del(k));
+    return st;
+  }
+  function endView() {
+    const s = session(), id = s && s.cls && s.cls.id, st = viewClean(); if (!st) return;
+    setSession(st);
+    const to = new URL("../", SRC).href + "#/lop-cua-toi" + (id ? "/" + encodeURIComponent(id) + "?tab=giao-bai" : "");
+    if (to.split("#")[0] === location.href.split("#")[0]) { location.hash = to.split("#")[1]; location.reload(); } else location.href = to;
+  }
+  const kbN = (s) => { const t = String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘`´']/g, "").replace(/[–—]/g, "-").replace(/[£€$]/g, "").replace(/(\d)[:,](\d)/g, "$1.$2").replace(/,/g, " ").replace(/\s*\bo ?clock\b/, "").replace(/\s+/g, " ").trim()
+      .replace(/\s*\b[ap]\.?m\.?$/, "").replace(/(\d)\s*(p|pence|pounds?|euros?|dollars?)$/, "$1").replace(/[.,!?;:"]+$/, "").replace(/^(\d+)\.00$/, "$1").trim();
+    return /^[\d\s-]+$/.test(t) ? t.replace(/[\s-]/g, "") : t.replace(/-/g, " ").replace(/\s+/g, " ").trim(); };
+  const kbC = (s) => kbN(s).replace(/^(?:(?:the|a|an|some|at|on|in|by|for)\s+)+(?=\S)/, "");
+  async function viewApi(action, d) {
+    const s = session(), cid = s.cls && s.cls.id, V = Object.assign({ web: [], sub: [], start: {}, listen: {} }, ls.get("ivy-view-data", {})), save = () => ls.set("ivy-view-data", V);
+    const n = new Date(), now = `${isoDay(n)} ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+    const list = async () => ((await rawApi("assignments", { id: cid })).assignments || []).filter((a) => !a.time || !a.rel || a.rel <= now); // bài hẹn giờ chưa tới giờ: học sinh chưa thấy
+    const once = (a) => /(^|\/)phong-thi\/(ket|ket-sach)\//.test(String((a && a.link) || ""));
+    const putWeb = (a, r) => { const old = V.web.find((w) => w.aid === a.id && w.key === r.key);
+      if (old && once(a)) throw new Error(`Em đã nộp phần này rồi (lần đầu được ${old.pct}%). Lần làm lại không được tính điểm. Muốn làm lại, em xin thầy cô mở lại bài nhé.`);
+      const o = Object.assign(old || { id: "W" + Date.now(), aid: a.id, code: s.code, tries: 0, best: 0, aiAt: "", wait: 0 }, r, { at: now }); o.tries++; o.best = Math.max(o.best, o.pct); if (!old) V.web.push(o); save(); };
+    const lim = (id, sk) => (sk === "rw" ? (/^trainer-1-/.test(id) ? 60 : 70) : 40), mx = (a) => ((a && a.mode === "test") || d.mode === "test" ? 2 : 3);
+    const find = async () => { const a = (await list()).find((x) => x.id === d.aid); if (!a) throw new Error("Không tìm thấy bài tập trong lớp của em."); return a; };
+    switch (action) {
+      case "me": return { ok: true, profile: { code: s.code, role: "hs", role_name: s.role_name, name: s.name, cls: s.cls, bonus: [], points: [], avatar: "" } };
+      case "pull": return { ok: true, snap: null };
+      case "sync": case "aiTick": return { ok: true };
+      case "assignments": return { ok: true, assignments: await list(), submissions: V.sub, web: V.web };
+      case "stories": return rawApi("stories", { id: cid });
+      case "kbAudio": return rawApi("kbAudio", d);
+      case "webDetail": return { ok: true, web: V.web.filter((w) => w.aid === d.aid) };
+      case "webResult": { const a = await find(); putWeb(a, { key: d.key || "all", title: d.title || "", pct: Math.round(+d.pct || 0), ok: +d.ok || 0, n: +d.n || 0, of: +d.of || 1, log: d.log || [] }); return { ok: true, web: V.web.filter((w) => w.aid === a.id), submitted: V.sub.some((x) => x.aid === a.id), assignment: a }; }
+      case "submit": { if ((d.files || []).length) break; const o = { id: "S" + Date.now(), aid: d.aid, code: s.code, name: s.name, img: false, note: d.note || "", at: now, files: [], text: d.text || "", score: "", comment: "", graded: "", ret: "", retAt: "" }; V.sub = V.sub.filter((x) => x.aid !== d.aid).concat(o); save(); return { ok: true, submission: o, stars: 0 }; }
+      case "unsubmit": V.sub = V.sub.filter((x) => x.aid !== d.aid); save(); return { ok: true };
+      case "kbStart": { const a = await find(), k = `${a.id}:${d.id}`, w = V.web.find((x) => x.aid === a.id && x.key === d.sk), ln = V.listen[k] || {};
+        if (w) return { ok: true, done: { pct: w.pct, ok: w.ok, n: w.n, at: w.at }, listens: ln, max: mx(a) };
+        let st = null; if (d.mode === "test") { st = V.start[k + d.sk] = V.start[k + d.sk] || Date.now(); save(); }
+        return { ok: true, start: st, now: Date.now(), limit: lim(d.id, d.sk), listens: ln, max: mx(a) }; }
+      case "kbListen": { const a = await find(), k = `${a.id}:${d.id}`, ln = (V.listen[k] = V.listen[k] || {}), m = mx(a); if ((ln[d.audio] || 0) >= m) throw new Error(`Em đã hết ${m} lượt nghe file này.`); ln[d.audio] = (ln[d.audio] || 0) + 1; save(); return { ok: true, used: ln[d.audio], max: m }; }
+      case "kbSubmit": { const a = await find(), key = (await rawApi("kbKey", { id: d.id })).key, log = []; let ok = 0, t = 0;
+        (key[d.sk] || []).forEach((g) => g.answers.forEach((ak, i) => { const q = g.from + i, v2 = String((d.ans || {})[q] == null ? "" : d.ans[q]), y = v2 !== "" && (Array.isArray(ak) ? ak.some((x) => kbN(x) === kbN(v2) || (g.answers.length !== 10 && kbC(x) === kbC(v2))) : v2 === ak); t++; if (y) ok++; log.push({ q: `Câu ${q} · ${g.label || ""}`, a: v2, k: "", ok: y ? 1 : 0 }); }));
+        const pct = t ? Math.round((ok / t) * 100) : 0; putWeb(a, { key: d.sk, title: d.title || "", pct, ok, n: t, of: +d.of || 1, log });
+        return { pct, ok, n: t, web: V.web.filter((w) => w.aid === a.id), submitted: V.sub.some((x) => x.aid === a.id)}; }
+    }
+    throw new Error("Đang xem như học sinh nên thao tác này không gửi lên máy chủ.");
+  }
+  function viewBar() {
+    if (!viewing() || document.getElementById("ivyView")) return;
+    const s = session(), el = document.createElement("div"); el.id = "ivyView"; el.setAttribute("role", "status");
+    el.style.cssText = "position:sticky;top:0;z-index:99998;display:flex;gap:6px 14px;align-items:center;justify-content:center;flex-wrap:wrap;background:#ffc83d;color:#14163a;padding:7px 12px;font:600 14px/1.35 'Be Vietnam Pro','Lexend',system-ui,sans-serif";
+    const t = document.createElement("span"); t.textContent = `👁 Đang xem như học sinh lớp ${(s.cls && s.cls.name) || ""} · kết quả không được lưu`;
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "← Về trang giáo viên"; b.style.cssText = "border:0;border-radius:999px;background:#0b16b0;color:#fff;font:inherit;padding:6px 14px;cursor:pointer"; b.onclick = endView;
+    el.append(t, b); document.body.prepend(el);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", viewBar); else viewBar();
 
   /* ---------- ảnh chụp tiến độ ---------- */
   const PROGRESS_PREFIX = ["ivy-hw-v2-", "ketbank:res:", "ketbank:run:"];
@@ -113,6 +194,7 @@
 
   /* Đăng nhập xong: gắn máy này với tài khoản, tải tiến độ về. */
   async function afterLogin(j) {
+    viewClean();
     const p = j.profile;
     if (p.role === "hs") {
       const owner = ls.get("ivy-owner", null);
@@ -153,6 +235,7 @@
   }
 
   async function logout() {
+    if (viewing()) setSession(viewClean());
     const s = session();
     if (s && s.role === "hs") { try { await push(true); } catch (e) {} wipeProgress(); ls.del("ivy-owner"); }
     ls.del("ivy-acc");
@@ -358,6 +441,6 @@
     }));
   }
 
-  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, lockWhy, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork, workPanel };
+  window.IVY_CORE = { API, ls, isoDay, session, setSession, api, snapshot, merge, push, soon, days, streak, afterLogin, logout, refreshMe, applyClass, isStaff, parseTarget, ketSet, grants, allowed, lockWhy, LOCK_MSG, parseWork, workMatch, myAsg, workSum, reportWork, workPanel, startView, endView, viewing };
   window.dispatchEvent(new Event("ivy-core"));
 })();

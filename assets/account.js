@@ -358,7 +358,7 @@
     const warn = sts.filter((x) => x.a.why.length);
     const head = `<div class="class-hero" style="background:linear-gradient(120deg,var(--blue-dd),${L.color} 75%)"><span class="eyebrow">${esc(c ? c.name + " · " + c.cefr : cl.course)}${(s.role === "ql" || s.role === "cv") && cl.teacher_name ? " · GV " + esc(cl.teacher_name) : ""}</span><h1>Lớp ${esc(cl.name)}</h1>
         <p>${sts.length} học sinh · Khai giảng ${esc(dmy(cl.start))} · Lịch học ${esc(dowName(cl.days) || "chưa đặt")}</p><img src="assets/img/${L.panda}" alt=""></div>
-      <div class="tabs">${(s.role === "cv" ? [["giao-bai", "📥 Bài nộp"], ["diem-danh", "🗓️ Điểm danh"], ["bao-cao", "📊 Báo cáo"], ["diem-unit", "📝 Điểm theo Unit"], ["tong-quan", "📈 Tiến độ học"]] : [["lop-hoc", "🏫 Lớp học"], ["diem-danh", "🗓️ Điểm danh"], ["giao-bai", "📋 Giao bài"], ["bang-tin", "📰 Bảng tin"], ["cong-cu", "🧰 Công cụ"], ["bao-cao", "📊 Báo cáo"], ["diem-unit", "📝 Điểm theo Unit"], ["tong-quan", "📈 Tiến độ học"], ["hoc-sinh", "🔑 Học sinh & mã"], ["cai-dat", "⚙️ Cài đặt"]]).map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/lop-cua-toi/${esc(cl.id)}?tab=${k}">${l}</a>`).join("")}<span class="sp"></span><button class="btn" id="cReload">↻ Làm mới</button></div>`;
+      <div class="tabs">${(s.role === "cv" ? [["giao-bai", "📥 Bài nộp"], ["diem-danh", "🗓️ Điểm danh"], ["bao-cao", "📊 Báo cáo"], ["diem-unit", "📝 Điểm theo Unit"], ["tong-quan", "📈 Tiến độ học"]] : [["lop-hoc", "🏫 Lớp học"], ["diem-danh", "🗓️ Điểm danh"], ["giao-bai", "📋 Giao bài"], ["bang-tin", "📰 Bảng tin"], ["cong-cu", "🧰 Công cụ"], ["bao-cao", "📊 Báo cáo"], ["diem-unit", "📝 Điểm theo Unit"], ["tong-quan", "📈 Tiến độ học"], ["hoc-sinh", "🔑 Học sinh & mã"], ["cai-dat", "⚙️ Cài đặt"]]).map(([k, l]) => `<a class="tab ${k === tab ? "on" : ""}" href="#/lop-cua-toi/${esc(cl.id)}?tab=${k}">${l}</a>`).join("")}<span class="sp"></span><button class="btn" id="cView" title="Mở giao diện học sinh của lớp này, làm thử không lưu kết quả">👁 Xem như học sinh</button><button class="btn" id="cReload">↻ Làm mới</button></div>`;
     let body = "";
     const DJ = { "lop-hoc": "classroom", "diem-danh": "attend", "giao-bai": "assign", "bang-tin": "story", "cong-cu": "tools", "bao-cao": "report", tuan: "weekly", "diem-unit": "unit" };
     if (DJ[tab]) {
@@ -422,6 +422,7 @@
         <div id="stuDetail"></div>` : ""}`;
     }
     box.innerHTML = head + body;
+    $("cView").addEventListener("click", () => K.startView(cl));
     $("cReload").addEventListener("click", () => busy($("cReload"), async () => { try { const nd = await getDash(true); const ncl = nd.classes.find((x) => x.id === cl.id); if (ncl) renderClass(nd, ncl, tab); } catch (e) { alertBox(e.message); } }));
     const refresh = async () => { const nd = await getDash(true); const ncl = nd.classes.find((x) => x.id === cl.id); if (ncl) renderClass(nd, ncl, tab); else location.hash = "#/lop-cua-toi"; };
 
