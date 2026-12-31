@@ -40,7 +40,7 @@
   const right = (q) => { const v = S.ans[q.n]; return q.a !== undefined && v != null && v !== "" && (Array.isArray(q.a) ? q.a.some((x) => norm(x) === norm(v) || (q.g.answers.length !== 10 && core(x) === core(v))) : v === q.a); };
   const key = (q) => (q.show ? q.show : Array.isArray(q.a) ? q.a.slice(0, 4).join(" / ") : q.a);
   /* Học sinh làm như thi thật: không thấy đúng/sai từng câu, nộp 1 lần, máy chủ chấm; đáp án xem trong mục bài làm sau khi hết hạn. */
-  const shown = (q) => !IS_HS && (S.sub || (S.mode === "luyen" && S.done[q.n]));
+  const shown = (q) => !IS_HS && q.a !== undefined && (S.sub || (S.mode === "luyen" && S.done[q.n]));
   const dk = () => (IS_HS ? `kb-draft2:${S.id}:${S.sk}` : `kb-draft:${S.id}:${S.sk}:${S.mode}`);
   const keep = () => { if (!S.sub) ls.set(dk(), { ans: S.ans, done: S.done, w: S.w }); };
 
@@ -54,6 +54,7 @@
     if (sk !== "s" && !ok(id, sk, mode)) mode = mode === "test" ? "luyen" : "test";
     clearInterval(TM);
     if (!IS_HS && P.groups && !P.groups[0].answers) { const C = await whenCore(); try { if (C && C.isStaff && C.isStaff()) { const k = (await C.api("kbKey", { id })).key; ["rw", "l"].forEach((x) => (k[x] || []).forEach((g, i) => T.papers[x] && T.papers[x].groups[i] && Object.assign(T.papers[x].groups[i], { answers: g.answers, show: g.show }))); } } catch (e) {} }
+    const noKey = !IS_HS && P.groups && !P.groups[0].answers;
     let SV = null;
     if (IS_HS && P.groups) {
       const C = await whenCore();
@@ -71,7 +72,8 @@
     app.innerHTML = `<div class="crumb"><a href="#">← Kho đề theo sách</a><span class="muted">/ ${esc(T.bookTitle)}</span></div>
       <h1 style="font-size:23px;margin:6px 0 10px">Test ${T.n} · ${SK[sk][1]}</h1>
       <div class="tabs">${Object.keys(SK).filter((k) => (f.t.sk.includes(k) || !IS_HS) && ok(id, k)).map((k) => `<a class="tab ${k === sk ? "on" : ""}" style="text-decoration:none" href="#${id}?${k}">${SK[k][0]} ${SK[k][1]}</a>`).join("")}</div>
-      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${IS_HS ? (mode === "luyen" ? "Luyện tập: không tính giờ, nghe tối đa 3 lần, được dừng." : "Kiểm tra: tính giờ như thi thật, nghe tối đa 2 lần, không dừng.") + " Nộp 1 lần, máy chấm sau khi nộp." : mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
+      ${S.q.length ? `<div class="modebar"><div class="seg">${ok(id, sk, "luyen") ? `<button data-m="luyen" class="${mode === "luyen" ? "on" : ""}">🎯 Luyện tập</button>` : ""}${ok(id, sk, "test") ? `<button data-m="test" class="${mode === "test" ? "on" : ""}">📝 Kiểm tra</button>` : ""}</div><span class="muted" style="font-size:13.5px">${IS_HS ? (mode === "luyen" ? "Luyện tập: không tính giờ, nghe tối đa 3 lần, được dừng." : "Kiểm tra: tính giờ như thi thật, nghe tối đa 2 lần, không dừng.") + " Nộp 1 lần, máy chấm sau khi nộp." : mode === "luyen" ? "Trả lời xong câu nào biết đúng/sai câu đó, vẫn đổi được đáp án trước khi nộp." : "Làm hết rồi bấm Nộp bài để xem điểm."}</span></div>` : `<p class="note">Đọc câu hỏi trong đề, tập nói theo cặp rồi ghi âm và nộp trong mục <b>Cần làm</b>.${P.all ? ` File Speaking gồm các test của cả sách, em kéo tới phần <b>Test ${T.n}</b>.` : ""}</p>`}
+      ${noKey ? `<p class="note">⚠️ Chưa tải được đáp án nên trang chưa báo đúng/sai. Thầy cô kiểm tra đã đăng nhập tài khoản giáo viên chưa rồi tải lại trang.</p>` : ""}
       ${sk === "l" && !P.content ? (P.audio.length ? `<div class="box audios">${P.audio.map((a) => `<div class="aud"><div class="al">🎵 ${esc(a[0])}</div><div class="pl" data-aid="${a[1]}"></div></div>`).join("")}</div>` : `<p class="note">Đề này chưa có file audio nên học sinh chưa thấy phần Listening.</p>`) : ""}
       ${P.content ? `<div id="work" class="kc"></div>` : `<div class="split ${S.q.length ? "" : "nodoc"}"><div class="docview"><iframe src="${prev(P.pdf)}" title="Đề Test ${T.n}" allow="fullscreen"></iframe><p style="margin:6px 0 0;font-size:13.5px"><a href="${view(P.pdf)}" target="_blank" rel="noopener">Mở đề ở tab mới ↗</a></p></div>${S.q.length ? `<div id="work"></div>` : ""}</div>`}
       ${S.q.length ? `<div class="footbar"><span class="score" id="score"></span><span id="timer" style="font-weight:800;margin-left:10px"></span><span style="flex:1"></span>${S.lock ? "" : `<button class="btn pri" id="submit">Nộp bài</button>`}${IS_HS ? "" : `<button class="btn ghost" id="redo">↺ Làm lại</button>`}</div>` : ""}`;
@@ -152,15 +154,15 @@
     const sh = shown(q), r = sh && right(q), v = S.ans[q.n];
     return `<span class="qn" style="${sh ? `background:var(--${r ? "ok" : "bad"});color:#fff` : ""}">${q.n}</span>` + (q.g.opts
       ? `<div class="letters ${S.ot[q.n] ? "wide" : ""}">${[...q.g.opts].map((l) => `<button class="lt ${sh ? (l === q.a ? "right" : l === v ? "wrong" : "") : l === v ? "sel" : ""}" ${S.lock ? "disabled" : ""} data-v="${l}" aria-label="Câu ${q.n}: ${l}">${S.ot[q.n] && S.ot[q.n][l] != null ? `<b>${l}</b><span>${S.ot[q.n][l]}</span>` : l}</button>`).join("")}</div>`
-      : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${sh || S.lock ? "disabled" : ""}>${sh && !r && q.a !== undefined ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
+      : `<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${q.n}" value="${esc(v || "")}" placeholder="Đáp án…" class="${sh ? (r ? "right" : "wrong") : ""}" ${S.sub || S.lock ? "disabled" : ""}>${sh && !r && q.a !== undefined ? `<span class="fix">→ ${esc(key(q))}</span>` : ""}`);
   }
   function drawRow(q) {
     const el = $(`#q${q.n}`); el.innerHTML = rowHtml(q);
-    if (shown(q) || S.lock) return;
-    const done = () => { if (S.mode === "luyen" && !IS_HS) { S.done[q.n] = true; drawRow(q); } keep(); score(); };
-    el.querySelectorAll(".lt").forEach((b) => (b.onclick = () => { S.ans[q.n] = b.dataset.v; if (S.mode === "test") drawRow(q); done(); }));
+    if (S.sub || S.lock) return; // chưa nộp thì luôn đổi được đáp án
+    const done = () => { if (S.mode === "luyen" && !IS_HS) S.done[q.n] = true; drawRow(q); keep(); score(); };
+    el.querySelectorAll(".lt").forEach((b) => (b.onclick = () => { S.ans[q.n] = b.dataset.v; done(); }));
     const i = $("input", el); if (i) { i.oninput = () => { S.ans[q.n] = i.value; keep(); score(); };
-      i.onchange = () => { if (i.value.trim()) done(); };
+      i.onchange = () => { if (i.value.trim()) done(); else if (S.done[q.n]) { delete S.done[q.n]; drawRow(q); keep(); score(); } };
       i.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); const nx = $(`#q${q.n + 1} input`); if (nx) nx.focus(); else i.blur(); } }; }
   }
   const IMG = (src) => (/^https?:/.test(src) ? src : "img/" + src);
@@ -226,7 +228,7 @@
     const f = testOf(S.id), title = `${S.T.bookTitle} Test ${S.T.n} · ${SK[S.sk][1]}`, out = [];
     let r0 = null, err = "";
     for (const a of S.sv.asgs) {
-      try { const r = await C.api("kbSubmit", { aid: a.id, id: S.id, sk: S.sk, mode: S.mode, ans: S.ans, w: S.w, title, of: f.t.sk.filter((x) => x !== "s").length }); r0 = r0 || r; out.push({ a, res: { title, pct: r.pct, ok: r.ok, n: r.n }, web: r.web || [], submitted: !!r.submitted }); }
+      try { const r = await C.api("kbSubmit", { aid: a.id, id: S.id, sk: S.sk, mode: S.mode, ans: S.ans, w: S.w, title, of: (C.parseWork(a.link) || {}).skill ? 1 : f.t.sk.filter((x) => x !== "s").length }); r0 = r0 || r; out.push({ a, res: { title, pct: r.pct, ok: r.ok, n: r.n }, web: r.web || [], submitted: !!r.submitted }); }
       catch (e) { err = e.message || String(e); }
     }
     S.busy = false;
