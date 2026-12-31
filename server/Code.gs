@@ -987,7 +987,7 @@ const ACTIONS = {
     }));
     if (sk === 'rw') (key.write || []).forEach((W) => log.push({ q: 'Câu ' + W.n + ' · ' + W.label, a: String(w[W.n] || '').slice(0, 1500), k: '', ok: null }));
     const pct = n ? Math.round(ok / n * 100) : 0;
-    const out = ACTIONS.webResult(Object.assign({}, req, { aid: x.id, key: sk, title: clean_(req.title, 90) + (mode === 'test' ? ' · kiểm tra' : ' · luyện tập') + late, pct: pct, ok: ok, n: n, of: Math.max(1, Math.min(3, +req.of || 1)), log: log, _kb: 1 }));
+    const out = ACTIONS.webResult(Object.assign({}, req, { aid: x.id, key: sk, title: clean_(req.title, 90) + (mode === 'test' ? ' · kiểm tra' : ' · luyện tập') + late, pct: pct, ok: ok, n: n, of: k.one ? 1 : Math.max(1, Math.min(3, +req.of || 1)), log: log, _kb: 1 }));
     return { pct: pct, ok: ok, n: n, web: out.web, submitted: out.submitted };
   },
 
@@ -1341,7 +1341,7 @@ function kbAsg_(a, req) {
   if (String(req.id || '') !== id || (sk !== 'rw' && sk !== 'l') || (ls && ls !== sk)) fail_('Phần đề này không thuộc bài được giao.');
   const am = mode_(x.che_do), want = req.mode === 'test' ? 'test' : 'luyen';
   if (am && am !== want) fail_(am === 'test' ? 'Bài này thầy cô giao chế độ Kiểm tra.' : 'Bài này thầy cô giao chế độ Luyện tập.');
-  return { x: x, id: id, sk: sk, mode: want };
+  return { x: x, id: id, sk: sk, mode: want, one: !!ls }; // one: bài giao chỉ 1 kỹ năng → đủ 1 phần là nộp được
 }
 function kbLimit_(id, sk) { return sk === 'rw' ? (/^trainer-1-/.test(id) ? 60 : 70) : 40; } // phút
 function kbMax_(x, mode) { return mode_(x.che_do) === 'test' || mode === 'test' ? 2 : 3; }
